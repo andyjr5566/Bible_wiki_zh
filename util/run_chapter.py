@@ -619,13 +619,16 @@ PLAIN_LANGUAGE_RULES = (
     "同一小節裡同類的內容用同一種版型（都用段落，或都用表格），不要忽長忽短、忽表忽條。\n"
     "- 綜覽各家：只要某一家有值得讓讀者知道的說法，即使只有它提到也照寫，不需要多家都提到才寫。\n"
     "- 來源放在支持的位置，不當每句話的主語。段落用經文、事件或讀者會問的問題開頭，"
-    "出處寫在句尾或段尾（『……（GT《丁道爾》）』『……CT 與 GT 都這樣解釋』），同一段同一家只標一次。"
+    "出處寫在句尾或段尾（『……（《丁道爾》）』『……CT 與《串珠》都這樣解釋』），同一段同一家只標一次。"
     "讀者要讀的是經文，不是一路比對註釋書；每段都以『CT 說』『GT 說』『KC 說』開頭，讀起來就斷斷續續。\n"
     "  · 經文本身寫明的事（誰在哪裡做了什麼、經文怎麼說）直接附經節，不掛註釋來源；"
     "要標來源的是詮釋、經文以外的背景資料，以及逐字引句。\n"
     "  · 各家看法相同就合寫一段；看法不同時才讓來源當主語（『KC 卻認為……』），"
     "不同說法各自成段或用對照表，這時點名本身就是內容。不可把三四家的引述、字義、經文互證擠進同一段。\n"
-    "  · GT 底下的書名第一次寫全名，之後用簡稱（《丁道爾》《精讀本》）。\n"
+    "  · GT（ccbiblestudy《拾穗》）彙集多本中文註釋：GT 原檔段落末尾標了出處（──《丁道爾聖經註釋》、"
+    "──丁良才《出埃及記註釋》）的，出處直接寫書名或作者（《丁道爾》、丁良才），不加『GT』；"
+    "第一次寫全名，之後用簡稱。GT 原檔沒有標出處的段落寫『GT』，不可替它補書名；"
+    "CT 是單一一套註釋，照舊寫『CT』。\n"
     "- 引用經文或來源時不要點到為止：只寫『KC 引用申4:19』這種只給出處的句子，讀者還是不知道那是什麼。"
     "用一兩句交代那節經文或那家註釋實際說了什麼，讓讀者不必翻書就懂；補充的內容只能取自經文與來源原文。\n"
     "- 分清楚是哪一層：經文明說的事、歷史文化背景、註釋的神學或預表讀法、應用。"
@@ -672,7 +675,7 @@ CHAPTER_TEACHING_RULES = (
     "讀者一路在比對註釋書。\n"
     "  ✓ 「為什麼選在示劍？亞伯拉罕進迦南後第一次在這裡築壇（創12:6-7），"
     "雅各也把全家交出的外邦神像藏在示劍的橡樹底下（創35:4）。」經文寫明的事直接附經節；"
-    "接著「不過約書亞記裡，以色列人平常在吉甲或示羅集會（GT《研經資料》）。」"
+    "接著「不過約書亞記裡，以色列人平常在吉甲或示羅集會（《研經資料》）。」"
     "詮釋與背景把來源放在句尾。內容照樣完整，連結、原文詞、編號、經文互證都留著。\n"
 )
 
@@ -2529,6 +2532,85 @@ _QUOTE_ATTR_RE = re.compile(r"(CT|GT|KC|BH|KingComments|BibleHub)[^「\n]{0,25}�
 _QUOTE_SPLIT_RE = re.compile(r"[…⋯]+|\.\.\.")
 _QUOTE_WS_RE = re.compile(r"\s+")
 _QUOTE_LABEL_CANON = {"KingComments": "KC", "BibleHub": "BH"}
+# 句尾出處：「引句」……（CT）、（GT《丁道爾》、《研經資料》）、（CT、GT《綜合解讀》）、（《丁道爾》）。
+# 本章整理改成「來源放句尾」、GT 底下只寫書名之後，掛名不再只出現在引句前面；
+# 兩道掛名護欄都要同時認這種寫法，否則新稿等於沒有掛名查核。
+_QUOTE_TAIL_RE = re.compile(r"「([^」]+)」[^「」（\n]{0,40}（([^（）\n]{1,60})）")
+_TAIL_CODE_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH)(?![A-Za-z])")
+_TAIL_BOOK_RE = re.compile(r"《([^》]+)》")
+# 引句前面只有《書名》、沒有 GT：GT 底下的書只寫書名時的前置寫法。書名與引句之間
+# 不可再夾別的書名或引號，「前者／後者說」指向前文另一本書，都不算。
+_QUOTE_BOOK_BEFORE_RE = re.compile(
+    r"(?<![A-Za-z》])((?:《[^》]+》\s*[、與和及]\s*)*《[^》]+》)([^「」《》\n]{0,15})「([^」]{6,})」"
+)
+# 代號在前：中間不可再夾另一個代號（「GT《精讀本》作3.67 公升，GT《串珠》作「…」」只算後者）
+_QUOTE_CODE_BEFORE_RE = re.compile(
+    r"(?<![A-Za-z])(CT|GT|KC|BH|KingComments|BibleHub)(?![A-Za-z])"
+    r"(\s*《[^》]+》(?:\s*[、與和及]\s*《[^》]+》)*)?"
+    r"((?:(?!(?<![A-Za-z])(?:CT|GT|KC|BH)(?![A-Za-z]))[^「《|。）\n]){0,25})「([^」]+)」"
+)
+# 單獨出現的《書名》要像 GT 合訂本裡的註釋書才算掛名；《奈費爾蒂的異象》（古代文獻）、
+# 《現代中文聖經》（譯本）、《利未記》（書卷）不是出處標記。全庫實測後定的字。
+_GT_BOOK_HINT_RE = re.compile(r"註|注|研讀|精讀|串珠|啟導|丁道爾|雷氏|背景|解讀|研經|手冊|總解|拾穗")
+# 引句本身是經文（緊鄰經節出處）時不是註釋的話，多家都會引，不拿來比對掛名。
+_SCRIPTURE_REF_RE = re.compile(r"[一-鿿]{1,3}\s?\d+[:：]\d+")
+
+
+def _attributed_quotes(org, scripture=""):
+    """本章整理裡有掛名的引句 → [(來源代號集合, GT 子來源名或 None, 引句)]。
+
+    認三種寫法：代號在前（CT 說「……」、GT《丁道爾》說「……」）、只有書名在前
+    （《丁道爾》說「……」，書名視為 GT 的子來源）、出處在句尾括號（「……」（CT）、
+    「……」（《丁道爾》））。句尾括號列了好幾家時，引句只要在其中一家找到就算掛名正確。
+    scripture 是去空白的本章經文：引句本身就是經文時，多家都會引，不是掛名主張，略過。
+    """
+    def is_scripture(start, end):
+        return bool(_SCRIPTURE_REF_RE.search(org[max(0, start - 14):start])
+                    or _SCRIPTURE_REF_RE.match(org[end:end + 12].lstrip("（(")))
+
+    found, seen = [], set()
+    for m in _QUOTE_CODE_BEFORE_RE.finditer(org):
+        label = _QUOTE_LABEL_CANON.get(m.group(1), m.group(1))
+        sub = "、".join(_TAIL_BOOK_RE.findall(m.group(2))) if label == "GT" and m.group(2) else None
+        found.append(({label}, sub, m.group(4)))
+        seen.add(m.start(4))
+    for m in _QUOTE_BOOK_BEFORE_RE.finditer(org):
+        if m.start(3) in seen:
+            continue
+        seen.add(m.start(3))
+        books = [b for b in _TAIL_BOOK_RE.findall(m.group(1)) if _GT_BOOK_HINT_RE.search(b)]
+        if (books and not re.search(r"前者|後者", m.group(2))
+                and not is_scripture(m.start(3) - 1, m.end(3) + 1)):
+            found.append(({"GT"}, "、".join(books), m.group(3)))
+    for m in _QUOTE_TAIL_RE.finditer(org):
+        if m.start(1) in seen or is_scripture(m.start(1) - 1, m.end(1) + 1):
+            continue
+        tag = m.group(2)
+        if "：" in tag:
+            continue  # 「（《啟導本》：……）」是另一句註解，不是出處
+        codes = set(_TAIL_CODE_RE.findall(tag))
+        books = [b for b in _TAIL_BOOK_RE.findall(tag) if _GT_BOOK_HINT_RE.search(b)]
+        if books:
+            codes.add("GT")
+        if codes:
+            sub = "、".join(books) if books and codes == {"GT"} else None
+            found.append((codes, sub, m.group(1)))
+    if scripture:
+        found = [item for item in found if not _quote_is_scripture(item[2], scripture)]
+    return found
+
+
+def _quote_is_scripture(quote, scripture):
+    frags = [_QUOTE_WS_RE.sub("", f) for f in re.split(r"[…⋯]+|\.\.\.", quote)]
+    frags = [f.strip("。，；：！？") for f in frags if len(f) >= 6]
+    return bool(frags) and all(f in scripture for f in frags)
+
+
+def _chapter_scripture_ws(ctx):
+    try:
+        return _QUOTE_WS_RE.sub("", "".join(ctx.raw_verses()))
+    except FileNotFoundError:
+        return ""
 
 
 def _source_label_of(path_str):
@@ -2583,23 +2665,22 @@ def _quote_attribution_review(ctx):
     except yaml.YAMLError:
         return []
     hits = []
-    for m in _QUOTE_ATTR_RE.finditer(str(data.get("organization") or "")):
-        label = _QUOTE_LABEL_CANON.get(m.group(1), m.group(1))
-        quote = m.group(2)
+    scripture = _chapter_scripture_ws(ctx)
+    for labels, _sub, quote in _attributed_quotes(str(data.get("organization") or ""), scripture):
         frags = [_QUOTE_WS_RE.sub("", f) for f in _QUOTE_SPLIT_RE.split(quote)]
         frags = [f for f in frags if len(f) >= 10]
-        if not frags or label not in files_by_label:
+        labels = {label for label in labels if label in files_by_label}
+        if not frags or not labels:
             continue
-        own = files_by_label[label]
-        if any(f in own for f in frags):
+        if any(f in files_by_label[label] for label in labels for f in frags):
             continue
         wrong = sorted({
             other for f in frags
             for other, text in files_by_label.items()
-            if other != label and f in text
+            if other not in labels and f in text
         })
         if wrong:
-            hits.append(f"掛名{label}、實出{'/'.join(wrong)}：「{quote[:30]}…」")
+            hits.append(f"掛名{'/'.join(sorted(labels))}、實出{'/'.join(wrong)}：「{quote[:30]}…」")
     if not hits:
         return []
     return [
@@ -2727,12 +2808,15 @@ def _gt_subsource_review(ctx):
     except yaml.YAMLError:
         return []
     hits = []
-    for m in _GT_SUBSOURCE_RE.finditer(str(data.get("organization") or "")):
-        claimed, quote = m.group(1), m.group(2)
+    scripture = _chapter_scripture_ws(ctx)
+    for _labels, claimed, quote in _attributed_quotes(str(data.get("organization") or ""), scripture):
+        if not claimed or len(quote) < 6:
+            continue
         if "[[" in quote:  # 引句欄殘留 wiki-link，不是真引句
             continue
         frags = [_QUOTE_WS_RE.sub("", f) for f in _GT_FRAG_SPLIT_RE.split(quote)]
-        frags = [f for f in frags if len(f) >= 8]
+        # 由長到短比對：短片段可能先撞到前面別家段落裡的同一句經文（出22 實例）
+        frags = sorted((f for f in frags if len(f) >= 8), key=len, reverse=True)
         actual = None
         for frag in frags:
             idx = gt_ws.find(frag)
@@ -2742,7 +2826,7 @@ def _gt_subsource_review(ctx):
             if mk:
                 actual = mk
                 break
-        if actual and not _gt_names_match(claimed, *actual):
+        if actual and not any(_gt_names_match(name, *actual) for name in claimed.split("、")):
             author, label = actual
             attribution = f"{author}《{label}》" if author else f"《{label}》"
             hits.append(f"掛名 GT《{claimed}》、實出 GT {attribution}：「{quote[:25]}…」")

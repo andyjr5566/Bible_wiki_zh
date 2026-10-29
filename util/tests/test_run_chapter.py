@@ -1640,6 +1640,51 @@ class GtSubsourceReviewTests(unittest.TestCase):
             self.assertEqual(1, len(notes))
             self.assertIn("丁道爾", notes[0])
 
+    def test_tail_and_book_only_attribution_flagged(self):
+        # 出處放句尾、GT 底下只寫書名之後，掛錯的子來源一樣要抓。
+        raw = "重述摩西的死是確認約書亞現今的領導地位這句話。──《丁道爾聖經注釋》\n"
+        for org in (
+            "經文先交代「重述摩西的死是確認約書亞現今的領導地位這句話」（《啟導本》）。",
+            "《啟導本》說「重述摩西的死是確認約書亞現今的領導地位這句話」。",
+        ):
+            with tempfile.TemporaryDirectory() as tmp:
+                notes = run_chapter._gt_subsource_review(self._ctx(tmp, raw, org))
+                self.assertEqual(1, len(notes), org)
+
+    def test_tail_attribution_listing_the_right_book_passes(self):
+        raw = "重述摩西的死是確認約書亞現今的領導地位這句話。──《丁道爾聖經注釋》\n"
+        for org in (
+            "「重述摩西的死是確認約書亞現今的領導地位這句話」（《丁道爾》）。",
+            "GT《啟導本》與《丁道爾》都說「重述摩西的死是確認約書亞現今的領導地位這句話」。",
+        ):
+            with tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual([], run_chapter._gt_subsource_review(self._ctx(tmp, raw, org)), org)
+
+
+class AttributedQuotesTests(unittest.TestCase):
+    def test_forms(self):
+        org = (
+            "CT：『誤犯』意指不是故意。GT《精讀本》：「因人的軟弱，無意間所犯的罪。」\n"
+            "石頭「聽見了耶和華」是擬人式的筆法（CT）。\n"
+            "這是重訂的約「重訂昔日在西奈山的約」（CT、GT《啟導本》）。\n"
+            "《研經資料》說「以退為進的表達方式」。\n"
+            "亞曼念紇一世時的《奈費爾蒂的異象》也說「描述異象得到圓解的典籍」。\n"
+            "他們說「這是另一句註解」。（《啟導本》：另一句話。）\n"
+        )
+        got = [(sorted(labels), sub, quote) for labels, sub, quote in run_chapter._attributed_quotes(org)]
+        self.assertIn((["GT"], "精讀本", "因人的軟弱，無意間所犯的罪。"), got)
+        self.assertIn((["CT"], None, "聽見了耶和華"), got)
+        self.assertIn((["CT", "GT"], None, "重訂昔日在西奈山的約"), got)
+        self.assertIn((["GT"], "研經資料", "以退為進的表達方式"), got)
+        quotes = [q for _l, _s, q in got]
+        self.assertNotIn("描述異象得到圓解的典籍", quotes)
+        self.assertNotIn("這是另一句註解", quotes)
+
+    def test_chapter_scripture_is_skipped(self):
+        org = "第15節「今日就可以選擇所要事奉的」，約書亞先表明自己的選擇（GT《研經資料》）。"
+        scripture = "若是你們以事奉耶和華為不好，今日就可以選擇所要事奉的"
+        self.assertEqual([], run_chapter._attributed_quotes(org, scripture))
+
 
 class OrgLinkWhitelistReviewTests(unittest.TestCase):
     """M6 白名單補驗——resume／勘誤路徑（chapter_content.yaml 已存在，_model_step

@@ -179,7 +179,7 @@ SOURCE_LEGEND_PREFIX = "代號："
 SOURCE_LEGEND = (
     ("CT", re.compile(r"/\d+CT\d+\.htm", re.I), "ccbiblestudy《逐節註解》"),
     ("GT", re.compile(r"/\d+GT\d+\.htm", re.I),
-     "ccbiblestudy《拾穗》，彙集多本中文註釋，正文會標出書名"),
+     "ccbiblestudy《拾穗》，彙集多本中文註釋；正文直接寫書名或作者的（如《丁道爾》、丁良才），都出自這裡"),
     ("KC", re.compile(r"kingcomments\.com", re.I), "KingComments"),
     ("BH", re.compile(r"biblehub\.com", re.I), "BibleHub Study"),
     ("STEP", re.compile(r"STEPBible", re.I), "STEP Bible 原文資料（CC BY 4.0）"),
