@@ -4,7 +4,7 @@ updates:
 - title: 亞當
   path: link_folder/人物/亞當.md
   summary: 亞當的後代記錄從他開始；經文回顧神照自己的樣式造人，並記亞當一百三十歲生塞特、共活九百三十歲就死了。
-  relation: STEP 顯示第1節以 אָדָם 指人名亞當，也以同字稱全人類；第3節再用「樣式、形像」說塞特照亞當而生。幾份註釋由此進一步討論罪與死進入人類承傳。
+  relation: STEP 顯示第1節以 אָדָם 指人名亞當，也以同字稱全人類；第3節再用『樣式』與『形像』兩個詞說塞特照亞當而生。幾份註釋由此進一步討論罪與死進入人類承傳。
   sources: [經文, CT, KC, BH]
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/kingcomments_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
 - title: 塞特
@@ -57,7 +57,7 @@ updates:
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/ccbiblestudy_GT_genesis_5.txt, raw_data/kingcomments_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
 - title: 挪亞
   path: link_folder/人物/挪亞.md
-  summary: 挪亞在第5章被介紹為拉麥的兒子；STEP 顯示人名 נֹחַ（H5146）與「他必安慰我們」יְנַחֲמֵנוּ（H5162G）的聲音呼應，註釋再發展安息與安慰的主題；他五百歲時生閃、含、雅弗。
+  summary: 挪亞在第5章被介紹為拉麥的兒子；STEP 顯示人名 נֹחַ（H5146）與『他必安慰我們』יְנַחֲמֵנוּ（H5162G）的聲音呼應，註釋再發展安息與安慰的主題；他五百歲時生閃、含、雅弗。
   relation: 第5章使挪亞在洪水敘事前登場，將亞當到挪亞的家譜收束到神將藉以保存人類的代表人物；來源也把他與審判中蒙保守的預表相連。
   sources: [經文, CT, GT, KC, BH]
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/ccbiblestudy_GT_genesis_5.txt, raw_data/kingcomments_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
