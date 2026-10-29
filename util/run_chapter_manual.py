@@ -790,6 +790,9 @@ def cmd_rerender(args):
         print("   先查明差異；確定要以 yaml 為準時加 --allow-outside。")
         return 1
     problems = rc._rendered_shape_errors(chapter_path)
+    # 舊章的 candidate_similarity 格式會擋住 check，掛名護欄在這裡補跑。
+    ctx.manual_review.extend(rc._quote_attribution_review(ctx))
+    ctx.manual_review.extend(rc._gt_subsource_review(ctx))
     for item in ctx.manual_review:
         print(f"⚠️ {item}")
     if problems:
