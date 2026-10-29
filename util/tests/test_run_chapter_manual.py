@@ -378,3 +378,25 @@ class PipelineBaselineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RerenderOutsideOrganizationTests(unittest.TestCase):
+    """rerender 只該改本章整理與參考資料；經文段、知識節點、附錄改變要被看見。"""
+
+    PAGE = (
+        "# 書 第1章\n\n1. 經文\n\n---\n\n## 本章知識節點\n\n### 地點\n- [[甲]]\n\n---\n\n"
+        "## 本章整理\n\n舊的整理\n\n**參考資料**\nhttps://a\n\n"
+        "<!-- appendix-links:start -->\n## 附錄\n<!-- appendix-links:end -->\n\n"
+        "<!-- chapter-navigation:start -->\n導覽\n<!-- chapter-navigation:end -->\n"
+    )
+
+    def test_organization_changes_are_ignored(self):
+        changed = self.PAGE.replace("舊的整理", "新的整理").replace(
+            "**參考資料**\n", "**參考資料**\n代號：CT＝甲\n")
+        self.assertEqual(rcm._outside_organization(self.PAGE), rcm._outside_organization(changed))
+
+    def test_scripture_or_node_changes_are_seen(self):
+        for changed in (self.PAGE.replace("1. 經文", "1. 經文改"),
+                        self.PAGE.replace("- [[甲]]", "- [[乙]]"),
+                        self.PAGE.replace("## 附錄", "")):
+            self.assertNotEqual(rcm._outside_organization(self.PAGE), rcm._outside_organization(changed))

@@ -35,6 +35,7 @@ import argparse
 import json
 import re
 import sys
+from pathlib import Path
 
 import yaml
 
@@ -720,6 +721,85 @@ def cmd_run(args):
     return 0
 
 
+def _outside_organization(text):
+    """章節主檔去掉「本章整理」與參考資料之後的部分：經文、知識節點、導覽、附錄。"""
+    return re.sub(r"## 本章整理\n.*?(?=\n<!-- appendix-links:start|\n<!-- chapter-navigation:start|\Z)",
+                  "", text, flags=re.S)
+
+
+def _replace_organization(payload_path, org_path):
+    """把 chapter_content.yaml 的 organization 換成 org_path 的 markdown。
+
+    只做文字替換（頭部 book／chapter／knowledge_nodes 原樣保留），不走 YAML
+    round-trip——round-trip 會改寫作者的序列化風格，dump 出錯時還可能把檔案寫成 0 byte。
+    """
+    raw = payload_path.read_text(encoding="utf-8")
+    if raw.count("organization: |") != 1:
+        print("❌ chapter_content.yaml 的 organization 不是單一 `organization: |` 字面區塊，請手動替換")
+        return False
+    head = raw.split("organization: |", 1)[0]
+    new = org_path.read_text(encoding="utf-8").strip()
+    body = "\n".join(("  " + line) if line.strip() else "" for line in new.splitlines())
+    out = head + "organization: |\n" + body + "\n"
+    if str(yaml.safe_load(out).get("organization") or "").strip() != new:
+        print("❌ 替換後 YAML 讀回的 organization 與檔案不同，未寫入")
+        return False
+    payload_path.write_text(out, encoding="utf-8", newline="\n")
+    return True
+
+
+def cmd_rerender(args):
+    """只從現有 .tmp 的 chapter_content.yaml／verse_links.yaml 重新產生章節主檔。
+
+    維護用：改了 organization（本章整理）之後要讓主檔跟上、並帶上程式產生的部分
+    （參考資料、代號說明行），但不想重跑候選比對與條目流程——舊章的
+    candidate_similarity.md 常是舊格式，check／run 會擋在那裡，而那一步與本章整理
+    無關。不重生 verse_links、不渲染條目；地圖與附錄區塊照 render_step 的方式保留。
+    經文段或知識節點若跟著變了，代表 yaml 與主檔原本就不同步，預設不寫入。
+    """
+    ctx = rc.ChapterContext(args.book, args.chapter, root=getattr(args, "root", rc.ROOT))
+    _require_sources(ctx)
+    missing = [n for n in ("chapter_content.yaml", "verse_links.yaml") if not ctx.path(n).exists()]
+    if missing:
+        print("❌ 缺 " + "、".join(missing) + "，無法只重新渲染；請走 prompts → check → run")
+        return 1
+    payload_path = ctx.path("chapter_content.yaml")
+    payload_before = payload_path.read_bytes()
+    if getattr(args, "organization_file", None):
+        if not _replace_organization(payload_path, Path(args.organization_file)):
+            return 1
+    chapter_path = rc.book_directory(ctx.root, ctx.book) / f"第{ctx.chapter}章.md"
+    before = chapter_path.read_text(encoding="utf-8") if chapter_path.exists() else ""
+    chapter_content = rc._inject_references(ctx, rc._read_yaml(ctx.path("chapter_content.yaml")))
+    verse_links = rc._read_yaml(ctx.path("verse_links.yaml"))
+    plan = rc._read_yaml(ctx.path("link_plan.yaml")) or {}
+    errors = rc.render_chapter.validate_verse_links(verse_links.get("links", []), ctx.raw_verses())
+    errors += rc.render_chapter.validate_chapter_content(chapter_content)
+    if errors:
+        print("❌ payload 驗證未過：\n   - " + "\n   - ".join(errors))
+        return 1
+    written = rc.render_step(ctx, {}, verse_links, chapter_content, plan)
+    if chapter_path not in written:
+        print("❌ 章節未渲染：" + "；".join(ctx.manual_review))
+        return 1
+    after = chapter_path.read_text(encoding="utf-8")
+    if before and _outside_organization(before) != _outside_organization(after) and not args.allow_outside:
+        chapter_path.write_text(before, encoding="utf-8")
+        payload_path.write_bytes(payload_before)
+        print("❌ 經文段、知識節點或導覽也會跟著改變（yaml 與主檔原本就不同步），已還原主檔與 yaml，不寫入。")
+        print("   先查明差異；確定要以 yaml 為準時加 --allow-outside。")
+        return 1
+    problems = rc._rendered_shape_errors(chapter_path)
+    for item in ctx.manual_review:
+        print(f"⚠️ {item}")
+    if problems:
+        print("❌ 渲染結果有格式問題：\n   - " + "\n   - ".join(problems))
+        return 1
+    print(f"✅ 已重新渲染：{chapter_path.relative_to(ctx.root).as_posix()}"
+          f"（{'有變更' if before != after else '無變更'}）")
+    return 0
+
+
 def main():
     _utf8_console()
     parser = argparse.ArgumentParser(
@@ -739,11 +819,18 @@ def main():
     p_run = sub.add_parser("run", help="跑原版 orchestrator（M5/P3/P4）；缺 payload 即報錯")
     p_run.add_argument("--keep-chapter", action="store_true",
                        help="entry_content 變動後保留手寫 chapter_content，只重生 verse_links")
-    for p in (p_prompts, p_check, p_run):
+    p_rerender = sub.add_parser(
+        "rerender", help="只從現有 chapter_content.yaml／verse_links.yaml 重新產生章節主檔（維護用）")
+    p_rerender.add_argument("--allow-outside", action="store_true",
+                            help="經文段或知識節點也會改變時仍照 yaml 寫入")
+    p_rerender.add_argument("--organization-file",
+                            help="先用這個 markdown 檔取代 chapter_content.yaml 的 organization 再渲染")
+    for p in (p_prompts, p_check, p_run, p_rerender):
         p.add_argument("book")
         p.add_argument("chapter", type=int)
     args = parser.parse_args()
-    handler = {"prompts": cmd_prompts, "check": cmd_check, "run": cmd_run}[args.command]
+    handler = {"prompts": cmd_prompts, "check": cmd_check, "run": cmd_run,
+               "rerender": cmd_rerender}[args.command]
     try:
         return handler(args)
     except (OSError, ValueError, yaml.YAMLError, SourceError, ModelError) as exc:

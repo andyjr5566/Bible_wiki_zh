@@ -28,6 +28,7 @@
     python util/check_readability.py 約書亞記            # 整卷
     python util/check_readability.py --all-books          # 所有有章節檔的書卷
     python util/check_readability.py --entries [類型或條目路徑]
+    python util/check_readability.py --entries --first 創世記 14   # 首建於這一章的條目
     加 --list 逐項列出，--json <path> 輸出明細
 """
 import argparse
@@ -39,7 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from util import console  # noqa: E402
-from util.book_paths import book_directory, existing_book_directories  # noqa: E402
+from util.book_paths import BOOK_NUMBERS, book_directory, existing_book_directories  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK_FOLDER = ROOT / "link_folder"
@@ -238,6 +239,24 @@ def audit_entry(text, overview_min=DEFAULT_OVERVIEW_MIN):
     }
 
 
+ACCUM_START_RE = re.compile(r"<!-- accumulation:([^:]+):(\d+):start -->")
+
+
+def first_accumulation(text):
+    """條目最早的累積章（依聖經書卷順序）→ (書名, 章) 或 None。"""
+    blocks = [(BOOK_NUMBERS.get(b, 999), int(c), b) for b, c in ACCUM_START_RE.findall(text)]
+    if not blocks:
+        return None
+    _n, chapter, book = min(blocks)
+    return book, chapter
+
+
+def entries_first_in(book, chapter):
+    """首建（最早累積）於某章的條目：整批改寫時「這一章連同它的條目一起做」的清單。"""
+    return [p for p in sorted(LINK_FOLDER.rglob("*.md"))
+            if first_accumulation(p.read_text(encoding="utf-8")) == (book, chapter)]
+
+
 def entry_paths(target=None):
     if target:
         candidate = Path(target)
@@ -304,13 +323,17 @@ def main(argv=None):
     parser.add_argument("--all-books", action="store_true", help="所有有章節檔的書卷")
     parser.add_argument("--entries", nargs="?", const="", default=None,
                         help="檢查條目；可給分類資料夾名或條目路徑")
+    parser.add_argument("--first", nargs=2, metavar=("書名", "章"),
+                        help="搭配 --entries：只看最早累積於這一章的條目")
     parser.add_argument("--overview-min", type=int, default=DEFAULT_OVERVIEW_MIN)
     parser.add_argument("--list", action="store_true", help="逐項列出")
     parser.add_argument("--json", help="明細輸出路徑")
     args = parser.parse_args(argv)
 
     if args.entries is not None:
-        rows = audit_entries(entry_paths(args.entries or None), args.overview_min)
+        paths = (entries_first_in(args.first[0], int(args.first[1])) if args.first
+                 else entry_paths(args.entries or None))
+        rows = audit_entries(paths, args.overview_min)
         _print_entry_summary(rows, args.list)
     else:
         if args.all_books:

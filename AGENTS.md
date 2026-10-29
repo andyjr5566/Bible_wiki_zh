@@ -42,6 +42,7 @@ Intent auto-detection, hybrid ranking, session memory, auto-expanding budget.
 - `AGENTS.md`：跨任務共同遵守的 evidence、source、licensing、validation 與 production invariants。
 - `agent_start_prompt.md`：新章 production 的具體 workflow。
 - `agent_maintenance_prompt.md`：已完成章節勘誤／補充的具體 workflow。
+- `agent_rewrite_prompt.md`：已完成章節依新寫法逐章改版的具體 workflow。
 - `scheme.md`：架構、來源與設計決策。
 - 當次 `util/run_chapter_manual.py prompts`：只對該次 M3／M6 的 payload schema、欄位要求、輸入範圍與寫作格式具有最高權威。
 - 若權威文件之間出現真正衝突，不自行選擇其中一方覆蓋其他規則；標記 `unresolved` 並交人工裁決。
@@ -211,6 +212,7 @@ Intent auto-detection, hybrid ranking, session memory, auto-expanding budget.
 | Codex 額度耗盡後 Antigravity 接手 | `agent_antigravity_orchestrator_prompt.md` |
 | Evidence review | `agent_evidence_audit_prompt.md` |
 | 已完成章節勘誤／補充 | `agent_maintenance_prompt.md` |
+| 已完成章節的寫作改版（2026-10 新寫法，逐章） | `agent_rewrite_prompt.md` |
 | 架構、來源與設計判斷 | `scheme.md` |
 | 實際 M3／M6 payload 規格 | 當次 `util/run_chapter_manual.py prompts` 輸出（最高優先，蓋過上述文件的摘要） |
 | 資料結構契約 | `_config/schemas/*.json` |

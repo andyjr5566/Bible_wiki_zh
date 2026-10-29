@@ -159,3 +159,12 @@ class EntryAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FirstAccumulationTests(unittest.TestCase):
+    def test_earliest_by_canonical_book_order(self):
+        text = ("<!-- accumulation:約書亞記:24:start -->\n<!-- accumulation:約書亞記:24:end -->\n"
+                "<!-- accumulation:申命記:5:start -->\n<!-- accumulation:申命記:5:end -->\n"
+                "<!-- accumulation:申命記:15:start -->\n<!-- accumulation:申命記:15:end -->\n")
+        self.assertEqual(("申命記", 5), cr.first_accumulation(text))
+        self.assertIsNone(cr.first_accumulation("沒有累積"))
