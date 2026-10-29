@@ -134,7 +134,8 @@ class OrchestratorTests(unittest.TestCase):
             self.assertNotIn("清單外的東西", text)  # broken target 被丟棄
             self.assertIn("### 神學", text)  # list-form knowledge_nodes 被 coerce
             # 參考資料由程式從 source_manifest 注入，模型不手寫 URL
-            self.assertIn(f"**參考資料**\n{SOURCE_URL}", text)
+            # 開頭附一行代號說明，只列本章實際出現的來源
+            self.assertIn(f"**參考資料**\n代號：BH＝BibleHub Study\n{SOURCE_URL}", text)
 
     def test_resume_skips_model_on_second_run(self):
         with tempfile.TemporaryDirectory() as tmp:

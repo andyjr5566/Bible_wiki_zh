@@ -1,0 +1,161 @@
+# -*- coding: utf-8 -*-
+"""可讀性報告的判定測試：量的是呈現（來源代號的頻率、導覽段、內部寫法），不是內容多寡。"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from util import check_readability as cr  # noqa: E402
+
+SOURCE_LED = """書23 約書亞對首領說了臨別的話；這一章他把眾支派召到示劍重新立約。
+
+### 聚集在示劍（v1）
+
+GT 說書23 是約書亞臨別前給領袖的贈言。
+
+KC 也說約書亞在前一章對長老說話。
+
+CT 與 GT 說這裡是亞伯拉罕第一次築壇的地方（創12:6-7）。
+
+### 立約與立石（v25-28）
+
+STEP語言資料顯示「立約」是 va/i.yikh.Rot ... be.Rit（H3772H，簡要詞典義 ka.rat: to cut）。
+
+CT 說石頭「聽見了耶和華」是擬人式的筆法。
+"""
+
+QUESTION_LED = """約書亞在離世前把眾支派召到示劍，帶他們重新與耶和華立約。
+
+### 聚集在示劍（v1）
+
+為什麼選在示劍？亞伯拉罕進迦南後第一次在這裡築壇（創12:6-7），雅各也在這裡要全家除掉外邦神（創35:4）（CT、GT）。
+
+不過約書亞記裡，以色列人平常在吉甲或示羅集會（GT《研經資料》）。
+
+### 立約與立石（v25-28）
+
+「立約」的原文字面是「切」，指立約時切開祭牲的作法（H3772H）。
+
+石頭「聽見了耶和華」是擬人的寫法（CT）。
+"""
+
+
+class OrganizationAuditTests(unittest.TestCase):
+    def test_source_led_text_scores_high(self):
+        row = cr.audit_organization(SOURCE_LED)
+        self.assertEqual(row["label_led"], 5)
+        self.assertEqual(row["paragraphs"], 6)
+        self.assertEqual(row["open_label"], ["聚集在示劍（v1）", "立約與立石（v25-28）"])
+        self.assertTrue(row["lead"])
+        kinds = {hit.split("「")[0] for hit in row["jargon"]}
+        self.assertEqual(kinds, {"斜線音譯", "詞典欄位"})
+
+    def test_question_led_text_scores_low(self):
+        row = cr.audit_organization(QUESTION_LED)
+        self.assertEqual(row["label_led"], 0)
+        self.assertEqual(row["open_label"], [])
+        self.assertEqual(row["jargon"], [])
+        self.assertLess(row["label_density"], cr.audit_organization(SOURCE_LED)["label_density"])
+
+    def test_bracketed_strong_number_is_not_jargon(self):
+        row = cr.audit_organization("### 創造（v1）\n\n「創造」用的是 בָּרָא（H1254A）。\n")
+        self.assertEqual(row["jargon"], [])
+
+    def test_missing_lead_paragraph(self):
+        row = cr.audit_organization("### 一（v1-3）\n\nCT 說……\n")
+        self.assertFalse(row["lead"])
+        lead_is_label = cr.audit_organization("KC 說這章……\n\n### 一（v1-3）\n\n經文說……\n")
+        self.assertFalse(lead_is_label["lead"])
+
+    def test_labels_inside_quotes_are_not_counted(self):
+        row = cr.audit_organization("### 一（v1）\n\n註釋說「CT 與 GT 的看法」。\n")
+        self.assertEqual(row["labels"], 0)
+
+    def test_style_patterns_skip_quotes(self):
+        hit = cr.audit_organization("### 一（v1）\n\n值得注意的是神先說話。\n")
+        self.assertTrue(hit["style"])
+        quoted = cr.audit_organization("### 一（v1）\n\n經文說「不是你們揀選了我，是我揀選了你們」。\n")
+        self.assertEqual(quoted["style"], [])
+
+    def test_callout_paragraphs_are_split_on_blank_quote_lines(self):
+        org = "### 一（v1）\n\n> [!note] 各家\n> CT 說甲。\n>\n> KC 說乙。\n"
+        row = cr.audit_organization(org)
+        self.assertEqual(row["paragraphs"], 2)
+        self.assertEqual(row["label_led"], 2)
+
+    def test_mermaid_and_tables_are_ignored(self):
+        org = ("### 一（v1）\n\n經文說神領他們出來。\n\n"
+               "| 來源 | 看法 |\n|---|---|\n| CT | 甲 |\n\n"
+               "```mermaid\nflowchart LR\n  A[\"CT\"] --> B[\"GT\"]\n```\n")
+        row = cr.audit_organization(org)
+        self.assertEqual(row["labels"], 0)
+        self.assertEqual(row["paragraphs"], 1)
+
+
+ENTRY = """---
+type: 主題
+---
+
+# 人的方法與神的應許
+
+## 定義
+
+本章核心主題：人用自己的方法幫助神。第16節值得注意的是撒萊的建議。
+
+## 按書卷累積
+
+<!-- accumulation:創世記:16:start -->
+#### 第16章
+- 本章重點：
+  - 撒萊建議、亞伯蘭聽從 = 人出頭越過神
+<!-- accumulation:創世記:16:end -->
+<!-- accumulation:創世記:17:start -->
+- 本章重點：甲
+<!-- accumulation:創世記:17:end -->
+<!-- accumulation:創世記:21:start -->
+- 本章重點：乙
+<!-- accumulation:創世記:21:end -->
+
+## 主題發展
+
+創16:3 撒萊把夏甲給亞伯蘭；創世記第16章第3節也記了年數；第3至4節是轉折。
+
+## 相關條目
+"""
+
+
+class EntryAuditTests(unittest.TestCase):
+    def test_entry_findings(self):
+        row = cr.audit_entry(ENTRY)
+        self.assertEqual(row["E-本章"], ["定義"])
+        self.assertEqual(row["E-節"], ["第16節", "第3至4節"])
+        self.assertTrue(row["E-STYLE"])
+        self.assertEqual(len(row["E-符號"]), 1)
+        self.assertTrue(row["E-概述欠帳"])
+
+    def test_clean_entry(self):
+        clean = ENTRY.replace(
+            "本章核心主題：人用自己的方法幫助神。第16節值得注意的是撒萊的建議。",
+            "創世記16章記錄撒萊久未生育，建議亞伯蘭藉使女夏甲生子（創16:1-3）。" * 5,
+        ).replace(" = 人出頭越過神", "，人的辦法走在神的應許前面").replace(
+            "；第3至4節是轉折", "")
+        row = cr.audit_entry(clean)
+        self.assertEqual(row["E-本章"], [])
+        self.assertEqual(row["E-節"], [])
+        self.assertEqual(row["E-STYLE"], [])
+        self.assertEqual(row["E-符號"], [])
+        self.assertEqual(row["E-概述欠帳"], [])
+
+    def test_quoted_text_is_exempt(self):
+        text = ENTRY.replace(
+            "本章核心主題：人用自己的方法幫助神。第16節值得注意的是撒萊的建議。",
+            "CT 說「本章是第16節的開始」。",
+        )
+        row = cr.audit_entry(text)
+        self.assertEqual(row["E-本章"], [])
+        self.assertNotIn("第16節", row["E-節"])
+
+
+if __name__ == "__main__":
+    unittest.main()

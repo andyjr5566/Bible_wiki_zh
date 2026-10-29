@@ -176,6 +176,27 @@ class RenderChapterTests(unittest.TestCase):
         )
         self.assertEqual(CHAPTER_CONTENT["organization"], parsed["organization"])
 
+    def test_source_legend_lists_only_present_sources_and_roundtrips(self):
+        refs = [
+            "https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT24.htm",
+            "https://www.kingcomments.com/en/bible-studies/Jos/24",
+            "https://github.com/STEPBible/STEPBible-Data",
+        ]
+        rendered = render_chapter(
+            VERSE_LINKS, dict(CHAPTER_CONTENT, references=refs), raw_verses=RAW
+        )
+        legend_line = next(
+            line for line in rendered.splitlines() if line.startswith("代號：")
+        )
+        self.assertIn("CT＝", legend_line)
+        self.assertIn("KC＝KingComments", legend_line)
+        self.assertIn("STEP＝", legend_line)
+        self.assertNotIn("GT＝", legend_line)
+        self.assertNotIn("BH＝", legend_line)
+        self.assertIn("**參考資料**\n代號：", rendered)
+        _, parsed, _ = parse_chapter(rendered)
+        self.assertEqual(refs, parsed["references"])
+
     def test_inline_references_in_organization_render_once(self):
         content = dict(
             CHAPTER_CONTENT,

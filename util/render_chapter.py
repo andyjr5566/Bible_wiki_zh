@@ -172,6 +172,28 @@ def coerce_organization(org):
 
 REFERENCES_RE = re.compile(r"\n?\*\*參考資料\*\*\s*\n(?P<body>[\s\S]*)\Z")
 
+# 本章整理用 CT／GT／KC／BH／STEP 標出處，一般讀者不認得這些代號，所以參考資料
+# 開頭附一行說明。只列 references 實際出現的來源；這行由程式產生，split_references
+# 會把它濾掉，round-trip 回 chapter_content 時不會被當成 URL。
+SOURCE_LEGEND_PREFIX = "代號："
+SOURCE_LEGEND = (
+    ("CT", re.compile(r"/\d+CT\d+\.htm", re.I), "ccbiblestudy《逐節註解》"),
+    ("GT", re.compile(r"/\d+GT\d+\.htm", re.I),
+     "ccbiblestudy《拾穗》，彙集多本中文註釋，正文會標出書名"),
+    ("KC", re.compile(r"kingcomments\.com", re.I), "KingComments"),
+    ("BH", re.compile(r"biblehub\.com", re.I), "BibleHub Study"),
+    ("STEP", re.compile(r"STEPBible", re.I), "STEP Bible 原文資料（CC BY 4.0）"),
+)
+
+
+def source_legend(references):
+    parts = [
+        f"{code}＝{label}"
+        for code, pattern, label in SOURCE_LEGEND
+        if any(pattern.search(ref) for ref in references)
+    ]
+    return SOURCE_LEGEND_PREFIX + "；".join(parts) if parts else ""
+
 
 def split_references(text):
     """把「本章整理」正文結尾的 **參考資料** 區塊拆出 → (正文, [url, …])。"""
@@ -181,7 +203,7 @@ def split_references(text):
     references = [
         line.strip().lstrip("- ").strip()
         for line in match.group("body").splitlines()
-        if line.strip()
+        if line.strip() and not line.strip().startswith(SOURCE_LEGEND_PREFIX)
     ]
     return text[: match.start()].strip(), references
 
@@ -304,7 +326,10 @@ def render_chapter(verse_links_payload, chapter_content, *, raw_verses=None, map
     blocks.append("---")
     organization_block = f"## 本章整理\n\n{organization}"
     if references:
-        organization_block += "\n\n**參考資料**\n" + "\n".join(references)
+        legend = source_legend(references)
+        organization_block += "\n\n**參考資料**\n" + "\n".join(
+            ([legend] if legend else []) + references
+        )
     blocks.append(organization_block)
     if appendix_block.strip():
         blocks.append(appendix_block.strip())

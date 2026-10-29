@@ -60,12 +60,21 @@ STEP 是原文證據層，不是第五家 Commentary。lexicon 義域不能自�
 - 對照 `link_plan.yaml` 的 `C_new_formal`，確認計畫內條目都有實際 M3 payload。
 - 再對照本章四套 Commentary、經文、相關 STEP、`link_candidates.yaml`、`candidate_similarity.md`、`link_plan.yaml` 與既有 wiki，找出是否有「來源明確提到、具研讀價值、值得跨章累積、有內容可承載、又沒有既有條目承接」的重要候選整個漏掉。
 - 不為功能詞、單次薄弱提及、Strong 編號本身或同義既有條目另建頁。
+- definition 是條目概述：查它有沒有寫成只對某一章成立的話（「本章核心主題」），主題與神學條目有沒有一開頭就下教訓式結論、把經文明寫的其他人物處境略掉。前者是 `cross-chapter contamination`，後者是 `missing nuance`；同樣適用上面 m6 的層次混淆與編造動機。
 
 `missing entry candidate` 額外寫：Suggested entry、Evidence、Why material、Existing coverage check、Fix direction。若根因在 candidate 層，要求 Claude 回 `link_candidates.yaml` 修，之後由 orchestrator 重跑 similarity → resolve → prompts；不要繞過流程硬塞孤立 M3 YAML。
 
 ### m6
 
 查 `chapter_content.yaml`，並參照已通過 M3：evidence fidelity、M3/M6 consistency、是否壓平 Commentary 分歧、是否漏掉會讓本章整理產生明顯偏差的重要 nuance。
+
+另查三件會改變讀者對經文意思理解的事（這不是純文風，算 material finding）：
+
+- **層次混淆**：把註釋的預表／靈意讀法或應用，寫成經文明說的事；或把回答不同問題的解讀（例如歷史制度的解釋 vs 預表讀法）放進同一個「A 還是 B？」當作互相競爭的答案。分類用 `layer conflation`。
+- **編造動機**：替人物補上經文與來源都沒有的心理、動機或對話（改成敘事寫法後最容易出現）。分類用 `unsupported`。
+- **敘事被縮成單一教訓**：經文明寫了某個人物的處境（例如創16 的夏甲），來源也談到，本章整理卻只剩一個道德結論。分類用 `missing nuance`。
+
+句子以經文或問題開頭、出處放在句尾，是本專案規定的寫法；只要出處仍在同一段、掛名正確，就不算 attribution 問題。
 
 ### 差異複核（review_mode: delta）
 
@@ -87,6 +96,7 @@ STEP 是原文證據層，不是第五家 Commentary。lexicon 義域不能自�
 - `missing entry candidate`
 - `original-language overreach`
 - `cross-chapter contamination`
+- `layer conflation`
 
 完全有支持的內容不用逐條列。每個非 PASS finding 只寫：Target、分類、Issue、可驗證 Evidence、最小 Fix direction。不要代 Claude 重寫整段。
 

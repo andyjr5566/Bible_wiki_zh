@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""本章整理與條目的可讀性報告——只列數字與候選，不擋提交。
+
+本專案綜覽四套註釋，有價值的說法即使只有一家提到也照寫；可讀性的毛病不在
+內容多，而在呈現：每段都以「CT 說／GT 說／KC 說」開頭，讀者一路在比對註釋書，
+跟不上經文。這支工具把這件事量化，供改寫前後對照：
+
+本章整理（章節主檔的「## 本章整理」）
+- 來源代號密度：散文裡 CT／GT／KC／BH／STEP 每千字出現幾次（「」引文內不算）。
+- 代號開頭段落比例：以來源代號當第一個字的段落占多少。
+- LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
+- OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
+- JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
+  （va/i.yikh.Rot）、「簡要詞典義」「context gloss」之類的詞典欄位名。STEP 資料本身
+  歡迎寫進正文，括號裡的 Strong 編號（H1254A）也是要保留的內容元素，都不算。
+- STYLE：不是X而是Y、值得注意的是……等 AI 腔（「」引文內不算）。
+
+條目（link_folder/**.md）
+- E-本章：「## 定義」寫了「本章」；條目是跨章的活文件，定義不該指向某一章。
+- E-節：定義或主題發展裡沒有書卷章號的「第N節」（AGENTS.md 要求寫「申32:15」）。
+- E-STYLE：定義或主題發展裡的 AI 腔。
+- E-符號：累積區塊用「A = B」筆記符號代替句子。
+- E-概述欠帳：累積 ≥3 章，定義卻不到門檻字數（啟發式，需人工判斷）。
+
+全部是啟發式，不判定通過或失敗；改成閘門前要先全庫實測誤報。
+
+    python util/check_readability.py 約書亞記 24 24
+    python util/check_readability.py 約書亞記            # 整卷
+    python util/check_readability.py --all-books          # 所有有章節檔的書卷
+    python util/check_readability.py --entries [類型或條目路徑]
+    加 --list 逐項列出，--json <path> 輸出明細
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from util import console  # noqa: E402
+from util.book_paths import book_directory, existing_book_directories  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+LINK_FOLDER = ROOT / "link_folder"
+
+SOURCE_LABEL_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH|STEP)(?![A-Za-z])")
+QUOTE_RE = re.compile(r"「[^」]*」")
+WIKILINK_RE = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")
+FENCE_RE = re.compile(r"```.*?```", re.S)
+ORG_RE = re.compile(r"^## 本章整理\s*\n(.*?)(?=^\*\*參考資料\*\*|^<!-- appendix-links|^## |\Z)", re.S | re.M)
+ACCUM_BLOCK_RE = re.compile(
+    r"<!-- accumulation:[^:]+:\d+:start -->(.*?)<!-- accumulation:[^:]+:\d+:end -->", re.S
+)
+
+JARGON_PATTERNS = [
+    ("斜線音譯", re.compile(r"(?<![A-Za-z/:])[A-Za-z'.]*[A-Za-z]\.?/[A-Za-z'.]*\.[A-Za-z'.]+")),
+    ("詞典欄位", re.compile(r"簡要詞典義|詞典義|context gloss|lexicon", re.I)),
+]
+STYLE_PATTERNS = [
+    ("對仗", re.compile(r"不是[^。；，\n]{1,40}而是|並不是[^。；，\n]{1,40}而是|不只是[^。；\n]{1,20}更是")),
+    ("AI腔", re.compile(r"值得注意的是|值得一提的是|更值得注意|值得記住|讓我們|這提醒我們|這體現了|這反映了")),
+    ("編輯口吻", re.compile(r"我們不能|我們必須|我們應該|詳見|不替讀者")),
+]
+BARE_VERSE_RE = re.compile(
+    r"(?<![章:：0-9０-９一二三四五六七八九十百])第[0-9０-９一二三四五六七八九十百零]+"
+    r"(?:\s*[至到\-–—、,，]\s*[0-9０-９一二三四五六七八九十百零]+)*節"
+)
+ACCUM_SHORTHAND_RE = re.compile(r"\S\s+=\s+\S")
+DEFAULT_OVERVIEW_MIN = 150
+
+
+def _outside_quotes(text):
+    return QUOTE_RE.sub("「」", text)
+
+
+def _plain(text):
+    """去掉 wiki-link 目標、粗體與高亮記號，只留讀者看到的字。"""
+    text = WIKILINK_RE.sub(r"\1", text)
+    return text.replace("**", "").replace("==", "")
+
+
+def _blocks(org):
+    """organization → [(kind, text)]：heading／para／callout／item；表格與圖略過。"""
+    org = FENCE_RE.sub("", org)
+    out = []
+    for raw in re.split(r"\n\s*\n", org):
+        block = raw.strip()
+        if not block:
+            continue
+        first = block.splitlines()[0].lstrip()
+        if first.startswith("#"):
+            out.append(("heading", first.lstrip("#").strip()))
+            rest = "\n".join(block.splitlines()[1:]).strip()
+            if rest:
+                out.extend(_blocks(rest))
+            continue
+        if first.startswith("|"):
+            continue
+        if first.startswith(">"):
+            body = [re.sub(r"^>\s?", "", ln) for ln in block.splitlines()]
+            if body and re.match(r"^\[![^\]]+\]", body[0].strip()):
+                body = body[1:]
+            current = []
+            for line in body + [""]:
+                if line.strip() and not line.lstrip().startswith("|"):
+                    current.append(line.strip())
+                elif current:
+                    out.append(("callout", " ".join(current)))
+                    current = []
+            continue
+        if re.match(r"^(?:[-*+]|\d+[.、)])\s", first):
+            for line in block.splitlines():
+                m = re.match(r"^\s*(?:[-*+]|\d+[.、)])\s+(.*)$", line)
+                if m:
+                    out.append(("item", m.group(1)))
+            continue
+        out.append(("para", " ".join(ln.strip() for ln in block.splitlines())))
+    return out
+
+
+def _starts_with_label(text):
+    head = _plain(text).lstrip("「『（(　 ")
+    return bool(SOURCE_LABEL_RE.match(head))
+
+
+def _pattern_hits(patterns, text):
+    hits = []
+    for name, pattern in patterns:
+        for match in pattern.finditer(text):
+            hits.append(f"{name}「{match.group(0)}」")
+    return hits
+
+
+def organization_of(md_text):
+    match = ORG_RE.search(md_text)
+    return match.group(1).strip() if match else None
+
+
+def audit_organization(org):
+    blocks = _blocks(org)
+    prose = [(k, t) for k, t in blocks if k in ("para", "callout", "item")]
+    chars = sum(len(_plain(t)) for _k, t in prose)
+    labels = sum(len(SOURCE_LABEL_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose)
+    paragraphs = [t for k, t in prose if k in ("para", "callout")]
+    label_led = [t for t in paragraphs if _starts_with_label(t)]
+
+    lead_ok = False
+    sections, opens = 0, []
+    seen_heading = False
+    first_after_heading = None
+    for kind, text in blocks:
+        if kind == "heading":
+            seen_heading = True
+            sections += 1
+            first_after_heading = text
+            continue
+        if kind not in ("para", "callout"):
+            continue
+        if not seen_heading:
+            lead_ok = lead_ok or not _starts_with_label(text)
+        elif first_after_heading is not None:
+            if _starts_with_label(text):
+                opens.append(first_after_heading)
+            first_after_heading = None
+
+    jargon, style = [], []
+    for _kind, text in prose:
+        outside = _outside_quotes(_plain(text))
+        jargon += _pattern_hits(JARGON_PATTERNS, outside)
+        style += _pattern_hits(STYLE_PATTERNS, outside)
+    return {
+        "prose_chars": chars,
+        "labels": labels,
+        "label_density": round(1000 * labels / chars, 1) if chars else 0.0,
+        "paragraphs": len(paragraphs),
+        "label_led": len(label_led),
+        "label_led_pct": round(100 * len(label_led) / len(paragraphs)) if paragraphs else 0,
+        "lead": lead_ok,
+        "sections": sections,
+        "open_label": opens,
+        "jargon": jargon,
+        "style": style,
+    }
+
+
+def chapter_paths(book, start=None, end=None):
+    directory = book_directory(ROOT, book)
+    found = []
+    for path in directory.glob("第*章.md"):
+        m = re.fullmatch(r"第(\d+)章\.md", path.name)
+        if not m:
+            continue
+        n = int(m.group(1))
+        if (start is None or n >= start) and (end is None or n <= end):
+            found.append((n, path))
+    return [p for _n, p in sorted(found)]
+
+
+def audit_chapters(paths):
+    rows = []
+    for path in paths:
+        org = organization_of(path.read_text(encoding="utf-8"))
+        if org is None:
+            continue
+        row = audit_organization(org)
+        row["path"] = path.relative_to(ROOT).as_posix()
+        rows.append(row)
+    return rows
+
+
+def _sections(text):
+    parts = re.split(r"(?m)^## (.+)$", text)
+    return {parts[i].strip(): (parts[i + 1] if i + 1 < len(parts) else "").strip()
+            for i in range(1, len(parts), 2)}
+
+
+def audit_entry(text, overview_min=DEFAULT_OVERVIEW_MIN):
+    sections = _sections(text)
+    definition = sections.get("定義", "")
+    development = sections.get("主題發展", "")
+    accumulations = ACCUM_BLOCK_RE.findall(text)
+    def_out = _outside_quotes(_plain(definition))
+    dev_out = _outside_quotes(_plain(development))
+    shorthand = [
+        line.strip() for block in accumulations for line in block.splitlines()
+        if line.lstrip().startswith("-") and ACCUM_SHORTHAND_RE.search(_outside_quotes(line))
+    ]
+    return {
+        "E-本章": ["定義"] if "本章" in def_out else [],
+        "E-節": BARE_VERSE_RE.findall(def_out) + BARE_VERSE_RE.findall(dev_out),
+        "E-STYLE": _pattern_hits(STYLE_PATTERNS, def_out + "\n" + dev_out),
+        "E-符號": shorthand,
+        "E-概述欠帳": (
+            [f"累積{len(accumulations)}章／定義{len(definition)}字"]
+            if len(accumulations) >= 3 and len(definition) < overview_min else []
+        ),
+    }
+
+
+def entry_paths(target=None):
+    if target:
+        candidate = Path(target)
+        if not candidate.is_absolute():
+            candidate = ROOT / candidate
+        if candidate.is_file():
+            return [candidate]
+        folder = LINK_FOLDER / target
+        if folder.is_dir():
+            return sorted(folder.rglob("*.md"))
+        raise SystemExit(f"找不到條目或分類：{target}")
+    return sorted(LINK_FOLDER.rglob("*.md"))
+
+
+def audit_entries(paths, overview_min=DEFAULT_OVERVIEW_MIN):
+    rows = []
+    for path in paths:
+        row = audit_entry(path.read_text(encoding="utf-8"), overview_min)
+        row["path"] = path.relative_to(ROOT).as_posix()
+        rows.append(row)
+    return rows
+
+
+def _print_chapter_summary(rows, show_list):
+    if not rows:
+        print("沒有可檢查的本章整理")
+        return
+    chars = sum(r["prose_chars"] for r in rows)
+    labels = sum(r["labels"] for r in rows)
+    paras = sum(r["paragraphs"] for r in rows)
+    led = sum(r["label_led"] for r in rows)
+    print(f"章數 {len(rows)}｜來源代號每千字 {round(1000 * labels / chars, 1) if chars else 0}"
+          f"｜代號開頭段落 {round(100 * led / paras) if paras else 0}%"
+          f"｜缺導覽段 {sum(1 for r in rows if not r['lead'])}"
+          f"｜小節以代號開頭 {sum(len(r['open_label']) for r in rows)}/{sum(r['sections'] for r in rows)}"
+          f"｜JARGON {sum(len(r['jargon']) for r in rows)}"
+          f"｜STYLE {sum(len(r['style']) for r in rows)}")
+    if show_list:
+        for r in rows:
+            print(f"- {r['path']}：每千字 {r['label_density']}｜代號開頭 {r['label_led_pct']}%"
+                  f"｜導覽 {'有' if r['lead'] else '缺'}｜小節以代號開頭 {len(r['open_label'])}/{r['sections']}"
+                  f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}")
+            for hit in r["jargon"] + r["style"]:
+                print(f"    {hit}")
+
+
+def _print_entry_summary(rows, show_list):
+    codes = ["E-本章", "E-節", "E-STYLE", "E-符號", "E-概述欠帳"]
+    counts = {c: sum(1 for r in rows if r[c]) for c in codes}
+    print(f"條目 {len(rows)}｜" + "｜".join(f"{c} {counts[c]}" for c in codes))
+    if show_list:
+        for r in rows:
+            hits = [f"{c}: {'、'.join(map(str, r[c][:3]))}" for c in codes if r[c]]
+            if hits:
+                print(f"- {r['path']}：{'；'.join(hits)}")
+
+
+def main(argv=None):
+    console.utf8_stdio()
+    parser = argparse.ArgumentParser(description="本章整理與條目的可讀性報告（不擋提交）")
+    parser.add_argument("book", nargs="?", help="書卷名，如 約書亞記")
+    parser.add_argument("start", nargs="?", type=int)
+    parser.add_argument("end", nargs="?", type=int)
+    parser.add_argument("--all-books", action="store_true", help="所有有章節檔的書卷")
+    parser.add_argument("--entries", nargs="?", const="", default=None,
+                        help="檢查條目；可給分類資料夾名或條目路徑")
+    parser.add_argument("--overview-min", type=int, default=DEFAULT_OVERVIEW_MIN)
+    parser.add_argument("--list", action="store_true", help="逐項列出")
+    parser.add_argument("--json", help="明細輸出路徑")
+    args = parser.parse_args(argv)
+
+    if args.entries is not None:
+        rows = audit_entries(entry_paths(args.entries or None), args.overview_min)
+        _print_entry_summary(rows, args.list)
+    else:
+        if args.all_books:
+            paths = [p for book, _d in existing_book_directories(ROOT) for p in chapter_paths(book)]
+        elif args.book:
+            end = args.end if args.end is not None else args.start
+            paths = chapter_paths(args.book, args.start, end)
+        else:
+            parser.error("請給書卷名、--all-books 或 --entries")
+        rows = audit_chapters(paths)
+        _print_chapter_summary(rows, args.list)
+    if args.json:
+        Path(args.json).write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
