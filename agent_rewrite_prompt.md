@@ -144,6 +144,8 @@ goal 的完成條件：範圍內每章都有 `本章整理改版` commit；`rewr
      有這個條目就改 yaml 再 `link_updates.py apply --dry-run` → 實跑 → 再跑 0 變更；沒有才直接改 md。
      dry-run 列出的檔若不只你要改的那個，先比對：apply 會用 yaml 蓋掉 md 裡手改過的勘誤（創4 實例：
      亞伯），要先把 yaml 對齊 md。
+   - 只改了 `link_updates.yaml` 的引號、沒改其他字，也要跑一次 `apply --dry-run`：不是 0 檔就代表 yaml 比 md 舊
+     （創11 實例：7 個條目的 STEP 勘誤只在 md），先把 yaml 對齊 md 再提交。
    - 本章首建的每個條目（不只改過的）都跑 `python util/check_quote_fidelity.py --entry <路徑> --min-chars 2`；
      章節模式不掃條目，舊條目常有中譯放進「」、截斷補句號這類舊錯。
 7. **本章的舊問題**（做到哪章修哪章）
