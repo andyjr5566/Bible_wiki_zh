@@ -8,6 +8,12 @@
 本章整理（章節主檔的「## 本章整理」）
 - 來源代號密度：散文裡 CT／GT／KC／BH／STEP 每千字出現幾次（「」引文內不算）。
 - 代號開頭段落比例：以來源代號當第一個字的段落占多少。
+- 來源提及密度：代號之外，GT 底下的書名（《丁道爾》）與作者（丁良才）也算來源；
+  只數代號會漏掉「把 GT《丁道爾》指出 換成 《丁道爾》說」這種換湯不換藥（創1–9 實例：
+  代號每千字 9→6，連書名一起算仍是 12→13）。
+- 「X說」密度：來源當主語接「說／認為／指出……」的句子每千字幾句。
+- SAYLIST：一段裡有 3 處以上「X說」——同一件事各家一句排成清單，正是要改掉的寫法；
+  看法相同的應合成一句、出處併在句尾。
 - LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
 - OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
 - JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
@@ -26,6 +32,7 @@
 
     python util/check_readability.py 約書亞記 24 24
     python util/check_readability.py 約書亞記            # 整卷
+    python util/check_readability.py .tmp/rewrite/書24_org.md   # 改寫中的檔，渲染前量
     python util/check_readability.py --all-books          # 所有有章節檔的書卷
     python util/check_readability.py --entries [類型或條目路徑]
     python util/check_readability.py --entries --first 創世記 14   # 首建於這一章的條目
@@ -46,6 +53,22 @@ ROOT = Path(__file__).resolve().parent.parent
 LINK_FOLDER = ROOT / "link_folder"
 
 SOURCE_LABEL_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH|STEP)(?![A-Za-z])")
+# GT 子來源的作者（raw 標記「──丁良才《…》」的作者欄，出現 ≥3 次者）與常見簡稱。
+SOURCE_AUTHORS = (
+    "蔡哲民|丁良才|唐佑之|李道生|華爾頓|柯勒|艾基斯|包忠傑|賈斯樂郝威|賈斯樂|郝威|倪柝聲|張向晨"
+    "|王國顯|蘇佐揚|馬唐納|黃共明|陳則信|葉靈力|曾祥新|何曉東|馬有藻|趙世光|衛恩禮|陳瑞庭|張慕皚"
+    "|巴斯德|石新我|賈玉銘|雷建生|鄭天福|陳希曾|李慕聖|克萊格季納|江守道|黃迦勒|丁道爾"
+)
+SOURCE_NAME_RE = re.compile(
+    r"(?<![A-Za-z])(?:CT|GT|KC|BH|STEP|BibleHub|Kingcomments)(?![A-Za-z])"
+    r"|《(?![^》]*史詩)[^》]{1,30}》"
+    r"|(?:" + SOURCE_AUTHORS + r")"
+)
+SAY_RE = re.compile(
+    r"(?:" + SOURCE_NAME_RE.pattern + r")\s*(?:等|也|則|另|又|再|更|卻|並|還|進一步|直接|同樣)?"
+    r"(?:說|認為|指出|主張|提到|強調|解作|解釋|表示|寫道|記載|註)"
+)
+SAYLIST_MIN = 3
 QUOTE_RE = re.compile(r"「[^」]*」")
 WIKILINK_RE = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")
 FENCE_RE = re.compile(r"```.*?```", re.S)
@@ -143,6 +166,9 @@ def audit_organization(org):
     prose = [(k, t) for k, t in blocks if k in ("para", "callout", "item")]
     chars = sum(len(_plain(t)) for _k, t in prose)
     labels = sum(len(SOURCE_LABEL_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose)
+    names = sum(len(SOURCE_NAME_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose)
+    says_per = [len(SAY_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose]
+    saylist = [_plain(t)[:60] for (_k, t), n in zip(prose, says_per) if n >= SAYLIST_MIN]
     paragraphs = [t for k, t in prose if k in ("para", "callout")]
     label_led = [t for t in paragraphs if _starts_with_label(t)]
 
@@ -174,6 +200,11 @@ def audit_organization(org):
         "prose_chars": chars,
         "labels": labels,
         "label_density": round(1000 * labels / chars, 1) if chars else 0.0,
+        "names": names,
+        "name_density": round(1000 * names / chars, 1) if chars else 0.0,
+        "says": sum(says_per),
+        "say_density": round(1000 * sum(says_per) / chars, 1) if chars else 0.0,
+        "saylist": saylist,
         "paragraphs": len(paragraphs),
         "label_led": len(label_led),
         "label_led_pct": round(100 * len(label_led) / len(paragraphs)) if paragraphs else 0,
@@ -288,7 +319,12 @@ def _print_chapter_summary(rows, show_list):
     labels = sum(r["labels"] for r in rows)
     paras = sum(r["paragraphs"] for r in rows)
     led = sum(r["label_led"] for r in rows)
+    names = sum(r["names"] for r in rows)
+    says = sum(r["says"] for r in rows)
     print(f"章數 {len(rows)}｜來源代號每千字 {round(1000 * labels / chars, 1) if chars else 0}"
+          f"｜來源提及（含書名作者）每千字 {round(1000 * names / chars, 1) if chars else 0}"
+          f"｜「X說」每千字 {round(1000 * says / chars, 1) if chars else 0}"
+          f"｜SAYLIST {sum(len(r['saylist']) for r in rows)}"
           f"｜代號開頭段落 {round(100 * led / paras) if paras else 0}%"
           f"｜缺導覽段 {sum(1 for r in rows if not r['lead'])}"
           f"｜小節以代號開頭 {sum(len(r['open_label']) for r in rows)}/{sum(r['sections'] for r in rows)}"
@@ -296,10 +332,11 @@ def _print_chapter_summary(rows, show_list):
           f"｜STYLE {sum(len(r['style']) for r in rows)}")
     if show_list:
         for r in rows:
-            print(f"- {r['path']}：每千字 {r['label_density']}｜代號開頭 {r['label_led_pct']}%"
+            print(f"- {r['path']}：每千字 {r['label_density']}｜含書名 {r['name_density']}"
+                  f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜代號開頭 {r['label_led_pct']}%"
                   f"｜導覽 {'有' if r['lead'] else '缺'}｜小節以代號開頭 {len(r['open_label'])}/{r['sections']}"
                   f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}")
-            for hit in r["jargon"] + r["style"]:
+            for hit in [f"SAYLIST「{s}…」" for s in r["saylist"]] + r["jargon"] + r["style"]:
                 print(f"    {hit}")
 
 
@@ -338,6 +375,13 @@ def main(argv=None):
     else:
         if args.all_books:
             paths = [p for book, _d in existing_book_directories(ROOT) for p in chapter_paths(book)]
+        elif args.book and Path(args.book).is_file():
+            # 改寫中的 organization 檔（.tmp/rewrite/書N_org.md），渲染前就能量
+            text = Path(args.book).read_text(encoding="utf-8")
+            row = audit_organization(organization_of(text) or text)
+            row["path"] = args.book
+            _print_chapter_summary([row], args.list)
+            return 0
         elif args.book:
             end = args.end if args.end is not None else args.start
             paths = chapter_paths(args.book, args.start, end)

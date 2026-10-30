@@ -78,6 +78,25 @@ class OrganizationAuditTests(unittest.TestCase):
         quoted = cr.audit_organization("### 一（v1）\n\n經文說「不是你們揀選了我，是我揀選了你們」。\n")
         self.assertEqual(quoted["style"], [])
 
+    def test_book_names_count_as_sources_and_say_lists_are_flagged(self):
+        # 創9 實例：代號換成書名後代號指標下降，但仍是一家一句的清單
+        listed = ("### 虹（v13）\n\n虹是不是第一次出現：丁良才說，先前未必無虹；CT 說，此時才以虹為記號；"
+                  "《啟導本》說，神只是指定天上的虹；《精讀本》說，以前從未有虹是無理的解釋。\n")
+        merged = ("### 虹（v13）\n\n虹不是洪水後才第一次出現，神是在這時才指定它作立約的記號"
+                  "（丁良才、CT、《啟導本》、《精讀本》）。\n")
+        a, b = cr.audit_organization(listed), cr.audit_organization(merged)
+        self.assertEqual(a["labels"], 1)
+        self.assertEqual(a["names"], 4)
+        self.assertEqual(a["says"], 4)
+        self.assertEqual(len(a["saylist"]), 1)
+        self.assertEqual(b["names"], 4)
+        self.assertEqual(b["says"], 0)
+        self.assertEqual(b["saylist"], [])
+
+    def test_epic_titles_are_not_sources(self):
+        row = cr.audit_organization("### 一（v1）\n\n《吉加墨斯史詩》也有放鳥的情節（《舊約背景註釋》）。\n")
+        self.assertEqual(row["names"], 1)
+
     def test_callout_paragraphs_are_split_on_blank_quote_lines(self):
         org = "### 一（v1）\n\n> [!note] 各家\n> CT 說甲。\n>\n> KC 說乙。\n"
         row = cr.audit_organization(org)
