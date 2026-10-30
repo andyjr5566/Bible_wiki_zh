@@ -166,7 +166,7 @@ review 預算）以 `AGENTS.md` 為準，這裡不重抄；架構與設計判斷
    - 解經爭議類條目只陳述四套註釋實際記載的立場，不可自編解經史。
    - 跑 `python util/check_readability.py 【書名】 X --list` 與
      `python util/check_readability.py --entries <本章新建條目路徑> --list`：來源提及（含書名作者）、
-     「X說」密度與 SAYLIST（一段 ≥3 處「X 說」的清單段落）、代號開頭段落、缺導覽段、STEP 欄位名、
+     「X說」密度、SAYLIST（一段 ≥3 處「X 說」的清單段落）與 FOOTNOTE（一段 ≥4 個帶來源括號的註腳堆）、代號開頭段落、缺導覽段、STEP 欄位名、
      定義裡的「本章」與裸節號。這是報告不是閘門，但列出的項目要看過，該改的改；SAYLIST 通常要改到 0。
      數字只是找段落的警報，最後要從頭讀一遍：讀者是跟著經文和問題走，還是在比對註釋書，
      或反過來變成每句一個括號的註腳堆（寫法與實例見 `agent_rewrite_prompt.md`〈先讀〉）。

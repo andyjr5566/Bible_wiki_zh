@@ -93,6 +93,14 @@ class OrganizationAuditTests(unittest.TestCase):
         self.assertEqual(b["says"], 0)
         self.assertEqual(b["saylist"], [])
 
+    def test_footnote_heap_is_flagged(self):
+        heap = ("### 一（v1）\n\n三年表示少壯（CT）。也是牲畜成熟的年期（《啟導本》）。"
+                "這五樣是獻祭的主要牲畜（丁良才）。鳥沒有劈開可能因為太小（《雷氏研讀本》）。\n")
+        flowing = ("### 一（v1）\n\n三年表示少壯，也是牲畜成熟的年期（CT、《啟導本》）；"
+                   "丁良才並說，這五樣是後來獻祭的主要牲畜。\n")
+        self.assertEqual(len(cr.audit_organization(heap)["footnote"]), 1)
+        self.assertEqual(cr.audit_organization(flowing)["footnote"], [])
+
     def test_epic_titles_are_not_sources(self):
         row = cr.audit_organization("### 一（v1）\n\n《吉加墨斯史詩》也有放鳥的情節（《舊約背景註釋》）。\n")
         self.assertEqual(row["names"], 1)
