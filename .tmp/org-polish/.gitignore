@@ -1,0 +1,14 @@
+# 整理過程的暫存檔，不進版控
+state_*
+draft_*
+quotesrc_*
+evid_*
+edits_*
+msg_*
+jobs_*
+report_*
+batch_report_*
+terra_out_*
+terra_spec_b*
+*.done
+__pycache__/
