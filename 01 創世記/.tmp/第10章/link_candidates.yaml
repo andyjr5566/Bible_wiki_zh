@@ -39,11 +39,6 @@ candidates:
   - name: 示拿地
     type: 地點
     evidence: 10節巴比倫平原；11章建塔之地
-  - name: 寧錄還是亞述建造尼尼微
-    type: 解經爭議
-    evidence: 11節希伯來文主詞可讀寧錄或亞述；兩種譯法並存
-    surfaces:
-      - {phrase: 他從那地出來往亞述去, verses: [11]}
   - name: 尼尼微
     type: 地點
     evidence: 11-12節；後成亞述帝國都城（拿三3大城）
