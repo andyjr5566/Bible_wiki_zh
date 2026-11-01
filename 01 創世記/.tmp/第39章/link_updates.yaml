@@ -26,7 +26,7 @@ updates:
     action: "append"
     title: 法老
     path: "link_folder/人物/法老.md"
-    summary: 法老未直接出場，但波提乏是「法老的內臣、護衛長」，約瑟被關進「王的囚犯被囚之處」，暗示法老的司法/囚禁體系介入。約瑟由此進入王室禁錮政治犯的圈子，後續得遇酒政膳長、為法老解夢。
+    summary: 法老未直接出場，但波提乏是「法老的內臣─護衛長」，約瑟被關進「王的囚犯被囚的地方」，暗示法老的司法/囚禁體系介入。約瑟由此進入王室禁錮政治犯的圈子，後續得遇酒政膳長、為法老解夢。
     relation: 本章將約瑟從波提乏家庭層面推進到法老國家機器層面，為創41章約瑟見法老鋪路。
     sources: ["BH", "CT", "GT", "KC"]
     source_files: ["raw_data/biblehub_study_genesis_39.txt", "raw_data/ccbiblestudy_CT_genesis_39.txt", "raw_data/ccbiblestudy_GT_genesis_39.txt", "raw_data/kingcomments_genesis_39.txt"]
@@ -37,6 +37,6 @@ updates:
     title: 埃及
     path: "link_folder/地點/埃及.md"
     summary: 埃及作為本章全程背景地。約瑟被帶下埃及、在波提乏家、在王的監獄，均在埃及境內。來源指出埃及不與希伯來人同席（43:32）、視希伯來人為不潔淨（46:34），波提乏妻誣告時利用「希伯來人」標籤激起種族歧視。喜克索王朝（Hyksos，外族統治）背景或為波提乏身為埃及本國人之護衛長提供歷史語境。
-    relation: 本章在埃及展現「神的同在不受地理限制」——無論在管家豪宅或黑暗監獄，耶和華同在使約瑟凡事順利。
+    relation: 本章在埃及展現『神的同在不受地理限制』——無論在管家豪宅或黑暗監獄，耶和華同在使約瑟凡事順利。
     sources: ["BH", "CT", "GT", "KC"]
     source_files: ["raw_data/biblehub_study_genesis_39.txt", "raw_data/ccbiblestudy_CT_genesis_39.txt", "raw_data/ccbiblestudy_GT_genesis_39.txt", "raw_data/kingcomments_genesis_39.txt"]
