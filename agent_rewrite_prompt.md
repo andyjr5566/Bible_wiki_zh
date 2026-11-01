@@ -94,6 +94,9 @@ node "/c/Users/andyj_adknr2z/.claude/plugins/cache/xiaolai/cc-suite/2.0.0/script
   (a) 新稿還在（換了寫法或換了出處名），附新稿對應句；(b) 被刪但有出處，附 raw 檔名、行號、原句；(c) 被刪且查無出處，附搜過的檔與關鍵字。
   Sonnet 依結果改：(b) 回 raw 確認後補回；(c) 自己再搜一次才算刪對；(a) 抽幾句確認。回報附各章 (a)／(b)／(c) 句數與補回清單。
   `lost.py` 在 Opus 的 scratchpad，派工時把路徑寫進交代。
+- **輪次比閱讀量貴**：子代理每一輪都要重讀整個上下文（實測平均約 50 萬 token），創36–45 兩批裡跟 Gemini 有關的輪次
+  （啟動、輪詢、讀結果）占了 Sonnet 用量的 20–23%，省下的閱讀量抵不過。所以每章的 Gemini 工作合成一次背景執行
+  （腳本跑完所有分組、彙整成一個只列問題的檔），不用 until/sleep 輪詢、等完成通知，只讀彙整檔；每章 Gemini 相關輪次 5 輪以內。
 - 跑完 `git status`：`--sandbox read-only` 擋不住寫檔，出現不是自己改的檔要精確移除。
 - Gemini 額度用完或連續失敗兩次，就自己做，不要卡住。
 
