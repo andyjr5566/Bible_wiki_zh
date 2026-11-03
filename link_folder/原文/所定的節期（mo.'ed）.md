@@ -11,7 +11,7 @@ source_scope: collected_only
 
 ## 定義
 
-民29:39 收尾說「這些祭要在你們的節期獻給耶和華」。STEP 顯示「你們的節期」是 H4150H be./mo.'a.dei./Khem（介系詞＋陽性複數構造式＋第二人稱複數後綴），本節譯義「at/ appointed feasts/ your」，brief lexicon 作 מוֹעֵד (mo.ed): meeting: festival。
+民29:39 收尾說「這些祭要在你們的節期獻給耶和華」。STEP 顯示「你們的節期」，原形是 מוֹעֵד（mo.ed，H4150H），字典的意思是「meeting: festival」（會面、節期），詞形是介系詞＋陽性複數構造式＋第二人稱複數後綴，這一節譯作『at appointed feasts your』（在你們指定的節期）。
 
 CT 的原文字義欄給的正是這個範圍：「節期」指定的時間，聚會。
 
