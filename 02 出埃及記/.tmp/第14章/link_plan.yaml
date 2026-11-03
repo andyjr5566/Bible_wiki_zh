@@ -78,7 +78,7 @@ A_use_directly:
   match_type: exact
   existing_title: 法老
   existing_path: link_folder/人物/法老.md
-- name: 法老的心剛硬
+- name: 法老心剛硬
   suggested_type: 神學
   evidence: 4、8、17節；「我要使法老的心剛硬」——CT 指神容許法老的心剛硬，實際是法老先變了心
   surfaces:
@@ -88,8 +88,8 @@ A_use_directly:
     - 8
     - 17
   match_type: exact
-  existing_title: 法老的心剛硬
-  existing_path: link_folder/神學/法老的心剛硬.md
+  existing_title: 法老心剛硬
+  existing_path: link_folder/神學/法老心剛硬.md
 - name: 神的榮耀
   suggested_type: 神學
   evidence: 4、17-18節；「我便在法老和他全軍身上得榮耀」——三次重複，本章的主旋律

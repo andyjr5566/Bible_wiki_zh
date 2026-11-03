@@ -133,7 +133,7 @@ A_use_directly:
   match_type: exact
   existing_title: 法老
   existing_path: link_folder/人物/法老.md
-- name: 法老的心剛硬
+- name: 法老心剛硬
   suggested_type: 神學
   evidence: 21節；「我要使（或作：任憑）他的心剛硬」——原文有三個不同的字（chazaq／qashah／kabed）
   surfaces:
@@ -141,8 +141,8 @@ A_use_directly:
     verses:
     - 21
   match_type: exact
-  existing_title: 法老的心剛硬
-  existing_path: link_folder/神學/法老的心剛硬.md
+  existing_title: 法老心剛硬
+  existing_path: link_folder/神學/法老心剛硬.md
 - name: 以色列是我的兒子我的長子
   suggested_type: 神學
   evidence: 22節；舊約唯一稱以色列為神長子的經文（何11:1；太2:15）

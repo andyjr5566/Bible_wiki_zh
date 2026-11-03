@@ -119,7 +119,7 @@ A_use_directly:
   match_type: exact
   existing_title: 起泡的瘡
   existing_path: link_folder/原文/起泡的瘡.md
-- name: 耶和華使法老的心剛硬
+- name: 法老心剛硬
   suggested_type: 神學
   evidence: 12節；這是災難真正發生後，第一次用這個措辭
   surfaces:
@@ -127,8 +127,8 @@ A_use_directly:
     verses:
     - 12
   match_type: exact
-  existing_title: 耶和華使法老的心剛硬
-  existing_path: link_folder/神學/耶和華使法老的心剛硬.md
+  existing_title: 法老心剛硬
+  existing_path: link_folder/神學/法老心剛硬.md
 - name: 普天下沒有像我的
   suggested_type: 神學
   evidence: 14節；「一切的災殃」原文含「你的心」；降災的第一個目的
