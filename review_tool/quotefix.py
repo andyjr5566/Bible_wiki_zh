@@ -9,6 +9,7 @@ python -X utf8 review_tool/quotefix.py --entry <條目.md>... [--apply]
 - 拿掉標點、空白與引號後的字串，在這個條目的語料（累積各章的正式來源＋全本和合本）裡出現，
   而且每一處對回原檔的那段文字都完全相同；那段原文不跨行、不含「」『』“”"。
 - 改法：把「」裡的字換成原檔那段原文（從第一個字到最後一個字，標點照原檔）。內容字一個不增不減。
+  引句尾的句號在原檔不屬於那句話、而」後直接接下一句時，句號補到」後（不在表格儲存格與段尾以外的標點前補）。
 套用後逐條目驗收：引句閘門的對不上筆數只減不增；entry_content yaml 同步後 definition／development
 必須與 md 一致，否則還原該 yaml 並列出。
 """
@@ -167,9 +168,22 @@ def replace_in_sections(text, edits):
             continue
         if current in ("定義", "主題發展"):
             for old, new in edits:
-                part = part.replace("「" + old + "」", "「" + new + "」")
+                part = re.sub(re.escape("「" + old + "」") + r"(.?)",
+                              lambda m, o=old, n=new: "「" + n + "」" + end_mark(o, n, m.group(1)) + m.group(1),
+                              part, flags=re.S)
             parts[i] = part
     return "".join(parts)
+
+
+END_MARKS = "。！？"
+OK_AFTER = " 。，、；：！？）)」』—…\r\n"
+
+
+def end_mark(old, new, nxt):
+    """原檔那句話後面不是句號時，引句尾的句號會被拿掉；句子後面若直接接下一句，句號補到」後。"""
+    if old and old[-1] in END_MARKS and (not new or new[-1] not in END_MARKS) and nxt not in OK_AFTER:
+        return old[-1]
+    return ""
 
 
 def sections(text):
@@ -185,7 +199,8 @@ def sync_yaml(md_path, edits, report):
             needle = "「" + old + "」"
             for hit in reversed([m.start() for m in re.finditer(re.escape(needle), norm)]):
                 a, b = pos[hit], pos[hit + len(needle) - 1] + 1
-                t = t[:a] + "「" + new + "」" + t[b:]
+                nxt = norm[hit + len(needle):hit + len(needle) + 1]
+                t = t[:a] + "「" + new + "」" + end_mark(old, new, nxt) + t[b:]
         if t == raw:
             continue
         try:
