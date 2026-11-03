@@ -12,7 +12,7 @@ source_scope: collected_only
 
 ## 定義
 
-「業地」a.chuz.zah 是 STEP 對 H272 的詞典音譯與義域，簡要義為 possession（所持有的產業）。民數記27章出現兩次：
+『業地』a.chuz.zah 是 STEP 對 H272 的詞典音譯與義域，簡要義為 possession（所持有的產業）。民數記27章出現兩次：
 
 - 民27:4 אֲחֻזָּה（'a.chu.Zah），HNcfsa，陰性名詞單數絕對形：女兒求在父親的弟兄中得到一份可持有的產業。
 - 民27:7 אֲחֻזַּת（'a.chu.Zat），HNcfsc，陰性名詞單數附屬形：神命摩西把一份地業給她們。
