@@ -197,7 +197,7 @@ A_use_directly:
   match_type: exact
   existing_title: 安息年
   existing_path: link_folder/神學/安息年.md
-- name: 安息年律例
+- name: 安息年
   suggested_type: 事件
   evidence: 11節；使你民中的窮人有吃的；他們所剩下的，野獸可以吃
   surfaces:
@@ -205,8 +205,8 @@ A_use_directly:
     verses:
     - 11
   match_type: exact
-  existing_title: 安息年律例
-  existing_path: link_folder/事件/安息年律例.md
+  existing_title: 安息年
+  existing_path: link_folder/神學/安息年.md
 - name: 古代近東安息年
   suggested_type: 背景
   evidence: 10-11節；《舊約背景註釋》指以色列的農夫可能是每年休耕田地的七分之一，而不是全年不耕種整片田地

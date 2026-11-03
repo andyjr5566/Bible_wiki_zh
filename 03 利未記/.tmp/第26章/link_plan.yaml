@@ -47,7 +47,7 @@ A_use_directly:
   match_type: exact
   existing_title: 亞伯拉罕之約
   existing_path: link_folder/神學/亞伯拉罕之約.md
-- name: 安息年律例
+- name: 安息年
   suggested_type: 事件
   evidence: v34-35,43「你們在仇敵之地居住的時候，你們的地荒涼，要享受眾安息...地多時為荒場，就要多時歇息；地這樣歇息，是你們住在其上的安息年所不能得的」。GT丁良才：以色列人違背了神的命令，不願意守安息年，使他不得歇息，故此神就刑罰他們（代下三十六20-21），到以色列人從巴比倫回來以後就有他們守安息年的證據；GT啟導本：以色列民若仍不聽從，所住之地要成為荒場，此事在主前587年應驗，猶太亡國，全民被擄往巴比倫——本章是安息年條例未守而遭清算的歷史應驗預言，累積於既有條目
   surfaces:
@@ -58,8 +58,8 @@ A_use_directly:
     verses:
     - 35
   match_type: exact
-  existing_title: 安息年律例
-  existing_path: link_folder/事件/安息年律例.md
+  existing_title: 安息年
+  existing_path: link_folder/神學/安息年.md
 - name: 摩西
   suggested_type: 人物
   evidence: v46「這些律例、典章和法度，是耶和華與以色列人在西乃山藉著摩西立的」——摩西是全書律例典章的傳達中介
