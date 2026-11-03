@@ -169,7 +169,7 @@ B_needs_update:
     - 38
   match_type: exact
   existing_title: 逃城
-  existing_path: link_folder/互文/逃城.md
+  existing_path: link_folder/文化/逃城.md
 - name: 立拿
   suggested_type: 地點
   evidence: 第13節「立拿和屬城的郊野」；CT：字義「鋪過的道路」，在希伯崙西北方約25公里，原屬猶大（書15:42）；BH：字義 whiteness，在猶大的低地，成了另一個祭司中心

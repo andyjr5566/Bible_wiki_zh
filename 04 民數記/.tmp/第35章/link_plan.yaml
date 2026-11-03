@@ -72,7 +72,7 @@ B_needs_update:
   - phrase: 逃城
   match_type: exact
   existing_title: 逃城
-  existing_path: link_folder/互文/逃城.md
+  existing_path: link_folder/文化/逃城.md
 - name: 殺人（ratsach）
   suggested_type: 原文
   evidence: v6、11、12「誤殺人的」與 v16-21、30-31「故殺人的」在原文是同一個字。STEP 顯示兩者都是 ro.Tze.ach（H7523，詞典形

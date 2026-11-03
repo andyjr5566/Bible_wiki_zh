@@ -138,6 +138,7 @@
    - 附註：五組合併都改了相關章 `.tmp` 的候選與計畫檔，`run_chapter_manual.py check` 會因此報 candidate_similarity 過期。
      這些章都已完工、不重跑；日後若要重跑其中一章，先跑 `semantic_lookup.py --candidates` 再 prompts。
 2. **〈逃城〉**：從 `互文/` 搬到 `文化/`，用 `rename_markdown.py` 先 dry-run 再實跑。
+   已完成（2026-11-03）：`rename_markdown.py` 實跑、frontmatter type 改為文化、7 章 `.tmp` 裡的舊路徑同步更新；verify_links 出、民、申、書 PASS。
 3. **漏項 2（〈按書卷累積〉裡約 1,830 處欄位名與斜線音譯）**：這次不處理，只記錄。
 4. **工具盲點**：先修工具再改內容（另開工程 commit），修完重量五卷數字、更新各卷清單，再開工。
 

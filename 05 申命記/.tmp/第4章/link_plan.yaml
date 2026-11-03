@@ -135,7 +135,7 @@ B_needs_update:
   - phrase: 這三城
   match_type: exact
   existing_title: 逃城
-  existing_path: link_folder/互文/逃城.md
+  existing_path: link_folder/文化/逃城.md
 - name: 謀殺與誤殺的區分
   suggested_type: 神學
   evidence: 第42節「使那素無仇恨、無心殺了人的」；CT：指非蓄意謀殺，而是因事故誤殺。

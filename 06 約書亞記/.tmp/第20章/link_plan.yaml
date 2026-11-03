@@ -11,7 +11,7 @@ B_needs_update:
     - 2
   match_type: exact
   existing_title: 逃城
-  existing_path: link_folder/互文/逃城.md
+  existing_path: link_folder/文化/逃城.md
 - name: 謀殺與誤殺的區分
   suggested_type: 神學
   evidence: 第3、5、9節「無心而誤殺人的」「素無仇恨，無心殺了人的」；STEP「誤」是 bi/sh.ga.Gah（H7684，unintentionally），「無心」是

@@ -804,7 +804,7 @@ query:
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
 | 1 | 民35：9-34 | 0.752 | link_folder/互文/民35：9-34.md |
-| 2 | 逃城 | 0.663 | link_folder/互文/逃城.md |
+| 2 | 逃城 | 0.663 | link_folder/文化/逃城.md |
 | 3 | 申19：1-13 | 0.610 | link_folder/互文/申19：1-13.md |
 | 4 | 書20：1-9 | 0.554 | link_folder/互文/書20：1-9.md |
 | 5 | 民35：22-25 | 0.553 | link_folder/互文/民35：22-25.md |
@@ -822,7 +822,7 @@ query:
 
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
-| 1 | 逃城 | 0.686 | link_folder/互文/逃城.md |
+| 1 | 逃城 | 0.686 | link_folder/文化/逃城.md |
 | 2 | 申19：1-13 | 0.614 | link_folder/互文/申19：1-13.md |
 | 3 | 民35：9-34 | 0.589 | link_folder/互文/民35：9-34.md |
 | 4 | 書20：1-9 | 0.554 | link_folder/互文/書20：1-9.md |

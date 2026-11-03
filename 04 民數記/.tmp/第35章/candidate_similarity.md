@@ -200,7 +200,7 @@ query:
 |---|---|---:|---|
 | 1 | 利未人的四十八座城 | 0.807 | link_folder/主題/利未人的四十八座城.md |
 | 2 | 利未人分散在各支派中 | 0.616 | link_folder/主題/利未人分散在各支派中.md |
-| 3 | 逃城 | 0.533 | link_folder/互文/逃城.md |
+| 3 | 逃城 | 0.533 | link_folder/文化/逃城.md |
 | 4 | 分地的十位支派首領 | 0.532 | link_folder/主題/分地的十位支派首領.md |
 | 5 | 利未 | 0.523 | link_folder/人物/利未.md |
 
@@ -256,7 +256,7 @@ query:
 
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
-| 1 | 逃城 | 0.757 | link_folder/互文/逃城.md |
+| 1 | 逃城 | 0.757 | link_folder/文化/逃城.md |
 | 2 | 民35：9-34 | 0.683 | link_folder/互文/民35：9-34.md |
 | 3 | 書20：1-9 | 0.658 | link_folder/互文/書20：1-9.md |
 | 4 | 申19：1-13 | 0.605 | link_folder/互文/申19：1-13.md |
@@ -319,7 +319,7 @@ query:
 | 1 | 救贖goel | 0.741 | link_folder/神學/救贖goel.md |
 | 2 | 報仇（na.qam 與 nik.mah） | 0.546 | link_folder/原文/報仇（na.qam 與 nik.mah）.md |
 | 3 | 古代近東血仇制度 | 0.526 | link_folder/背景/古代近東血仇制度.md |
-| 4 | 逃城 | 0.517 | link_folder/互文/逃城.md |
+| 4 | 逃城 | 0.517 | link_folder/文化/逃城.md |
 | 5 | 贖命的價銀 | 0.485 | link_folder/原文/贖命的價銀.md |
 
 判定：✅ 建議使用既有條目 [[救贖goel]]（同名／字面對應）

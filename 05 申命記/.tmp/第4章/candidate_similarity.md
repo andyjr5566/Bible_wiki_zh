@@ -233,7 +233,7 @@ query:
 |---|---|---:|---|
 | 1 | 約但河 | 0.525 | link_folder/地點/約但河.md |
 | 2 | 亞嫩河 | 0.484 | link_folder/地點/亞嫩河.md |
-| 3 | 逃城 | 0.473 | link_folder/互文/逃城.md |
+| 3 | 逃城 | 0.473 | link_folder/文化/逃城.md |
 | 4 | 書20：1-9 | 0.473 | link_folder/互文/書20：1-9.md |
 | 5 | 摩西分定河東三座逃城（ba.dal） | 0.464 | link_folder/事件/摩西分定河東三座逃城（ba.dal）.md |
 
@@ -390,7 +390,7 @@ query:
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
 | 1 | 摩西分定河東三座逃城（ba.dal） | 0.726 | link_folder/事件/摩西分定河東三座逃城（ba.dal）.md |
-| 2 | 逃城 | 0.709 | link_folder/互文/逃城.md |
+| 2 | 逃城 | 0.709 | link_folder/文化/逃城.md |
 | 3 | 書20：1-9 | 0.574 | link_folder/互文/書20：1-9.md |
 | 4 | 民35：9-34 | 0.541 | link_folder/互文/民35：9-34.md |
 | 5 | 比悉 | 0.529 | link_folder/地點/比悉.md |
@@ -1104,7 +1104,7 @@ query:
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
 | 1 | 摩西分定河東三座逃城（ba.dal） | 0.775 | link_folder/事件/摩西分定河東三座逃城（ba.dal）.md |
-| 2 | 逃城 | 0.541 | link_folder/互文/逃城.md |
+| 2 | 逃城 | 0.541 | link_folder/文化/逃城.md |
 | 3 | 比悉 | 0.488 | link_folder/地點/比悉.md |
 | 4 | 哥蘭 | 0.475 | link_folder/地點/哥蘭.md |
 | 5 | 兩支派半求河東之地為業 | 0.464 | link_folder/事件/兩支派半求河東之地為業.md |

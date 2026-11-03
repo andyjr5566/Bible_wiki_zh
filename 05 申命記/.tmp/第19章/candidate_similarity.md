@@ -39,7 +39,7 @@ query:
 
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
-| 1 | 逃城 | 0.734 | link_folder/互文/逃城.md |
+| 1 | 逃城 | 0.734 | link_folder/文化/逃城.md |
 | 2 | 申19：1-13 | 0.641 | link_folder/互文/申19：1-13.md |
 | 3 | 民35：9-34 | 0.638 | link_folder/互文/民35：9-34.md |
 | 4 | 摩西分定河東三座逃城（ba.dal） | 0.614 | link_folder/事件/摩西分定河東三座逃城（ba.dal）.md |
@@ -63,7 +63,7 @@ query:
 | 2 | 利未人的四十八座城 | 0.496 | link_folder/主題/利未人的四十八座城.md |
 | 3 | 進迦南應許 | 0.488 | link_folder/歷史/進迦南應許.md |
 | 4 | 出19：8 | 0.482 | link_folder/互文/出19：8.md |
-| 5 | 逃城 | 0.479 | link_folder/互文/逃城.md |
+| 5 | 逃城 | 0.479 | link_folder/文化/逃城.md |
 
 判定：✅ 建議使用既有條目 [[申19：1-13]]（同名／字面對應）
 
@@ -80,7 +80,7 @@ query:
 | Rank | Candidate | Similarity | Path |
 |---|---|---:|---|
 | 1 | 摩西分定河東三座逃城（ba.dal） | 0.823 | link_folder/事件/摩西分定河東三座逃城（ba.dal）.md |
-| 2 | 逃城 | 0.594 | link_folder/互文/逃城.md |
+| 2 | 逃城 | 0.594 | link_folder/文化/逃城.md |
 | 3 | 兩支派半求河東之地為業 | 0.559 | link_folder/事件/兩支派半求河東之地為業.md |
 | 4 | 申19：1-13 | 0.545 | link_folder/互文/申19：1-13.md |
 | 5 | 約但河 | 0.533 | link_folder/地點/約但河.md |
@@ -382,7 +382,7 @@ query:
 | Rank | Candidate | Similarity | Rerank | Path |
 |---|---|---:|---:|---|
 | 1 | 申19：1-13 | 0.500 | 0.135 | link_folder/互文/申19：1-13.md |
-| 2 | 逃城 | 0.558 | 0.098 | link_folder/互文/逃城.md |
+| 2 | 逃城 | 0.558 | 0.098 | link_folder/文化/逃城.md |
 | 3 | 摩西分定河東三座逃城（ba.dal） | 0.504 | 0.066 | link_folder/事件/摩西分定河東三座逃城（ba.dal）.md |
 | 4 | 民35：9-34 | 0.484 | 0.057 | link_folder/互文/民35：9-34.md |
 | 5 | 書20：1-9 | 0.453 | 0.049 | link_folder/互文/書20：1-9.md |

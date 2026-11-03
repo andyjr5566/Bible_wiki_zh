@@ -11149,14 +11149,6 @@
     "status": "formal",
     "aliases": []
   },
-  "逃城": {
-    "path": "link_folder/互文/逃城.md",
-    "type": "互文",
-    "secondary_types": [],
-    "title": "逃城",
-    "status": "formal",
-    "aliases": []
-  },
   "酒政與主餐的杯": {
     "path": "link_folder/互文/酒政與主餐的杯.md",
     "type": "互文",
@@ -22223,6 +22215,14 @@
     "status": "formal",
     "aliases": []
   },
+  "逃城": {
+    "path": "link_folder/文化/逃城.md",
+    "type": "文化",
+    "secondary_types": [],
+    "title": "逃城",
+    "status": "formal",
+    "aliases": []
+  },
   "遠方行路": {
     "path": "link_folder/文化/遠方行路.md",
     "type": "文化",
@@ -24585,21 +24585,15 @@
     "status": "formal",
     "aliases": []
   },
-  "創世記3-22的三一體暗示": {
-    "path": "link_folder/神學/創世記3-22的三一體暗示.md",
-    "type": "神學",
-    "secondary_types": [],
-    "title": "創世記3-22的三一體暗示",
-    "status": "formal",
-    "aliases": []
-  },
   "創世記3章22節的三一體暗示": {
     "path": "link_folder/神學/創世記3章22節的三一體暗示.md",
     "type": "神學",
     "secondary_types": [],
     "title": "創世記3章22節的三一體暗示",
     "status": "formal",
-    "aliases": []
+    "aliases": [
+      "創世記3-22的三一體暗示"
+    ]
   },
   "創造（從無到有）": {
     "path": "link_folder/神學/創造（從無到有）.md",
@@ -37802,6 +37796,9 @@
   },
   "割禮": {
     "alias_of": "割禮之約"
+  },
+  "創世記3-22的三一體暗示": {
+    "alias_of": "創世記3章22節的三一體暗示"
   },
   "忙於工作無暇聽道": {
     "alias_of": "勞碌"
