@@ -324,3 +324,4 @@ B 組（來源當主語）不在本表，見上方〈B 建議〉。
 - 民35：b079de9e2。缺導覽段 1→0（160 字）、JARGON 14→0；E3〈憑幾個見證人的口〉（定義改寫成概念本身，民35:30 的內容接在原有〈主題發展〉最前面）、E4 五個條目完成；首建 6 個條目 --entry 全 PASS。audit 全 0（兩處 LONG 拆段）。
 - 民36：65d0f6958。缺導覽段 1→0（142 字）、JARGON 13→0；E4 五個條目完成；首建 5 個條目 --entry 全 PASS。audit 除 BARE 1（原稿既有）外全 0。
 - 民數記階段 3 全卷收尾（民36 完成後）：verify_links BROKEN 0／INVALID 0／UNKNOWN 0（PENDING_SCRIPTURE_REFS 108，依規則存在）；audit.py 1 36 --no-quote 除 BARE 13 處（民2、8、10、13、15、16、18、23×2、24、27、33、36，皆原稿既有短句）外全 0；validate_knowledge_base --base=HEAD 0 errors／0 warnings PASS；check_readability 民數記（36 章）缺導覽段 0、JARGON 0、SAYLIST 0、FOOTNOTE 0、STYLE 0；bareverse.py 民數記 剩 89 處（條目 65 個：本章可能 15、本章確認 39、節不確定 8、節可能 10、節確認 17），留給統一處理。逐章工作表只剩 E3 名單固定的 10 項（皆已完成）。
+- 階段 5（2026-11-04）：9df012d42 裸節號 89 處改完，bareverse 掃描 E-節 0、E-本章 0；verify_links 民數記 PASS、validate_knowledge_base PASS。
