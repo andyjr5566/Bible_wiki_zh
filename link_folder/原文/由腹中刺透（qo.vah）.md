@@ -14,11 +14,11 @@ source_scope: collected_only
 
 **三個動作的原文。**
 
-| 和合本 | STEP 原文 | Strong | 簡要義域 |
+| 和合本 | STEP 原文（原形） | Strong | 字典的意思 |
 |---|---|---|---|
-| 刺透 | va/i.yid.Kor | H1856 | da.qar: to pierce |
-| 腹中 | koa.Ta/h | H6897 | qo.vah: belly |
-| 止息 | va./te.'a.Tzar | H6113 | a.tsar: to restrain |
+| 刺透 | דָּקַר（da.qar） | H1856 | to pierce |
+| 腹中 | קֹבָה（qo.vah） | H6897 | belly |
+| 止息 | עָצַר（a.tsar） | H6113 | to restrain |
 
 CT〔原文字義〕給「止息」的字義是「限制，阻礙」，與 STEP 的 restrain 一致。
 
