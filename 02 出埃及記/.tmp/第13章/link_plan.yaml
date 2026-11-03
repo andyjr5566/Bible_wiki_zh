@@ -17,7 +17,7 @@ A_use_directly:
   match_type: exact
   existing_title: 摩西
   existing_path: link_folder/人物/摩西.md
-- name: 頭生歸神為聖
+- name: 頭生歸神
   suggested_type: 歷史
   evidence: 2、12節；頭生的代表全體，既蒙救贖理當分別出來歸神
   surfaces:
@@ -28,8 +28,8 @@ A_use_directly:
     verses:
     - 12
   match_type: exact
-  existing_title: 頭生歸神為聖
-  existing_path: link_folder/歷史/頭生歸神為聖.md
+  existing_title: 頭生歸神
+  existing_path: link_folder/神學/頭生歸神.md
 - name: 分別為聖
   suggested_type: 神學
   evidence: 2節；原文意為「唯獨為了神，區分開的」；《串珠》指可解作「獻上」或「將它當作屬神的」

@@ -133,14 +133,14 @@ B_needs_update:
   match_type: exact
   existing_title: 平安祭的三類（感謝祭、還願祭、甘心祭）
   existing_path: link_folder/主題/平安祭的三類（感謝祭、還願祭、甘心祭）.md
-- name: 頭生歸神為聖
+- name: 頭生歸神
   suggested_type: 歷史
   evidence: v6、17「牛群羊群中頭生的」。CT 指出頭生的和舉祭歸給祭司享用，不可帶回各別所住的城裡
   surfaces:
   - phrase: 牛群羊群中頭生的
   match_type: exact
-  existing_title: 頭生歸神為聖
-  existing_path: link_folder/歷史/頭生歸神為聖.md
+  existing_title: 頭生歸神
+  existing_path: link_folder/神學/頭生歸神.md
 - name: 血
   suggested_type: 主題
   evidence: 'v23「不可吃血，因為血是生命」STEP 為 ha./Dam（H1818）與 ha./Na.fesh（H5315H，ne.phesh: soul:

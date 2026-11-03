@@ -80,7 +80,7 @@ A_use_directly:
   match_type: exact
   existing_title: 西乃山
   existing_path: link_folder/地點/西乃山.md
-- name: 頭生歸神為聖
+- name: 頭生歸神
   suggested_type: 神學
   evidence: 出34:19-20 「凡頭生的都是我的；一切牲畜頭生的，無論是牛是羊，公的都是我的……凡頭生的兒子都要贖出來。誰也不可空手朝見我。」已有條目「頭生歸神為聖」
   surfaces:
@@ -91,8 +91,8 @@ A_use_directly:
     verses:
     - 20
   match_type: exact
-  existing_title: 頭生歸神為聖
-  existing_path: link_folder/歷史/頭生歸神為聖.md
+  existing_title: 頭生歸神
+  existing_path: link_folder/神學/頭生歸神.md
 - name: 驢用羊羔代贖
   suggested_type: 原文
   evidence: 出34:20 「頭生的驢要用羊羔代贖，若不代贖就要打折它的頸項。」CT：驢是不潔淨的牲畜不能獻神，故用羊羔代贖，若不代贖便打折頸項使之無用。已有條目「驢用羊羔代贖」
