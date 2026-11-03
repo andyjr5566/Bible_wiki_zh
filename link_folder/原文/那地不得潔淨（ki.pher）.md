@@ -12,13 +12,13 @@ source_scope: collected_only
 
 ## 定義
 
-民數記35:33 是本章的結論句，和合本在句末自己加了一個註：「那地就不得潔淨（潔淨原文作贖）」。
+民數記35:33 是民35 的結論句，和合本在句末自己加了一個註：「那地就不得潔淨（潔淨原文作贖）」。
 
-**譯本註明的那個字，STEP 也證實了。** STEP 原文資料顯示「不得潔淨」的動詞是 ye.khu.Par（H3722A，詞典形 ki.pher），簡要詞典義是 to atone（贖罪），形態是 Pual（被動）——所以和合本才註明「原文作贖」。CT 的原文字義給的方向相同：「潔淨」遮蓋，贖回，平息。
+**譯本註明的那個字，STEP 也證實了。** STEP 原文資料顯示「不得潔淨」的動詞，原形是 כִּפֶּר（ki.pher，H3722A），字典的意思是「to atone」（贖罪），形態是 Pual（被動）——所以和合本才註明「原文作贖」。CT 的原文字義給的方向相同：「潔淨」遮蓋，贖回，平息。
 
-**同一節裡還有另外幾個字。** 「污穢」是 ta.cha.Ni.fu 與 ya.cha.Nif（H2610，詞典形 cha.neph），簡要詞典義 to pollute，Hiphil 形；下一節民35:34「玷污」則換成另一個字 te.ta.Me'（H2930A，詞典形 ta.me），簡要詞典義 to defile。「流」血用的是 shu.pakh 與 sho.fe.Kh/o（H8210H，詞典形 sha.phakh），簡要詞典義 to pour: kill。
+**同一節裡還有另外幾個字。** 「污穢」是 ta.cha.Ni.fu 與 ya.cha.Nif，原形是 חָנֵף（cha.neph，H2610），字典的意思是「to pollute」（污穢），Hiphil 形；下一節民35:34「玷污」則換成另一個字，原形是 טָמֵא（ta.me，H2930A），字典的意思是「to defile」（玷污）。「流」血用的是 shu.pakh 與 sho.fe.Kh/o，原形是 שָׁפַךְ（sha.phakh，H8210H），字典的意思是「to pour」（傾倒、殺人）。
 
-| 節次 | 和合本 | 原文（STEP） | 簡要詞典義 |
+| 節次 | 和合本 | 原文（STEP） | 字典的意思 |
 |---|---|---|---|
 | 33 | 污穢 | ta.cha.Ni.fu（H2610 cha.neph） | to pollute |
 | 33 | 不得潔淨 | ye.khu.Par（H3722A ki.pher） | to atone |
