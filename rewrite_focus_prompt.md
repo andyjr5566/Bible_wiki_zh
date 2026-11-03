@@ -128,6 +128,11 @@ rewrite_log.md〈監督要求〉。
 - 首建於這幾章的每個條目（不只工作表列的）都跑 `python util/check_quote_fidelity.py --entry <路徑> --min-chars 2`；
   定義／主題發展裡對不上的舊引句照〈已知的坑〉改回逐字（經文對 raw_scripture、註釋對 raw_data，只差標點就改標點；中譯放進「」的改英文原句「」＋（中譯）或具名轉述）。
   累積區塊與 link_updates.yaml 裡的對不上不處理（使用者決定）。
+  開工先跑 `python -X utf8 review_tool/quotefix.py {書名} {起章} {迄章} --apply`：只差標點的引句由程式改回原檔（md 與 yaml 同步），
+  剩下列為「留」的才逐條判斷。原檔有 OCR 錯字（「一10」誤成「－10」、隱形字元）時不照錄錯字：引號縮到錯字之前，或改具名轉述。
+  ⟶ 2026-11-03 起加入；各批的回報同時寫 quotefix 改了幾處、留下幾處。
+- 裸節號與定義裡的「本章」：`python -X utf8 review_tool/bareverse.py {書名} {起章} {迄章} --list` 列候選，階段 3 只順手改自己改到的條目；
+  整批處理在階段 5。
 - 本章整理走 rerender：`cp` 主檔到 .tmp/rewrite/{簡稱}N.before.md，把「## 本章整理」底下到「**參考資料**」之前存成 .tmp/rewrite/{簡稱}N_org.md（不含標題），
   只改要修的地方，跑 check_rewrite_coverage.py 與 check_readability.py <org檔> --list，再 `python util/run_chapter_manual.py rerender {書名} N --organization-file <org檔>`，
   之後 `python util/build_appendix_links.py`。
