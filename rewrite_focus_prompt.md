@@ -107,3 +107,52 @@
 - 每卷做完：verify_links PASS、audit.py <書名> 1 末章 --no-quote 全 0、validate_knowledge_base PASS，數字寫進該卷清單。
 - 回報：每卷做了哪些章與條目、抽查抓到什麼、合併了哪些條目、待決清單。全程用繁體中文。
 ```
+
+## 給 Sonnet 的批次指令（階段 3，每批照抄，只換書名、章與附加事項）
+
+```text
+你在 Windows 上的 repo C:\Obsidian\Hermes\scripture（繁體中文聖經研經知識庫）工作。照 agent_rewrite_prompt.md 的〈每章流程〉，
+做{書名}第{章列表}章的「重點修正」，一章一個 commit，不 push。全程用繁體中文寫內容與回報。
+
+先讀：AGENTS.md「寫作要求」整節；agent_rewrite_prompt.md 全文；rewrite_focus_{書名}.md（〈逐章工作表〉〈注意事項〉與 A／E 各節）；
+rewrite_focus_出埃及記.md〈注意事項〉；rewrite_focus_利未記.md〈A2〉（STEP 欄位名改法）；rewrite_focus_民數記.md〈A2〉（斜線音譯改原形）；
+rewrite_log.md〈監督要求〉。
+
+只做〈逐章工作表〉列給這幾章的項目，其他段落一字不動：
+- A 導覽段：在「## 本章整理」底下、第一個 ### 之前補「一段」三四句、170 字以內的白話導覽：這章發生什麼、和前一章怎麼接。
+  每句都要對得回本章已有、有出處的內容或經文本身，不加評價；不寫「下面分成 N 段」「本章依序講……」這類導覽口吻。
+- A JARGON／SAYLIST／FOOTNOTE：照各卷清單與〈寫法：本章整理〉改。
+- E 條目：E1 去 AI 腔與對仗句；E2 依累積範圍補成 2–3 段概述（句子從主題發展／累積區塊有出處的內容搬上來，出處跟著搬，不壓縮其他區塊）；
+  E3 概念條目的定義改寫成概念本身、首建章的故事留在累積區塊；E4 定義與主題發展裡的 STEP 欄位名改白話、斜線音譯改原形。
+  改到的條目順手把〈定義〉〈主題發展〉的裸「第N節」改成「出13:3」這類寫法。〈按書卷累積〉一字不動。
+- 首建於這幾章的每個條目（不只工作表列的）都跑 `python util/check_quote_fidelity.py --entry <路徑> --min-chars 2`；
+  定義／主題發展裡對不上的舊引句照〈已知的坑〉改回逐字（經文對 raw_scripture、註釋對 raw_data，只差標點就改標點；中譯放進「」的改英文原句「」＋（中譯）或具名轉述）。
+  累積區塊與 link_updates.yaml 裡的對不上不處理（使用者決定）。
+- 本章整理走 rerender：`cp` 主檔到 .tmp/rewrite/{簡稱}N.before.md，把「## 本章整理」底下到「**參考資料**」之前存成 .tmp/rewrite/{簡稱}N_org.md（不含標題），
+  只改要修的地方，跑 check_rewrite_coverage.py 與 check_readability.py <org檔> --list，再 `python util/run_chapter_manual.py rerender {書名} N --organization-file <org檔>`，
+  之後 `python util/build_appendix_links.py`。
+- 條目改 link_folder 的 md；首建條目有 `.tmp/第N章/entry_content/<名>.yaml` 的兩邊都改，用純文字取代，不做 yaml round-trip（會整檔重排）。
+  YAML 長字串會折行，md 裡看到的多餘空格（「輕裝 行走」）常是 yaml 折行造成的，改 yaml 時要連換行一起處理；改完確認 yaml 的 definition 與 md 的〈定義〉一致。
+- STEP 欄位名：「簡要詞典義／詞典義 X」→「字典的意思是「X」」；「context gloss 作 X」→「這一節譯作「X」」；英文放「」、中譯緊接（）。
+  斜線分段音譯改原形，原形只取 raw_data/stepbible_<book>_N.txt 該字那一列最後一欄括號裡的拼寫；查不到就拿掉音譯、保留希伯來字與 Strong。
+  字典的意思是可能義域，不可寫成「這一節的意思是」。
+- 不新增來源沒說的事；「」只放逐字原文；不寫「不是X而是Y」「值得注意的是」「讓我們」「我們必須」。
+
+每章閘門（都要過才 commit）：
+check_quote_fidelity.py {書名} N 與 --min-chars 2（本章整理 0 筆；累積區塊既有的可留，回報筆數）；改過與首建的條目 --entry --min-chars 2 PASS；
+check_readability.py {書名} N --list（缺導覽段 0、JARGON 0、SAYLIST 0）；check_readability.py --entries --first {書名} N --list（工作表列的條目 E-STYLE、E-JARGON 0）；
+`python .tmp/org-polish/audit.py {書名} N N --no-quote`（只執行；除 BARE 外全 0，跑完刪掉它在 .tmp/org-polish/ 產生的 audit_*.json／.txt）；
+verify_links.py {書名}（BROKEN/INVALID/UNKNOWN 0）；validate_knowledge_base.py --base=HEAD；改了 STEP 內容的跑 MCP scan_unsourced_tokens。
+
+commit：只 git add 本章主檔、.tmp/第N章/chapter_content.yaml、rerender 改到的 pipeline_state.json、改過的條目與 yaml。
+第一行「{書名}第N章：本章整理重點修正（{改了什麼}）」，只改條目的寫「{書名}第N章：條目重點修正」；不用「本章整理改版」。
+下面列改了什麼與閘門數字；最後一行「Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>」。
+每章 commit 後刪 .tmp/rewrite/ 本章的檔；整批做完重跑 `python review_tool/focus_tasks.py {書名} --write`，在 rewrite_focus_{書名}.md〈進度〉每章加一行（章、commit、修後指標），另一個小 commit。
+
+禁止：改 util/、git add .、動 .tmp/idea.md 與 .tmp/org-polish/（除刪掉 audit 輸出）、git checkout 還原、push。
+工作樹本來就有別的任務的改動（AGENTS.md、.claude/、.vexp/、util/output/），不要碰也不要加進 commit。卡住超過兩次的步驟寫下狀況、跳過。
+
+全部做完一次回報〈給監督者的清單〉：每章 commit、可讀性前後、覆蓋率偏低句、新寫的導覽段全文、改過定義的條目（類型、改前後字數、
+新定義全文）、刪掉的句子與理由、修掉的舊引句、沒把握的地方、閘門數字。
+附加事項：{上一批抽查要求；沒有就寫「無」}
+```
