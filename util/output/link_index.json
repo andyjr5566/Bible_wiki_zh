@@ -2789,14 +2789,6 @@
       "兩隻潔淨活鳥禮儀"
     ]
   },
-  "潔淨與不潔淨的早期區分": {
-    "path": "link_folder/主題/潔淨與不潔淨的早期區分.md",
-    "type": "主題",
-    "secondary_types": [],
-    "title": "潔淨與不潔淨的早期區分",
-    "status": "formal",
-    "aliases": []
-  },
   "灑血": {
     "path": "link_folder/主題/灑血.md",
     "type": "主題",
@@ -4398,17 +4390,6 @@
     "status": "formal",
     "aliases": []
   },
-  "離俗歸耶和華": {
-    "path": "link_folder/主題/離俗歸耶和華.md",
-    "type": "主題",
-    "secondary_types": [],
-    "title": "離俗歸耶和華",
-    "status": "formal",
-    "aliases": [
-      "離俗歸神",
-      "離俗"
-    ]
-  },
   "難斷的案件上訴到中央聖所": {
     "path": "link_folder/主題/難斷的案件上訴到中央聖所.md",
     "type": "主題",
@@ -4801,14 +4782,6 @@
     "type": "事件",
     "secondary_types": [],
     "title": "存於見證會殿前等候神使出枯長生苞結杏的奇顯",
-    "status": "formal",
-    "aliases": []
-  },
-  "安息年律例": {
-    "path": "link_folder/事件/安息年律例.md",
-    "type": "事件",
-    "secondary_types": [],
-    "title": "安息年律例",
     "status": "formal",
     "aliases": []
   },
@@ -15760,7 +15733,10 @@
     "status": "formal",
     "aliases": [
       "拿細耳",
-      "拿細耳人的願"
+      "拿細耳人的願",
+      "離俗歸神",
+      "離俗",
+      "離俗歸耶和華"
     ]
   },
   "按所定的時候（mo.ed）": {
@@ -23621,20 +23597,6 @@
       "雲彩引導行程"
     ]
   },
-  "頭生歸神為聖": {
-    "path": "link_folder/歷史/頭生歸神為聖.md",
-    "type": "歷史",
-    "secondary_types": [
-      "神學",
-      "文化"
-    ],
-    "title": "頭生歸神為聖",
-    "status": "formal",
-    "aliases": [
-      "頭生的歸神為聖",
-      "分別為聖歸我"
-    ]
-  },
   "黑暗之災": {
     "path": "link_folder/歷史/黑暗之災.md",
     "type": "歷史",
@@ -25243,7 +25205,9 @@
     "secondary_types": [],
     "title": "安息年",
     "status": "formal",
-    "aliases": []
+    "aliases": [
+      "安息年律例"
+    ]
   },
   "安息日": {
     "path": "link_folder/神學/安息日.md",
@@ -26364,16 +26328,12 @@
       "hardening of Pharaoh's heart",
       "法老心裡剛硬",
       "神使法老心剛硬",
-      "法老心固執"
+      "法老心固執",
+      "法老的心剛硬",
+      "使法老剛硬",
+      "神使剛硬",
+      "耶和華使法老的心剛硬"
     ]
-  },
-  "法老的心剛硬": {
-    "path": "link_folder/神學/法老的心剛硬.md",
-    "type": "神學",
-    "secondary_types": [],
-    "title": "法老的心剛硬",
-    "status": "formal",
-    "aliases": []
   },
   "法老的認罪": {
     "path": "link_folder/神學/法老的認罪.md",
@@ -26505,21 +26465,16 @@
     "status": "formal",
     "aliases": []
   },
-  "潔淨": {
-    "path": "link_folder/神學/潔淨.md",
-    "type": "神學",
-    "secondary_types": [],
-    "title": "潔淨",
-    "status": "formal",
-    "aliases": []
-  },
   "潔淨與不潔淨": {
     "path": "link_folder/神學/潔淨與不潔淨.md",
     "type": "神學",
     "secondary_types": [],
     "title": "潔淨與不潔淨",
     "status": "formal",
-    "aliases": []
+    "aliases": [
+      "潔淨",
+      "潔淨與不潔淨的早期區分"
+    ]
   },
   "無子女而死的刑罰": {
     "path": "link_folder/神學/無子女而死的刑罰.md",
@@ -27838,17 +27793,6 @@
     "status": "formal",
     "aliases": []
   },
-  "耶和華使法老的心剛硬": {
-    "path": "link_folder/神學/耶和華使法老的心剛硬.md",
-    "type": "神學",
-    "secondary_types": [],
-    "title": "耶和華使法老的心剛硬",
-    "status": "formal",
-    "aliases": [
-      "使法老剛硬",
-      "神使剛硬"
-    ]
-  },
   "耶和華使約瑟在司獄眼前蒙恩": {
     "path": "link_folder/神學/耶和華使約瑟在司獄眼前蒙恩.md",
     "type": "神學",
@@ -28792,10 +28736,17 @@
   "頭生歸神": {
     "path": "link_folder/神學/頭生歸神.md",
     "type": "神學",
-    "secondary_types": [],
+    "secondary_types": [
+      "歷史",
+      "文化"
+    ],
     "title": "頭生歸神",
     "status": "formal",
-    "aliases": []
+    "aliases": [
+      "頭生的歸神為聖",
+      "分別為聖歸我",
+      "頭生歸神為聖"
+    ]
   },
   "飛鳥吃食物_吃肉": {
     "path": "link_folder/神學/飛鳥吃食物_吃肉.md",
@@ -33886,12 +33837,6 @@
   "擺陳設餅的桌子": {
     "alias_of": "陳設餅桌子"
   },
-  "離俗歸神": {
-    "alias_of": "離俗歸耶和華"
-  },
-  "離俗": {
-    "alias_of": "離俗歸耶和華"
-  },
   "難斷的案件": {
     "alias_of": "難斷的案件上訴到中央聖所"
   },
@@ -35935,6 +35880,15 @@
   "拿細耳人的願": {
     "alias_of": "拿細耳人（nazir）"
   },
+  "離俗歸神": {
+    "alias_of": "拿細耳人（nazir）"
+  },
+  "離俗": {
+    "alias_of": "拿細耳人（nazir）"
+  },
+  "離俗歸耶和華": {
+    "alias_of": "拿細耳人（nazir）"
+  },
   "探聽查究細細地訪問": {
     "alias_of": "探聽查究細細地訪問（da.rash、cha.qar、sha.al）"
   },
@@ -37618,12 +37572,6 @@
   "雲彩引導行程": {
     "alias_of": "雲柱火柱"
   },
-  "頭生的歸神為聖": {
-    "alias_of": "頭生歸神為聖"
-  },
-  "分別為聖歸我": {
-    "alias_of": "頭生歸神為聖"
-  },
   "第九災": {
     "alias_of": "黑暗之災"
   },
@@ -37963,6 +37911,9 @@
   "鷹的翅膀": {
     "alias_of": "如鷹背在翅膀上"
   },
+  "安息年律例": {
+    "alias_of": "安息年"
+  },
   "安息日的首次啟示": {
     "alias_of": "安息日的設立"
   },
@@ -38260,6 +38211,18 @@
   "法老心固執": {
     "alias_of": "法老心剛硬"
   },
+  "法老的心剛硬": {
+    "alias_of": "法老心剛硬"
+  },
+  "使法老剛硬": {
+    "alias_of": "法老心剛硬"
+  },
+  "神使剛硬": {
+    "alias_of": "法老心剛硬"
+  },
+  "耶和華使法老的心剛硬": {
+    "alias_of": "法老心剛硬"
+  },
   "這一次我犯了罪了": {
     "alias_of": "法老的認罪"
   },
@@ -38310,6 +38273,12 @@
   },
   "滅命的天使": {
     "alias_of": "滅命的"
+  },
+  "潔淨": {
+    "alias_of": "潔淨與不潔淨"
+  },
+  "潔淨與不潔淨的早期區分": {
+    "alias_of": "潔淨與不潔淨"
   },
   "燃燒的荊棘": {
     "alias_of": "燃燒卻不燒毀的荊棘"
@@ -38614,12 +38583,6 @@
   "Yahweh shall reign": {
     "alias_of": "耶和華作王"
   },
-  "使法老剛硬": {
-    "alias_of": "耶和華使法老的心剛硬"
-  },
-  "神使剛硬": {
-    "alias_of": "耶和華使法老的心剛硬"
-  },
   "The LORD is my Banner": {
     "alias_of": "耶和華尼西"
   },
@@ -38916,6 +38879,15 @@
   },
   "敬畏神勝過王命": {
     "alias_of": "順服神勝過君王命令"
+  },
+  "頭生的歸神為聖": {
+    "alias_of": "頭生歸神"
+  },
+  "分別為聖歸我": {
+    "alias_of": "頭生歸神"
+  },
+  "頭生歸神為聖": {
+    "alias_of": "頭生歸神"
   },
   "飛鳥吃食物/吃肉": {
     "alias_of": "飛鳥吃食物_吃肉"

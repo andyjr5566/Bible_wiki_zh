@@ -95,15 +95,10 @@ C_new_formal:
   evidence: v2「拿細耳人的願（拿細耳就是歸主的意思）」；Heb. nazir（離俗、分別為聖、冠冕）。CT：脫離世俗、完全歸向神的人。GT：包括特別願與終身願（如參孫、撒母耳、施洗約翰）。KC：separated to the LORD; Christ is the true Nazirite. BH：consecrated or separated one.
   surfaces:
   - phrase: 拿細耳人
-  target_path: link_folder/原文/拿細耳人（nazir）.md
-- name: 離俗歸耶和華
-  suggested_type: 主題
-  evidence: v2, 5, 6, 8, 12「離俗歸耶和華」；CT：更深更徹底的分別為聖，脫離屬地原則與感情，活出屬天生活。KC：separation to the LORD in heart and life.
-  surfaces:
   - phrase: 離俗歸耶和華
   - phrase: 離俗歸神
   - phrase: 離俗
-  target_path: link_folder/主題/離俗歸耶和華.md
+  target_path: link_folder/原文/拿細耳人（nazir）.md
 - name: 遠離葡萄樹與酒
   suggested_type: 主題
   evidence: v3-4「遠離清酒濃酒…不可喝葡萄汁，不可吃鮮葡萄和乾葡萄…自核至皮都不可吃」。CT：葡萄果與酒能麻醉精神，拿細耳人防微杜漸，戒絕一切屬地肉體的享樂與罪的導火線。KC：renouncing earthly joy and natural rights to set God as the supreme joy. BH：total separation from the vine.
