@@ -36,7 +36,7 @@ GT《約書亞記綜合解讀》從書1:3 的完成式讀出神已經先動了�
 
 CT 注意的是另一節。他在書1:2 的話中之光說：「這裡神所說的「賜給」是現在式。並不是神將要做的事，乃是神就在此刻要做的。信心求神現在，神就現在賜給。」書1:2 在 STEP 裡正是分詞形態，本節譯義作 about to give，與 CT 讀出的「此刻」語感相合。兩家看的是不同節次，也就各自對上不同的形態。
 
-KC 把重點放在這是誰的決定：「He gives it to them, or rather 'have given it to you' (verse 3), for it is a counsel of God, and then it is certain.」（祂把地賜給他們，或者照第3節的說法更該說是已經賜給了他們，因為這是神的定旨，所以是確定的。）他接著說，這樣一來要問的就不再是神將要給什麼，而是祂已經給了什麼。
+KC 把重點放在這是誰的決定：「He gives it to them, or rather 'have given it to you' (verse 3), for it is a counsel of God, and then it is certain.」（祂把地賜給他們，或者照書1:3 的說法更該說是已經賜給了他們，因為這是神的定旨，所以是確定的。）他接著說，這樣一來要問的就不再是神將要給什麼，而是祂已經給了什麼。
 
 BH 從同一個形態讀出計畫的不可失敗：「The completed form of the promise emphasizes that God's purpose cannot fail.」（這個完成的形態強調神的計畫不會落空。）BH 同時提醒，以色列當時面對的仍是堅固的城與強敵。
 
