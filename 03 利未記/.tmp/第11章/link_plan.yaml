@@ -13,12 +13,12 @@ A_use_directly:
   match_type: exact
   existing_title: 亞倫和他兒子（祭司）
   existing_path: link_folder/人物/亞倫和他兒子（祭司）.md
-- name: 潔淨與不潔淨的早期區分
+- name: 潔淨與不潔淨
   suggested_type: 主題
   evidence: 啟導本／雷氏研讀本註：潔淨與不潔淨動物之分可追溯至挪亞時代（創七2-3），非西乃山新創
   match_type: exact
-  existing_title: 潔淨與不潔淨的早期區分
-  existing_path: link_folder/主題/潔淨與不潔淨的早期區分.md
+  existing_title: 潔淨與不潔淨
+  existing_path: link_folder/神學/潔淨與不潔淨.md
 - name: 聖潔生活
   suggested_type: 主題
   evidence: v44-45「你們要成為聖潔，因為我是聖潔的」，全章條例的神學根據

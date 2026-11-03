@@ -32,15 +32,15 @@ A_use_directly:
   match_type: exact
   existing_title: 義人與完全人
   existing_path: link_folder/神學/義人與完全人.md
-- name: 潔淨與不潔淨的早期區分
+- name: 潔淨與不潔淨
   suggested_type: 主題
   evidence: 2、8節；摩西律法前已有潔淨區分；GT 背景註釋指此時只關乎獻祭不關乎飲食（創九3尚未按此限制食肉）
   surfaces:
   - phrase: 潔淨
   - phrase: 不潔淨
   match_type: exact
-  existing_title: 潔淨與不潔淨的早期區分
-  existing_path: link_folder/主題/潔淨與不潔淨的早期區分.md
+  existing_title: 潔淨與不潔淨
+  existing_path: link_folder/神學/潔淨與不潔淨.md
 - name: 七天的等候與最後寬限
   suggested_type: 神學
   evidence: 4、10節；CT/GT 視為審判前最後寬限與挪亞信心的試驗；KC 指神彷彿把方舟的門再多敞開七天

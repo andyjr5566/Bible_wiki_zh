@@ -159,14 +159,14 @@ B_needs_update:
   match_type: exact
   existing_title: 脂油和血都不可吃
   existing_path: link_folder/神學/脂油和血都不可吃.md
-- name: 潔淨
+- name: 潔淨與不潔淨
   suggested_type: 神學
   evidence: v15、22「無論潔淨人不潔淨人都可以吃」STEP 為 ha./ta.Me'（H2931）與 ve./ha./ta.hOr（H2889）。GT《聖經精讀本》說只有潔淨的人才能吃獻給神作犧牲祭的聖物，但這裡所論及的是單為了吃而宰殺的牲畜
   surfaces:
   - phrase: 無論潔淨人不潔淨人
   match_type: exact
-  existing_title: 潔淨
-  existing_path: link_folder/神學/潔淨.md
+  existing_title: 潔淨與不潔淨
+  existing_path: link_folder/神學/潔淨與不潔淨.md
 - name: 野味
   suggested_type: 主題
   evidence: v15、22「就如吃羚羊與鹿一般」STEP 為 ka./tze.Vi（H6643B，gazelle）與 ve./kha./'ai.Yal（H354，deer）。CT：羚羊與鹿乃屬野味，非用來獻祭，也沒有禮儀上的限制

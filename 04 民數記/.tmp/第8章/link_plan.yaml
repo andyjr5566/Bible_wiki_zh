@@ -64,6 +64,15 @@ A_use_directly:
   match_type: exact
   existing_title: 聖所
   existing_path: link_folder/地點/聖所.md
+- name: 潔淨與不潔淨
+  suggested_type: 神學
+  evidence: v6, 7, 15, 21，潔淨利未人。CT：事奉神的人必須先得潔淨。
+  surfaces:
+  - phrase: 潔淨
+  - phrase: 潔淨自己
+  match_type: exact
+  existing_title: 潔淨與不潔淨
+  existing_path: link_folder/神學/潔淨與不潔淨.md
 B_needs_update:
 - name: 耶和華
   suggested_type: 神學
@@ -139,12 +148,5 @@ C_new_formal:
   surfaces:
   - phrase: 埃及地
   target_path: link_folder/地點/埃及地.md
-- name: 潔淨
-  suggested_type: 神學
-  evidence: v6, 7, 15, 21，潔淨利未人。CT：事奉神的人必須先得潔淨。
-  surfaces:
-  - phrase: 潔淨
-  - phrase: 潔淨自己
-  target_path: link_folder/神學/潔淨.md
 D_new_candidate: []
 E_skip: []
