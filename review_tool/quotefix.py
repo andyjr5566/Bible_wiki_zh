@@ -176,7 +176,7 @@ def replace_in_sections(text, edits):
 
 
 END_MARKS = "。！？"
-OK_AFTER = " 。，、；：！？）)」』—…\r\n"
+OK_AFTER = " 。，、；：！？）)」』—…|"  # 段尾（換行）也補
 
 
 def end_mark(old, new, nxt):
