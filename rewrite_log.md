@@ -28,6 +28,12 @@
 
 ## 抽查紀錄
 
+### 民數記重點修正：民3–7（2026-11-03，Sonnet）
+
+- 導覽段五段，民3 數字（22,000、22,273、273、1,365 舍客勒）與民4 八千五百八十由 Sonnet 對過 raw_scripture；民7 只講結構。
+- Opus 機械核對：26 個條目累積區塊與 7e614340d 逐字相同；26 個 entry_content yaml 的 definition／development 與 md 一致、其他欄位未變（Sonnet 改成 `>-` 區塊樣式，只是格式）。
+- 掛名更正抽 2 處屬實（BH 民6 avoiding even the appearance of sin、KC 民7 peace offering occupies a prominent place）。沒抓到錯。
+
 ### 民數記重點修正樣張：民1–2（2026-11-03，Sonnet，Opus 全看）
 
 - 導覽段兩段對 raw_scripture：民1 總數 603,550、利未人不算在內，民2 四營方位與起行次序（利未營在諸營中間，民2:17）都對。
