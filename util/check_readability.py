@@ -29,6 +29,8 @@
 - E-STYLE：定義或主題發展裡的 AI 腔。
 - E-符號：累積區塊用「A = B」筆記符號代替句子。
 - E-概述欠帳：累積 ≥3 章，定義卻不到門檻字數（啟發式，需人工判斷）。
+- E-JARGON：定義或主題發展裡的 JARGON（同本章整理的 JARGON）。
+- 報告項（不算改版完成條件）：E-累積JARGON／E-累積STYLE，「## 按書卷累積」各章區塊裡的 JARGON 與 AI 腔。
 
 全部是啟發式，不判定通過或失敗；改成閘門前要先全庫實測誤報。
 
@@ -38,6 +40,7 @@
     python util/check_readability.py --all-books          # 所有有章節檔的書卷
     python util/check_readability.py --entries [類型或條目路徑]
     python util/check_readability.py --entries --first 創世記 14   # 首建於這一章的條目
+    python util/check_readability.py --entries --unmarked          # 沒有任何累積標記的條目
     加 --list 逐項列出，--json <path> 輸出明細
 """
 import argparse
@@ -262,6 +265,7 @@ def audit_entry(text, overview_min=DEFAULT_OVERVIEW_MIN):
     accumulations = ACCUM_BLOCK_RE.findall(text)
     def_out = _outside_quotes(_plain(definition))
     dev_out = _outside_quotes(_plain(development))
+    accum_out = [_outside_quotes(_plain(block)) for block in accumulations]
     shorthand = [
         line.strip() for block in accumulations for line in block.splitlines()
         if line.lstrip().startswith("-") and ACCUM_SHORTHAND_RE.search(_outside_quotes(line))
@@ -275,6 +279,9 @@ def audit_entry(text, overview_min=DEFAULT_OVERVIEW_MIN):
             [f"累積{len(accumulations)}章／定義{len(definition)}字"]
             if len(accumulations) >= 3 and len(definition) < overview_min else []
         ),
+        "E-JARGON": _pattern_hits(JARGON_PATTERNS, def_out + "\n" + dev_out),
+        "E-累積JARGON": [h for block in accum_out for h in _pattern_hits(JARGON_PATTERNS, block)],
+        "E-累積STYLE": [h for block in accum_out for h in _pattern_hits(STYLE_PATTERNS, block)],
     }
 
 
@@ -294,6 +301,12 @@ def entries_first_in(book, chapter):
     """首建（最早累積）於某章的條目：整批改寫時「這一章連同它的條目一起做」的清單。"""
     return [p for p in sorted(LINK_FOLDER.rglob("*.md"))
             if first_accumulation(p.read_text(encoding="utf-8")) == (book, chapter)]
+
+
+def entries_unmarked():
+    """沒有任何累積標記的條目：--first 永遠掃不到它們。"""
+    return [p for p in sorted(LINK_FOLDER.rglob("*.md"))
+            if not ACCUM_START_RE.search(p.read_text(encoding="utf-8"))]
 
 
 def entry_paths(target=None):
@@ -350,10 +363,19 @@ def _print_chapter_summary(rows, show_list):
                 print(f"    {hit}")
 
 
+ENTRY_CODES = ["E-本章", "E-節", "E-STYLE", "E-符號", "E-概述欠帳"]
+# 新增欄位接在原有欄位之後，原有欄位的輸出格式不變。
+ENTRY_EXTRA_CODES = ["E-JARGON"]
+ENTRY_REPORT_CODES = ["E-累積JARGON", "E-累積STYLE"]
+
+
 def _print_entry_summary(rows, show_list):
-    codes = ["E-本章", "E-節", "E-STYLE", "E-符號", "E-概述欠帳"]
-    counts = {c: sum(1 for r in rows if r[c]) for c in codes}
-    print(f"條目 {len(rows)}｜" + "｜".join(f"{c} {counts[c]}" for c in codes))
+    codes = ENTRY_CODES + ENTRY_EXTRA_CODES
+    counts = {c: sum(1 for r in rows if r[c]) for c in codes + ENTRY_REPORT_CODES}
+    hits = {c: sum(len(r[c]) for r in rows) for c in ENTRY_EXTRA_CODES + ENTRY_REPORT_CODES}
+    print(f"條目 {len(rows)}｜" + "｜".join(f"{c} {counts[c]}" for c in ENTRY_CODES)
+          + "".join(f"｜{c} {counts[c]}（{hits[c]} 處）" for c in ENTRY_EXTRA_CODES)
+          + "｜報告：" + "｜".join(f"{c} {counts[c]}（{hits[c]} 處）" for c in ENTRY_REPORT_CODES))
     if show_list:
         for r in rows:
             hits = [f"{c}: {'、'.join(map(str, r[c][:3]))}" for c in codes if r[c]]
@@ -372,14 +394,20 @@ def main(argv=None):
                         help="檢查條目；可給分類資料夾名或條目路徑")
     parser.add_argument("--first", nargs=2, metavar=("書名", "章"),
                         help="搭配 --entries：只看最早累積於這一章的條目")
+    parser.add_argument("--unmarked", action="store_true",
+                        help="搭配 --entries：只看沒有任何累積標記的條目")
     parser.add_argument("--overview-min", type=int, default=DEFAULT_OVERVIEW_MIN)
     parser.add_argument("--list", action="store_true", help="逐項列出")
     parser.add_argument("--json", help="明細輸出路徑")
     args = parser.parse_args(argv)
 
     if args.entries is not None:
-        paths = (entries_first_in(args.first[0], int(args.first[1])) if args.first
-                 else entry_paths(args.entries or None))
+        if args.first:
+            paths = entries_first_in(args.first[0], int(args.first[1]))
+        elif args.unmarked:
+            paths = entries_unmarked()
+        else:
+            paths = entry_paths(args.entries or None)
         rows = audit_entries(paths, args.overview_min)
         _print_entry_summary(rows, args.list)
     else:
