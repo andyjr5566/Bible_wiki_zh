@@ -27,7 +27,7 @@ KC 讀出的是神那一邊的情感：耶和華悅納百姓的態度，肯定�
 
 <!-- accumulation:申命記:5:start -->
 #### [[05 申命記/第5章|第5章]]
-- 本章重點：第29節「惟願他們存這樣的心敬畏我」的「惟願」，STEP 是 mi-（H4310，who?）＋yi.Ten（H5414Q，字典的意思是「to give: if only!」），字面是誰會給，屬希伯來文的願望語；同節「心」le.vav（H3824）、「敬畏」ya.re（H3372H，to fear: revere）。CT 解「這樣的心」為害怕惹神發怒的心；GT《精讀本》說是甘願順服的心志；BH 指出這敬畏不是恐怖。
+- 本章重點：第29節「惟願他們存這樣的心敬畏我」的「惟願」，STEP 是 mi-（H4310，who?）＋yi.Ten（H5414Q，字典的意思是「to give: if only!」），字面是誰會給，屬希伯來文的願望語；同節「心」le.vav（H3824）、「敬畏」ya.re（H3372H，字典的意思是「to fear: revere」（敬畏））。CT 解「這樣的心」為害怕惹神發怒的心；GT《精讀本》說是甘願順服的心志；BH 指出這敬畏不是恐怖。
 - 與本章關聯：這句願望緊接在第28節「他們所說的都是」之後。神先肯定百姓求中保的話，再說出祂真正要的東西——不是一次的表態，而是持續存留的一顆心。第30至31節接著把百姓打發回帳棚、把摩西留在自己身邊，安排就是照這個心願來的。
 <!-- accumulation:申命記:5:end -->
 
@@ -44,4 +44,4 @@ KC 讀出的是神那一邊的情感：耶和華悅納百姓的態度，肯定�
 - 拾穗（ccbiblestudy GT）: 申五29《聖經精讀本》——甘願順服所有話語的心志（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT05.htm>）
 - 研經註解（KingComments）: Deuteronomy 5:28-30 — 神悅納百姓的態度並表達祂的心願（<https://www.kingcomments.com/en/bible-studies/Deu/5>）
 - 研經註解（BibleHub Study）: Deuteronomy 5:29 — 敬畏不是恐怖而是認識與委身（<https://biblehub.com/study/deuteronomy/5.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 5:29 — H4310、H5414Q、H3824、H3372H 的詞形與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 5:29 — H4310、H5414Q、H3824、H3372H 的詞形與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

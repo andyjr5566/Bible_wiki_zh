@@ -69,4 +69,4 @@ CT 在申二十八46 就把這件事點出來：異蹟奇事原文與「神蹟�
 - 拾穗（ccbiblestudy GT）: 申二十八46節《聖經精讀本──申命記註解》——異跡具有記號之意，奇事具有徵兆之意（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT28.htm>）
 - 研經註解（KingComments）: Deuteronomy 28:45-46 The Reason for the Curses — a sign and a wonder（<https://www.kingcomments.com/en/bible-studies/Deu/28>）
 - 研經註解（BibleHub Study）: Deuteronomy 28:46 — These curses will be a sign and a wonder（<https://biblehub.com/study/deuteronomy/28.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 28:46 — H226G、H4159、H2233H、H5769G — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 28:46 — H226G、H4159、H2233H、H5769G — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

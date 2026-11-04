@@ -72,6 +72,6 @@ source_scope: collected_only
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Leviticus 21 — חָלַל（cha.lal，H2490H）本章 7 處詞形、morphology 與 context gloss；קָדַשׁ（qa.dash，H6942G）Piel 分詞 4 處；v4 בַּעַל（ba.al）逐字解（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Leviticus 21 — חָלַל（cha.lal，H2490H）本章 7 處詞形、詞形變化 與 context gloss；קָדַשׁ（qa.dash，H6942G）Piel 分詞 4 處；v4 בַּעַל（ba.al）逐字解（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 利21:4、21:8 原文字義與話中之光——「從俗」字義、三次提及使人成聖的神（<https://www.ccbiblestudy.org/Old%20Testament/03Lev/03CT21.htm>）
 - 拾穗（ccbiblestudy GT）: 利21:1 丁良才註釋——眾人／祭司／大祭司三層聖潔等級；串珠聖經註釋 利21:1~22:33 祭司及祭物的聖潔（<https://www.ccbiblestudy.org/Old%20Testament/03Lev/03GT21.htm>）

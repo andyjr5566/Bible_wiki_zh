@@ -39,7 +39,7 @@ KC 從這節讀出另一層意思：礦產是最難發現的資源，要下功�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記8:9 鐵、銅與動詞的字形、Strong 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記8:9 鐵、銅與動詞的字形、Strong 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記8:9〔原文字義〕與文意註解（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT08.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記8:9《申命記串珠聖經註釋》《啟導本聖經申命記註釋》《申命記雷氏研讀本》論鐵銅礦（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT08.htm>）
 - 研經註解（KingComments）: Deuteronomy 8:7-10，礦產是最難發現的資源（<https://www.kingcomments.com/en/bible-studies/Deu/8>）

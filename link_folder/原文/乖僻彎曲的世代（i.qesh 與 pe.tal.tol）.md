@@ -62,4 +62,4 @@ GT《聖經精讀本──申命記註解》把時間拉長：正如40年曠野�
 - 拾穗（ccbiblestudy GT）: 申三十二5節《聖經精讀本──申命記註解》、第4~9節《申命記串珠聖經註釋》、第5~6節《啟導本聖經申命記註釋》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT32.htm>）
 - 研經註解（KingComments）: Deuteronomy 32:5-14 God's Care for His People（<https://www.kingcomments.com/en/bible-studies/Deu/32>）
 - 研經註解（BibleHub Study）: Deuteronomy 32:5 the blemish on them is not that of His children、but of a perverse and crooked generation（<https://biblehub.com/study/deuteronomy/32.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 32:5 — H6141 i.Kesh、H6618 u./fe.tal.Tol、H1755、H7843、H3971B 的詞形與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 32:5 — H6141 i.Kesh、H6618 u./fe.tal.Tol、H1755、H7843、H3971B 的詞形與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）

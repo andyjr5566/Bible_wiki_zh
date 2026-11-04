@@ -64,4 +64,4 @@ GT《約書亞記研經資料》與《丁道爾》在書23:16 都指出，這正
 - 拾穗（ccbiblestudy GT）: 申二十九12、25節《聖經精讀本──申命記註解》——順從具有進入或通過的意思、beriyth 的詞源（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT29.htm>）
 - 研經註解（KingComments）: Deuteronomy 29:1-15 A New Covenant（<https://www.kingcomments.com/en/bible-studies/Deu/29>）
 - 研經註解（BibleHub Study）: Deuteronomy 29:12 — so that you may enter into the covenant of the LORD your God（<https://biblehub.com/study/deuteronomy/29.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 29:12,20 — H5674A、H1285、H423 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 29:12,20 — H5674A、H1285、H423 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

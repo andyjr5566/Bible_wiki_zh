@@ -44,7 +44,7 @@ CT 對「要謹慎」的解釋是：神的賜福並非理所當然，若不小�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記11:16-17 sha.mar、pa.tah、sur、a.vad 與「速速滅亡」的字形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記11:16-17 sha.mar、pa.tah、sur、a.vad 與「速速滅亡」的字形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記11:16-17〔原文字義〕與文意註解（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT11.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記11:16《申命記串珠聖經註釋》《啟導本聖經申命記註釋》論迷惑與巴力（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT11.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 11:16，漸進的引誘與王上11:1-4（<https://biblehub.com/study/deuteronomy/11.htm>）

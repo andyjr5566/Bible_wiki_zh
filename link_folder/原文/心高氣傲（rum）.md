@@ -40,7 +40,7 @@ BH 把驕傲稱作罪的根，說它帶出一種自足、不需要神的心態�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記8:14 心與被高舉的字形、Strong、morphology 與本節譯義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記8:14 心與被高舉的字形、Strong、詞形變化 與本節譯義（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記8:14〔原文字義〕與文意註解（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT08.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記8:11-18《聖經精讀本》與章末思想問題（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT08.htm>）
 - 研經註解（KingComments）: Deuteronomy 8:11-16，連敬虔也可以成為驕傲（<https://www.kingcomments.com/en/bible-studies/Deu/8>）

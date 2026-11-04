@@ -30,7 +30,7 @@ STEP 顯示這是兩個字組成的片語：av.vah（H185，字典的意思是�
 
 <!-- accumulation:申命記:12:start -->
 #### [[05 申命記/第12章|第12章]]
-- 本章重點：第15、20、21 節三次「隨心所欲」，STEP 為 'a.Vat（H185，av.vah: desire）＋ne.phesh，第15、21節標 H5315I（soul: myself）、第20節標 H5315L（soul: appetite）。CT〔原文字義〕三處都註「隨心」魂，自我；「所欲」渴望，意願，並在第20節指出這句是和曠野飄流之時作對比（民十一4）。GT《雷氏研讀本》補上以色列人平日不多吃肉的生活面；BH 引民11:4-6，說本章對這種渴望是規範而非譴責；KC 說第20-28節的重複使先前所說更加確定（腓3:1）。
+- 本章重點：第15、20、21 節三次「隨心所欲」，STEP 為 'a.Vat（H185，av.vah，字典的意思是「desire」（渴望））＋ne.phesh，第15、21節標 H5315I（字典的意思是「soul: myself」（魂；自己））、第20節標 H5315L（字典的意思是「soul: appetite」（魂；食慾））。CT〔原文字義〕三處都註「隨心」魂，自我；「所欲」渴望，意願，並在第20節指出這句是和曠野飄流之時作對比（民十一4）。GT《雷氏研讀本》補上以色列人平日不多吃肉的生活面；BH 引民11:4-6，說本章對這種渴望是規範而非譴責；KC 說第20-28節的重複使先前所說更加確定（腓3:1）。
 - 與本章關聯：這個片語標記出本章鬆綁的那一半。第13至14節先把獻祭鎖死在一個地方，第15節立刻用「然而」轉向日常飲食，讓吃肉這件事回到各城裡；第20至21節再把理由講明白——境界擴張了、聖所離得遠了。緊接著的第16、23至25節不可吃血，與第17、26節祭物仍須上繳，是這項自由的兩道邊界。
 <!-- accumulation:申命記:12:end -->
 
@@ -67,4 +67,4 @@ STEP 顯示這是兩個字組成的片語：av.vah（H185，字典的意思是�
 - 拾穗（ccbiblestudy GT）: 申十二15《申命記雷氏研讀本》——家庭宴會可在家裏舉行、大部分以色列人平日都不多吃肉（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT12.htm>）
 - 研經註解（KingComments）: Deuteronomy 12:20-28 — 重複使先前所說更加確定（腓3:1）與學習的必要（<https://www.kingcomments.com/en/bible-studies/Deu/12>）
 - 研經註解（BibleHub Study）: Deuteronomy 12:20 — 曠野缺肉與民11:4-6、渴望被規範而非譴責（<https://biblehub.com/study/deuteronomy/12.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 12:15, 12:20, 12:21 — H185 與 H5315I／H5315L 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 12:15, 12:20, 12:21 — H185 與 H5315I／H5315L 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

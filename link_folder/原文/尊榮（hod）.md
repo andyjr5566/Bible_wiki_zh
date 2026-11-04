@@ -14,7 +14,7 @@ source_scope: collected_only
 
 「尊榮」hod 出現在民數記27:20，神命摩西把自己的尊榮給約書亞，使全會眾聽從他。CT 說這個詞可形容君王的威嚴與權勢，在本節指受人尊敬的身分；BibleHub 也把它放在公開授權的語境中，解作能使約書亞得到承認和服從的權威／尊榮。
 
-STEP 的資料是 hod 前加介系詞、後加字尾的形態，exact Strong H1935，morphology HR/Ncmsc/Sp2ms：
+STEP 的資料是 hod 前加介系詞、後加字尾的形態，Strong 編號 H1935，詞形標記 HR/Ncmsc/Sp2ms：
 
 - HR：前面的介系詞 מֵ 表示「從……中／出於」；
 - Ncmsc：hod 是陽性名詞單數附屬形；
@@ -45,7 +45,7 @@ STEP 的資料是 hod 前加介系詞、後加字尾的形態，exact Strong H19
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Numbers 27 — 第20節 H1935 me./hod./Kha 的 morphology、context gloss 與 hod 詞典義域（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Numbers 27 — 第20節 H1935 me./hod./Kha 的 詞形變化、context gloss 與 hod 詞典義域（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 民數記第二十七章20節——尊榮的威嚴、權勢、受尊敬身分及「幾分」原文觀察（<https://www.ccbiblestudy.org/Old%20Testament/04Num/04CT27.htm>）
 - 拾穗（ccbiblestudy GT）: 民數記第二十七章18-21節——公開逐步交權與約書亞的權柄範圍（<https://www.ccbiblestudy.org/Old%20Testament/04Num/04GT27.htm>）
 - 研經註解（KingComments）: Numbers 27 — 18-23節，摩西與約書亞的連續性及公開任命（<https://www.kingcomments.com/en/bible-studies/Num/27>）

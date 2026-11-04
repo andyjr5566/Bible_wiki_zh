@@ -62,4 +62,4 @@ BH 從象徵那一面讀：眼力的保存象徵屬靈的洞察與領導能力�
 - 拾穗（ccbiblestudy GT）: 申三十四7節《申命記雷氏研讀本》、第5節《啟導本聖經申命記註釋》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT34.htm>）
 - 研經註解（KingComments）: Deuteronomy 34:5-8 Moses Dies and Is Buried（<https://www.kingcomments.com/en/bible-studies/Deu/34>）
 - 研經註解（BibleHub Study）: Deuteronomy 34:7 yet his eyes were not weak、and his vitality had not diminished（<https://biblehub.com/study/deuteronomy/34.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 34:7 — H3543A kha.ha.Tah、H5127 nas、H3893 le.Cho/h 的詞形與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 34:7 — H3543A kha.ha.Tah、H5127 nas、H3893 le.Cho/h 的詞形與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）

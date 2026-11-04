@@ -75,7 +75,7 @@ source_scope: collected_only
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記10:8、10、12、20 抬／侍立／事奉／祝福四個動詞與 a.vad 的字形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記10:8、10、12、20 抬／侍立／事奉／祝福四個動詞與 a.vad 的字形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記10:8〔原文字義〕與利未人三項職責的分工（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT10.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記10:8《申命記串珠聖經註釋》《聖經精讀本──申命記註解》論利未支派的責任與特權（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT10.htm>）
 - 研經註解（KingComments）: Deuteronomy 10:8-9，三項職責的三個層次（<https://www.kingcomments.com/en/bible-studies/Deu/10>）

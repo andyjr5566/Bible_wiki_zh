@@ -46,4 +46,4 @@ CT 的原文字義正好把這個分別寫出來：申5:22「幽暗」漆黑，�
 - 逐節註解（ccbiblestudy CT）: 申五22、23〔原文字義〕與文意註解——幽暗、黑暗與聲音出處（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT05.htm>）
 - 拾穗（ccbiblestudy GT）: 申五23《聖經精讀本》——火焰燒山是超自然之火（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT05.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 5:22-23 — 雲與黑暗所傳達的奧祕與威嚴（<https://biblehub.com/study/deuteronomy/5.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 5:22-23 — H6051、H6205、H2822 的詞形、本節譯義與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 5:22-23 — H6051、H6205、H2822 的詞形、本節譯義與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

@@ -11,7 +11,7 @@ definition: |-
 
   STEP 原文資料給出詞形：
 
-  | 和合本 | 原文 | Extended Strong | 字典的意思 |
+  | 和合本 | 原文 | Strong 編號 | 字典的意思 |
   |---|---|---|---|
   | 必尋求 | ba.qash（前面接連接詞） | H1245 | 「to seek」（尋求） |
   | 尋求他 | da.rash（後加『他』字尾） | H1875 | 「to seek」（尋求） |
@@ -27,7 +27,7 @@ definition: |-
 accumulations:
 - book: 申命記
   chapter: 4
-  summary: '第29節「你盡心盡性尋求他的時候，就必尋見」。CT〔原文字義〕分出兩個「尋求」：首字渴求、堅求，次字求助、尋找，並說「盡心盡性」原文是「全心全魂」。STEP：ba.qash（H1245，ba.qash: to seek）、da.rash（H1875，da.rash: to seek）、ma.tsa（H4672，ma.tsa: to find）、le.vav（H3824，le.vav: heart）、ne.phesh（H5315G，ne.phesh: soul）。BH：心與魂代表一個人的全部，並與申6:5 是同一組語言。'
+  summary: '第29節「你盡心盡性尋求他的時候，就必尋見」。CT〔原文字義〕分出兩個「尋求」：首字渴求、堅求，次字求助、尋找，並說「盡心盡性」原文是「全心全魂」。STEP：ba.qash（H1245，字典的意思是「to seek」（尋求））、da.rash（H1875，字典的意思是「to seek」（尋求））、ma.tsa（H4672，字典的意思是「to find」（尋見））、le.vav（H3824，字典的意思是「heart」（心））、ne.phesh（H5315G，字典的意思是「soul」（魂））。BH：心與魂代表一個人的全部，並與申6:5 是同一組語言。'
   relation: 第29節開頭的「但」是本章的轉折。前三節是判詞（滅盡、分散、事奉木石之神），從這一節起連續三節講回頭的路：尋求必尋見（v29）、遭難必歸回（v30）、神有憐憫必不撇下（v31）。
 related_entries:
 - 專靠（da.veq）
@@ -37,4 +37,4 @@ related_entries:
 sources:
 - '逐節註解（ccbiblestudy CT）: 申四29〔原文字義〕〔文意註解〕〔話中之光〕——兩個尋求、全心全魂與來十一6（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT04.htm）'
 - '研經註解（BibleHub Study）: Deuteronomy 4:29 — heart and soul 與申6:5（https://biblehub.com/study/deuteronomy/4.htm）'
-- '原文資料（STEP Bible）: Deuteronomy 4:29 — H1245／H1875／H4672／H3824／H5315G 的詞形與簡要詞典義（https://github.com/STEPBible/STEPBible-Data）'
+- '原文資料（STEP Bible）: Deuteronomy 4:29 — H1245／H1875／H4672／H3824／H5315G 的詞形與字典的意思（https://github.com/STEPBible/STEPBible-Data）'

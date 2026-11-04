@@ -39,7 +39,7 @@ source_scope: collected_only
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記7:7「專愛」的字形、詞元、Strong、morphology、context gloss 與 lexicon 義域（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記7:7「專愛」的字形、詞元、Strong、詞形變化、context gloss 與 lexicon 義域（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記7:7-9，專愛、揀選與守約之愛（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT07.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記7:6-9，揀選不以人數或美德為根據（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT07.htm>）
 - 研經註解（KingComments）: 申命記7:6-11，神的愛由祂自己發出並連於祂的應許（<https://www.kingcomments.com/en/bible-studies/Deu/7>）

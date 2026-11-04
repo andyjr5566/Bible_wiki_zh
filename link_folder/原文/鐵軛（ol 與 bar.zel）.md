@@ -54,4 +54,4 @@ KC 讀這一段時說，神已豐豐富富地賜福給他的百姓，這只能�
 - 拾穗（ccbiblestudy GT）: 申二十八48節——軛的構造與軫子；《聖經精讀本──申命記註解》鐵軛象徵（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT28.htm>）
 - 研經註解（KingComments）: Deuteronomy 28:47-57 — joy and a glad heart / the coarsest form of ingratitude（<https://www.kingcomments.com/en/bible-studies/Deu/28>）
 - 研經註解（BibleHub Study）: Deuteronomy 28:48 — He will place an iron yoke on your neck（<https://biblehub.com/study/deuteronomy/28.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 28:23,48 — H5923、H1270、H6677A — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 28:23,48 — H5923、H1270、H6677A — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

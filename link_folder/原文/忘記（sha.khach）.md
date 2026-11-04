@@ -56,7 +56,7 @@ GT《申命記串珠聖經註釋》把申8:11-20 整段的主旨概括為選民�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記8:11、14、19「忘記」的字形、詞元、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記8:11、14、19「忘記」的字形、詞元、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記8:11、14〔原文字義〕與謹慎—忘記—不守的連鎖（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT08.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記8:11-20《申命記串珠聖經註釋》段落主旨（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT08.htm>）
 - 研經註解（KingComments）: Deuteronomy 8:11-16，驕傲來自遺忘（<https://www.kingcomments.com/en/bible-studies/Deu/8>）

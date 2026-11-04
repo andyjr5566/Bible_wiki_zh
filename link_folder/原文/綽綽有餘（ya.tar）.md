@@ -47,4 +47,4 @@ GT 說申30:9-10 重複了二十八章3到6節的祝福，表明當以色列復�
 - 逐節註解（ccbiblestudy CT）: 申三十9-10節〔原文字義〕〔文意註解〕（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT30.htm>）
 - 拾穗（ccbiblestudy GT）: 申三十9-10節《串珠聖經註釋》段末補註（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT30.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 30:9 — make you abound in all the work of your hands（<https://biblehub.com/study/deuteronomy/30.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 30:9 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 30:9 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

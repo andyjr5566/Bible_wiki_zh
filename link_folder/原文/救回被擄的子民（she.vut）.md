@@ -52,4 +52,4 @@ GT 指出日後眾先知常使用這信息，來督促過著俘虜生活的以�
 - 拾穗（ccbiblestudy GT）: 申三十4-5節《聖經精讀本──申命記註解》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT30.htm>）
 - 研經註解（KingComments）: Deuteronomy 30:1-10 — a pre-fulfilment of the return from the scattering（<https://www.kingcomments.com/en/bible-studies/Deu/30>）
 - 研經註解（BibleHub Study）: Deuteronomy 30:3-4 — gather you from all the nations（<https://biblehub.com/study/deuteronomy/30.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 30:3-4 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 30:3-4 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

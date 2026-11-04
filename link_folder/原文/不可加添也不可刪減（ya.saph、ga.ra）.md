@@ -15,7 +15,7 @@ source_scope: collected_only
 
 **兩個動詞在原文是一組。** STEP 原文資料顯示：
 
-| 和合本 | 原文 | Extended Strong | 形態 | 本節譯義 |
+| 和合本 | 原文 | Strong 編號 | 形態 | 本節譯義 |
 |---|---|---|---|---|
 | 不可加添 | to.Si.fu | H3254H | Hiphil 未完成 2mp | you must add |
 | 不可刪減 | tig.re.'U | H1639 | Qal 未完成 2mp | you must diminish |

@@ -60,4 +60,4 @@ KC 另外從這一節推出一個屬靈的類比：正如亞瑪力，罪性也�
 - 拾穗（ccbiblestudy GT）: 申二十五17-19《聖經精讀本──申命記註解》《啟導本聖經申命記註釋》——除滅命令的第二個理由、攻擊方法殘忍且不人道（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT25.htm>）
 - 研經註解（KingComments）: Deuteronomy 25:17-19 — 攻擊剛脫離為奴且毫無戰鬥經驗的百姓、顯出不敬畏神的心態、罪性專挑軟弱處下手（<https://www.kingcomments.com/en/bible-studies/Deu/25>）
 - 研經註解（BibleHub Study）: Deuteronomy 25:18 — 挑最軟弱與落後的人下手、怯懦與不講榮譽、敬畏神與智慧公義相連、保護群體中脆弱的人（<https://biblehub.com/study/deuteronomy/25.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 25:18 — H2179、H2826、H310A、H5889、H3023、H3372G 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 25:18 — H2179、H2826、H310A、H5889、H3023、H3372G 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

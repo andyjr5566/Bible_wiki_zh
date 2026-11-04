@@ -11,7 +11,7 @@ definition: >-
   ### 原文正好七個名詞
 
 
-  STEP 逐詞資料可以把數目數清楚，七個名詞一個不多一個不少：sha.che.phet（H7829，字典的意思是「illness」（疾病））、qad.da.chat（H6920，qad.da.chat: fever）、dal.le.qet（H1816，dal.le.qet: inflammation）、char.chur（H2746，char.chur: heat）、che.rev（H2719，che.rev: sword）、shid.da.phon（H7711B，shid.da.phon: blight）、ye.ra.qon（H3420，ye.ra.qon: mildew）。
+  STEP 逐詞資料可以把數目數清楚，七個名詞一個不多一個不少：sha.che.phet（H7829，字典的意思是「illness」（疾病））、qad.da.chat（H6920，字典的意思是「fever」（發燒））、dal.le.qet（H1816，字典的意思是「inflammation」（發炎））、char.chur（H2746，字典的意思是「heat」（炎熱））、che.rev（H2719，字典的意思是「sword」（刀劍））、shid.da.phon（H7711B，字典的意思是「blight」（枯萎病））、ye.ra.qon（H3420，字典的意思是「mildew」（黴））。
 
 
   前四樣是身體的病，中間一樣是刀劍，最後兩樣是農作物的病害——這一節其實橫跨了人、戰爭與土地三個領域，所以「災害」比「災病」更貼近它實際涵蓋的範圍。
@@ -56,4 +56,4 @@ sources:
 - '拾穗（ccbiblestudy GT）: 申二十八22-24節《申命記雷氏研讀本》《啟導本聖經申命記註釋》、華爾頓《申命記背景注釋》古代近東的病理學（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT28.htm）'
 - '研經註解（KingComments）: Deuteronomy 28:20-26 — seven diseases（https://www.kingcomments.com/en/bible-studies/Deu/28）'
 - '研經註解（BibleHub Study）: Deuteronomy 28:22 — wasting disease, fever and inflammation, blight and mildew（https://biblehub.com/study/deuteronomy/28.htm）'
-- '原文資料（STEP Bible）: Deuteronomy 28:22 — H7829、H6920、H1816、H2746、H2719、H7711B、H3420 — 詞形、Strong、morphology 與簡要詞典義（https://github.com/STEPBible/STEPBible-Data）'
+- '原文資料（STEP Bible）: Deuteronomy 28:22 — H7829、H6920、H1816、H2746、H2719、H7711B、H3420 — 詞形、Strong、詞形變化 與字典的意思（https://github.com/STEPBible/STEPBible-Data）'

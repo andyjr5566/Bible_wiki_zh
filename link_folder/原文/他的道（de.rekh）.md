@@ -14,7 +14,7 @@ source_scope: collected_only
 
 申10:12 要求以色列「遵行他的道」。STEP 顯示這是兩個部分：動詞 לָלֶכֶת（ha.lakh，H1980I，字典的意思是「to go: walk」（行走），不定詞，前面帶介系詞）加上 בְּכָל־דְּרָכָיו（kol 加 de.rekh，H1870G，前面帶介系詞，de.rekh 字典的意思是「way: conduct」（道路；行為））。
 
-**原文的「道」是複數。** 這裡的 de.rekh，morphology 是 HNcmpc/Sp3ms——陽性複數附屬形加第三人稱陽性單數詞尾，字面是他的眾道路。CT 的話中之光也記下同一點：「祂的道(或道路)不是單方面的事，在原文裡這個字是眾數。」
+**原文的「道」是複數。** 這裡的 de.rekh，詞形標記 是 HNcmpc/Sp3ms——陽性複數附屬形加第三人稱陽性單數詞尾，字面是他的眾道路。CT 的話中之光也記下同一點：「祂的道(或道路)不是單方面的事，在原文裡這個字是眾數。」
 
 CT 從這個複數推出的應用是：神給不同的人不同的道路，在職業上有不同的帶領、在恩賜上所賜各有不同，快樂的人生是走在他的旨意中。這是 CT 的解經延伸，語言層面能確定的只是這個字在本節確實是複數形。
 
@@ -28,7 +28,7 @@ CT 從這個複數推出的應用是：神給不同的人不同的道路，在�
 
 <!-- accumulation:申命記:10:start -->
 #### [[05 申命記/第10章|第10章]]
-- 本章重點：第12 節「遵行他的道」。STEP：ha.lakh（H1980I，ha.lakh）加 kol de.rekh（H1870G，de.rekh），morphology HNcmpc/Sp3ms 為陽性複數附屬形。CT 的〔原文字義〕給「遵行」是行走，話中之光指出這個字在原文裡是眾數，並說行走的動作是繼續不斷的；BH 讀為持續而主動的順服生活方式並接到詩119:1。
+- 本章重點：第12 節「遵行他的道」。STEP：ha.lakh（H1980I，ha.lakh）加 kol de.rekh（H1870G，de.rekh），詞形標記 HNcmpc/Sp3ms 為陽性複數附屬形。CT 的〔原文字義〕給「遵行」是行走，話中之光指出這個字在原文裡是眾數，並說行走的動作是繼續不斷的；BH 讀為持續而主動的順服生活方式並接到詩119:1。
 - 與本章關聯：這是本章第12 節四項要求的第二項。複數形讓「他的道」不像一條窄路，而像一整套走法；而動詞是「行走」，也讓這項要求落在日復一日的動作上，不是一次表態。
 <!-- accumulation:申命記:10:end -->
 
@@ -55,7 +55,7 @@ CT 從這個複數推出的應用是：神給不同的人不同的道路，在�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記10:12 la./Le.khet 與 de.ra.Kha/v 的字形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記10:12 la./Le.khet 與 de.ra.Kha/v 的字形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記10:12〔原文字義〕與話中之光論眾數與行走（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT10.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 10:12，行在神的道路上是持續的順服（<https://biblehub.com/study/deuteronomy/10.htm>）
 - 研經註解（KingComments）: Deuteronomy 10:12-13，四項回應並列（<https://www.kingcomments.com/en/bible-studies/Deu/10>）

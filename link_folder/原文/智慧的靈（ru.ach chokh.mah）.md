@@ -59,4 +59,4 @@ CT 在話中之光點出本節裡的一個分工，值得單獨看：按手在�
 - 拾穗（ccbiblestudy GT）: 申三十四9節《申命記串珠聖經註釋》《聖經精讀本──申命記註解》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT34.htm>）
 - 研經註解（KingComments）: Deuteronomy 34:9 Joshua Takes the Place of Moses（<https://www.kingcomments.com/en/bible-studies/Deu/34>）
 - 研經註解（BibleHub Study）: Deuteronomy 34:9 was filled with the spirit of wisdom、because Moses had laid his hands on him（<https://biblehub.com/study/deuteronomy/34.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 34:9 — H4392、H7307G、H2451、H5564、H3027G、H8085H 的詞形與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 34:9 — H4392、H7307G、H2451、H5564、H3027G、H8085H 的詞形與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）

@@ -75,4 +75,4 @@ KC 指出這段經文與利未記的分別：利未記處理的是流血的祭�
 - 逐節註解（ccbiblestudy CT）: 申二十六2、10〔文意註解〕——盛在筐子裡指選取上好且具代表性的初熟之物、放在耶和華面前即指放在祭壇前（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT26.htm>）
 - 研經註解（KingComments）: Deuteronomy 26:2-4,10 — 籃子說出裝滿它所需的熱心、果子要花過代價、利未記的祭放在壇上而此處的果子放在壇前、我們自己就是那個籃子（<https://www.kingcomments.com/en/bible-studies/Deu/26>）
 - 研經註解（BibleHub Study）: Deuteronomy 26:2 — 放進筐子表示敬拜的預備與心意、筐子是古代農業社會常見器物、象徵獻上最好的（<https://biblehub.com/study/deuteronomy/26.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 26:2,4 — H2935 的詞形、morphology 與簡要詞典義；26:10 為 H5117 加受詞字尾而非 H2935；同一名詞另見申28:5、28:17（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 26:2,4 — H2935 的詞形、詞形變化 與字典的意思；26:10 為 H5117 加受詞字尾而非 H2935；同一名詞另見申28:5、28:17（<https://github.com/STEPBible/STEPBible-Data>）

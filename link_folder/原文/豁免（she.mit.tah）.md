@@ -31,7 +31,7 @@ STEP 顯示名詞是 she.mit.tah（H8059），字典的意思是「remission」�
 
 <!-- accumulation:申命記:15:start -->
 #### [[05 申命記/第15章|第15章]]
-- 本章重點：第1節「每逢七年末一年，你要施行豁免」，第2節重複兩次、第9節再提一次。STEP 名詞為 she.mi.Tah（H8059，she.mit.tah: remission），動詞第2節為 sha.Mot（H8058，sha.mat: to release，不定詞絕對式）、第3節為 tash.Met（同為 H8058）。CT〔原文字義〕註釋放，歇息，取消徵稅，並說原意指休耕(參出二十三11)，在此指免除債務；GT《申命記串珠聖經註釋》說原指釋放、歇息（出23:10），本指第七年不耕地；GT《聖經精讀本》列出完全免除與只是安息年不再追債兩種相反的看法，並給三個理由傾向後者，又說接近原文之意的是為了耶和華而豁免；GT《啟導本聖經申命記註釋》說外國人只是暫居性質，不屬社會基本成員，應有力量還債；BH 說 remission 指債務的取消或赦免。
+- 本章重點：第1節「每逢七年末一年，你要施行豁免」，第2節重複兩次、第9節再提一次。STEP 名詞為 she.mi.Tah（H8059，she.mit.tah，字典的意思是「remission」（豁免）），動詞第2節為 sha.Mot（H8058，sha.mat，字典的意思是「to release」（釋放），不定詞絕對式）、第3節為 tash.Met（同為 H8058）。CT〔原文字義〕註釋放，歇息，取消徵稅，並說原意指休耕(參出二十三11)，在此指免除債務；GT《申命記串珠聖經註釋》說原指釋放、歇息（出23:10），本指第七年不耕地；GT《聖經精讀本》列出完全免除與只是安息年不再追債兩種相反的看法，並給三個理由傾向後者，又說接近原文之意的是為了耶和華而豁免；GT《啟導本聖經申命記註釋》說外國人只是暫居性質，不屬社會基本成員，應有力量還債；BH 說 remission 指債務的取消或赦免。
 - 與本章關聯：這個字是本章前十一節的主詞。它把第七年這個原本屬於土地的節奏搬到人與人的借貸上，並在第2節給出理由——因為耶和華的豁免年已經宣告了。第3節劃出範圍（外邦人不在其內），第9節則反過來防範它被拿來當作不給的藉口：第七年的豁免年快到了不可以成為惡眼看窮乏弟兄的理由。
 <!-- accumulation:申命記:15:end -->
 
@@ -67,4 +67,4 @@ STEP 顯示名詞是 she.mit.tah（H8059），字典的意思是「remission」�
 - 拾穗（ccbiblestudy GT）: 申十五1、2、3《申命記串珠聖經註釋》《聖經精讀本──申命記註解》《啟導本聖經申命記註釋》——原指釋放歇息、兩種相反看法與三個理由、為了耶和華而豁免、外國人只是暫居性質（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT15.htm>）
 - 研經註解（KingComments）: Deuteronomy 15:1-5 — 第七年的豁免與債主的心態（<https://www.kingcomments.com/en/bible-studies/Deu/15>）
 - 研經註解（BibleHub Study）: Deuteronomy 15:1-3 — remission 的意義與這項經濟安排的社會作用（<https://biblehub.com/study/deuteronomy/15.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 15:1-3、15:9 — H8059、H8058 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 15:1-3、15:9 — H8059、H8058 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

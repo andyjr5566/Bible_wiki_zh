@@ -68,4 +68,4 @@ source_scope: collected_only
 - 拾穗（ccbiblestudy GT）: 申命記第一章拾穗 — 申一5《雷氏研讀本》「直譯作：解釋」、《聖經精讀本》「講律法說」段（希伯來語 baar）、申一1《啟導本聖經申命記註釋》「不是一本新的律法書」（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT01.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 1 — Deuteronomy 1:5 「Moses began to explain this law」段（The Hebrew word for "explain" can also mean "to make clear" or "to expound"）（<https://biblehub.com/study/deuteronomy/1.htm>）
 - 研經註解（KingComments）: Deuteronomy 1 — 5-8 Command to Enter the Land（Before the conquest of the land begins, Moses undertakes to expound God's law）（<https://www.kingcomments.com/en/bible-studies/Deu/1>）
-- 原文資料（STEP Bible）: Deuteronomy 1:5 — ho.'Il（H2974，HVhp3ms，he undertook）、be.'Er（H874，HVpp3ms，he made clear，簡要詞典義 ba.ar: to make plain）、ha./to.Rah（H8451，instruction）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 1:5 — ho.'Il（H2974，HVhp3ms，he undertook）、be.'Er（H874，HVpp3ms，he made clear，字典的意思 ba.ar: to make plain）、ha./to.Rah（H8451，instruction）（<https://github.com/STEPBible/STEPBible-Data>）

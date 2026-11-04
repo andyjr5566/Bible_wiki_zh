@@ -15,7 +15,7 @@ source_scope: collected_only
 
 **四個字，兩組詞。** STEP 原文資料顯示本節同一節裡出現名詞與形容詞各一組：
 
-| 和合本 | 原文 | Extended Strong | 字典的意思 |
+| 和合本 | 原文 | Strong 編號 | 字典的意思 |
 |---|---|---|---|
 | 你們的智慧 | chokh.mah（後加『你們的』字尾） | H2451 | 「wisdom」（智慧） |
 | 你們的聰明 | bi.nah（前面接連接詞，後加『你們的』字尾） | H998 | 「understanding」（聰明） |
@@ -53,4 +53,4 @@ BH 則指出這智慧「are not merely intellectual but are deeply spiritual, ro
 - 拾穗（ccbiblestudy GT）: 申四6~8《聖經精讀本》——大國的根據不在領土或軍事力量（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT04.htm>）
 - 研經註解（KingComments）: Deuteronomy 4:6-8 — God's People and the Other Peoples（<https://www.kingcomments.com/en/bible-studies/Deu/4>）
 - 研經註解（BibleHub Study）: Deuteronomy 4:6 — wisdom and understanding 根源於敬畏耶和華（<https://biblehub.com/study/deuteronomy/4.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 4:6 — H2451／H998／H2450／H995 的詞形與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 4:6 — H2451／H998／H2450／H995 的詞形與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

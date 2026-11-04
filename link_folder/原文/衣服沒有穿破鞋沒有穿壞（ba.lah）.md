@@ -52,4 +52,4 @@ KC 說出埃及以來四十年，他們所穿的衣服和鞋子沒有受到任�
 - 拾穗（ccbiblestudy GT）: 申二十九5節《申命記雷氏研讀本》《聖經精讀本──申命記註解》與章末總論（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT29.htm>）
 - 研經註解（KingComments）: Deuteronomy 29:1-15 — their clothes and shoes are not worn out（<https://www.kingcomments.com/en/bible-studies/Deu/29>）
 - 研經註解（BibleHub Study）: Deuteronomy 29:5 — yet your clothes and sandals did not wear out（<https://biblehub.com/study/deuteronomy/29.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 29:5 — H1086、H8008、H5275 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 29:5 — H1086、H8008、H5275 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

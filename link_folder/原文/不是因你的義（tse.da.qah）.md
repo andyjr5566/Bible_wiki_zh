@@ -40,7 +40,7 @@ KC 從基督徒的處境讀同一段話：不要以為神賜下屬靈的福分�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記9:4-6 義、正直、惡的字形、Strong 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記9:4-6 義、正直、惡的字形、Strong 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記9:4-6〔原文字義〕與〔文意註解〕、兩個真正原因（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT09.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記9:1-6《申命記串珠聖經註釋》《聖經精讀本》論純粹的恩典（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT09.htm>）
 - 研經註解（KingComments）: Deuteronomy 9:4-6，不可自以為比別人好（<https://www.kingcomments.com/en/bible-studies/Deu/9>）

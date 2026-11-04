@@ -80,4 +80,4 @@ GT《啟導本聖經申命記註釋》把兩批接起來：「這之前，摩西
 - 逐節註解（ccbiblestudy CT）: 申四41、42、43〔原文字義〕〔文意註解〕〔話中之光〕——分定的字義、三城方位與恩典的小影（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT04.htm>）
 - 拾穗（ccbiblestudy GT）: 申四41、41~43、42《啟導本》《雷氏研讀本》《串珠》《聖經精讀本》——六座逃城與社會仲裁制度（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT04.htm>）
 - 研經註解（KingComments）: Deuteronomy 4:41-43 — Cities of Refuge on the East Side of the Jordan（<https://www.kingcomments.com/en/bible-studies/Deu/4>）
-- 原文資料（STEP Bible）: Deuteronomy 4:41 — yav.Dil（H914）的詞形、形態與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 4:41 — yav.Dil（H914）的詞形、形態與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

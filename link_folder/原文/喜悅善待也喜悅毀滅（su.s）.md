@@ -72,4 +72,4 @@ KC 讀申28:58-68 時說，整卷書都是對那地的熱情頌讚，但神在�
 - 拾穗（ccbiblestudy GT）: 申二十八63節《聖經精讀本──申命記註解》——喜悅毀滅悖論性地表現了神的公義屬性（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT28.htm>）
 - 研經註解（KingComments）: Deuteronomy 28:58-68 The Full Measure of God’s Curse（<https://www.kingcomments.com/en/bible-studies/Deu/28>）
 - 研經註解（BibleHub Study）: Deuteronomy 28:63 — Just as it pleased the LORD to make you prosper（<https://biblehub.com/study/deuteronomy/28.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 28:47,63 — H7797、H3190、H7235A、H6、H8045、H5255、H8057、H2898 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 28:47,63 — H7797、H3190、H7235A、H6、H8045、H5255、H8057、H2898 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

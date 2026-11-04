@@ -33,7 +33,7 @@ development: >-
 accumulations:
 - book: 申命記
   chapter: 16
-  summary: '第19節「也不可受賄賂；因為賄賂能叫智慧人的眼變瞎了，又能顛倒義人的話」，STEP 為 ti.Kach Sho.chad（H3947H＋H7810，sha.chad: bribe）＋ye.''a.Ver（H5786，a.var: to blind）＋''ei.Nei cha.kha.Mim（H5869A＋H2450）＋sa.laph（H5557，sa.laph: to pervert）＋div.Rei tza.di.Kim（H1697L＋H6662）。CT〔原文字義〕註「顛倒」扭曲，翻轉，並說末句有二意：使公義的審判官作出不公正的判決，或使公義之人的見證變成虛假的見證；文意註解說任何不正當的金錢授受一定會蒙蔽人的心眼，並在第18節列出按公義審判的三原則。GT《申命記串珠聖經註釋》說「又能顛倒義人的話」或作「又能叫義人說假話」；GT《聖經精讀本》列出歪曲審判的三個要素：外在標準、受賄、來自多數人及權貴的壓力與同他們的苟合。BH 說賄賂在古代是常見的作法，這條禁令是防腐的保障，並引箴17:23。'
+  summary: '第19節「也不可受賄賂；因為賄賂能叫智慧人的眼變瞎了，又能顛倒義人的話」，STEP 為 ti.Kach Sho.chad（H3947H＋H7810，sha.chad，字典的意思是「bribe」（賄賂））＋ye.''a.Ver（H5786，a.var，字典的意思是「to blind」（使瞎眼））＋''ei.Nei cha.kha.Mim（H5869A＋H2450）＋sa.laph（H5557，字典的意思是「to pervert」（顛倒））＋div.Rei tza.di.Kim（H1697L＋H6662）。CT〔原文字義〕註「顛倒」扭曲，翻轉，並說末句有二意：使公義的審判官作出不公正的判決，或使公義之人的見證變成虛假的見證；文意註解說任何不正當的金錢授受一定會蒙蔽人的心眼，並在第18節列出按公義審判的三原則。GT《申命記串珠聖經註釋》說「又能顛倒義人的話」或作「又能叫義人說假話」；GT《聖經精讀本》列出歪曲審判的三個要素：外在標準、受賄、來自多數人及權貴的壓力與同他們的苟合。BH 說賄賂在古代是常見的作法，這條禁令是防腐的保障，並引箴17:23。'
   relation: 這一句是第19節三項禁令中唯一附上理由的一項。前兩項（不可屈枉正直、不可看人的外貌）只給命令，第三項給了機制——說明賄賂為什麼危險：它作用的對象是智慧人與義人，也就是制度本來最信得過的那一環。第20節緊接著把三項合成一個正面的命令：你要追求至公至義。
 related_entries:
 - 至公至義（tse.deq tse.deq）
@@ -46,4 +46,4 @@ sources:
 - '逐節註解（ccbiblestudy CT）: 申十六18、19〔原文字義〕〔文意註解〕〔話中之光〕——顛倒的字義、末句二意、按公義審判的三原則（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT16.htm）'
 - '拾穗（ccbiblestudy GT）: 申十六18~20、19《聖經精讀本──申命記註解》《申命記串珠聖經註釋》——歪曲審判的三個要素、又能叫義人說假話（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT16.htm）'
 - '研經註解（BibleHub Study）: Deuteronomy 16:19 — 古代賄賂的普遍與這條禁令的防腐作用，並引箴17:23（https://biblehub.com/study/deuteronomy/16.htm）'
-- '原文資料（STEP Bible）: Deuteronomy 16:19 — H7810、H5786、H5557、H2450、H6662 的詞形、morphology 與簡要詞典義（https://github.com/STEPBible/STEPBible-Data）'
+- '原文資料（STEP Bible）: Deuteronomy 16:19 — H7810、H5786、H5557、H2450、H6662 的詞形、詞形變化 與字典的意思（https://github.com/STEPBible/STEPBible-Data）'

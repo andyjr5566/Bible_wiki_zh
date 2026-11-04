@@ -40,4 +40,4 @@ STEP 顯示這個字是 la./mo.'Ed（H4150G），簡要詞典義是 mo.ed: meeti
 - 逐節註解（ccbiblestudy CT）: 約書亞記第八章註解 — 書八14〔文意註解〕『按所定的時候』原文是「按所定的地點或時間」，故另譯「上次打敗以色列人的地點」（ESV、NASB）（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT08.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第八章拾穗 — 書八14《綜合解讀》「指定的地點、指定的時間」與應譯為「指定的地點」、《研經資料》此處應該是指「地點」而非時間、《聖經精讀本》艾城王過於相信上一次的勝利經驗（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT08.htm>）
 - 研經註解（BibleHub Study）: Joshua 8:14 — at an appointed place 顯示戰場是預先決定的位置（<https://biblehub.com/study/joshua/8.htm>）
-- 原文資料（STEP Bible）: Joshua 8:14 — H4150G la./mo.'Ed 的詞形、morphology 與簡要詞典義 mo.ed: meeting: time appointed，本節逐字解 to the/ appointed place（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 8:14 — H4150G la./mo.'Ed 的詞形、詞形變化 與字典的意思 mo.ed: meeting: time appointed，本節逐字解 to the/ appointed place（<https://github.com/STEPBible/STEPBible-Data>）

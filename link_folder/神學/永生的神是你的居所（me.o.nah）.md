@@ -62,4 +62,4 @@ KC 指出這一節屬於全篇的收尾：開頭摩西說到耶和華在耶書�
 - 拾穗（ccbiblestudy GT）: 申三十三27節《聖經精讀本──申命記註解》、第26~29節《申命記串珠聖經註釋》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT33.htm>）
 - 研經註解（KingComments）: Deuteronomy 33:26-29 Who Is Like Israel?（<https://www.kingcomments.com/en/bible-studies/Deu/33>）
 - 研經註解（BibleHub Study）: Deuteronomy 33:27 The eternal God is your dwelling place、and underneath are the everlasting arms（<https://biblehub.com/study/deuteronomy/33.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 33:27 — H4585、H430G、H6924H、H2220、H5769G、H1644G、H8045 的詞形與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 33:27 — H4585、H430G、H6924H、H2220、H5769G、H1644G、H8045 的詞形與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）

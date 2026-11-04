@@ -45,13 +45,13 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:12:start -->
 #### [[05 申命記/第12章|第12章]]
-- 本章重點：第2節「所趕出的國民事奉神的各地方」是 'a.ve.du、第30節「怎樣事奉他們的神」是 ya.'av.Du，同為 H5647H（a.vad: to serve: minister）。第4節的「事奉耶和華」則換成另一個字 a.sah（H6213I，a.sah），CT〔原文字義〕在該處註「事奉」做，製作，完成。
+- 本章重點：第2節「所趕出的國民事奉神的各地方」是 'a.ve.du、第30節「怎樣事奉他們的神」是 ya.'av.Du，同為 H5647H（a.vad，字典的意思是「to serve: minister」（事奉；服事））。第4節的「事奉耶和華」則換成另一個字 a.sah（H6213I，a.sah），CT〔原文字義〕在該處註「事奉」做，製作，完成。
 - 與本章關聯：申5、6、10、11 用這個字根講以色列事奉神或曾在埃及作奴僕。本章兩次 a.vad 的主詞都是迦南人，而以色列敬拜真神那一句反而換了另一個動詞——同一章裡兩個字分別承擔兩邊。
 <!-- accumulation:申命記:12:end -->
 
 <!-- accumulation:申命記:13:start -->
 #### [[05 申命記/第13章|第13章]]
-- 本章重點：第2節「事奉他吧」與第4節「事奉他」STEP 為 ta.'a.Vo.du（H5647H），第12節「事奉你們素來所不認識的別神」為 a.vad（H5647H，a.vad: to serve: minister）；第5節的「為奴之家」則是 'a.va.Dim（H5650，e.ved: servant/slave）。
+- 本章重點：第2節「事奉他吧」與第4節「事奉他」STEP 為 ta.'a.Vo.du（H5647H），第12節「事奉你們素來所不認識的別神」為 a.vad（H5647H，字典的意思是「to serve: minister」（事奉；服事））；第5節的「為奴之家」則是 'a.va.Dim（H5650，e.ved，字典的意思是「servant/slave」（僕人；奴隸））。
 - 與本章關聯：申5、6、10、11、12 的用法多半把事奉與埃及的奴役接在一起。本章把同一個動詞放在天平的兩端——第2、12節是被引誘去事奉別神，第4節是應當事奉耶和華，而第5節的為奴之家提醒讀者哪一邊才是把人領出來的那位。
 <!-- accumulation:申命記:13:end -->
 
@@ -65,7 +65,7 @@ source_scope: collected_only
 
 <!-- accumulation:約書亞記:24:start -->
 #### [[06 約書亞記/第24章|第24章]]
-- 本章重點：第14-24節「事奉」反覆出現，第31節以色列人事奉耶和華。STEP 第19節為 a.vad（H5647H，a.vad: to serve: minister）；CT 說「事奉」在第14-15節共提到七次，表示委身的服事；GT《丁道爾》《研經資料》說七次中四次指以色列現今的一代，兩次提到列祖在大河那邊所事奉的神，約書亞以自己和他的家作為總結；GT《綜合解讀》說在埃及為奴的人沒有選擇所要事奉之神的自由；CT〔話中之光〕說人不是事奉神，就是事奉偶像，並沒有第三條道路。
+- 本章重點：第14-24節「事奉」反覆出現，第31節以色列人事奉耶和華。STEP 第19節為 a.vad（H5647H，字典的意思是「to serve: minister」（事奉；服事））；CT 說「事奉」在第14-15節共提到七次，表示委身的服事；GT《丁道爾》《研經資料》說七次中四次指以色列現今的一代，兩次提到列祖在大河那邊所事奉的神，約書亞以自己和他的家作為總結；GT《綜合解讀》說在埃及為奴的人沒有選擇所要事奉之神的自由；CT〔話中之光〕說人不是事奉神，就是事奉偶像，並沒有第三條道路。
 - 與本章關聯：申命記用同一字根說為奴與事奉，本章約書亞要百姓從列祖的別神轉來事奉耶和華。
 <!-- accumulation:約書亞記:24:end -->
 
@@ -122,4 +122,4 @@ CT 對這幾處的解釋各自貼著上下文：申5:9 的『事奉』指侍候�
 - 逐節註解（ccbiblestudy CT）: 申五9、13、15〔原文字義〕與文意註解——事奉、勞碌、作過奴僕（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT05.htm>）
 - 拾穗（ccbiblestudy GT）: 申五14《啟導本》——在神面前人人平等（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT05.htm>）
 - 研經註解（KingComments）: Deuteronomy 5:12-15 — 救恩作為順服的理由與憐憫他人（<https://www.kingcomments.com/en/bible-studies/Deu/5>）
-- 原文資料（STEP Bible）: Deuteronomy 5:6, 9, 13, 14, 15 — H5647／H5650 的出現位置、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 5:6, 9, 13, 14, 15 — H5647／H5650 的出現位置、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

@@ -29,13 +29,13 @@ KC 對申5:1 的重點是聽與行不可分：他呼籲他們去聽，好使他�
 
 <!-- accumulation:申命記:5:start -->
 #### [[05 申命記/第5章|第5章]]
-- 本章重點：第1節「可以學習」la.mad（H3925H，字典的意思是「to learn: learn」）與第31節「你要教訓他們」la.mad（H3925G，to learn: teach）在 STEP 是同一個字根 la.mad，差別在動詞語幹。CT〔原文字義〕給第31節「教訓」的解釋正是「教導，學習」。CT 話中之光把聽、學、行排成教育的三段。
+- 本章重點：第1節「可以學習」la.mad（H3925H，字典的意思是「to learn: learn」）與第31節「你要教訓他們」la.mad（H3925G，字典的意思是「to learn: teach」（學習；教導））在 STEP 是同一個字根 la.mad，差別在動詞語幹。CT〔原文字義〕給第31節「教訓」的解釋正是「教導，學習」。CT 話中之光把聽、學、行排成教育的三段。
 - 與本章關聯：這一對字標出本章的傳遞路線：百姓在第1節學，摩西在第31節教，第32節又回到百姓身上要求遵行。第23至27節百姓自己求摩西代聽，正是這條路線成形的那一刻——不能直接聽的人，改由學與教接上。
 <!-- accumulation:申命記:5:end -->
 
 <!-- accumulation:申命記:6:start -->
 #### [[05 申命記/第6章|第6章]]
-- 本章重點：第1節「所吩咐教訓你們的誡命」STEP 為 la.mad（H3925G，字典的意思是「to learn: teach」）。本章第7節另有一個也譯作「教訓」的字，STEP 為 sha.nan（H8150，sha.nan: to sharpen），與 la.mad 不同字根。
+- 本章重點：第1節「所吩咐教訓你們的誡命」STEP 為 la.mad（H3925G，字典的意思是「to learn: teach」）。本章第7節另有一個也譯作「教訓」的字，STEP 為 sha.nan（H8150，字典的意思是「to sharpen」（磨利）），與 la.mad 不同字根。
 - 與本章關聯：申5 那組 la.mad 講的是摩西與百姓之間的教與學，本章第1節沿用同一個字，但第7節把教導的場景換到家庭，並改用另一個字根。同一個中文詞「教訓」在本章之內就分屬兩個原文字，這是讀中文看不出來的分工。
 <!-- accumulation:申命記:6:end -->
 
@@ -75,4 +75,4 @@ KC 對申5:1 的重點是聽與行不可分：他呼籲他們去聽，好使他�
 - 逐節註解（ccbiblestudy CT）: 申五1 話中之光（聽、學習、謹守遵行）與五31〔原文字義〕「教訓」教導，學習（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT05.htm>）
 - 研經註解（KingComments）: Deuteronomy 5:1 — hearing and doing are inseparable（<https://www.kingcomments.com/en/bible-studies/Deu/5>）
 - 研經註解（BibleHub Study）: Deuteronomy 5:31 — Moses 作為教導者與教育在盟約中的地位（<https://biblehub.com/study/deuteronomy/5.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 5:1, 31 — H3925H 與 H3925G 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 5:1, 31 — H3925H 與 H3925G 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

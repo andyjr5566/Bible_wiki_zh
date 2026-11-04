@@ -40,7 +40,7 @@ STEP 顯示「眷顧」是 דֹּרֵשׁ（da.rash，H1875，字典的意思是
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記11:12 da.rash、ta.mid、a.yin 與年頭年尾的字形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記11:12 da.rash、ta.mid、a.yin 與年頭年尾的字形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記11:12〔原文字義〕與文意註解（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT11.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記11:12《聖經精讀本──申命記註解》論神對那地的眷顧（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT11.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 11:12，不受地理限制的神與詩121:4（<https://biblehub.com/study/deuteronomy/11.htm>）

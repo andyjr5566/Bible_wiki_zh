@@ -24,7 +24,7 @@ definition: >-
 accumulations:
 - book: 申命記
   chapter: 5
-  summary: '第1節「可以學習」la.mad（H3925H，字典的意思是「to learn: learn」）與第31節「你要教訓他們」la.mad（H3925G，to learn: teach）在 STEP 是同一個字根 la.mad，差別在動詞語幹。CT〔原文字義〕給第31節「教訓」的解釋正是「教導，學習」。CT 話中之光把聽、學、行排成教育的三段。'
+  summary: '第1節「可以學習」la.mad（H3925H，字典的意思是「to learn: learn」）與第31節「你要教訓他們」la.mad（H3925G，字典的意思是「to learn: teach」（學習；教導））在 STEP 是同一個字根 la.mad，差別在動詞語幹。CT〔原文字義〕給第31節「教訓」的解釋正是「教導，學習」。CT 話中之光把聽、學、行排成教育的三段。'
   relation: 這一對字標出本章的傳遞路線：百姓在第1節學，摩西在第31節教，第32節又回到百姓身上要求遵行。第23至27節百姓自己求摩西代聽，正是這條路線成形的那一刻——不能直接聽的人，改由學與教接上。
 related_entries:
 - 中保
@@ -36,4 +36,4 @@ sources:
 - '逐節註解（ccbiblestudy CT）: 申五1 話中之光（聽、學習、謹守遵行）與五31〔原文字義〕「教訓」教導，學習（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT05.htm）'
 - '研經註解（KingComments）: Deuteronomy 5:1 — hearing and doing are inseparable（https://www.kingcomments.com/en/bible-studies/Deu/5）'
 - '研經註解（BibleHub Study）: Deuteronomy 5:31 — Moses 作為教導者與教育在盟約中的地位（https://biblehub.com/study/deuteronomy/5.htm）'
-- '原文資料（STEP Bible）: Deuteronomy 5:1, 31 — H3925H 與 H3925G 的詞形、morphology 與簡要詞典義（https://github.com/STEPBible/STEPBible-Data）'
+- '原文資料（STEP Bible）: Deuteronomy 5:1, 31 — H3925H 與 H3925G 的詞形、詞形變化 與字典的意思（https://github.com/STEPBible/STEPBible-Data）'

@@ -33,7 +33,7 @@ CT 的原文字義在兩個地方分別給了這個字，而且對得上：申5:
 
 <!-- accumulation:申命記:6:start -->
 #### [[05 申命記/第6章|第6章]]
-- 本章重點：第3節「得以享福」yi.Tav 與第18節「使你可以享福」Yi.tav，STEP 同為 H3190（ya.tav: be good）；第24節的「常得好處」則是 H2896B（tov），不同編號。CT 在第18節說按照神的旨意行事有兩樣眼前的好處：享福與得迦南地。
+- 本章重點：第3節「得以享福」yi.Tav 與第18節「使你可以享福」Yi.tav，STEP 同為 H3190（ya.tav，字典的意思是「be good」（變好））；第24節的「常得好處」則是 H2896B（tov），不同編號。CT 在第18節說按照神的旨意行事有兩樣眼前的好處：享福與得迦南地。
 - 與本章關聯：本章把這個字放在頭尾兩處，都接在「遵行」之後：第3節是進地之前的應許，第18節是行事準則之後的結果。第24節換字之後意思相近而用詞不同，中文讀起來像同一句話，原文分成兩組。
 <!-- accumulation:申命記:6:end -->
 
@@ -51,7 +51,7 @@ CT 的原文字義在兩個地方分別給了這個字，而且對得上：申5:
 
 <!-- accumulation:申命記:12:start -->
 #### [[05 申命記/第12章|第12章]]
-- 本章重點：第25節「你和你的子孫就可以得福」與第28節「就可以永遠享福」STEP 都是 yi.Tav（H3190，ya.tav: be good）；第28節同時出現 tov（H2896A，tov）對應「看為善」。兩節都把蒙福接在行耶和華眼中看為正的事之後。
+- 本章重點：第25節「你和你的子孫就可以得福」與第28節「就可以永遠享福」STEP 都是 yi.Tav（H3190，ya.tav，字典的意思是「be good」（變好））；第28節同時出現 tov（H2896A，tov）對應「看為善」。兩節都把蒙福接在行耶和華眼中看為正的事之後。
 - 與本章關聯：申5、6、8、10 的 ya.tav 多接在誡命總則之後。本章把它接在兩件具體的事上——第25節是不吃血，第28節是謹守聽從所吩咐的一切話。同一個應許用語，這裡對應的是可執行的細目。
 <!-- accumulation:申命記:12:end -->
 
@@ -81,4 +81,4 @@ CT 的原文字義在兩個地方分別給了這個字，而且對得上：申5:
 - 逐節註解（ccbiblestudy CT）: 申五16、28〔原文字義〕——「得福」美好，歡喜；「都是」美好，喜歡，令人滿意（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT05.htm>）
 - 研經註解（KingComments）: Deuteronomy 5:28-30 — 神切望百姓持續的福樂（<https://www.kingcomments.com/en/bible-studies/Deu/5>）
 - 研經註解（BibleHub Study）: Deuteronomy 5:16, 29 — 順服與安康的連結（<https://biblehub.com/study/deuteronomy/5.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 5:16, 28, 29, 33 — H3190 三處與 H2895 一處的詞形與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 5:16, 28, 29, 33 — H3190 三處與 H2895 一處的詞形與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

@@ -62,7 +62,7 @@ CT 的原文字義給的中文對得上這一排：「心」內心，自我；�
 
 <!-- accumulation:申命記:13:start -->
 #### [[05 申命記/第13章|第13章]]
-- 本章重點：第3節「要知道你們是盡心盡性愛耶和華─你們的神不是」，STEP 為 'o.ha.Vim（H157G，a.hav: to love）＋kol le.vav（H3824，字典的意思是「heart」）＋ne.phesh（H5315G，字典的意思是「soul」）。CT 說『盡心盡性』原文是「全心全魂」。本章只列兩項，沒有申6:5 的「盡力」。BH 指出這句呼應申6:4-5 的示馬，並說耶穌在太22:37-38 稱之為最大的誡命。
+- 本章重點：第3節「要知道你們是盡心盡性愛耶和華─你們的神不是」，STEP 為 'o.ha.Vim（H157G，a.hav，字典的意思是「to love」（愛））＋kol le.vav（H3824，字典的意思是「heart」）＋ne.phesh（H5315G，字典的意思是「soul」）。CT 說『盡心盡性』原文是「全心全魂」。本章只列兩項，沒有申6:5 的「盡力」。BH 指出這句呼應申6:4-5 的示馬，並說耶穌在太22:37-38 稱之為最大的誡命。
 - 與本章關聯：申6、10、11 三章的項目數已經不一致，本章再添一個兩項的版本，而且用途不同——前幾處是命令要這樣愛，本章是拿它當試驗的判準：神容許假先知出現，為的是看百姓是不是這樣愛他。
 <!-- accumulation:申命記:13:end -->
 
@@ -120,4 +120,4 @@ GT《約書亞記研經資料》在書23:11 說，對神用「愛」這個字舊
 - 拾穗（ccbiblestudy GT）: 申六4~5、5《申命記雷氏研讀本》《啟導本聖經申命記註釋》《串珠聖經註釋》《聖經精讀本》——全人格、愛尤指順從、主耶穌加上「盡意」與愛作為全卷主題（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT06.htm>）
 - 研經註解（KingComments）: Deuteronomy 6:4-5 — 命令人去愛、敬畏與愛相連、需要基督的心思（<https://www.kingcomments.com/en/bible-studies/Deu/6>）
 - 研經註解（BibleHub Study）: Deuteronomy 6:5 — heart／soul／strength 三個詞的範圍（<https://biblehub.com/study/deuteronomy/6.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 6:3, 5, 6 — H157G／H3824／H5315G／H3966 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 6:3, 5, 6 — H157G／H3824／H5315G／H3966 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

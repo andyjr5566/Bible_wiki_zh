@@ -56,4 +56,4 @@ KC 是唯一一家不把申33:2 讀成天使的：他說萬萬聖者是指神自
 - 拾穗（ccbiblestudy GT）: 申三十三1~5節《申命記雷氏研讀本》、第2~5節《啟導本聖經申命記註釋》、第2、3節《聖經精讀本──申命記註解》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT33.htm>）
 - 研經註解（KingComments）: Deuteronomy 33:1-5 The LORD Comes to His People（<https://www.kingcomments.com/en/bible-studies/Deu/33>）
 - 研經註解（BibleHub Study）: Deuteronomy 33:2 and came with myriads of holy ones、33:3 all the holy ones are in Your hand（<https://biblehub.com/study/deuteronomy/33.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 33:2-3 — H7233、H6944G、H6918H、H2245、H8497、H1703 的詞形與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 33:2-3 — H7233、H6944G、H6918H、H2245、H8497、H1703 的詞形與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）

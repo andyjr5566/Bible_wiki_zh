@@ -15,7 +15,7 @@ source_scope: collected_only
 
 **三處同一個字。** STEP 原文資料顯示：
 
-| 節次 | 和合本 | 原文 | Extended Strong | 形態 | STEP 本節譯義 |
+| 節次 | 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 |
 |---|---|---|---|---|---|
 | 9 | 擔當 | se.'Et | H5375H | Qal 不定詞 | to bear |
 | 12 | 擔當 | 'e.Sa' | H5375H | Qal 未完成 1cs | will I bear |

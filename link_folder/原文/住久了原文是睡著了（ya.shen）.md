@@ -46,4 +46,4 @@ STEP 原文資料顯示是 ya.shen（H3462，前面接連接詞），形態 Niph
 - 拾穗（ccbiblestudy GT）: 申四25《雷氏研讀本》——本節開首在原文有介詞，可譯作「若」（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT04.htm>）
 - 研經註解（KingComments）: Deuteronomy 4:25-28 — Consequences of Idolatry（<https://www.kingcomments.com/en/bible-studies/Deu/4>）
 - 研經註解（BibleHub Study）: Deuteronomy 4:25 — 安定期帶來的自滿與遺忘（<https://biblehub.com/study/deuteronomy/4.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 4:25 — ve./no.shan.Tem（H3462）的詞形、形態與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 4:25 — ve./no.shan.Tem（H3462）的詞形、形態與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

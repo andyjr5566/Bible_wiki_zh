@@ -38,7 +38,7 @@ GT《聖經精讀本》另外記下一個翻譯上的細節：希臘文的七十
 
 <!-- accumulation:申命記:18:start -->
 #### [[05 申命記/第18章|第18章]]
-- 本章重點：第16節「正如你在何烈山大會的日子求耶和華─你神一切的話」。STEP 顯示是 yom（H3117G）qa.hal（H6951，字典的意思是「assembly」），與申9:10、10:4 完全相同；同一節的「求」是 sha.'Al.ta（H7592，sha.al: to ask），與第11節「交鬼的」sho.'El（同一編號 H7592）是同一個動詞，差別在求問的對象。CT 說這指以色列人聚集在西乃山山腳下等候神降律法的那段日子（參出十九17）。GT《聖經精讀本》說大會的日子指百姓為領受十誡經過兩天潔淨期後聚集在西奈山腳下的那一日（5:22;9:10;10:4;出19:11,16）。
+- 本章重點：第16節「正如你在何烈山大會的日子求耶和華─你神一切的話」。STEP 顯示是 yom（H3117G）qa.hal（H6951，字典的意思是「assembly」），與申9:10、10:4 完全相同；同一節的「求」是 sha.'Al.ta（H7592，sha.al，字典的意思是「to ask」（詢問）），與第11節「交鬼的」sho.'El（同一編號 H7592）是同一個動詞，差別在求問的對象。CT 說這指以色列人聚集在西乃山山腳下等候神降律法的那段日子（參出十九17）。GT《聖經精讀本》說大會的日子指百姓為領受十誡經過兩天潔淨期後聚集在西奈山腳下的那一日（5:22;9:10;10:4;出19:11,16）。
 - 與本章關聯：申9:10 用這個片語替十誡的來源定錨，申10:4 用它替重寫的內容定錨，本章第16節則用它替先知制度定錨——引的不是神那一天說了什麼，而是百姓那一天求了什麼。這是同一個片語在申命記的第三次出現，也是三次中唯一一次引百姓的話。
 <!-- accumulation:申命記:18:end -->
 ## 主題發展
@@ -65,7 +65,7 @@ GT《聖經精讀本》另外記下一個翻譯上的細節：希臘文的七十
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記9:10 大會與從火中的字形、Strong 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記9:10 大會與從火中的字形、Strong 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記9:10〔原文字義〕與大會的日子所指（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT09.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記9:10《聖經精讀本》論時間與七十士譯本的 ekklesia（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT09.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 9:10，大會標示立約的群體性（<https://biblehub.com/study/deuteronomy/9.htm>）

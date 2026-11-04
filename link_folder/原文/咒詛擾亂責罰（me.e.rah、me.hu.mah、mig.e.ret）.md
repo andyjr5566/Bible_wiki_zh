@@ -50,4 +50,4 @@ KC 讀這一段的角度是漸進：這裡與接下來幾節提到的災殃並�
 - 拾穗（ccbiblestudy GT）: 申二十八20節《申命記串珠聖經註釋》《聖經精讀本──申命記註解》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT28.htm>）
 - 研經註解（KingComments）: Deuteronomy 28:20-26 Curse of Disease, Drought and Flight（<https://www.kingcomments.com/en/bible-studies/Deu/28>）
 - 研經註解（BibleHub Study）: Deuteronomy 28:20 — confusion and reproof（<https://biblehub.com/study/deuteronomy/28.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 28:20 — H3994、H4103、H4045、H7455、H4611、H5800A — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 28:20 — H3994、H4103、H4045、H7455、H4611、H5800A — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

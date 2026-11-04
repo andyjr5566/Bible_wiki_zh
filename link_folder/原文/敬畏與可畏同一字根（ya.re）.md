@@ -44,7 +44,7 @@ CT 的〔原文字義〕分開給了兩邊：申10:12「敬畏」是敬畏、懼
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記10:12、17、20、21 四處 H3372H 的字形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記10:12、17、20、21 四處 H3372H 的字形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記10:12、17、21〔原文字義〕與話中之光論敬畏神（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT10.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 10:17、20，敬畏的性質與箴9:10、1:7（<https://biblehub.com/study/deuteronomy/10.htm>）
 - 研經註解（KingComments）: Deuteronomy 10:14-22，心的割禮與敬畏的三種表現（<https://www.kingcomments.com/en/bible-studies/Deu/10>）

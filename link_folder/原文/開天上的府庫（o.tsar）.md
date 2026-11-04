@@ -54,4 +54,4 @@ BH 從古代近東的宗教背景說明這句話的分量：天常被看作神�
 - 拾穗（ccbiblestudy GT）: 申二十八12節《申命記雷氏研讀本》《啟導本聖經申命記註釋》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT28.htm>）
 - 研經註解（KingComments）: Deuteronomy 28:7-14 — His good storehouse, the heavens（<https://www.kingcomments.com/en/bible-studies/Deu/28>）
 - 研經註解（BibleHub Study）: Deuteronomy 28:12 — The LORD will open the heavens（<https://biblehub.com/study/deuteronomy/28.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 28:12 — H6605A、H214、H2896A、H8064、H4306、H6256 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 28:12 — H6605A、H214、H2896A、H8064、H4306、H6256 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

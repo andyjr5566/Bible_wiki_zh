@@ -13,7 +13,7 @@ source_scope: collected_only
 
 申命記第二章講的是誰的地歸誰，用的名詞是 ye.ru.shah。同一個字在申命記第2章出現四次，其中三次講的不是以色列的地。
 
-| 節次 | 得地的一方 | 原文 | Extended Strong |
+| 節次 | 得地的一方 | 原文 | Strong 編號 |
 |---|---|---|---|
 | 5 | 以掃 | ye.ru.Shah | H3425 |
 | 9 | 羅得的子孫（摩押） | ye.ru.Shah（本節出現兩次） | H3425 |
@@ -33,13 +33,13 @@ STEP 原文資料的原形是 ye.rush.shah，字典的意思是「possession」�
 
 <!-- accumulation:申命記:2:start -->
 #### [[05 申命記/第2章|第2章]]
-- 本章重點：第5、9（兩次）、19節的「為業」在原文都是名詞 ye.ru.Shah（H3425，字典的意思是「possession」），三次都用在以東、摩押、亞捫身上；第24節「得他的地為業」則是同一字根的動詞 Rash（H3423H ya.rash，to possess: take）。KC：「God also has His involvement with these other peoples. He also gave the nations land (verses 9,19).」（神與這些別的民族也有關係，祂也把地賜給了列國。）
+- 本章重點：第5、9（兩次）、19節的「為業」在原文都是名詞 ye.ru.Shah（H3425，字典的意思是「possession」），三次都用在以東、摩押、亞捫身上；第24節「得他的地為業」則是同一字根的動詞 Rash（H3423H ya.rash，字典的意思是「to possess: take」（得為業；取得））。KC：「God also has His involvement with these other peoples. He also gave the nations land (verses 9,19).」（神與這些別的民族也有關係，祂也把地賜給了列國。）
 - 與本章關聯：這個字在本章的分布本身就是章旨：四次裡有三次講的是別人的產業。第5、9、19節的句型完全一樣——「我不賜給你們⋯因我已將⋯賜給⋯」，到第24節才反過來變成命令以色列去得地。
 <!-- accumulation:申命記:2:end -->
 
 <!-- accumulation:申命記:3:start -->
 #### [[05 申命記/第3章|第3章]]
-- 本章重點：第20節「你們才可以回到我所賜給你們為業之地」。STEP 顯示是 ye.rush.shah（H3425，ye.rush.shah，字典的意思是「possession」），與申2 是同一個 Extended Strong；同章第18節的「賜給你們為業」則用動詞 ya.rash（H3423H，ya.rash，字典的意思是「to possess: take」）。
+- 本章重點：第20節「你們才可以回到我所賜給你們為業之地」。STEP 顯示是 ye.rush.shah（H3425，ye.rush.shah，字典的意思是「possession」），與申2 是同一個 Strong 編號；同章第18節的「賜給你們為業」則用動詞 ya.rash（H3423H，ya.rash，字典的意思是「to possess: take」）。
 - 與本章關聯：本章一章之內同時用到這個字根的名詞與動詞：第18節說神已經把這地給了他們去得（動詞），第20節說他們打完仗可以回到自己的產業（名詞）。
 <!-- accumulation:申命記:3:end -->
 
@@ -93,4 +93,4 @@ STEP 原文資料的原形是 ye.rush.shah，字典的意思是「possession」�
 
 - 研經註解（KingComments）: Deuteronomy 2 — 4-8 Attitude Toward Esau（God also has His involvement with these other peoples. He also gave the nations land）（<https://www.kingcomments.com/en/bible-studies/Deu/2>）
 - 逐節註解（ccbiblestudy CT）: 申命記第二章註解 — 申二5〔話中之光〕（西珥是神給以掃子孫為業的⋯神的兒女要知道自己的地界）（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT02.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 2:5,9,19,24 — ye.ru.Shah（H3425，簡要詞典義 ye.rush.shah: possession）、Rash（H3423H，ya.rash: to possess: take）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 2:5,9,19,24 — ye.ru.Shah（H3425，字典的意思 ye.rush.shah: possession）、Rash（H3423H，ya.rash: to possess: take）（<https://github.com/STEPBible/STEPBible-Data>）

@@ -50,7 +50,7 @@ KC 說這些石頭要成為給他們和他們兒女的一個記號，而且記�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 4:6 — 'ot（H226H，簡要詞典義 ot: sign: indicator）、be./kir.be./Khem（H7130G，簡要詞典義 qe.rev: among）詞形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 4:6 — 'ot（H226H，字典的意思 ot: sign: indicator）、be./kir.be./Khem（H7130G，字典的意思 qe.rev: among）詞形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第四章註解 — 書四6〔原文字義〕「證據」記號與〔文意註解〕（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT04.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第四章拾穗 — 書四7《研經資料》◎聖經中提到其他作為後代的「記號」（民17:10、賽55:13、出12:13）（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT04.htm>）
 - 研經註解（KingComments）: Joshua 4 — 1 - 8 Twelve Stones as a Sign for the Children（These stones should become a sign for them and their children）（<https://www.kingcomments.com/en/bible-studies/Jos/4>）

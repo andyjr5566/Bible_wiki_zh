@@ -54,7 +54,7 @@ BH 在申11:8 補上一層界定：這裡的力量不只是體力，也包括屬
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: 申命記11:2、8 cha.zaq 兩處的字形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: 申命記11:2、8 cha.zaq 兩處的字形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 申命記11:2、8〔原文字義〕與因果結構（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT11.htm>）
 - 研經註解（KingComments）: Deuteronomy 11:8-12，守神的話帶來屬靈力量（<https://www.kingcomments.com/en/bible-studies/Deu/11>）
 - 研經註解（BibleHub Study）: Deuteronomy 11:8，力量的性質與賽40:31（<https://biblehub.com/study/deuteronomy/11.htm>）

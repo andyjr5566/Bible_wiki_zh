@@ -15,7 +15,7 @@ source_scope: collected_only
 
 **原文是融化。** STEP 原文資料顯示是 ma.sas（H4549）加 le.vav（H3824）：
 
-| 和合本 | 原文 | Extended Strong | 形態 | STEP 本節譯義 | 字典的意思 |
+| 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 | 字典的意思 |
 |---|---|---|---|---|---|
 | 使⋯消化 | he.Ma.su | H4549 | Hiphil 完成 3cp | they have made melt | ma.sas: to melt |
 | 心 | le.vav（加『我們的』字尾） | H3824 | 陽性單數＋1cp | heart/ our | le.vav: heart |
@@ -38,7 +38,7 @@ Hiphil 是使役語態——有人使心化了。經文接著就指出是誰：�
 
 <!-- accumulation:申命記:20:start -->
 #### [[05 申命記/第20章|第20章]]
-- 本章重點：第8節「恐怕他弟兄的心消化，和他一樣」。STEP 顯示是 yi.Mas（H4549，ma.sas: to melt），Niphal 未完成，這一節譯作「it will be melted」；受詞是 'et- le.Vav 與 ach（H3824 加 H251I，ach: brother: compatriot；ach 後面加「他的」字尾）。同節形容這種人用了兩個詞：ya.re（H3373，前面有定冠詞，afraid）與 rakh 與 le.vav（H7390 rakh: tender 加 H3824；rakh 前面加連接詞，le.vav 前面有定冠詞）。CT 原文字義註「消化」溶化，溶解，並說「膽小者恐會影響士氣」。BH：「The metaphor of hearts melting conveys the contagious nature of fear and its potential to undermine collective strength.」（心融化的比喻表達了恐懼會傳染，也可能瓦解群體的力量。）
+- 本章重點：第8節「恐怕他弟兄的心消化，和他一樣」。STEP 顯示是 yi.Mas（H4549，ma.sas，字典的意思是「to melt」（融化）），Niphal 未完成，這一節譯作「it will be melted」；受詞是 'et- le.Vav 與 ach（H3824 加 H251I，字典的意思是「brother: compatriot」（弟兄；同胞）；ach 後面加「他的」字尾）。同節形容這種人用了兩個詞：ya.re（H3373，前面有定冠詞，afraid）與 rakh 與 le.vav（H7390 rakh: tender 加 H3824；rakh 前面加連接詞，le.vav 前面有定冠詞）。CT 原文字義註「消化」溶化，溶解，並說「膽小者恐會影響士氣」。BH：「The metaphor of hearts melting conveys the contagious nature of fear and its potential to undermine collective strength.」（心融化的比喻表達了恐懼會傳染，也可能瓦解群體的力量。）
 - 與本章關聯：申1:28 是百姓引述探子的話，用的是 Hiphil 使役——有人使我們的心消化；本章第8節是 Niphal，沒有指名施事者，而且經文擔心的是它會從一個人傳到弟兄身上。同一個字在兩章裡分別記下事情已經發生，和律法要防止它再發生。
 <!-- accumulation:申命記:20:end -->
 
@@ -100,4 +100,4 @@ CT 給的字義是溶化、溶解，並說『消化如水』形容士氣渙散�
 - 逐節註解（ccbiblestudy CT）: 申命記第一章註解 — 申一28〔原文字義〕「消化」溶化，溶解／「堅固」難以進入，堡壘與〔文意註解〕「『心消化』意指失去勇氣和膽量」「言過其實」（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT01.htm>）
 - 拾穗（ccbiblestudy GT）: 申命記第一章拾穗 — 申一28《聖經精讀本》「使我們的心消化」段與《啟導本聖經申命記註釋》城牆只有10至15公尺高（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT01.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 1 — Deuteronomy 1:28 「Our brothers have made our hearts melt」與「the cities are large, with walls up to the heavens」兩段（Joshua 2:11）（<https://biblehub.com/study/deuteronomy/1.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 1:28 — he.Ma.su（H4549，ma.sas: to melt，HVhp3cp）＋le.va.Ve./nu（H3824）；'a.Rim ge.do.Lot u./ve.tzu.Rot ba./sha.Ma.yim（H5892B＋H1419A＋H1219＋H8064）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 1:28 — he.Ma.su（H4549，ma.sas，字典的意思是「to melt」（融化），HVhp3cp）＋le.va.Ve./nu（H3824）；'a.Rim ge.do.Lot u./ve.tzu.Rot ba./sha.Ma.yim（H5892B＋H1419A＋H1219＋H8064）（<https://github.com/STEPBible/STEPBible-Data>）

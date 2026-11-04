@@ -71,4 +71,4 @@ CT 說當以色列人因違背神而遭受刑罰、遇到災禍時，才恍然�
 - 拾穗（ccbiblestudy GT）: 申三十一17-18節《聖經精讀本──申命記註解》（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT31.htm>）
 - 研經註解（KingComments）: Deuteronomy 31:14-18 — The Apostacy of Israel Foretold（<https://www.kingcomments.com/en/bible-studies/Deu/31>）
 - 研經註解（BibleHub Study）: Deuteronomy 31:17-18 — and hide My face from them（<https://biblehub.com/study/deuteronomy/31.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 31:17-18 — 詞形、Strong、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 31:17-18 — 詞形、Strong、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

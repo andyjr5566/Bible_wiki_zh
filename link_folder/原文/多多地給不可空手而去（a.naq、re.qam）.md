@@ -31,7 +31,7 @@ STEP 顯示「空手」是 re.qam（H7387），字典的意思是「emptily」�
 
 <!-- accumulation:申命記:15:start -->
 #### [[05 申命記/第15章|第15章]]
-- 本章重點：第13至14節「不可使他空手而去，要從你羊群、禾場、酒醡之中多多地給他；耶和華─你的神怎樣賜福與你，你也要照樣給他」。STEP 顯示「空手」是 rei.Kam（H7387，re.qam: emptily），「多多地給」是 ha.'a.Neik 加 ta.'a.Nik（H6059，a.naq: to ornament，不定詞絕對式加未完成式），三樣物產分別是 tson（H6629G，字典的意思是「flock」）、go.ren（H1637，字典的意思是「threshing floor」）、ye.qev（H3342，字典的意思是「wine」）。CT〔原文字義〕註「多多地給(原文雙同字)」作華麗的項鍊(比喻多多地給)，並註「空手」原文意指徒然勞力，說主人總得幫助他有創業立足的機會；GT《聖經精讀本》把三樣分別對應為牲畜、禾穀、水果；KC 說奴僕要帶著滿手離開，給多少取決於主人怎樣看待耶和華給他的祝福，並指主人透過奴僕省下了雇人兩倍的花費；BH 說這三樣是古代以色列財富與生計的主要來源。
+- 本章重點：第13至14節「不可使他空手而去，要從你羊群、禾場、酒醡之中多多地給他；耶和華─你的神怎樣賜福與你，你也要照樣給他」。STEP 顯示「空手」是 rei.Kam（H7387，re.qam，字典的意思是「emptily」（空空地）），「多多地給」是 ha.'a.Neik 加 ta.'a.Nik（H6059，a.naq，字典的意思是「to ornament」（裝飾），不定詞絕對式加未完成式），三樣物產分別是 tson（H6629G，字典的意思是「flock」）、go.ren（H1637，字典的意思是「threshing floor」）、ye.qev（H3342，字典的意思是「wine」）。CT〔原文字義〕註「多多地給(原文雙同字)」作華麗的項鍊(比喻多多地給)，並註「空手」原文意指徒然勞力，說主人總得幫助他有創業立足的機會；GT《聖經精讀本》把三樣分別對應為牲畜、禾穀、水果；KC 說奴僕要帶著滿手離開，給多少取決於主人怎樣看待耶和華給他的祝福，並指主人透過奴僕省下了雇人兩倍的花費；BH 說這三樣是古代以色列財富與生計的主要來源。
 - 與本章關聯：這兩節夾在第12節的釋放令與第15節的理由之間，是本章第二段真正新增的內容——出埃及記二十一2-6 規定了六年期滿要放人，沒有規定放人時要給什麼。申命記補上的正是這一段：走的時候不可空手，而且分量要照著主人自己蒙的福來定。第18節末尾再把賜福接回來：你不可以為難事，耶和華必在你所做的一切事上賜福與你。
 <!-- accumulation:申命記:15:end -->
 
@@ -65,4 +65,4 @@ STEP 顯示「空手」是 re.qam（H7387），字典的意思是「emptily」�
 - 拾穗（ccbiblestudy GT）: 申十五14《聖經精讀本──申命記註解》——羊群代表牲畜、禾場指禾穀、酒醡則代表水果（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT15.htm>）
 - 研經註解（KingComments）: Deuteronomy 15:12-18 — 帶著滿手離開、給多少取決於主人如何看待所蒙的福、雇人要花兩倍（<https://www.kingcomments.com/en/bible-studies/Deu/15>）
 - 研經註解（BibleHub Study）: Deuteronomy 15:13-14 — 羊群禾場酒醡是古代以色列財富與生計的主要來源（<https://biblehub.com/study/deuteronomy/15.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 15:13-14 — H7387、H6059、H6629G、H1637、H3342 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 15:13-14 — H7387、H6059、H6629G、H1637、H3342 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

@@ -15,7 +15,7 @@ source_scope: collected_only
 
 **原文結構。** STEP 原文資料顯示：
 
-| 和合本 | 原文 | Extended Strong | 形態 | STEP 本節譯義 |
+| 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 |
 |---|---|---|---|---|
 | 不可看人的外貌 | na.khar ＋ pa.neh | H5234A ＋ H6440N | Hiphil 未完成 2mp ＋ 陽性複數 | you will pay regard to ＋ faces |
 | 不可懼怕人 | gur ＋ pa.neh（前面有介系詞） | H1481C ＋ H6440L | Qal 未完成 2mp | you will be afraid ＋ of the face of |

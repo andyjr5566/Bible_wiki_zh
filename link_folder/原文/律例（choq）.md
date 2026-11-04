@@ -89,4 +89,4 @@ STEP 原文資料顯示，申4 的「律例」是 chu.Kim（複數，H2706G，�
 - 逐節註解（ccbiblestudy CT）: 申四1、14〔原文字義〕與文意註解——律例、典章與十條誡的分工（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT04.htm>）
 - 拾穗（ccbiblestudy GT）: 申四1《串珠聖經註釋》「律例」定義；《聖經精讀本》律例與典章難以嚴謹區分（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT04.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 4:1 — statutes / ordinances 的區別（<https://biblehub.com/study/deuteronomy/4.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 4 — chu.Kim（H2706G）本章出現位置與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 4 — chu.Kim（H2706G）本章出現位置與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

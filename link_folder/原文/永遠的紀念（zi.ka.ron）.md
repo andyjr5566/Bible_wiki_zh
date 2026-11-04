@@ -49,7 +49,7 @@ CT 在書4:7 底下把這件事放進一條更長的線裡：摩西帶百姓過�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 4:7 — le./zi.ka.Ron（H2146，簡要詞典義 zikh.ron: memorial）、'ad-（H5704）、o.Lam（H5769G）詞形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 4:7 — le./zi.ka.Ron（H2146，字典的意思 zikh.ron: memorial）、'ad-（H5704）、o.Lam（H5769G）詞形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第四章註解 — 書四7〔原文字義〕「永遠(原文雙字)」「紀念」與〔話中之光〕(一)(二)（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT04.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第四章拾穗 — 書四7《啟導本聖經約書亞記註釋》、《聖經精讀本》「要作……永遠的紀念」與《研經資料》論「紀念」（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT04.htm>）
 - 研經註解（BibleHub Study）: Joshua 4 — Joshua 4:7「Therefore these stones will be a memorial」與「to the Israelites forever」兩段（<https://biblehub.com/study/joshua/4.htm>）

@@ -7,7 +7,7 @@ status: formal
 definition: |-
   申命記第二章後半三次用到「起首」這個動詞，標記從「不可動」轉為「動手」的那一刻。
 
-  | 節次 | 和合本 | 原文 | Extended Strong | 形態 | STEP 本節譯義 |
+  | 節次 | 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 |
   |---|---|---|---|---|---|
   | 24 | （起首）得他的地為業 | ha.Chel | H2490C | Hiphil 命令 2ms | begin |
   | 25 | 從今日起 | 'a.Chel | H2490C | Hiphil 未完成 1cs | I will begin |
@@ -34,4 +34,4 @@ related_entries:
 sources:
 - '逐節註解（ccbiblestudy CT）: 申命記第二章註解 — 申二31〔原文字義〕「從此起首」(原文無此詞)與〔文意註解〕（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT02.htm）'
 - '研經註解（KingComments）: Deuteronomy 2 — 24-36 Sihon Given into the Hand of Israel（Therefore the LORD says in verse 24 and in verse 31: "Begin to take possession" and "begin to occupy"）（https://www.kingcomments.com/en/bible-studies/Deu/2）'
-- '原文資料（STEP Bible）: Deuteronomy 2:24,25 — ha.Chel（H2490C，HVhv2ms）、''a.Chel（H2490C，HVhi1cs），簡要詞典義 cha.lal: to profane/begin: begin；v24 Rash（H3423H）（https://github.com/STEPBible/STEPBible-Data）'
+- '原文資料（STEP Bible）: Deuteronomy 2:24,25 — ha.Chel（H2490C，HVhv2ms）、''a.Chel（H2490C，HVhi1cs），字典的意思 cha.lal: to profane/begin: begin；v24 Rash（H3423H）（https://github.com/STEPBible/STEPBible-Data）'

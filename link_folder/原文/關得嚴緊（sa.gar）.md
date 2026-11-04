@@ -47,7 +47,7 @@ GT《約書亞記綜合解讀》把這句話接到前面幾章：耶利哥人已
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 6:1 — so.Ge.ret 與 u./me.su.Ge.ret（H5462，簡要詞典義 sa.gar: to shut）、'ein（H369）、yo.Tze'（H3318G）、Ba'（H935G）詞形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 6:1 — so.Ge.ret 與 u./me.su.Ge.ret（H5462，字典的意思 sa.gar: to shut）、'ein（H369）、yo.Tze'（H3318G）、Ba'（H935G）詞形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第六章註解 — 書六1〔原文字義〕「關得嚴緊(原文雙同字)」與〔文意註解〕（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT06.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第六章拾穗 — 書六1《約書亞記雷氏研讀本》、《約書亞記綜合解讀》與《研經資料》論「關閉關閉」（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT06.htm>）
 - 研經註解（BibleHub Study）: Joshua 6 — Joshua 6:1「Now Jericho was tightly shut up」與「No one went out and no one came in.」兩段（<https://biblehub.com/study/joshua/6.htm>）

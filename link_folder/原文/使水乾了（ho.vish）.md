@@ -59,7 +59,7 @@ GT《丁道爾聖經注釋》另外注意到書4:23 的人稱有變化：講到�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 4:18、22、23 — he./cha.ra.Vah（H2724）、ba/i.ya.ba.Shah（H3004）、兩處 ho.Vish（H3001，Hiphil 完成式）、'a.ve.re./Khem 與 'a.ve.Re./nu（H5674A）詞形、Strong 與 morphology（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 4:18、22、23 — he./cha.ra.Vah（H2724）、ba/i.ya.ba.Shah（H3004）、兩處 ho.Vish（H3001，Hiphil 完成式）、'a.ve.re./Khem 與 'a.ve.Re./nu（H5674A）詞形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第四章拾穗 — 書四22~23《丁道爾聖經注釋》全段與書四23《研經資料》論人稱改變（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT04.htm>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第四章註解 — 書四18〔原文字義〕「旱地」乾地、書四22〔原文字義〕「乾地」旱地、書四23〔原文字義〕「乾」使乾燥，乾涸（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT04.htm>）
 - 研經註解（BibleHub Study）: Joshua 4 — Joshua 4:23「just as He did to the Red Sea」段（<https://biblehub.com/study/joshua/4.htm>）

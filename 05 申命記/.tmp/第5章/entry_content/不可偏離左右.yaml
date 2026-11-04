@@ -15,7 +15,7 @@ definition: |-
 accumulations:
 - book: 申命記
   chapter: 5
-  summary: '第32節「不可偏離左右」，STEP：ta.Su.ru（H5493I，字典的意思是「to turn aside」）＋ya.Min（H3225G 右）＋se.mo.l（H8040G 左）；第33節的 te.Le.khu（H1980I，to go: walk）與 de.rekh（H1870G，way: conduct）合成走路的比喻。CT 解為完全正直地照所教導的道路去行；GT《精讀本》說只有神的話語才是唯一正道；BH 連到箴4:27 與太7:13-14；KC 指他們在那地的居留與福祉繫於此。'
+  summary: '第32節「不可偏離左右」，STEP：ta.Su.ru（H5493I，字典的意思是「to turn aside」）＋ya.Min（H3225G 右）＋se.mo.l（H8040G 左）；第33節的 te.Le.khu（H1980I，字典的意思是「to go: walk」（行走））與 de.rekh（H1870G，字典的意思是「way: conduct」（行為））合成走路的比喻。CT 解為完全正直地照所教導的道路去行；GT《精讀本》說只有神的話語才是唯一正道；BH 連到箴4:27 與太7:13-14；KC 指他們在那地的居留與福祉繫於此。'
   relation: 這是本章的結語，也是第1節那三個動作的收束。摩西在第1節要百姓聽、學習、謹守遵行，講完十誡與何烈山那天的經過之後，第32節重申謹守遵行並加上方向——不是任意的順服，而是照吩咐、不左不右。第33節接著把存活、得福、日子長久三項應許掛在這條路上。
 related_entries:
 - 遵行
@@ -28,4 +28,4 @@ sources:
 - '拾穗（ccbiblestudy GT）: 申五32《聖經精讀本》——正直走在神所吩咐的律法之路（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT05.htm）'
 - '研經註解（KingComments）: Deuteronomy 5:31-33 — 不可偏離、居留與福祉繫於順服（https://www.kingcomments.com/en/bible-studies/Deu/5）'
 - '研經註解（BibleHub Study）: Deuteronomy 5:32-33 — 窄路意象、箴4:27 與太7:13-14（https://biblehub.com/study/deuteronomy/5.htm）'
-- '原文資料（STEP Bible）: Deuteronomy 5:32-33 — H5493I、H3225G、H8040G、H1980I、H1870G 的詞形與簡要詞典義（https://github.com/STEPBible/STEPBible-Data）'
+- '原文資料（STEP Bible）: Deuteronomy 5:32-33 — H5493I、H3225G、H8040G、H1980I、H1870G 的詞形與字典的意思（https://github.com/STEPBible/STEPBible-Data）'

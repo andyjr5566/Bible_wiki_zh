@@ -41,4 +41,4 @@ BH 說背棄神聖的誓言會把罪責帶給全國，以色列明白耶和華�
 - 逐節註解（ccbiblestudy CT）: 約書亞記第九章註解 — 書九20〔原文字義〕「忿怒」暴怒憤怒與〔文意註解〕指神的忿怒、因不忠於誓約而發（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT09.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第九章拾穗 — 書九20《丁道爾聖經注釋》這個字在約書亞記另外只出現於二十二20 及其與亞幹之罪的關聯、《研經資料》多用來指「神的憤怒」、舊約中出現29次（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT09.htm>）
 - 研經註解（BibleHub Study）: Joshua 9:20 — 背棄神聖的誓言會把罪責帶給全國（<https://biblehub.com/study/joshua/9.htm>）
-- 原文資料（STEP Bible）: Joshua 9:20 — H7110A qe.tseph 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 9:20 — H7110A qe.tseph 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

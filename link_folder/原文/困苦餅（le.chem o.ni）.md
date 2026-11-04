@@ -30,7 +30,7 @@ STEP 顯示這個名字由兩個字組成：le.chem（H3899H，字典的意思�
 
 <!-- accumulation:申命記:16:start -->
 #### [[05 申命記/第16章|第16章]]
-- 本章重點：第3節「七日之內要吃無酵餅，就是困苦餅」，STEP 為 Le.chem（H3899H，le.chem: food: bread）加 'O.ni（H6040，o.ni: affliction）；同節「急忙」是 chip.pa.zon（H2649，前面加連接詞，haste），「記念」是 tiz.Kor（H2142，za.khar: to remember）加 kol ye.Mei chay.yim（H3605＋H3117G＋H2416E，chay.yim 後面加「你的」字尾）。CT〔原文字義〕註「困苦」貧困，悲慘、「急忙」驚恐，驚慌地，慌張逃逸，文意註解說困苦餅的滋味不如有酵餅，用來表示紀念在埃及地所過困苦、悲慘的日子，又說急忙意指沒有時間使生麵團發起（參出十二39）；GT《聖經精讀本》說是為了使以色列百姓記起在埃及400年為奴生活的痛苦與苦澀；GT《申命記串珠聖經註釋》說「急忙」有驚慌的含意；KC 指出這一段以第3節的困苦之餅開頭、以第15節的完全歡樂結尾；BH 說這個名字提醒以色列人在埃及的受苦與艱難。
+- 本章重點：第3節「七日之內要吃無酵餅，就是困苦餅」，STEP 為 Le.chem（H3899H，字典的意思是「food: bread」（食物；餅））加 'O.ni（H6040，o.ni，字典的意思是「affliction」（困苦））；同節「急忙」是 chip.pa.zon（H2649，前面加連接詞，haste），「記念」是 tiz.Kor（H2142，za.khar，字典的意思是「to remember」（記念））加 kol ye.Mei chay.yim（H3605＋H3117G＋H2416E，chay.yim 後面加「你的」字尾）。CT〔原文字義〕註「困苦」貧困，悲慘、「急忙」驚恐，驚慌地，慌張逃逸，文意註解說困苦餅的滋味不如有酵餅，用來表示紀念在埃及地所過困苦、悲慘的日子，又說急忙意指沒有時間使生麵團發起（參出十二39）；GT《聖經精讀本》說是為了使以色列百姓記起在埃及400年為奴生活的痛苦與苦澀；GT《申命記串珠聖經註釋》說「急忙」有驚慌的含意；KC 指出這一段以第3節的困苦之餅開頭、以第15節的完全歡樂結尾；BH 說這個名字提醒以色列人在埃及的受苦與艱難。
 - 與本章關聯：這個名字是本章三個節期的起點。第1至8節的逾越節與無酵節從一塊苦餅開始，第9至12節的七七節要人在歡樂中記念自己在埃及作過奴僕，第13至15節的住棚節收在非常地歡樂。困苦餅因此不是插曲，而是整章歡樂的參照點——歡樂之所以有分量，是因為記得那塊餅。
 <!-- accumulation:申命記:16:end -->
 
@@ -49,4 +49,4 @@ STEP 顯示這個名字由兩個字組成：le.chem（H3899H，字典的意思�
 - 拾穗（ccbiblestudy GT）: 申十六3《聖經精讀本──申命記註解》《申命記串珠聖經註釋》——記起在埃及400年為奴生活的痛苦與苦澀、「急忙」有驚慌的含意（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT16.htm>）
 - 研經註解（KingComments）: Deuteronomy 16:1-8 — 這一段以 bread of affliction 開頭、以 altogether joyful 結尾（<https://www.kingcomments.com/en/bible-studies/Deu/16>）
 - 研經註解（BibleHub Study）: Deuteronomy 16:3 — bread of affliction 提醒以色列人在埃及的受苦與艱難（<https://biblehub.com/study/deuteronomy/16.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 16:3 — H3899H、H6040、H2649、H2142、H2416E 的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 16:3 — H3899H、H6040、H2649、H2142、H2416E 的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

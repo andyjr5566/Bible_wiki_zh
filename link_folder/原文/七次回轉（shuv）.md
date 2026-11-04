@@ -53,4 +53,4 @@ CT 說神一再勸人回轉和歸回：即便是因不聽他的話、已受到�
 ## 來源依據
 
 - 逐節註解（ccbiblestudy CT）: 申三十1節〔話中之光〕(三)(四)（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT30.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 30:1-10 — H7725 各變體的詞形、morphology 與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 30:1-10 — H7725 各變體的詞形、詞形變化 與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

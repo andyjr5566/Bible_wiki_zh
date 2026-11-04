@@ -43,4 +43,4 @@ BH 的解讀落在同一個地方，說 all flesh 指全人類，並指出這句
 - 逐節註解（ccbiblestudy CT）: 申五26〔原文字義〕「血氣」血肉之體與文意註解（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT05.htm>）
 - 拾穗（ccbiblestudy GT）: 申五24-26《聖經精讀本》——神的顯現與人的恐懼（<https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT05.htm>）
 - 研經註解（BibleHub Study）: Deuteronomy 5:26 — all flesh 指全人類、以色列經歷的獨特性（<https://biblehub.com/study/deuteronomy/5.htm>）
-- 原文資料（STEP Bible）: Deuteronomy 5:24, 26 — H1320、H120G、H430G、H2416A、H2421 的詞形與簡要詞典義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Deuteronomy 5:24, 26 — H1320、H120G、H430G、H2416A、H2421 的詞形與字典的意思（<https://github.com/STEPBible/STEPBible-Data>）

@@ -45,4 +45,4 @@ source_scope: collected_only
 - 拾穗（ccbiblestudy GT）: 約書亞記第九章拾穗 — 書九4《研經資料》聖經僅出現五次與正負用例、《丁道爾聖經注釋》與「智慧、瞭解」接近及 Hithpael 反身形式、《綜合解讀》「整裝而去」與不義的管家做事聰明（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT09.htm>）
 - 研經註解（KingComments）: Joshua 9:3-5 — the schemes of the devil（弗6:11）與 His schemes are more to fear than his strength（<https://www.kingcomments.com/en/bible-studies/Jos/9>）
 - 研經註解（BibleHub Study）: Joshua 9:4 — 基遍人懼怕耶利哥與艾城的審判而選擇欺瞞，計謀暴露出以色列需要分辨力（<https://biblehub.com/study/joshua/9.htm>）
-- 原文資料（STEP Bible）: Joshua 9:4 — H6195 or.mah（craftiness）與 H6737 tsa.yar 的詞形、morphology 與本節逐字解（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 9:4 — H6195 or.mah（craftiness）與 H6737 tsa.yar 的詞形、詞形變化 與本節逐字解（<https://github.com/STEPBible/STEPBible-Data>）
