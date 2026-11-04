@@ -10,13 +10,13 @@ source_scope: collected_only
 
 ## 定義
 
-第18節摩西對兩支派半下的命令：「你們所有的勇士都要帶著兵器，在你們的弟兄以色列人前面過去。」
+申3:18 摩西對兩支派半下的命令：「你們所有的勇士都要帶著兵器，在你們的弟兄以色列人前面過去。」
 
-**「勇士」在原文是兩個字。** STEP 顯示是 be.nei- Cha.yil（H1121G，ben「兒子」，加 H2428G，cha.yil，簡要詞典義 strength）。CT 原文字義的拆法一樣：「『勇士(原文雙字)』有能力的，武力(首字)；兒子，少壯的(次字)」。
+**「勇士」在原文是兩個字。** STEP 顯示是 be.nei- Cha.yil（H1121G，ben，兒子；加 H2428G，cha.yil，字典的意思是「strength」，力量）。CT 原文字義的拆法一樣：「『勇士(原文雙字)』有能力的，武力(首字)；兒子，少壯的(次字)」。
 
 **指的是誰。** CT 說得很平實：「『你們』意指流便和迦得兩個支派加上瑪拿西的半個支派；『所有的勇士』指可以上戰場的男人。」BH：「The phrase "men of valor" indicates the need for courage and readiness in fulfilling God's commands.」（「勇士」這個詞指出，遵行神的命令既需要勇氣，也需要預備好。）
 
-**同一節的「帶著兵器」是另一個字。** STEP 顯示是 cha.lu.Tzim（H2502B，cha.lats，to arm），被動分詞，本節 context gloss 作 equipped（已裝備好的）。
+**同一節的「帶著兵器」是另一個字。** STEP 顯示是 cha.lu.Tzim（H2502B，cha.lats），被動分詞，字典的意思是「to arm」（武裝），這一節譯作「equipped」（已裝備好的）。
 
 **這道命令的重點在「前面過去」。** BH：「This instruction highlights the leadership role that the eastern tribes were to take in the conquest of Canaan.」（這道指示點出河東各支派在征服迦南時要擔起的帶頭角色。）KC 把它讀成互相顧惜：「We can learn from this that we should not only look for our own interests, but also for those of others (Phil 2:4).」（我們可以從這裡學到，不要只顧自己的事，也要顧別人的事（腓2:4）。）
 
@@ -47,7 +47,7 @@ source_scope: collected_only
 | 出處 | 「勇士」 | 「帶著兵器」 |
 | --- | --- | --- |
 | 申3:18 | be.nei- Cha.yil（H1121G 加 H2428G） | cha.lu.Tzim（H2502B，cha.lats） |
-| 書1:14 | gi.bo.Rei ha./Cha.yil（H1368 加 H2428G） | cha.mu.Shim（H2571，cha.mush） |
+| 書1:14 | gi.bo.Rei（H1368）加 cha.yil（H2428G，前面有定冠詞） | cha.mu.Shim（H2571，cha.mush） |
 
 兩處共用的只有 cha.yil 這一個字。==命令的內容一字未改，用來說這件事的詞卻整組換過。==
 

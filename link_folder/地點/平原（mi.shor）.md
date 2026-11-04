@@ -10,13 +10,13 @@ source_scope: collected_only
 
 ## 定義
 
-第10節「就是奪了平原的各城」的「平原」不是形容詞，而是一塊有名字的地。
+申3:10「就是奪了平原的各城」的「平原」不是形容詞，而是一塊有名字的地。
 
-**原文。** STEP 顯示是 ha./mi.Shor（H4334），簡要詞典義 plain，本節 context gloss 作 the plain。CT 原文字義給的是：「平原」平地。
+**原文。** STEP 顯示是 mi.shor（H4334，前面有定冠詞），字典的意思是「plain」（平原）。CT 原文字義給的是：「平原」平地。
 
 **它在哪裡。** CT：「『平原的各城』指米底巴平原上諸城(參書十三16)」GT《啟導本》從南北兩端界定：「“平原的各城”北起基列，南到亞嫩河。」BH 用的是它的原文名稱：「The "plateau" refers to the region known as the Mishor, a highland area east of the Jordan River. This area was known for its fertile land and strategic location.」（這裡的「高原」指的是一塊叫做 Mishor 的地區，位於約但河東的高地，以土地肥沃、位置險要著稱。）
 
-**它歸誰。** BH：「In biblical times, it was part of the territory given to the tribes of Reuben and Gad. The plateau's cities were significant for their agricultural productivity and served as a buffer zone against eastern invaders.」（在聖經時代它屬於分給流便與迦得兩支派的地；高原上的城因農產豐富而重要，也是抵擋東方入侵者的緩衝地帶。）這與第12、16節把亞嫩谷以北的地給流便人和迦得人相合。
+**它歸誰。** BH：「In biblical times, it was part of the territory given to the tribes of Reuben and Gad. The plateau's cities were significant for their agricultural productivity and served as a buffer zone against eastern invaders.」（在聖經時代它屬於分給流便與迦得兩支派的地；高原上的城因農產豐富而重要，也是抵擋東方入侵者的緩衝地帶。）這與申3:12、16 把亞嫩谷以北的地給流便人和迦得人相合。
 
 ## 按書卷累積
 
@@ -51,7 +51,7 @@ source_scope: collected_only
 
 mi.shor 在申3、申4 與書13 都指同一塊地：約但河東、亞嫩河以北的高原。申3:10 摩西回顧奪了「平原的各城」，CT 說那是米底巴平原上的諸城；申4:43 為流便人分定的逃城比悉在「曠野平原」，STEP 顯示是同一個字。
 
-書13 把這塊平原分給流便：第9、16節「米底巴的全平原」，第17節「希實本平原」，第21節「平原的各城」。CT 說它是亞嫩河谷和希實本之間、以米底巴為中心的高原，海拔約600公尺。申3 是奪來的地，申4 是逃城所在，書13 成了一個支派的地業。
+書13 把這塊平原分給流便：書13:9、16「米底巴的全平原」，書13:17「希實本平原」，書13:21「平原的各城」。CT 說它是亞嫩河谷和希實本之間、以米底巴為中心的高原，海拔約600公尺。申3 是奪來的地，申4 是逃城所在，書13 成了一個支派的地業。
 
 ## 相關條目
 
