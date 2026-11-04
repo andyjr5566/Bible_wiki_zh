@@ -332,3 +332,4 @@ B 組（來源當主語）不在本表，見上方〈B 建議〉。
 - B 民15：03e8a6939。代號每千字 12.6→7.3、含書名 20.3→14.3、「X說」3.4→0.4、代號開頭 61%→20%；SAYLIST 0。audit 全 0（原 BARE 1 補經文原句後消失）。
 - B 民23：6b29d71f1。代號每千字 12.9→8.3、含書名 19.7→14.9、「X說」4.4→2.4、代號開頭 50%→13%；SAYLIST 0。audit 全 0（原 BARE 2 併段後消失）。
 - B 組六章共同：本章整理引句 0 筆；章節引句閘門的對不上只剩 entry_content／link_updates.yaml 既有引句（民6 5／8、民25 9／10、民5 3／5、民8 8／13、民15 0／9、民23 4／4，括號為不加／加 --min-chars 2，未動）；verify_links 民數記 BROKEN 0／INVALID 0／UNKNOWN 0；validate_knowledge_base --base=HEAD 0 errors／0 warnings PASS。其次候選民12、民17、民16 未做。
+- 全卷收尾（2026-11-04）：verify_links 民數記 BROKEN／INVALID／UNKNOWN 0；validate_knowledge_base --base=HEAD 0 errors、0 warnings；audit.py 全卷 --no-quote 除 BARE 外全 0（BARE：民10、13、16、18、24、27、33、36 各 1（共 8），都是原稿既有的短段，待人判斷）；check_readability 每章缺導覽段、JARGON、SAYLIST、FOOTNOTE、STYLE 全 0；首建條目 E-本章、E-節、E-STYLE、E-符號、E-JARGON 每章全 0；bareverse.py 全卷 0 處；〈按書卷累積〉STEP 問題（acc_issues）0。
