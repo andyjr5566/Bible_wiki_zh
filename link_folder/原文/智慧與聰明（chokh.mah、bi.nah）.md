@@ -15,12 +15,12 @@ source_scope: collected_only
 
 **四個字，兩組詞。** STEP 原文資料顯示本節同一節裡出現名詞與形容詞各一組：
 
-| 和合本 | 原文 | Extended Strong | 簡要詞典義 |
+| 和合本 | 原文 | Extended Strong | 字典的意思 |
 |---|---|---|---|
-| 你們的智慧 | cha.khe.mat/Khem | H2451 | chokh.mah: wisdom |
-| 你們的聰明 | u./Vi.nat/Khem | H998 | bi.nah: understanding |
-| 有智慧 | cha.Kham | H2450 | cha.kham: wise |
-| 有聰明 | ve./na.Von | H995 | bin: to understand |
+| 你們的智慧 | chokh.mah（後加『你們的』字尾） | H2451 | 「wisdom」（智慧） |
+| 你們的聰明 | bi.nah（前面接連接詞，後加『你們的』字尾） | H998 | 「understanding」（聰明） |
+| 有智慧 | cha.kham | H2450 | 「wise」（有智慧的） |
+| 有聰明 | bin（前面接連接詞） | H995 | 「to understand」（明白） |
 
 **CT 把兩個字的分工說得最細。** 〔原文字義〕：「智慧」精明，睿智；「聰明」理解力。文意註解再補一層：「『智慧』是識透事實真相的智力，偏重在原則和計劃方面；『聰明』是把前述智慧在行動上表明出來的智力，偏重在細則和執行方面。」
 
