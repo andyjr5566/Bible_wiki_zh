@@ -15,7 +15,7 @@ source_scope: collected_only
 
 ### 原文是兩個字
 
-STEP 顯示「麻秸」是 be./fish.Tei ha./'Etz，由兩個名詞組成：H6593（簡要詞典義 pish.teh: flax）與 H6086I（簡要詞典義 ets: tree: stick）。同節的「藏」是 va./tit.me.Ne/m（H2934 ta.man），「所擺的」是 ha./'a.ru.Khot（H6186A 簡要詞典義 a.rakh: to arrange），「房頂」是 ha./Ga.ga/h 與 ha./Gag（H1406 gag）。
+STEP 顯示「麻秸」是 pish.teh ets，由兩個名詞組成：H6593（字典的意思是「flax」（亞麻））與 H6086I（字典的意思是「tree: stick」（樹；木頭））。同節的「藏」是 ta.man（H2934），「所擺的」是 a.rakh（H6186A，字典的意思是「to arrange」（排列）），「房頂」是 gag（H1406，這節出現兩個詞形）。
 
 CT 的原文字義給的拆法一樣：「麻稭(原文雙字)」桿，木麻(首字)；亞麻(次字)；「領」安排。GT《約書亞記綜合解讀》直接說「麻秸」原文是「亞麻木頭」。
 
