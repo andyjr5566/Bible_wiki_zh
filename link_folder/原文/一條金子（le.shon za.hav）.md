@@ -14,7 +14,7 @@ source_scope: collected_only
 
 ### 原文層
 
-STEP 顯示這裡是 u./le.Shon za.Hav（H3956I 加 H2091）。H3956I 的簡要詞典義是 la.shon: tongue: bar，本節的 context gloss 作 a wedge of；H2091 是 za.hav（gold）。也就是說，中文的量詞「條」，在原文用的是 la.shon 這個字，也就是舌頭。
+STEP 顯示這裡是 la.shon za.hav（H3956I 加 H2091）。H3956I 的原形 la.shon，字典的意思是「tongue: bar」（舌；條狀物），本節譯作 a wedge of；H2091 是 za.hav（gold）。也就是說，中文的量詞「條」，在原文用的是 la.shon 這個字，也就是舌頭。
 
 ### 這是一種真的存在過的金塊
 
@@ -48,4 +48,4 @@ KC 說亞干指名的第三樣東西是 “a bar of gold or ‘a golden tongue�
 
 - 拾穗（ccbiblestudy GT）: 約書亞記第七章拾穗 — 書七21《約書亞記雷氏研讀本》論金條重量與出土尺寸；《約書亞記綜合解讀》論「示拿」與「條」的斷代；書七21 華爾頓《約書亞記背景注釋》論亞干的掠物（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT07.htm>）
 - 研經註解（KingComments）: Joshua 7 — 16 - 26 Achan Judged（The third thing Achan names is a bar of gold or ‘a golden tongue’）（<https://www.kingcomments.com/en/bible-studies/Jos/7>）
-- 原文資料（STEP Bible）: Joshua 7:21 — u./le.Shon za.Hav（H3956I 加 H2091）詞形、context gloss 與 brief lexicon（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 7:21 — la.shon za.hav（H3956I 加 H2091）各詞形、本節譯義與字典義（<https://github.com/STEPBible/STEPBible-Data>）
