@@ -17,11 +17,11 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「眼中的瞳人」是 ke./i.Shon ei.N/o（H380 加 H5869A，簡要詞典義 i.shon: pupil、a.yin: eye，本節譯義是 like the pupil of his eye）。也就是眼球正中那一小點，光線進出的地方。
+STEP 顯示「眼中的瞳人」是 i.shon a.yin（H380 加 H5869A，字典的意思是「pupil」（瞳人）、a.yin: eye，本節譯義是 like the pupil of his eye）。也就是眼球正中那一小點，光線進出的地方。
 
-同一節還有三個動詞，一個比一個近身：ye.soe.Ven./hu（H5437H，簡要詞典義 sa.vav: to turn: surround，本節譯義 he surrounded it）、ye.Vo.Ne./hu（H995，簡要詞典義 bin: to understand，本節譯義 he took care of it）、yi.tze.Ren./hu（H5341，簡要詞典義 na.tsar: to watch，本節譯義 he guarded it）。和合本譯作環繞、看顧、保護。
+同一節還有三個動詞，一個比一個近身：sa.vav（H5437H，字典的意思是「to turn: surround」（轉；環繞），本節譯義 he surrounded it）、bin（H995，字典的意思是「to understand」（明白），本節譯義 he took care of it）、na.tsar（H5341，字典的意思是「to watch」（看守），本節譯義 he guarded it）。和合本譯作環繞、看顧、保護。
 
-節首的地點也值得看一眼：be./E.retz mid.Bar u./ve./To.hu ye.Lel ye.shi.Mon（H4057B mid.bar: wilderness、H8414 to.hu: formlessness、H3214 ye.lel: howling、H3452H ye.shi.mon: wilderness）。
+節首的地點也值得看一眼：e.rets mid.Bar to.hu ye.Lel ye.shi.Mon（H4057B mid.bar: wilderness、H8414 to.hu: formlessness、H3214 ye.lel: howling、H3452H ye.shi.mon: wilderness）。
 
 ### 為什麼用瞳人打比方
 

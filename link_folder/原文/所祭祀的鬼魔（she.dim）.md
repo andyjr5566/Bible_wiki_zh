@@ -16,7 +16,7 @@ source_scope: collected_only
 
 ### 原文是 shed，不是利未記那個字
 
-STEP 顯示這裡的「鬼魔」是 la./she.Dim（H7700，簡要詞典義 shed: demon），陽性複數；動詞「祭祀」是 yiz.be.Chu（H2076，簡要詞典義 za.vach: to sacrifice）。
+STEP 顯示這裡的「鬼魔」是 shed（H7700，字典的意思是「demon」（鬼魔）），陽性複數；動詞「祭祀」是 yiz.be.Chu（H2076，字典的意思是「to sacrifice」（獻祭））。
 
 這與利未記17:7 那個譯作「鬼魔」的字不是同一個詞。利未記那處原文指的是公山羊，本庫另立條目處理；本節的 shed 是另一個字，中文湊巧譯成同樣兩個字。
 
@@ -24,7 +24,7 @@ GT《聖經精讀本──申命記註解》給了詞源：此詞的希伯來語
 
 ### 同一節其他幾個字
 
-「素不認識」是 ye.da.U/m（H3045，簡要詞典義 ya.da: to know），「近來新興的」是 cha.da.Shim 加 mi./ka.Ro（H2319H cha.dash: new、H7138 qa.rov: near），「不畏懼」是 se.a.Ru/m（H8175C，本節譯義 they had known about them）。
+「素不認識」是 ya.da（H3045，字典的意思是「to know」（知道）），「近來新興的」是 cha.da.Shim 加 qa.rov（H2319H cha.dash: new、H7138 qa.rov: near），「不畏懼」是 sa.ar（H8175C，本節譯義 they had known about them）。
 
 CT 說鬼魔指一切偶像背後的假神，素不認識指從未接觸過，「是近來新興的」指對以色列人而言最近才開始有所耳聞。GT《申命記串珠聖經註釋》另給一個讀法：本節的「不畏懼」這裡指「不事奉」。
 
