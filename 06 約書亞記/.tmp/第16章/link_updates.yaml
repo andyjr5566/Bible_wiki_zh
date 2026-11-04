@@ -86,7 +86,7 @@ updates:
       basis: standing_debt
 - title: 拈鬮分地（go.ral）
   path: link_folder/主題/拈鬮分地（go.ral）.md
-  summary: 第1節「約瑟的子孫拈鬮所得之地」。GT《綜合解讀》說以法蓮和瑪拿西兩個支派作為一個整體，只拈了一鬮（書17:14），拈鬮的順序是猶大第一、約瑟第二；KC 也說兩個支派合起來只拈一次，後來一起為此抱怨。STEP 語言資料：本節是 ha./go.Ral（H1486）。
+  summary: '第1節「約瑟的子孫拈鬮所得之地」。GT《綜合解讀》說以法蓮和瑪拿西兩個支派作為一個整體，只拈了一鬮（書17:14），拈鬮的順序是猶大第一、約瑟第二；KC 也說兩個支派合起來只拈一次，後來一起為此抱怨。STEP 語言資料：本節是 go.ral（H1486，前面有定冠詞）。'
   relation: 第15章猶大拈出第一鬮，本章是第二鬮，而且是兩個支派共用的一鬮。
   overview_review:
     signals:
@@ -225,7 +225,7 @@ updates:
     development: keep
 - title: 趕出（ya.rash）
   path: link_folder/原文/趕出（ya.rash）.md
-  summary: 第10節「他們沒有趕出住基色的迦南人」。STEP 語言資料：ve./Lo' ho.Ri.shu（H3423H，Vh 形，譯義 they dispossessed，前接否定詞）。KC 說猶大是不能趕出（書15:63），看來至少試過，以法蓮看來連試都沒有試，他們有能力（書17:13）只是沒有那個心；GT《聖經精讀本》說他們雖有力量卻貪圖安逸，違背了神的命令（申7:1-26）。GT《綜合解讀》說以法蓮人沒有把迦南人趕出，後來自己因為違背神的約，「被神趕出了應許之地」（王下18:11-12）。
+  summary: '第10節「他們沒有趕出住基色的迦南人」。STEP 語言資料：lo ho.Ri.shu（H3423H，Vh 形，譯義 they dispossessed，前接否定詞）。KC 說猶大是不能趕出（書15:63），看來至少試過，以法蓮看來連試都沒有試，他們有能力（書17:13）只是沒有那個心；GT《聖經精讀本》說他們雖有力量卻貪圖安逸，違背了神的命令（申7:1-26）。GT《綜合解讀》說以法蓮人沒有把迦南人趕出，後來自己因為違背神的約，「被神趕出了應許之地」（王下18:11-12）。'
   relation: 第15章結尾是猶大不能趕出，本章結尾是以法蓮沒有趕出。
   overview_review:
     signals: []
@@ -265,7 +265,7 @@ updates:
       - 約書亞記:16
 - title: 產業（na.cha.lah）
   path: link_folder/原文/產業（na.cha.lah）.md
-  summary: 第5、8、9節「地業」。STEP 語言資料：第5節 na.cha.la.Ta/m、第8、9節 na.cha.Lat（H5159，簡要詞典義 inheritance）；第4節「就得了他們的地業」用的是動詞 va/i.yin.cha.Lu（H5157，to inherit）。BH 說以法蓮得這地是耶和華的賞賜，按家族分配，保存各宗族在地上長久的分。
+  summary: '第5、8、9節「地業」。STEP 語言資料：第5節 na.cha.lah（後面加「他們的」字尾）、第8、9節 na.cha.Lat（H5159，字典的意思是「inheritance」）；第4節「就得了他們的地業」用的是動詞 na.chal（H5157，前面加連接詞，to inherit）。BH 說以法蓮得這地是耶和華的賞賜，按家族分配，保存各宗族在地上長久的分。'
   relation: 本章名詞與動詞都出現：約瑟的子孫「得了」地業，以法蓮的「地業」按宗族劃界。
   overview_review:
     signals: []
@@ -276,7 +276,7 @@ updates:
     development: keep
 - title: 家室與宗族
   path: link_folder/主題/家室與宗族.md
-  summary: 第5節「以法蓮子孫的境界，按著宗族所得的」，第8節「這就是以法蓮支派按著宗族所得的地業」。STEP 語言資料：兩處都是 le./mish.pe.cho.Ta/m（H4940，簡要詞典義 family）。BH 說按宗族分配，保存了每個家族應得的地業。
+  summary: '第5節「以法蓮子孫的境界，按著宗族所得的」，第8節「這就是以法蓮支派按著宗族所得的地業」。STEP 語言資料：兩處都是 mish.pa.chah（H4940，複數，前面加介系詞、後面加「他們的」字尾，字典的意思是「family」）。BH 說按宗族分配，保存了每個家族應得的地業。'
   relation: 第15章猶大按宗族拈鬮，本章以法蓮的地業也按宗族劃定。
   overview_review:
     signals:

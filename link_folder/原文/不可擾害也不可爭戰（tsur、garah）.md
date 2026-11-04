@@ -33,7 +33,7 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:2:start -->
 #### [[05 申命記/第2章|第2章]]
-- 本章重點：第5、9、19節三次禁令。STEP 顯示「擾害」是 ta.tzar（H6696B，簡要詞典義 tsur: to provoke），「爭戰」是 tit.ga.Ru／tit.Gar（H1624 ga.rah，to stir up，Hithpael），第9、19節另帶 mil.cha.Mah（H4421 battle）。CT 原文字義給「擾害」作「圍攻，封鎖」。同一個 ga.rah 在第24節反過來成為命令：「你要與他爭戰」（ve./hit.Gar）。
+- 本章重點：第5、9、19節三次禁令。STEP 顯示「擾害」是 ta.tzar（H6696B，tsur，字典的意思是「to provoke」），「爭戰」是 tit.ga.Ru／tit.Gar（H1624 ga.rah，to stir up，Hithpael），第9、19節另帶 mil.cha.Mah（H4421 battle）。CT 原文字義給「擾害」作「圍攻，封鎖」。同一個 ga.rah 在第24節反過來成為命令：「你要與他爭戰」（ga.rah）。
 - 與本章關聯：本章的結構就建在這組動詞上——第1-23節三次說不可，第24節同一個字改成要。GT《聖經精讀本》指出禁令的兩個理由：這三族都是以色列的兄弟民族，而且神已賜給他們產業之地。
 <!-- accumulation:申命記:2:end -->
 

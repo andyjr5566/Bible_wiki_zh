@@ -36,7 +36,7 @@ updates:
     development: keep
 - title: 得福（ya.tav）
   path: link_folder/原文/得福（ya.tav）.md
-  summary: '第25節「你和你的子孫就可以得福」與第28節「就可以永遠享福」STEP 都是 yi.Tav（H3190，ya.tav: be good）；第28節同時出現 ha./Tov（H2896A，tov）對應「看為善」。兩節都把蒙福接在行耶和華眼中看為正的事之後。'
+  summary: '第25節「你和你的子孫就可以得福」與第28節「就可以永遠享福」STEP 都是 yi.Tav（H3190，ya.tav: be good）；第28節同時出現 tov（H2896A，tov）對應「看為善」。兩節都把蒙福接在行耶和華眼中看為正的事之後。'
   relation: 申5、6、8、10 的 ya.tav 多接在誡命總則之後。本章把它接在兩件具體的事上——第25節是不吃血，第28節是謹守聽從所吩咐的一切話。同一個應許用語，這裡對應的是可執行的細目。
   overview_review:
     signals: []
@@ -47,7 +47,7 @@ updates:
     development: keep
 - title: 事奉與作奴僕同一字根（a.vad）
   path: link_folder/原文/事奉與作奴僕同一字根（a.vad）.md
-  summary: '第2節「所趕出的國民事奉神的各地方」是 ''a.ve.du、第30節「怎樣事奉他們的神」是 ya.''av.Du，同為 H5647H（a.vad: to serve: minister）。第4節的「事奉耶和華」則換成另一個字 ta.''a.Su/n（H6213I，a.sah），CT〔原文字義〕在該處註「事奉」做，製作，完成。'
+  summary: '第2節「所趕出的國民事奉神的各地方」是 ''a.ve.du、第30節「怎樣事奉他們的神」是 ya.''av.Du，同為 H5647H（a.vad: to serve: minister）。第4節的「事奉耶和華」則換成另一個字 a.sah（H6213I，a.sah），CT〔原文字義〕在該處註「事奉」做，製作，完成。'
   relation: 申5、6、10、11 用這個字根講以色列事奉神或曾在埃及作奴僕。本章兩次 a.vad 的主詞都是迦南人，而以色列敬拜真神那一句反而換了另一個動詞——同一章裡兩個字分別承擔兩邊。
   overview_review:
     signals: []
@@ -58,7 +58,7 @@ updates:
     development: keep
 - title: 滅盡與除滅的雙同字（sha.mad）
   path: link_folder/原文/滅盡與除滅的雙同字（sha.mad）.md
-  summary: '第30節「不可在他們除滅之後隨從他們的惡俗」STEP 為 hi.sha.me.Da/m（H8045，sha.mad: to destroy）。同章第3節的「除滅」則是 ve./''i.bad.Tem（H6，a.vad: to perish），中文同詞而原文是兩個字。'
+  summary: '第30節「不可在他們除滅之後隨從他們的惡俗」STEP 為 sha.mad（H8045，後面加「他們」字尾，to destroy）。同章第3節的「除滅」則是 a.vad（H6，前面加連接詞，第二人稱複數，to perish），中文同詞而原文是兩個字。'
   relation: 申4、6、9 的 sha.mad 都指向以色列自己可能被除滅。本章第30節把受詞換成迦南人——他們被除滅之後，危險反而轉成以色列會去學他們留下的惡俗。
   overview_review:
     signals: []
@@ -69,7 +69,7 @@ updates:
     development: keep
 - title: 產業（na.cha.lah）
   path: link_folder/原文/產業（na.cha.lah）.md
-  summary: '第9節「所給你的產業」STEP 為 ha./na.cha.Lah（H5159，na.cha.lah: inheritance），與同節的「安息地」me.nu.Chah（H4496H）並列成一對，一起說明當時為什麼還不能照規矩獻祭。'
+  summary: '第9節「所給你的產業」STEP 為 na.cha.lah（H5159，前面有定冠詞，inheritance），與同節的「安息地」me.nu.Chah（H4496H）並列成一對，一起說明當時為什麼還不能照規矩獻祭。'
   relation: 民27 至36 與申4、9、10 的 na.cha.lah 多指分地與繼承。本章把它用作時間標記：還沒有到那產業，所以第8節的權宜作法被容許；一到那裡就不可再這樣行。
   overview_review:
     signals: []
@@ -120,7 +120,7 @@ updates:
     development: keep
 - title: 柱像
   path: link_folder/原文/柱像.md
-  summary: '第3節「打碎他們的柱像」STEP 為 ma.Tze.vo.Ta/m（H4676，mats.tse.vah: pillar）。CT 說打碎柱像是摧毀那刻有一些符號或形像的石柱。'
+  summary: '第3節「打碎他們的柱像」STEP 為 mats.tse.vah（H4676，mats.tse.vah: pillar）。CT 說打碎柱像是摧毀那刻有一些符號或形像的石柱。'
   relation: 出23、34 與申7 都把柱像列在拆毀清單裡。本章第3節把同一道命令接在「所趕出的國民事奉神的各地方」之後，指明要拆的不只是物件，還有那個地點作為祭儀場所的功能。
   overview_review:
     signals: []
@@ -207,7 +207,7 @@ updates:
     development: keep
 - title: 血
   path: link_folder/主題/血.md
-  summary: '第23節「不可吃血，因為血是生命」STEP 為 ha./Dam（H1818）與 ha./Na.fesh（H5315H，ne.phesh: soul: life）；第27節規定燔祭連肉帶血都要獻在壇上，平安祭的血要倒在壇上。第16、24節兩次要求把血倒在地上，如同倒水一樣。'
+  summary: '第23節「不可吃血，因為血是生命」STEP 為 dam（H1818）與 ne.phesh（H5315H，ne.phesh: soul: life）；第27節規定燔祭連肉帶血都要獻在壇上，平安祭的血要倒在壇上。第16、24節兩次要求把血倒在地上，如同倒水一樣。'
   relation: 利未記與民數記把血放在祭壇上與土地上。本章第一次處理沒有祭壇的場合——城裡宰殺的牲畜也有血，於是規定它要倒在地上；理由寫在第23節，因為血是生命。
   overview_review:
     signals:
@@ -237,7 +237,7 @@ updates:
     development: keep
 - title: 潔淨與不潔淨
   path: link_folder/神學/潔淨與不潔淨.md
-  summary: 第15、22節兩次「無論潔淨人不潔淨人都可以吃」，STEP 為 ha./ta.Me'（H2931）與 ve./ha./ta.hOr（H2889）。GT《聖經精讀本》說只有潔淨的人才能吃獻給神作犧牲祭的聖物，但這裡所論及的是單為了吃而宰殺的牲畜，故任何人都能食用。
+  summary: '第15、22節兩次「無論潔淨人不潔淨人都可以吃」，STEP 為 ta.me（H2931，前面有定冠詞）與 ta.hor（H2889，前面加連接詞和定冠詞）。GT《聖經精讀本》說只有潔淨的人才能吃獻給神作犧牲祭的聖物，但這裡所論及的是單為了吃而宰殺的牲畜，故任何人都能食用。'
   relation: 民8 的潔淨是事奉之前的程序。本章用的是同一組潔與不潔的分類，卻是為了畫出它不適用的範圍——一般吃肉不受這條界線限制，聖物才受。
   overview_review:
     signals:
@@ -249,8 +249,8 @@ updates:
     development: keep
 - title: 野味
   path: link_folder/主題/野味.md
-  summary: 第15、22節兩次用「就如吃羚羊與鹿一般」作比方，STEP 為 ka./tze.Vi（H6643B，gazelle）與 ve./kha./'ai.Yal（H354，deer）。CT 說羚羊與鹿乃屬野味，非用來獻祭，也沒有禮儀上的限制；BH 說明理由是牠們不像綿羊或牛那樣是家畜。
-  relation: 創27 的野味是敘事裡的美味。本章的野味是律法裡的一個類別——可吃但不可獻，因此正好被拿來當作日常吃肉的參照標準。
+  summary: '第15、22節兩次用「就如吃羚羊與鹿一般」作比方，STEP 為 tse.vi（H6643B，gazelle）與 ay.yal（H354，deer）。CT 說羚羊與鹿乃屬野味，非用來獻祭，也沒有禮儀上的限制；BH 說明理由是牠們不像綿羊或牛那樣是家畜。'
+  relation: '創27 的野味是敘事裡的美味。申12 的野味是律法裡的一個類別——可吃但不可獻，因此正好被拿來當作日常吃肉的參照標準。'
   overview_review:
     signals:
     - first_in_book
@@ -318,7 +318,7 @@ updates:
       - 申命記:12
 - title: 亞舍拉（木偶）
   path: link_folder/背景/亞舍拉（木偶）.md
-  summary: '第3節「用火焚燒他們的木偶」STEP 為 va./''a.she.rei./Hem（H842，a.she.rah: Asherah）。CT 說這是燒毀那專拜生殖女神亞舍拉像的木柱。'
+  summary: '第3節「用火焚燒他們的木偶」STEP 為 a.she.rah（H842，a.she.rah: Asherah）。CT 說這是燒毀那專拜生殖女神亞舍拉像的木柱。'
   relation: 出34 與申7 都把木偶列在拆毀清單裡。本章的差別在收尾——第3節在四樣東西之後加上一句並將其名從那地方除滅，要求連名字都不留下。
   overview_review:
     signals: []
@@ -329,7 +329,7 @@ updates:
     development: keep
 - title: 毀滅迦南偶像的三道命令
   path: link_folder/主題/毀滅迦南偶像的三道命令.md
-  summary: '第2節命令把外邦人事奉神的各地方都毀壞了，STEP 為不定詞絕對式加未完成式的 ''a.Bed Te.''a.be.du/n（H6，a.vad: to perish）；第3節接著出現 na.tats（拆毀）、sha.var（打碎）、sa.raph（焚燒）、ga.da（砍下）四個動詞與四樣對象，最後要求將其名從那地方除滅。CT 把第3節拆成四件事並各給用途。'
+  summary: '第2節命令把外邦人事奉神的各地方都毀壞了，STEP 為不定詞絕對式加未完成式的 ''a.Bed 加未完成式的 a.vad（H6，a.vad: to perish，這一節譯作 you will destroy）；第3節接著出現 na.tats（拆毀）、sha.var（打碎）、sa.raph（焚燒）、ga.da（砍下）四個動詞與四樣對象，最後要求將其名從那地方除滅。CT 把第3節拆成四件事並各給用途。'
   relation: 民33:52 的三道命令是進迦南前的總綱。本章把同一件工作逐樣寫開，並且多要求了一件民數記沒有提的事——除掉那些神明的名字。
   overview_review:
     signals:
@@ -372,7 +372,7 @@ updates:
     development: keep
 - title: 專一敬拜
   path: link_folder/神學/專一敬拜.md
-  summary: '第4節「你們不可照他們那樣事奉耶和華─你們的神」，STEP 顯示這裡的「事奉」是 ta.''a.Su/n（H6213I，a.sah: to make: offer），與第2、30節迦南人事奉偶像的 a.vad 不是同一個字。CT 把「那樣」拆成四項：任意選定地點、任意建造神殿和祭壇、任意獻祭物和祭牲、任意隨自己所喜歡的敬拜方式。第13至14節封住地點，第29至32節再警告不可效法惡俗。'
+  summary: '第4節「你們不可照他們那樣事奉耶和華─你們的神」，STEP 顯示這裡的「事奉」是 a.sah（H6213I，a.sah: to make: offer），與第2、30節迦南人事奉偶像的 a.vad 不是同一個字。CT 把「那樣」拆成四項：任意選定地點、任意建造神殿和祭壇、任意獻祭物和祭牲、任意隨自己所喜歡的敬拜方式。第13至14節封住地點，第29至32節再警告不可效法惡俗。'
   relation: 出22:20 處理的是拜錯對象。本章處理的是用錯方式——第4節禁止的行為外表仍然是在敬拜耶和華，只是照著迦南人的規矩做。
   overview_review:
     signals:
@@ -389,7 +389,7 @@ updates:
       - 申命記:12
 - title: 安息
   path: link_folder/神學/安息.md
-  summary: '第9節「你們還沒有到耶和華─你神所賜你的安息地」，STEP 為 ha./me.nu.Chah（H4496H，me.nu.chah: resting）；第10節說明那安息的內容是不被四圍的一切仇敵擾亂、安然居住。GT《啟導本聖經申命記註釋》說這是以色列人到達迦南後定居下來的狀況，不只和平安定、不受仇敵威脅，還可以環繞神的居所建立起一個以耶和華神為中心的單一大民族；BH 把它接到來4:9-10。'
+  summary: '第9節「你們還沒有到耶和華─你神所賜你的安息地」，STEP 為 me.nu.chah（H4496H，me.nu.chah: resting）；第10節說明那安息的內容是不被四圍的一切仇敵擾亂、安然居住。GT《啟導本聖經申命記註釋》說這是以色列人到達迦南後定居下來的狀況，不只和平安定、不受仇敵威脅，還可以環繞神的居所建立起一個以耶和華神為中心的單一大民族；BH 把它接到來4:9-10。'
   relation: 創2 的安息是神歇了創造的工。本章的安息是地上的狀態，而且被當成一個時間分界——沒有到那安息地之前，第8節的權宜作法被容許，到了以後就不可再這樣行。
   overview_review:
     signals:
@@ -412,7 +412,7 @@ updates:
     development: keep
 - title: 申12：5
   path: link_folder/互文/申12：5.md
-  summary: '第5節是這個互文條目的出處章。STEP 顯示「立他名的居所」是 la./Sum（H7760H）＋she.M/o（H8034）＋le./shikh.N/o（H7931，sha.khan: to dwell），「選擇」是 yiv.Char（H977，ba.char）。本章六次重複這個地方（第5、11、14、18、21、26節）；CT 說『選擇何處』後來明定必須在耶路撒冷。'
+  summary: '第5節是這個互文條目的出處章。STEP 顯示「立他名的居所」是 sum（H7760H，前面加介系詞）＋shem（H8034，後面加「他的」字尾）＋sha.khan（H7931，前面加介系詞、後面加「它的」字尾，to dwell），「選擇」是 yiv.Char（H977，ba.char）。本章六次重複這個地方（第5、11、14、18、21、26節）；CT 說『選擇何處』後來明定必須在耶路撒冷。'
   relation: 出20:24 的應許是神會到記下他名的地方賜福，本節則把它變成一條命令與一個制度：地方由神揀選，百姓要去求問。本章其餘的規定幾乎都建在這一節上。
   overview_review:
     signals:

@@ -33,13 +33,13 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:2:start -->
 #### [[05 申命記/第2章|第2章]]
-- 本章重點：第24節「起首得他的地為業」與第25節「從今日起」在原文同為 H2490C（cha.lal，簡要詞典義 to profane/begin: begin）：v24 是 ha.Chel（Hiphil 命令 2ms，與 Rash「去得」並排），v25 是 'a.Chel（Hiphil 未完成 1cs）。CT 在第31節指出「『從此起首』（原文無此詞）」。KC 指出神在第24與31節都說「起首去得」，並說神所賜的仍須由人去攻取。
+- 本章重點：第24節「起首得他的地為業」與第25節「從今日起」在原文同為 H2490C（cha.lal，字典的意思是「to profane/begin: begin」）：v24 是 ha.Chel（Hiphil 命令 2ms，與 Rash「去得」並排），v25 是 'a.Chel（Hiphil 未完成 1cs）。CT 在第31節指出「『從此起首』（原文無此詞）」。KC 指出神在第24與31節都說「起首去得」，並說神所賜的仍須由人去攻取。
 - 與本章關聯：這個字是本章的轉軸：第1-23節三次禁令用的是 ga.rah 的否定式，第24節同一個 ga.rah 變成命令，前面再加上「起首」。第25節「從今日起」用同一個字，把整件事釘在同一天開始。
 <!-- accumulation:申命記:2:end -->
 
 <!-- accumulation:申命記:3:start -->
 #### [[05 申命記/第3章|第3章]]
-- 本章重點：第24節「你已將你的大力大能顯給僕人看」的「已將」。STEP 顯示是 ha.chi.Lo.ta（H2490C，簡要詞典義 to profane/begin: begin），context gloss 作「you have begun」，與申2:24-25「起首得那地」同一個 base Strong H2490。BH 讀出的正是這一層：「Moses is speaking here, recognizing that God has only just begun to reveal His full might and majesty.」（摩西在這裡說話，是意識到神才剛開始彰顯祂完全的大能與威嚴。）
+- 本章重點：第24節「你已將你的大力大能顯給僕人看」的「已將」。STEP 顯示是 ha.chi.Lo.ta（H2490C，字典的意思是「to profane/begin: begin」），這一節譯作「you have begun」，與申2:24-25「起首得那地」同一個 base Strong H2490。BH 讀出的正是這一層：「Moses is speaking here, recognizing that God has only just begun to reveal His full might and majesty.」（摩西在這裡說話，是意識到神才剛開始彰顯祂完全的大能與威嚴。）
 - 與本章關聯：申2 神叫以色列「起首得那地」，申3 摩西說神「已經開始」向他顯出大能——同一個字根，一次是命令，一次是回顧。KC 說摩西求的正是讓神把已經開始的作完。
 <!-- accumulation:申命記:3:end -->
 ## 主題發展

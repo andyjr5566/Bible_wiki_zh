@@ -34,7 +34,7 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:10:start -->
 #### [[05 申命記/第10章|第10章]]
-- 本章重點：第15節「揀選他們的後裔」；STEP 為 be./zar.'A/m（H2233H），morphology HR/Ncmsc/Sp3mp 是陽性單數附屬形，CT 也註明後裔在原文是單數詞「種子」。
+- 本章重點：第15節「揀選他們的後裔」；STEP 為 ze.ra（H2233H，前面加介系詞、後面加『他們』的字尾），morphology HR/Ncmsc/Sp3mp 是陽性單數附屬形，CT 也註明後裔在原文是單數詞「種子」。
 - 與本章關聯：民24:7 的 ze.ra 是巴蘭預言裡撒在多水之處的種子，申10:15 的 ze.ra 是揀選的對象；兩處中文都作後裔，原文都是這個單數的集合名詞。
 <!-- accumulation:申命記:10:end -->
 

@@ -36,7 +36,7 @@ STEP 顯示這是兩個字組成的片語：av.vah（H185，字典的意思是�
 
 <!-- accumulation:申命記:14:start -->
 #### [[05 申命記/第14章|第14章]]
-- 本章重點：第26節「你用這銀子，隨心所欲，或買牛羊，或買清酒濃酒，凡你心所想的都可以買」。STEP 顯示前半是 te.'a.Veh（H183，簡要詞典義 a.vah: to desire）加 naf.she./Kha（H5315I，簡要詞典義 ne.phesh: soul: myself），後半的「凡你心所想的」是 tish.'a.le./Kha（H7592，簡要詞典義 sha.al: to ask）加 naf.She./kha（H5315L，簡要詞典義 ne.phesh: soul: appetite）。CT〔原文字義〕註「隨心」是魂、自我，「所欲」是渴望、傾向。BH 說 anything you desire 是在律法界限內給敬拜者的自由，反映的是出於心的參與。
+- 本章重點：第26節「你用這銀子，隨心所欲，或買牛羊，或買清酒濃酒，凡你心所想的都可以買」。STEP 顯示前半是 te.'a.Veh（H183，字典的意思是「to desire」）加 ne.phesh（H5315I，字典的意思是「soul: myself」），後半的「凡你心所想的」是 sha.al（H7592，字典的意思是「to ask」）加 ne.phesh（H5315L，字典的意思是「soul: appetite」）。CT〔原文字義〕註「隨心」是魂、自我，「所欲」是渴望、傾向。BH 說 anything you desire 是在律法界限內給敬拜者的自由，反映的是出於心的參與。
 - 與本章關聯：申命記十二章的「隨心所欲」講的是在自己城裡宰牲吃肉，本章講的是把奉獻折現之後買什麼。兩處都是許可，而且都附著同一組上限：買什麼可以自己決定，在哪裡吃、為什麼吃不能。本章還在同一節裡把同義的另一組字並排——渴望與求問各用一次，兩次都以 ne.phesh 為主語。
 <!-- accumulation:申命記:14:end -->
 ## 主題發展

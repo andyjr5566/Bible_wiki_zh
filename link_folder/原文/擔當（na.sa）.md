@@ -38,14 +38,14 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:1:start -->
 #### [[05 申命記/第1章|第1章]]
-- 本章重點：第9、12節「擔當不起」與第31節「撫養」在原文同為 H5375H（na.sa，簡要詞典義 to lift: bear）：v9 se.'Et、v12 'e.Sa'、v31 ne.sa.'a./Kha 與 yi.sa'-。CT 在「擔當」與「撫養」兩處都給「舉起，承擔」的原文字義。KC：「What Moses was not able to do (Num 11:14), God did: He carried them like a man carries his child.」第12節的三樣重擔是 to.rach（H2960）、mas.sa（H4853A）、riv（H7379）。
+- 本章重點：第9、12節「擔當不起」與第31節「撫養」在原文同為 H5375H（na.sa，字典的意思是「to lift: bear」）：v9 se.'Et、v12 'e.Sa'、v31 na.sa 與 yi.sa'-。CT 在「擔當」與「撫養」兩處都給「舉起，承擔」的原文字義。KC：「What Moses was not able to do (Num 11:14), God did: He carried them like a man carries his child.」第12節的三樣重擔是 to.rach（H2960）、mas.sa（H4853A）、riv（H7379）。
 - 與本章關聯：摩西在第9-12節說自己背不動，第31節說神背得動——中文分成「擔當」與「撫養」兩個詞，原文是同一個動作。這條線把本章前半的行政難題與後半的曠野回顧接在一起。
 <!-- accumulation:申命記:1:end -->
 
 <!-- accumulation:申命記:3:start -->
 #### [[05 申命記/第3章|第3章]]
-- 本章重點：第27節「向東、西、南、北舉目觀望」的「舉」。STEP 顯示是 ve./Sa'（H5375M，na.sa，簡要詞典義 to lift: look），與申1「擔當」同一個 base Strong H5375。CT 原文字義把整個詞組拆成兩個字：「觀望(原文雙字)」覺察，凝視(首字)；眼睛(次字)。
-- 與本章關聯：申1 這個字根用在摩西「擔當」百姓的重擔，申3 用在他「舉」目觀望。STEP 給這個字根的簡要詞典義都是 to lift，兩處分別走向「承擔」與「抬眼」。
+- 本章重點：第27節「向東、西、南、北舉目觀望」的「舉」。STEP 顯示是 na.sa（H5375M，na.sa，字典的意思是「to lift: look」），與申1「擔當」同一個 base Strong H5375。CT 原文字義把整個詞組拆成兩個字：「觀望(原文雙字)」覺察，凝視(首字)；眼睛(次字)。
+- 與本章關聯：申1 這個字根用在摩西「擔當」百姓的重擔，申3 用在他「舉」目觀望。STEP 給這個字根的字典的意思都是「to lift」，兩處分別走向「承擔」與「抬眼」。
 <!-- accumulation:申命記:3:end -->
 ## 相關條目
 

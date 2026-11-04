@@ -29,7 +29,7 @@ source_scope: collected_only
 
 <!-- accumulation:民數記:26:start -->
 #### [[04 民數記/第26章|第26章]]
-- 本章重點：民數記26:10「他們就作了警戒」，STEP 作 le./Nes（H5251H，本節譯義 a warning sign，簡要義域 nes: ensign）。
+- 本章重點：民數記26:10「他們就作了警戒」，STEP 作 nes（H5251H，這一節譯作「a warning sign」，字典的意思是「ensign」）。
 - 與本章關聯：這半節把可拉事件的功能定了性：那不只是一次審判，而是一個立起來給人看的記號。KC 說它警戒人不可有任何形式的驕傲與背叛；丁良才則記下七十士譯本與撒瑪利亞五經在本節的譯法差異。
 <!-- accumulation:民數記:26:end -->
 

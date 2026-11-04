@@ -63,7 +63,7 @@ updates:
     development: keep
 - title: 產業（na.cha.lah）
   path: link_folder/原文/產業（na.cha.lah）.md
-  summary: 第1、2、3、9、13、14節反覆說「產業／為業」。STEP 顯示第9節「永遠為業」是 le./na.cha.Lah（H5159）。CT 說『產業』指供居住並生產的土地。
+  summary: '第1、2、3、9、13、14節反覆說「產業／為業」。STEP 顯示第9節「永遠為業」是 na.cha.lah（H5159，前面加介系詞）。CT 說『產業』指供居住並生產的土地。'
   relation: 本章用這個字串起分地的總說明與迦勒的個案：九個半支派的產業拈鬮分，迦勒的產業則照摩西起誓給。
   overview_review:
     signals: []
@@ -169,7 +169,7 @@ updates:
     development: *id001
 - title: 郊野（mig.rash）
   path: link_folder/原文/郊野（mig.rash）.md
-  summary: '第4節「並城邑的郊野」。STEP 為 u./Mig.re.shei./Hem（H4054，mig.rash: pasture）。BH 說利未城周圍的草場為他們的家庭和牲畜提供實際的供應。'
+  summary: '第4節「並城邑的郊野」。STEP 為 mig.rash（H4054，複數，前面加連接詞、後面加「他們的」字尾，pasture）。BH 說利未城周圍的草場為他們的家庭和牲畜提供實際的供應。'
   relation: 本章是約書亞記第一次出現這個字，用在利未人的城邑上。
   overview_review:
     signals:
@@ -393,7 +393,7 @@ updates:
     development: *id001
 - title: 趕出（ya.rash）
   path: link_folder/原文/趕出（ya.rash）.md
-  summary: 第12節「我就把他們趕出去」。STEP 為 ve./Ho.rash.Ti/m（H3423H，Vh 形，譯義 I will dispossess them）。
+  summary: '第12節「我就把他們趕出去」。STEP 為 ya.rash（H3423H，Vh 形，譯義 I will dispossess them）。'
   relation: 第13章說以色列人沒有趕逐基述人、瑪迦人；本章迦勒用同一個動詞說出他要去趕出亞衲族。
   overview_review:
     signals:
