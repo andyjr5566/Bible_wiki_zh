@@ -50,6 +50,8 @@ knowledge_nodes:
   解經爭議:
   - 遵行誡命是我們的義
 organization: |
+  第五章重述十誡，這一章講這些誡命要怎麼活出來：先說遵行的目的是敬畏神、得福長久（v1-3）。耶和華是獨一的主，要盡心盡性盡力愛祂，這些話要記在心上、教訓兒女（v4-9）。進入那地、吃飽之後，不可忘記把以色列領出埃及的耶和華（v10-19）。兒子日後發問，父親要從出埃及的事講起（v20-25）。
+
   ### 講章的總綱：先說目的，再說內容（v1-3）
 
   第五章把十誡整段重述了一次，第六章開頭立刻交代這些條文要拿來做什麼。
@@ -122,7 +124,7 @@ organization: |
 
   這裡有一個中文看不出來的區別。
 
-  第1節的「教訓」STEP語言資料是 le./la.Med（H3925G，簡要詞典義 la.mad: to learn: teach），第7節的「殷勤教訓」卻是 ve./shi.nan.Ta/m（H8150，簡要詞典義 sha.nan: to sharpen），兩個不同字根被譯成同一個中文詞（見 [[學習與教訓同一字根（la.mad）]]、[[殷勤教訓（sha.nan）]]）。
+  第1節的「教訓」STEP語言資料是 la.mad（H3925G，前面接介詞），字典的意思是「to learn: teach」（教導），第7節的「殷勤教訓」卻是 sha.nan（H8150，前面接連接詞，後加『他們』字尾），字典的意思是「to sharpen」（磨利），兩個不同字根被譯成同一個中文詞（見 [[學習與教訓同一字根（la.mad）]]、[[殷勤教訓（sha.nan）]]）。
 
   CT 直接把這層意思寫出來：『殷勤』意指不可懈怠；『教訓』原文「磨、使尖利」，意指教導，使其學習。
 
@@ -170,7 +172,7 @@ organization: |
 
   至於「指著他的名起誓」，GT《聖經精讀本》說這是悖論性地強調了第三條誡命的聖名敬畏思想（見 [[不可妄稱耶和華你神的名]]）。
 
-  第15節的「除滅」在 STEP 是 ve./hish.Mi.de./kha（H8045，sha.mad: to destroy），與 [[滅盡與除滅的雙同字（sha.mad）]] 同一字根。
+  第15節的「除滅」在 STEP 是 sha.mad（H8045，前面接連接詞，後加『你』字尾），字典的意思是「to destroy」（毀滅），與 [[滅盡與除滅的雙同字（sha.mad）]] 同一字根。
 
   CT 在這裡提醒，這節警告後來真的應驗——以色列南北兩國先後滅亡。
 
@@ -257,9 +259,3 @@ organization: |
   最後談本章與[[十誡]]的關係。
 
   CT 在第1節與第17節兩次註明「誡命」指十條誡，也就是說第六章替上一章那十條找出一個總原則——那個原則就是第5節。
-references:
-- https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT06.htm
-- https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT06.htm
-- https://www.kingcomments.com/en/bible-studies/Deu/6
-- https://biblehub.com/study/deuteronomy/6.htm
-- https://github.com/STEPBible/STEPBible-Data
