@@ -15,7 +15,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示這一句由四個部分組成：yom zeh（H3117L 加 H2088，今日這日）、'a.Chel（H2490C，原形 cha.lal，字典的意思是「to profane/begin: begin」（開始），本節譯義 I will begin）、ga.dal（H1431，字典的意思是「to magnify」（使尊大），本節譯義 to make great you）、a.yin kol- Yis.ra.'El（H5869H，字典的意思是「eye: seeing」（眼；看見））。動作的主詞是神，受詞是約書亞。
+STEP 顯示這一句由四個部分組成：yom zeh（H3117L 加 H2088，今日這日）、'a.Chel（H2490C，原形 cha.lal，字典的意思是「to profane/begin: begin」（開始），本節譯義 I will begin）、ga.dal（H1431，字典的意思是「to magnify」（使尊大），本節譯義 to make great you）、a.yin kol yis.ra.el（H5869H，字典的意思是「eye: seeing」（眼；看見））。動作的主詞是神，受詞是約書亞。
 
 CT 的原文字義給「尊大」為大，尊崇，並在文意註解說『眼前尊大』指因所言所行顯出的超越常人效果，而被人視為神的僕人，給予特別的尊敬。
 
@@ -62,7 +62,7 @@ GT《丁道爾聖經注釋》在書4:14 明說這裡應驗了神在書3:7 的應
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 3:7 — 'a.Chel（H2490C，cha.lal: begin）、ga.del./Kha（H1431，ga.dal: to magnify）、be./'ei.Nei（H5869H）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 3:7 — cha.lal（H2490C，字典的意思是「begin」（開始））、ga.dal（H1431，字典的意思是「to magnify」（使尊大））、a.yin（H5869H）（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第三章註解 — 書三7〔原文字義〕「尊大」為大，尊崇、〔文意註解〕與〔話中之光〕(二)（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT03.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第三章拾穗 — 書三7《聖經精讀本──約書亞記註解》與《約書亞記綜合解讀》論建立屬靈權柄（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT03.htm>）
 - 研經註解（BibleHub Study）: Joshua 3 — Joshua 3:7「Today I will begin to exalt you」「in the sight of all Israel」「just as I was with Moses」三段（<https://biblehub.com/study/joshua/3.htm>）

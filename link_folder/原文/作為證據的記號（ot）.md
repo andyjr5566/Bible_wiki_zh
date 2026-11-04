@@ -14,7 +14,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示這一句是 tih.Yeh zot 'ot qe.rev——'ot（H226H，字典的意思是「sign: indicator」（記號；標誌）），qe.rev（H7130G，字典的意思是「entrails: among」（內臟；在……之中），這裡是「在你們中間」）。CT 的原文字義給「證據」的就是「記號」兩個字，並說這是指具有意義的記號。
+STEP 顯示這一句是 ha.yah zot ot qe.rev——ot（H226H，字典的意思是「sign: indicator」（記號；標誌）），qe.rev（H7130G，字典的意思是「entrails: among」（內臟；在……之中），這裡是「在你們中間」）。CT 的原文字義給「證據」的就是「記號」兩個字，並說這是指具有意義的記號。
 
 這裡的 ot 是單獨使用，指一件立在地上、看得見摸得著的實物。它與同一個字在別處與其他詞連用、指神蹟奇事的用法屬於不同的搭配。
 
@@ -50,7 +50,7 @@ KC 說這些石頭要成為給他們和他們兒女的一個記號，而且記�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 4:6 — 'ot（H226H，字典的意思 ot: sign: indicator）、be./kir.be./Khem（H7130G，字典的意思 qe.rev: among）詞形、Strong 與 詞形變化（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 4:6 — ot（H226H，字典的意思是「sign: indicator」（記號；標誌））、qe.rev（H7130G，字典的意思是「among」（在……之中））各詞形、Strong 編號與詞形標記（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第四章註解 — 書四6〔原文字義〕「證據」記號與〔文意註解〕（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT04.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第四章拾穗 — 書四7《研經資料》◎聖經中提到其他作為後代的「記號」（民17:10、賽55:13、出12:13）（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT04.htm>）
 - 研經註解（KingComments）: Joshua 4 — 1 - 8 Twelve Stones as a Sign for the Children（These stones should become a sign for them and their children）（<https://www.kingcomments.com/en/bible-studies/Jos/4>）

@@ -61,7 +61,7 @@ CT 說祭司在乾地上站定的用意在擋住約但河上游的水流，並�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 3:16、17 — va/i.ya.'am.Du（H5975G，a.mad: to stand）、ha.Khen（H3559H）、ta.mu（H8552，ta.mam: to finish）、be./cha.ra.Vah（H2724）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 3:16、17 — a.mad（H5975G，字典的意思是「to stand」（站立））、kun（H3559H）、ta.mam（H8552，字典的意思是「to finish」（完結））、cha.ra.vah（H2724）（<https://github.com/STEPBible/STEPBible-Data>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第三章拾穗 — 書三17《丁道爾聖經注釋》《約書亞記綜合解讀》《約書亞記研經資料》論「站定／停住」與「盡都／全然」（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT03.htm>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第三章註解 — 書三17〔文意註解〕與〔話中之光〕(二)論持久的順服（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT03.htm>）
 - 研經註解（KingComments）: Joshua 3 — 13 - 17 Israel Crosses the Jordan（The priests stand immovably…）（<https://www.kingcomments.com/en/bible-studies/Jos/3>）

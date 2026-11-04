@@ -15,7 +15,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示是 'a.Don kol- e.rets：'a.Don（H136，原形 a.do.nai，字典的意思是「Lord」（主））加 kol（H3605）加 e.rets（H776G，字典的意思是「land: country/planet」（地；國；星球））。GT《約書亞記綜合解讀》直接給出字面：「普天下主」原文是「全地的主」。
+STEP 顯示是 a.do.nai kol e.rets：a.do.nai（H136，字典的意思是「Lord」（主））加 kol（H3605）加 e.rets（H776G，字典的意思是「land: country/planet」（地；國；星球））。GT《約書亞記綜合解讀》直接給出字面：「普天下主」原文是「全地的主」。
 
 書3:13 把它與另一個名稱疊在一起——「普天下主耶和華約櫃」。KC 注意到這一點：先前分開使用的兩個名稱在這裡一起出現，Yahweh 是與以色列立約的神，Adonai 是有權柄、人人理當屈膝的主。
 
@@ -51,7 +51,7 @@ BH 說以色列的神統管整個受造，不限於一個民族或一塊地；�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 3:11、13 — 'a.Don（H136）、kol-（H3605）、ha./'A.retz（H776G）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 3:11、13 — a.do.nai（H136）、kol（H3605）、e.rets（H776G）（<https://github.com/STEPBible/STEPBible-Data>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第三章拾穗 — 書三10~11《啟導本聖經約書亞記註釋》《聖經精讀本──約書亞記註解》《約書亞記綜合解讀》論「普天下主」（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT03.htm>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第三章註解 — 書三10~11〔文意註解〕「普天下主」意指祂是掌管全地的主（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT03.htm>）
 - 研經註解（BibleHub Study）: Joshua 3 — Joshua 3:11「of the Lord of all the earth」與 3:13「the Lord of all the earth」兩段（<https://biblehub.com/study/joshua/3.htm>）

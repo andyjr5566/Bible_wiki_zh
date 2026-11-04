@@ -15,7 +15,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「違背」是 yam.Reh（H4784，形態 HVhi3ms），本節譯義是 he will rebel toward，原形 ma.rah，字典的意思是「to rebel」（悖逆）。緊接的受詞是 'et- peh（H6310I，字典的意思是「lip: word」（嘴唇；話）），字面是「你的口」；下半句「不聽從你所吩咐他的一切話」是 yish.Ma'（H8085H，原形 sha.ma，字典的意思是「to hear: obey」（聽；順從））加 da.var（H1697G，字典的意思是「word」（話））。末尾的「就必治死他」是 yu.Mat（H4191，形態 HVHi3ms，本節譯義 he will be put to death）。
+STEP 顯示「違背」是 yam.Reh（H4784，形態 HVhi3ms），本節譯義是 he will rebel toward，原形 ma.rah，字典的意思是「to rebel」（悖逆）。緊接的受詞是 et peh（H6310I，字典的意思是「lip: word」（嘴唇；話）），字面是「你的口」；下半句「不聽從你所吩咐他的一切話」是 yish.Ma'（H8085H，原形 sha.ma，字典的意思是「to hear: obey」（聽；順從））加 da.var（H1697G，字典的意思是「word」（話））。末尾的「就必治死他」是 yu.Mat（H4191，形態 HVHi3ms，本節譯義 he will be put to death）。
 
 CT 的原文字義給「違背」的是背逆的，抗拒的；給「治死」的是處死，殺死。
 
@@ -52,7 +52,7 @@ KC 讀的是同一件事的另一面。他先對回答的人是誰保留：他�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 1:18 — yam.Reh（H4784，HVhi3ms，ma.rah: to rebel）、'et- Pi./kha（H6310I）、yish.Ma'（H8085H）、de.va.Rei./kha（H1697G）、yu.Mat（H4191，HVHi3ms）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 1:18 — ma.rah（H4784，HVhi3ms，字典的意思是「to rebel」（悖逆））、et peh（H6310I）、sha.ma（H8085H）、da.var（H1697G）、mut（H4191，HVHi3ms）（<https://github.com/STEPBible/STEPBible-Data>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第一章拾穗 — 書一18《丁道爾聖經注釋》論 yamreh 的獨一出現與申命記用法，及《約書亞記研經資料》論兩支派半的回應（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT01.htm>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第一章註解 — 書一18〔原文字義〕「違背」背逆的，抗拒的；「治死」處死，殺死（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT01.htm>）
 - 研經註解（BibleHub Study）: Joshua 1 — Joshua 1:18「Anyone who rebels against your order」與「will be put to death」兩段（<https://biblehub.com/study/joshua/1.htm>）

@@ -15,7 +15,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「帶著兵器」是 cha.mu.Shim（H2571，形態 HVqsmpa），本節譯義是 arrayed for battle，原形 cha.mush，字典的意思是「armed」（配備兵器的）。同一節的「大能的勇士」是 gi.bo.Rei cha.yil（H1368 加 H2428G），「過去」是 ta.'av.Ru（H5674A，原形 a.var，字典的意思是「to pass」（經過）），「幫助」是 a.zar（H5826，字典的意思是「to help」（幫助））。
+STEP 顯示「帶著兵器」是 cha.mu.Shim（H2571，形態 HVqsmpa），本節譯義是 arrayed for battle，原形 cha.mush，字典的意思是「armed」（配備兵器的）。同一節的「大能的勇士」是 gib.bor cha.yil（H1368 加 H2428G），「過去」是 ta.'av.Ru（H5674A，原形 a.var，字典的意思是「to pass」（經過）），「幫助」是 a.zar（H5826，字典的意思是「to help」（幫助））。
 
 ### 與數字五的關聯
 
@@ -65,7 +65,7 @@ BH 注意到位置：他們最強的戰士要與其餘以色列人一同過約�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 1:14 — cha.mu.Shim（H2571，HVqsmpa，cha.mush: armed）、gi.bo.Rei ha./Cha.yil（H1368＋H2428G）、ta.'av.Ru（H5674A）、va./'a.zar.Tem（H5826）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 1:14 — cha.mush（H2571，HVqsmpa，字典的意思是「armed」（配備兵器的））、gib.bor cha.yil（H1368＋H2428G）、a.var（H5674A）、a.zar（H5826）（<https://github.com/STEPBible/STEPBible-Data>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第一章拾穗 — 書一14《約書亞記綜合解讀》字根「第五」與五人隊形，《聖經精讀本──約書亞記註解》人數推算，《啟導本聖經約書亞記註釋》大能的勇士定義（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT01.htm>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第一章註解 — 書一14〔原文字義〕「大能」強壯的，勇敢的與〔文意註解〕（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT01.htm>）
 - 研經註解（BibleHub Study）: Joshua 1 — Joshua 1:14「But all your mighty men of valor must be armed for battle」段（<https://biblehub.com/study/joshua/1.htm>）

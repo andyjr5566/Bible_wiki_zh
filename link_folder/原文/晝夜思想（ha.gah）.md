@@ -16,7 +16,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「思想」是 ha.gah（H1897，形態 Hc/Vqq2ms），本節譯義是 and you will meditate，字典的意思是「to mutter」（低聲出聲）。「晝夜」是 yo.Mam（H3119，by day）與 lay.lah（H3915，night）。同節前半的「你的口」是 peh（H6310G，字典的意思是「lip」（嘴唇）），「律法書」是 se.Fer to.rah（H5612H，原形 se.pher，字典的意思是「scroll: book」（卷；書）；加 H8451，字典的意思是「instruction」（教導））。
+STEP 顯示「思想」是 ha.gah（H1897，形態 Hc/Vqq2ms），本節譯義是 and you will meditate，字典的意思是「to mutter」（低聲出聲）。「晝夜」是 yo.Mam（H3119，by day）與 lay.lah（H3915，night）。同節前半的「你的口」是 peh（H6310G，字典的意思是「lip」（嘴唇）），「律法書」是 se.pher to.rah（H5612H，原形 se.pher，字典的意思是「scroll: book」（卷；書）；加 H8451，字典的意思是「instruction」（教導））。
 
 字典把 ha.gah 的意思列為「to mutter」，指低聲出聲的動作，而這個動詞在本節裡緊接著「口」出現。語言事實到此為止；這個字在本節究竟涵蓋多少範圍，各家的說法要分開看。
 
@@ -53,7 +53,7 @@ KC 給的是一個否定的界線：默想不是在靈修時間讀一章或一�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 1:8 — ve./ha.Gi.ta（H1897，Hc/Vqq2ms，ha.gah: to mutter）、yo.Mam（H3119）、va./Lay.lah（H3915）、mi./Pi./kha（H6310G）、se.Fer ha./to.Rah（H5612H＋H8451）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 1:8 — ha.gah（H1897，Hc/Vqq2ms，字典的意思是「to mutter」（低聲出聲））、yo.mam（H3119）、lay.lah（H3915）、peh（H6310G）、se.pher to.rah（H5612H＋H8451）（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第一章註解 — 書一8〔原文字義〕「思想」默想，沉思；書一7〔話中之光〕(一)亨通之路三項（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT01.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第一章拾穗 — 書一8《約書亞記雷氏研讀本》、《聖經精讀本──約書亞記註解》與《約書亞記研經資料》論「思想」與「不可離開你的口」（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT01.htm>）
 - 研經註解（BibleHub Study）: Joshua 1 — Joshua 1:8「meditate on it day and night」段（<https://biblehub.com/study/joshua/1.htm>）

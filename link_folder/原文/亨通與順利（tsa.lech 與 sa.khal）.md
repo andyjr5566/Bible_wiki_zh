@@ -22,7 +22,7 @@ STEP 顯示這裡用了兩個動詞。
 | 書1:8 | 亨通 | tatz.Li.ach | H6743B | HVhi2ms | you will make successful | to prosper（亨通） |
 | 書1:8 | 順利 | tas.Kil | H7919A | HVhi2ms | you will be successful | be prudent（謹慎，明智） |
 
-書1:8 的 tatz.Li.ach 帶著受詞：STEP 標出後面接的是 'et- de.rekh（H1870L，形態 HNcmpc/Sp2ms，本節譯義 ways 加 your，字典的意思是「way: journey」（路；旅程）），和合本譯作「你的道路」。CT 在書1:7 把同一組應許理解為「無論往哪裡去，都可以順利」。
+書1:8 的 tatz.Li.ach 帶著受詞：STEP 標出後面接的是 et de.rekh（H1870L，形態 HNcmpc/Sp2ms，本節譯義 ways 加 your，字典的意思是「way: journey」（路；旅程）），和合本譯作「你的道路」。CT 在書1:7 把同一組應許理解為「無論往哪裡去，都可以順利」。
 
 sa.khal 字典的意思是「be prudent」（謹慎，明智），本節譯義則是成功；CT 的原文字義給「順利」的是興盛，成功，給「亨通」的是奔騰，昌盛。詞典的義域與本節的譯法都在同一個字底下，兩層並存。
 
@@ -54,7 +54,7 @@ KC 則把它接回默想：當神的話全面管理我們的生活，我們就�
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 1:7、8 — tas.Kil（H7919A，HVhj2ms／HVhi2ms，sa.khal: be prudent）、tatz.Li.ach（H6743B，HVhi2ms，tsa.lech: to prosper）與受詞 de.ra.Khe./kha（H1870L）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 1:7、8 — sa.khal（H7919A，HVhj2ms／HVhi2ms，字典的意思是「be prudent」（謹慎，明智））、tsa.lech（H6743B，HVhi2ms，字典的意思是「to prosper」（亨通））與受詞 de.rekh（H1870L）（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第一章註解 — 書一7〔原文字義〕「順利」興盛，成功與〔話中之光〕(一)；書一8〔原文字義〕「亨通」奔騰，昌盛（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT01.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第一章拾穗 — 書一7《聖經精讀本──約書亞記註解》論附條件的應許（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT01.htm>）
 - 研經註解（BibleHub Study）: Joshua 1 — Joshua 1:7「so that you may prosper wherever you go」與 1:8「For then you will prosper and succeed in all you do」兩段（<https://biblehub.com/study/joshua/1.htm>）
