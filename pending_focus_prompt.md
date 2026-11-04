@@ -44,7 +44,7 @@
    - 輸出：路徑、區塊、行號、前後 40 字、分類、建議原形、同句是否已有說明詞形意義的字眼
      （連用、重複、強調、語幹名、「這個寫法」等，只是線索）。--json 輸出可直接當套用清單。
    - --apply 決定.json：照 bareverse.py 的方式（有 col 就核對位置；同步改 .tmp/第N章/ 的 yaml，純文字 replace，
-     前後文不唯一就列出交人工）。〈按書卷累積〉改完用 .tmp/rewrite/acc_sync.py --apply 同步回 yaml。
+     前後文不唯一就列出交人工）。〈按書卷累積〉改完用 review_tool/acc_sync.py --apply 同步回 yaml。
    - 先全庫量一次，把真正的處數記進〈進度〉（2,700 是先前估的）。
 2. review_tool/morphcode.py：同樣的輸出格式，找詞形代碼（H／G 開頭的 STEP morphology 代碼）與語幹名
    （Qal、Niphal、Piel、Pual、Hiphil、Hophal、Hithpael……），附 STEP 原檔 Morphology 欄的英文展開；先全庫量一次。
@@ -81,7 +81,7 @@
   核對不到的改成原形或拿掉音譯，不保留查無出處的寫法。
 - 每卷先做 2 章當樣張，Opus 看全部改動再放大；保留詞形的句子另列給 Opus 每句看，是否真的講出了意義、意義有沒有出處。
 - 每批硬條件：scan_unsourced_tokens 沒有新增；改過的章 check_quote_fidelity（章，--min-chars 2）0 筆新增；
-  改過的條目 check_quote_fidelity --entry --min-chars 2；acc_verify.py 0 flag；verify_links <書名> PASS。
+  改過的條目 check_quote_fidelity --entry --min-chars 2；review_tool/acc_verify.py 0 flag；verify_links <書名> PASS。
 - commit 約 5 章一個：「<書名>：STEP 詞形改原形、保留的詞形講出意義（第1–5章）」。
 
 ## 階段 3：詞形代碼與語幹名（全庫，可與階段 2 同一卷一起做，分開 commit）
