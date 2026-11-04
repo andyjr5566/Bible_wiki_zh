@@ -129,8 +129,10 @@ rawdata 裡值得跨章累積、卻沒候選的概念 → 新增候選並補齊 
   - 帶斜線的希伯來字（`בְּ/יָד`）不照抄，也不自己拿掉斜線另造拼寫；改用白話交代組成（「介系詞加 יָד（yad，H3027G，hand）」）。
   - 欄位名不進正文：「簡要詞典義／詞典義／簡要義域 X」寫成「字典的意思是「X」」，「context gloss 作 X」寫成「這一節譯作「X」」；
     英文放「」、中譯緊接（）。字典的意思是可能義域，不寫成「這一節的意思是」。
-  - 寫完跑 `check_readability.py <書名> X --list` 與 `--entries --first <書名> X --list`（JARGON、E-JARGON 要 0）、MCP `scan_unsourced_tokens`。
-    檢查器抓不到帶字尾的斜線詞形與「簡要義域」，另用 `grep -nE "[A-Za-z']\.[A-Za-z'.]*/|/[A-Za-z']*\.[A-Za-z']" <檔>` 與 `grep -n 簡要義域 <檔>` 自查一次。
+  - 工具會幫忙：`run_chapter_manual.py prompts` 與 MCP `query_step_context` 的 STEP 資料每個字都附「原形」欄；
+    `run_chapter_manual.py check` 會列出 payload 裡照抄的斜線詞形與欄位名，並附 STEP 原形、Strong、morphology 與本節英文（判準在 `util/step_writing.py`）。
+    新章（主檔還沒渲染）列為 error、擋 check；已完成的章做勘誤時列為 warning：改到的那段要照這個寫法改，其他舊稿不必順手全改。
+  - 直接改 `link_folder` 條目或章節主檔、不走 check 時，跑 `check_readability.py <書名> X --list` 與 `--entries --first <書名> X --list`（JARGON、E-JARGON 要 0）、MCP `scan_unsourced_tokens`。
 - **圖表優先**：材料是流程／路線／對照／階層／關係／時間軸的形狀 → 對應 mermaid／表格；
   但圖表不折抵散文份量（字數與小節下限先由散文滿足）。
 - **格式硬規**：`organization` 用 YAML `|` 字面區塊；mermaid 節點 `A["標籤"]`、圖內不放

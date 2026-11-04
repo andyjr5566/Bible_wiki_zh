@@ -119,6 +119,12 @@ DEFAULT_STEP_PROMPT_CHAR_BUDGET = 7000
 DEFAULT_QUERY_MAX_RESULTS = 200
 HARD_QUERY_MAX_RESULTS = 200
 DEFAULT_QUERY_MAX_CHARS = 12000
+# 給寫作者的一行提示：STEP 詞形帶字首字尾斜線、欄位名是英文，照抄進正文讀者看不懂。
+WRITING_NOTE = (
+    "- 正文寫法：音譯寫「原形」（lexicon 括號裡的拼寫），不照抄帶斜線的詞形；要講字首、字尾、單複數時寫"
+    "「原形＋白話說明」，說明只取 morphology 與英文義；context gloss 寫成「這一節譯作「…」」，"
+    "brief lexicon 寫成「字典的意思是「…」」，欄位名不寫進正文。"
+)
 HARD_QUERY_MAX_CHARS = 12000
 
 
@@ -564,6 +570,7 @@ def discover_candidates(
             "morphology": o["morphology"],
             "gloss": o["gloss"],
             "transliteration": o["transliteration"],
+            "lexicon_transliteration": o["lexicon_transliteration"] or o["transliteration"],
         } for o in occs)
 
         candidates.append(
@@ -736,10 +743,11 @@ def render_candidate_summary(
                 lines.append(
                     f"  - {v['exact_strong']} | {v['lexicon_word']} ({v['lexicon_transliteration']}) | {v['lexicon_short']}"
                 )
-        lines.append("- instances:")
+        lines.append("- instances（第三欄是原形）:")
         for occ in c.occurrences:
+            lemma = occ.get("lexicon_transliteration") or c.lexicon_transliteration
             lines.append(
-                f"  - {occ['verse']}:{occ['position']} | {occ['surface']} | "
+                f"  - {occ['verse']}:{occ['position']} | {occ['surface']} | {lemma} | "
                 f"{occ['exact_strong']} | {occ['morphology']} | {occ['gloss']}"
             )
         lines.append("")
@@ -940,6 +948,7 @@ def select_m3_candidate_evidence(
             "morphology": w.morphology_raw or w.morphology,
             "gloss": w.gloss,
             "transliteration": w.transliteration,
+            "lexicon_transliteration": w.lexicon_transliteration or w.transliteration,
         } for w in target_occs)
         matched_candidates.append(
             StepCandidate(
@@ -1266,6 +1275,7 @@ def render_projection(
         f"- reference: {reference.book_name} {reference.chapter}",
         f"- selected verses: {','.join(map(str, selected_present_all)) or 'none'}",
         "- boundary: lexicon 是可能義域，不等於本節語境義；morphology 不自行證明神學結論。",
+        WRITING_NOTE,
     ]
 
     for verse, entry in all_matching:
@@ -1284,6 +1294,7 @@ def render_projection(
                 str(e.position),
                 e.word,
                 e.transliteration,
+                e.lexicon_transliteration or e.transliteration,
                 e.main_strong,
                 e.morphology_raw or e.morphology,
                 e.gloss,
@@ -1300,7 +1311,7 @@ def render_projection(
             + [
                 "",
                 "### Occurrences",
-                "format: position | original | transliteration | exact Extended Strong | morphology code | context gloss",
+                "format: position | original | transliteration（STEP 詞形，正文不照抄） | 原形 | exact Extended Strong | morphology code | context gloss",
             ]
             + occ_lines
             + lex_lines
@@ -1318,7 +1329,7 @@ def render_projection(
     lines.extend([
         "",
         "### Occurrences",
-        "format: position | original | transliteration | exact Extended Strong | morphology code | context gloss",
+        "format: position | original | transliteration（STEP 詞形，正文不照抄） | 原形 | exact Extended Strong | morphology code | context gloss",
     ])
     active_verse = None
     for verse, entry in included_occurrences:
@@ -1329,6 +1340,7 @@ def render_projection(
             str(entry.position),
             entry.word,
             entry.transliteration,
+            entry.lexicon_transliteration or entry.transliteration,
             entry.main_strong,
             entry.morphology_raw or entry.morphology,
             entry.gloss,

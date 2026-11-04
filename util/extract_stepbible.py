@@ -1065,6 +1065,9 @@ def _parse_markdown_table_row(line: str) -> list[str]:
     return cells
 
 
+_LEXICON_HEAD_RE = re.compile(r"^([^\s(][^():]*?) \(([^()]+)\)(?::|$)")
+
+
 def parse_rendered_markdown_text(text: str) -> StepDocument:
     """Parse the canonical ``render_markdown`` TXT representation.
 
@@ -1157,6 +1160,8 @@ def parse_rendered_markdown_text(text: str) -> StepDocument:
             # compatibility: it remains a valid exact morphology value even
             # though it is less compact in projections than a native code.
             morphology_raw = morphology = morphology_cell
+        # 渲染時 lexicon 欄開頭是「原形字 (原形音譯):」（見 render），讀回來才有原形可用
+        lex_head = _LEXICON_HEAD_RE.match(cells[6])
         verses[current_verse].append(WordEntry(
             reference=f"{reference.code}.{reference.chapter}.{current_verse}",
             position=position,
@@ -1169,6 +1174,8 @@ def parse_rendered_markdown_text(text: str) -> StepDocument:
             morphology_raw=morphology_raw,
             morphology=morphology,
             lexicon_short=cells[6],
+            lexicon_word=lex_head.group(1) if lex_head else "",
+            lexicon_transliteration=lex_head.group(2) if lex_head else "",
         ))
 
     if not verses:

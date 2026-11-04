@@ -641,6 +641,14 @@ def cmd_check(args):
     # 高風險早篩：查無出處的希伯來字母（P4 也會擋）與音譯複核（P4 也會提醒）
     problems.extend(rc._unsourced_hebrew_errors(ctx))
     warnings.extend(rc._transliteration_review(ctx))
+    # STEP 照抄進正文（斜線詞形、英文欄位名）：新章擋下；已渲染過主檔的章做勘誤時只提醒
+    step_msgs, step_total = rc._step_writing_issues(ctx)
+    if step_msgs:
+        new_chapter = not (rc.book_directory(ctx.root, ctx.book) / f"第{ctx.chapter}章.md").exists()
+        head = f"STEP 寫法沒轉白話 {step_total} 處（寫法見 agent_maintenance_prompt.md〈STEP 原文資料寫給讀者看的寫法〉）"
+        if step_total > len(step_msgs):
+            head += f"，以下列前 {len(step_msgs)} 處"
+        (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(step_msgs))
 
     for item in warnings:
         print(f"⚠️ {item}")

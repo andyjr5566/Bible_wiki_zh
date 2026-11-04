@@ -46,6 +46,7 @@ import render_entry
 import resolve_link_candidates as resolver
 import source_excerpts
 import step_context
+import step_writing
 import validate_knowledge_base as vkb
 from model_client import ModelError, ModelValidationError, call_model
 from yaml_io import write_yaml_atomic
@@ -600,7 +601,7 @@ STEP_USAGE_RULES = (
     "推出神學結論。語言事實與註釋家的解讀必須分開表述，神學判斷仍須由經文脈絡或"
     "註釋來源支持。\n"
     "- 表達不同層次時要正面分層：先說 STEP 能確認的字形、lemma、Strong、morphology、"
-    "本節譯義或簡要義域，再說部分註釋如何從整段或其他經文進一步理解。除非原文、"
+    "這一節的譯法或字典的意思，再說部分註釋如何從整段或其他經文進一步理解。除非原文、"
     "Strong、詞形或 lexical identification 確有可驗證衝突，否則不要寫成『這個字不能"
     "證明……』『STEP 沒有這個意思』『這只是神學推論』等反駁或裁決語氣。\n"
     "- STEP 可以觸發原文候選，但只建立有研究價值、跨章累積價值或實質內容的概念；"
@@ -649,8 +650,11 @@ PLAIN_LANGUAGE_RULES = (
     "- 學術用語與專有名詞第一次出現時，順手用一句白話解釋"
     "（例如寫『神不靠現成的材料，從沒有造出有』，不要只丟 ex nihilo 這類外文術語）。\n"
     "- STEP 的原文資料歡迎寫進正文，寫法要讓一般人看得懂：先寫中文意思，再附原文字"
-    "（希伯來字、音譯、Strong 編號放括號）；STEP 的分段音譯（va/i.yikh.Rot）改寫成詞的原形，"
-    "『簡要詞典義』『context gloss』這類欄位名換成白話（『字典的意思是……』）。\n"
+    "（希伯來字、音譯、Strong 編號放括號）。音譯一律寫原形：STEP 證據裡『原形』那一欄"
+    "（lexicon 括號裡的拼寫），不照抄帶斜線的詞形（naf.Sh/o、va/i.yikh.Rot），帶斜線的希伯來字也不照抄；"
+    "要講字首、字尾、單複數時寫『原形＋白話說明』（例：『男子是 ne.phesh 加「他的」字尾』），"
+    "說明只取該字的 morphology 與英文義。context gloss 寫成『這一節譯作「…」』，"
+    "brief lexicon 寫成『字典的意思是「…」』；『簡要詞典義』『簡要義域』『context gloss』這類欄位名不寫進正文。\n"
     "- 只講內容，不談這份整理本身：不寫『我們把各家並列出來』『不替讀者下定論』"
     "『這裡需要稍微修正』『詳見該條目』這類編輯口吻或導覽句；要呈現分歧，就直接讓各家並陳。\n"
     "- 避免 AI 腔：不用『不是X而是Y』『不只是X更是Y』的對仗轉折，"
@@ -2376,6 +2380,55 @@ def _unsourced_hebrew_errors(ctx):
                 f"只保留來源實際出現的形式"
             )
     return errors
+
+
+_STEP_WRITING_SKIP_KEYS = {
+    "sources", "references", "name", "aliases", "surfaces", "related_entries", "secondary_types", "type", "status",
+}
+
+
+def _step_writing_issues(ctx, limit=40):
+    """payload 正文裡照抄的 STEP 斜線詞形與英文欄位名，附 STEP 原形建議（判準在 step_writing）。
+
+    回傳 (訊息清單, 總筆數)。全庫實測（2026-11，83 章 .tmp）命中 2,563 處，都在申、書與民的舊稿，
+    大半是累積摘要；所以 cmd_check 只對還沒渲染主檔的新章當 error，已完成的章做勘誤時列 warning。
+    """
+    try:
+        document = extract_stepbible.parse_rendered_markdown(
+            step_context.find_formal_step_source(ctx.root, ctx.book, ctx.chapter))
+        lemmas = step_writing.lemma_map(document)
+    except Exception:
+        lemmas = {}
+    targets = [ctx.path("chapter_content.yaml")]
+    out_dir = ctx.path("entry_content")
+    if out_dir.exists():
+        targets.extend(sorted(out_dir.glob("*.yaml")))
+
+    def strings(value, key=None):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k not in _STEP_WRITING_SKIP_KEYS:
+                    yield from strings(v, k)
+        elif isinstance(value, list):
+            for v in value:
+                yield from strings(v, key)
+        elif isinstance(value, str):
+            yield key, value
+
+    messages, total = [], 0
+    for path in targets:
+        if not path.exists():
+            continue
+        try:
+            data = _read_yaml(path) or {}
+        except Exception:
+            continue
+        for key, text in strings(data):
+            for kind, token in step_writing.find_issues(text):
+                total += 1
+                if len(messages) < limit:
+                    messages.append(f"{path.name}（{key}）: {step_writing.describe(kind, token, lemmas)}")
+    return messages, total
 
 
 def _maqqef_halves_are_sourced(run, corpus_stripped):

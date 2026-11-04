@@ -95,7 +95,7 @@ review 預算）以 `AGENTS.md` 為準，這裡不重抄；架構與設計判斷
    - STEP 原文資料的寫法（M3、M6 都一樣）照 `agent_maintenance_prompt.md`〈STEP 原文資料寫給讀者看的寫法〉：
      音譯寫原形（STEP 原檔該列最後一欄括號裡的拼寫），不寫斜線分段詞形；要講字首字尾時寫「原形＋白話說明」；
      不寫「簡要詞典義／簡要義域／context gloss」這類欄位名，改成「字典的意思是「X」」「這一節譯作「X」」。
-     落地 prompt 若仍用舊欄位名舉例，照這條寫。
+     STEP 證據每個字都附「原形」欄可直接用；`check` 會擋照抄的斜線詞形與欄位名，並列出建議原形。
    - M3 gate 通過後重跑 `prompts` 取得正式 M6 prompt，手寫 `chapter_content.yaml`，過 M6 gate。
    - 接著 `python util/run_chapter_manual.py check 【書名】 X`，再 `run`。`run` 缺 payload 會直接
      報錯，不會自動產生內容。
