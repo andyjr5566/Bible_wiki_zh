@@ -325,3 +325,10 @@ B 組（來源當主語）不在本表，見上方〈B 建議〉。
 - 民36：65d0f6958。缺導覽段 1→0（142 字）、JARGON 13→0；E4 五個條目完成；首建 5 個條目 --entry 全 PASS。audit 除 BARE 1（原稿既有）外全 0。
 - 民數記階段 3 全卷收尾（民36 完成後）：verify_links BROKEN 0／INVALID 0／UNKNOWN 0（PENDING_SCRIPTURE_REFS 108，依規則存在）；audit.py 1 36 --no-quote 除 BARE 13 處（民2、8、10、13、15、16、18、23×2、24、27、33、36，皆原稿既有短句）外全 0；validate_knowledge_base --base=HEAD 0 errors／0 warnings PASS；check_readability 民數記（36 章）缺導覽段 0、JARGON 0、SAYLIST 0、FOOTNOTE 0、STYLE 0；bareverse.py 民數記 剩 89 處（條目 65 個：本章可能 15、本章確認 39、節不確定 8、節可能 10、節確認 17），留給統一處理。逐章工作表只剩 E3 名單固定的 10 項（皆已完成）。
 - 階段 5（2026-11-04）：9df012d42 裸節號 89 處改完，bareverse 掃描 E-節 0、E-本章 0；verify_links 民數記 PASS、validate_knowledge_base PASS。
+- B 民6：810b7f934。代號每千字 14.9→9.5、含書名 20.6→15.8、「X說」3.9→0.9、代號開頭 59%→15%；SAYLIST 0。舊錯：兩句《串珠聖經註釋》誤掛《民數記串珠聖經註釋》、BH nazir 中譯放進「」、丁良才「就是喜悅的意思」用『』並誤稱四個字。audit 全 0。
+- B 民25：80ed4445d。代號每千字 13.5→9.2、含書名 20.8→16.9、「X說」7.3→3.5、代號開頭 47%→17%；SAYLIST 0。米甸被追討的三解改條列；未標書名的「串珠」改標《民數記串珠》。audit 全 0。
+- B 民5：15b6109c4。代號每千字 11.4→4.9、含書名 18.2→12.0、「X說」2.1→0.4、代號開頭 61%→17%；SAYLIST 0。舊錯：思想問題屬《串珠聖經註釋》且原文是反問，原稿掛《民數記串珠》並寫成斷言；v1-4 兩句照 GT 原檔標《啟導本聖經民數記註釋》。audit 全 0。
+- B 民8：cd6b4f2ba。代號每千字 12.7→7.2、含書名 18.2→12.9、「X說」3.0→0.9、代號開頭 60%→12%；SAYLIST 0。舊錯：點燈的猶太傳統原掛在「CT 另補」名下，實出丁良才。audit 全 0（原 BARE 1 消失）。
+- B 民15：03e8a6939。代號每千字 12.6→7.3、含書名 20.3→14.3、「X說」3.4→0.4、代號開頭 61%→20%；SAYLIST 0。audit 全 0（原 BARE 1 補經文原句後消失）。
+- B 民23：6b29d71f1。代號每千字 12.9→8.3、含書名 19.7→14.9、「X說」4.4→2.4、代號開頭 50%→13%；SAYLIST 0。audit 全 0（原 BARE 2 併段後消失）。
+- B 組六章共同：本章整理引句 0 筆；章節引句閘門的對不上只剩 entry_content／link_updates.yaml 既有引句（民6 5／8、民25 9／10、民5 3／5、民8 8／13、民15 0／9、民23 4／4，括號為不加／加 --min-chars 2，未動）；verify_links 民數記 BROKEN 0／INVALID 0／UNKNOWN 0；validate_knowledge_base --base=HEAD 0 errors／0 warnings PASS。其次候選民12、民17、民16 未做。
