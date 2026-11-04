@@ -14,13 +14,13 @@ source_scope: collected_only
 
 ### 原文怎麼寫
 
-STEP 顯示這一節先寫 hish.Likh（H7993，簡要詞典義 sha.lakh: to throw）'a.va.Nim ge.do.Lot（H68G 加 H1419A，簡要詞典義分別是 e.ven: stone 與 ga.dol: great: large）min- ha./sha.Ma.yim（H8064，簡要詞典義 sha.ma.yim: heaven）——字面就是從天上扔下大石頭；到了後半節才用 be./'av.Nei ha./ba.Rad（H68G 加 H1259，簡要詞典義 ba.rad: hail），也就是冰雹的石頭。
+STEP 顯示這一節先寫 hish.Likh（H7993，原形 sha.lakh，字典的意思是「to throw」（投擲））e.ven ga.dol（H68G 加 H1419A，字典的意思分別是「stone」（石頭）與「great: large」（大））min sha.ma.yim（H8064，字典的意思是「heaven」（天））——字面就是從天上扔下大石頭；到了後半節才用 e.ven ba.rad（H68G 加 H1259，字典的意思是「hail」（冰雹）），也就是冰雹的石頭。
 
 CT 的原文字義給「冰雹」石頭，並說『大冰雹』是能夠致人於死程度的大小。GT《約書亞記研經資料》說「大冰雹」原文是「大的石頭」，七十士譯本翻譯為「冰雹」；又說「從天上」是「諸天」或「天空」。
 
 ### 同一個字後面還會再出現一次
 
-GT《丁道爾聖經注釋》指出一個容易被跳過的接點：冰雹也預示了後來用來封住盟軍首領洞口的大石頭，書10:18 那幾塊大石頭在希伯來文是同一個字。它並在書10:18 的註解裡把這層意思說完：在約書亞的指揮之下，以色列人仿效神的作為，也用到圓形大石。STEP 也可以核對這一點——書10:27 把石頭放在洞口用的正是 'a.va.Nim ge.do.lOt（H68G 加 H1419A），和書10:11 那個詞組相同。
+GT《丁道爾聖經注釋》指出一個容易被跳過的接點：冰雹也預示了後來用來封住盟軍首領洞口的大石頭，書10:18 那幾塊大石頭在希伯來文是同一個字。它並在書10:18 的註解裡把這層意思說完：在約書亞的指揮之下，以色列人仿效神的作為，也用到圓形大石。STEP 也可以核對這一點——書10:27 把石頭放在洞口用的正是 e.ven ga.dol（H68G 加 H1419A），和書10:11 那個詞組相同。
 
 ### 古代近東文獻裡的「天上的石頭」
 
@@ -57,4 +57,4 @@ CT 在話中之光提出一個從經文本身讀出來的觀察：冰雹似是�
 - 拾穗（ccbiblestudy GT）: 約書亞記第十章拾穗 — 書十11《丁道爾聖經注釋》《聖經精讀本》《研經資料》、書十9~11《雷氏研讀本》、書十18《丁道爾聖經注釋》論大石頭同字（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT10.htm>）
 - 研經註解（KingComments）: Joshua 10 — 7-15 The LORD Defeats the Amorites（The LORD has His own weapon in the hailstones）（<https://www.kingcomments.com/en/bible-studies/Jos/10>）
 - 研經註解（BibleHub Study）: Joshua 10:11 — the LORD cast down on them large hailstones from the sky 段（<https://biblehub.com/study/joshua/10.htm>）
-- 原文資料（STEP Bible）: Joshua 10:11、27 — hish.Likh（H7993）、'a.va.Nim ge.do.Lot（H68G＋H1419A）、min- ha./sha.Ma.yim（H8064）、be./'av.Nei ha./ba.Rad（H68G＋H1259，ba.rad: hail）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 10:11、27 — sha.lakh（H7993）、e.ven ga.dol（H68G＋H1419A）、min sha.ma.yim（H8064）、e.ven ba.rad（H68G＋H1259，字典的意思是「hail」（冰雹））（<https://github.com/STEPBible/STEPBible-Data>）

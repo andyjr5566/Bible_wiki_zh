@@ -14,7 +14,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示這個動詞是 va/y.hu.Me/m（H2000，簡要詞典義 ha.mam: to confuse，本節逐字解 he routed them），而且它是書10:10 的第一個字，主詞是耶和華。CT 的原文字義給「潰亂」困惑、打亂。GT《約書亞記研經資料》說這個字是「使困惑，打亂」。
+STEP 顯示這個動詞是 ha.mam（H2000，字典的意思是「to confuse」（使混亂），本節譯義是 he routed them），而且它是書10:10 的第一個字，主詞是耶和華。CT 的原文字義給「潰亂」困惑、打亂。GT《約書亞記研經資料》說這個字是「使困惑，打亂」。
 
 ### 這個字在舊約與古代近東的用法
 
@@ -50,4 +50,4 @@ GT《綜合解讀》把因果關係擺清楚：雖然以色列人一夜急行軍
 - 拾穗（ccbiblestudy GT）: 約書亞記第十章拾穗 — 書十9~10《丁道爾聖經注釋》、書十10《研經資料》《綜合解讀》論 hmm 這個動詞（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT10.htm>）
 - 研經註解（KingComments）: Joshua 10 — 7-15 The LORD Defeats the Amorites（The LORD is fighting along. He confuses the enemy）（<https://www.kingcomments.com/en/bible-studies/Jos/10>）
 - 研經註解（BibleHub Study）: Joshua 10:10 — And the LORD threw them into confusion before Israel 段（<https://biblehub.com/study/joshua/10.htm>）
-- 原文資料（STEP Bible）: Joshua 10:10 — va/y.hu.Me/m（H2000，ha.mam: to confuse；本節逐字解 he routed them）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 10:10 — ha.mam（H2000，字典的意思是「to confuse」（使混亂）；本節譯義 he routed them）（<https://github.com/STEPBible/STEPBible-Data>）
