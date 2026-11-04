@@ -19,7 +19,7 @@
 - LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
 - OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
 - JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
-  （va/i.yikh.Rot）、「簡要詞典義」「context gloss」之類的詞典欄位名。STEP 資料本身
+  （va/i.yikh.Rot、naf.Sh/o）、帶斜線的原文字（בְּ/יָד）、「簡要詞典義」「簡要義域」「context gloss」之類的詞典欄位名。STEP 資料本身
   歡迎寫進正文，括號裡的 Strong 編號（H1254A）也是要保留的內容元素，都不算。
 - STYLE：不是X而是Y、值得注意的是……等 AI 腔（「」引文內不算）。
 
@@ -53,6 +53,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from util import console  # noqa: E402
 from util.book_paths import BOOK_NUMBERS, book_directory, existing_book_directories  # noqa: E402
+from util import step_writing  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK_FOLDER = ROOT / "link_folder"
@@ -84,9 +85,11 @@ ACCUM_BLOCK_RE = re.compile(
     r"<!-- accumulation:[^:]+:\d+:start -->(.*?)<!-- accumulation:[^:]+:\d+:end -->", re.S
 )
 
+# 判準與 run_chapter_manual check 共用（util/step_writing.py）
 JARGON_PATTERNS = [
-    ("斜線音譯", re.compile(r"(?<![A-Za-z/:])[A-Za-z'.]*[A-Za-z]\.?/[A-Za-z'.]*\.[A-Za-z'.]+")),
-    ("詞典欄位", re.compile(r"簡要詞典義|詞典義|context gloss|lexicon", re.I)),
+    ("斜線音譯", step_writing.LATIN_SLASH_RE),
+    ("斜線原文字", step_writing.HEBREW_SLASH_RE),
+    ("詞典欄位", step_writing.LABEL_RE),
 ]
 STYLE_PATTERNS = [
     ("對仗", re.compile(r"不是[^。；，\n]{1,40}而是|並不是[^。；，\n]{1,40}而是|不只是[^。；\n]{1,20}更是")),

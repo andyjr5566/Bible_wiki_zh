@@ -16,7 +16,7 @@ LATIN_SLASH_RE = re.compile(
     r"(?<![A-Za-z'/:.])[A-Za-z'.]*[A-Za-z'](?:\.[A-Za-z'.]*/|/[A-Za-z'.]*\.)[A-Za-z'./]*[A-Za-z']"
 )
 HEBREW_SLASH_RE = re.compile(r"[֐-׿]+(?:/[֐-׿]+)+")
-LABEL_RE = re.compile(r"簡要詞典義|簡要義域|簡要辭典|詞典義|context gloss|brief lexicon", re.I)
+LABEL_RE = re.compile(r"簡要詞典義|簡要義域|簡要辭典|詞典義|context gloss|brief lexicon|lexicon", re.I)
 
 _QUOTE_RE = re.compile(r"「(?:[^「」]|『[^『』]*』)*」")
 _MASK_RE = re.compile(r"\[\[[^\]]*\]\]|https?://\S+|`[^`]*`|<[^>]*>")
