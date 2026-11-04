@@ -14,7 +14,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示這一句是 tih.Yeh zot 'ot be./kir.be./Khem——'ot（H226H，簡要詞典義 ot: sign: indicator），be./kir.be./Khem（H7130G，簡要詞典義 qe.rev: entrails: among，這裡是「在你們中間」）。CT 的原文字義給「證據」的就是「記號」兩個字，並說這是指具有意義的記號。
+STEP 顯示這一句是 tih.Yeh zot 'ot qe.rev——'ot（H226H，字典的意思是「sign: indicator」（記號；標誌）），qe.rev（H7130G，字典的意思是「entrails: among」（內臟；在……之中），這裡是「在你們中間」）。CT 的原文字義給「證據」的就是「記號」兩個字，並說這是指具有意義的記號。
 
 這裡的 ot 是單獨使用，指一件立在地上、看得見摸得著的實物。它與同一個字在別處與其他詞連用、指神蹟奇事的用法屬於不同的搭配。
 
