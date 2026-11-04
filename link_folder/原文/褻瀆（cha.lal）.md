@@ -16,7 +16,7 @@ source_scope: collected_only
 
 它在利21 出現七次、分布在六節裡。難處在於和合本按語境換了三種中文說法，讀者從中文完全看不出它們是同一個字：
 
-| 節 | 和合本用詞 | STEP 逐字解 | 詞形（STEP morphology） |
+| 節 | 和合本用詞 | STEP 這一節的譯法 | 詞形（STEP morphology） |
 |---|---|---|---|
 | 4 | 從俗沾染自己 | to profane himself | Niphal 不定詞＋三單陽字尾 |
 | 6 | 褻瀆神的名 | they will profane | Piel 未完成三複陽 |
@@ -30,7 +30,7 @@ source_scope: collected_only
 
 **與它相對的那個字是「使成聖」。** STEP語言資料顯示 קָדַשׁ（qa.dash）字典的意思是「to consecrate」（分別為聖），它的 Piel 分詞在 v8、v15 與 v23 各出現一次，主詞每一次都是神。CT 也數過同一件事：「經文中曾三次提及使人成聖的神(參8，15，23節)，我們必須分別為聖歸給神」。一章之內兩股力量對著拉——神那一邊做的是使人成聖，祭司這一邊要防的是把它弄髒。
 
-**利21:4 的「從俗」，原文裡並沒有「習俗」。** STEP 對這節的逐字解是「不可／使自己不潔／בַּעַל（ba.al，逐字解 a husband）／在他的親族中／以致弄髒自己」。CT 的原文字義欄給的方向相同：「從俗」標為「刺穿，傷害，玷污」，「為首」標為「丈夫，主人，擁有者」。至於這一節該怎麼讀，各家意見分歧，另見利21:4 的解經爭議整理。
+**利21:4 的「從俗」，原文裡並沒有「習俗」。** STEP 對這節逐字的譯法依序是「not」（不）、「he will make himself unclean」（他要使自己不潔）、「a husband」（丈夫，原文 בַּעַל，ba.al）、在他的親族中（among kinspeople his）、「to profane himself」（褻瀆自己）。CT 的原文字義欄給的方向相同：「從俗」標為「刺穿，傷害，玷污」，「為首」標為「丈夫，主人，擁有者」。至於這一節該怎麼讀，各家意見分歧，另見利21:4 的解經爭議整理。
 
 ## 按書卷累積
 
@@ -72,6 +72,6 @@ source_scope: collected_only
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Leviticus 21 — חָלַל（cha.lal，H2490H）本章 7 處詞形、詞形變化 與 context gloss；קָדַשׁ（qa.dash，H6942G）Piel 分詞 4 處；v4 בַּעַל（ba.al）逐字解（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Leviticus 21 — חָלַל（cha.lal，H2490H）本章 7 處詞形、詞形變化 與 context gloss；קָדַשׁ（qa.dash，H6942G）Piel 分詞 4 處；v4 בַּעַל（ba.al）這一節的譯法（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 利21:4、21:8 原文字義與話中之光——「從俗」字義、三次提及使人成聖的神（<https://www.ccbiblestudy.org/Old%20Testament/03Lev/03CT21.htm>）
 - 拾穗（ccbiblestudy GT）: 利21:1 丁良才註釋——眾人／祭司／大祭司三層聖潔等級；串珠聖經註釋 利21:1~22:33 祭司及祭物的聖潔（<https://www.ccbiblestudy.org/Old%20Testament/03Lev/03GT21.htm>）
