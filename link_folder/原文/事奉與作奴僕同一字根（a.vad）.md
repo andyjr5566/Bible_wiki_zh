@@ -80,9 +80,9 @@ STEP 逐字資料把這五處排出來：
 | 節 | 和合本 | STEP 音譯 | Strong | 字典的意思 |
 |---|---|---|---|---|
 | 6 | 為奴之家 | 'a.va.Dim | H5650 | servant/slave |
-| 9 | 也不可事奉他 | ta.'a.ve.De/m | H5647H | to serve: minister |
+| 9 | 也不可事奉他 | a.vad（後加『他們』字尾） | H5647H | to serve: minister |
 | 13 | 六日要勞碌 | ta.'a.Vod | H5647I | to serve: labour |
-| 14 | 你的僕婢 | 'av.de./kha | H5650 | servant/slave |
+| 14 | 你的僕婢 | e.ved（後加『你的』字尾） | H5650 | servant/slave |
 | 15 | 在埃及地作過奴僕 | 'E.ved | H5650 | servant/slave |
 
 H5647 是動詞 a.vad，H5650 是由它來的名詞 e.ved；STEP 字典把動詞的兩個編號分別記成 to serve: minister 與 to serve: labour，同一個動作按上下文落在宗教服事或日常勞動兩邊。
