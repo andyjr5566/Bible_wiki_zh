@@ -16,9 +16,9 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「思想」是 ve./ha.Gi.ta（H1897，形態 Hc/Vqq2ms），本節譯義是 and you will meditate，簡要詞典義是 ha.gah: to mutter。「晝夜」是 yo.Mam（H3119，by day）與 va./Lay.lah（H3915，night）。同節前半的「你的口」是 mi./Pi./kha（H6310G，簡要詞典義 peh: lip），「律法書」是 se.Fer ha./to.Rah（H5612H 簡要詞典義 se.pher: scroll: book，加 H8451 簡要詞典義 to.rah: instruction）。
+STEP 顯示「思想」是 ha.gah（H1897，形態 Hc/Vqq2ms），本節譯義是 and you will meditate，字典的意思是「to mutter」（低聲出聲）。「晝夜」是 yo.Mam（H3119，by day）與 lay.lah（H3915，night）。同節前半的「你的口」是 peh（H6310G，字典的意思是「lip」（嘴唇）），「律法書」是 se.Fer to.rah（H5612H，原形 se.pher，字典的意思是「scroll: book」（卷；書）；加 H8451，字典的意思是「instruction」（教導））。
 
-詞典把 ha.gah 的義域寫成低聲出聲的動作，而這個動詞在本節裡緊接著「口」出現。語言事實到此為止；這個字在本節究竟涵蓋多少範圍，各家的說法要分開看。
+字典把 ha.gah 的意思列為「to mutter」，指低聲出聲的動作，而這個動詞在本節裡緊接著「口」出現。語言事實到此為止；這個字在本節究竟涵蓋多少範圍，各家的說法要分開看。
 
 ### 各家怎麼讀
 

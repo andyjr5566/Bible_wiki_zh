@@ -15,13 +15,13 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「帶著兵器」是 cha.mu.Shim（H2571，形態 HVqsmpa），本節譯義是 arrayed for battle，簡要詞典義是 cha.mush: armed。同一節的「大能的勇士」是 gi.bo.Rei ha./Cha.yil（H1368 加 H2428G），「過去」是 ta.'av.Ru（H5674A，簡要詞典義 a.var: to pass），「幫助」是 va./'a.zar.Tem（H5826，簡要詞典義 a.zar: to help）。
+STEP 顯示「帶著兵器」是 cha.mu.Shim（H2571，形態 HVqsmpa），本節譯義是 arrayed for battle，原形 cha.mush，字典的意思是「armed」（配備兵器的）。同一節的「大能的勇士」是 gi.bo.Rei cha.yil（H1368 加 H2428G），「過去」是 ta.'av.Ru（H5674A，原形 a.var，字典的意思是「to pass」（經過）），「幫助」是 a.zar（H5826，字典的意思是「to help」（幫助））。
 
 ### 與數字五的關聯
 
 GT 兩份子來源都指向同一個字根。GT《約書亞記綜合解讀》說：「「帶著兵器 חָמַשׁ」原文的字根是「第五 חֹמֶשׁ」，可能當時的以色列軍隊採用五人一組的戰鬥隊形。」GT《聖經精讀本──約書亞記註解》說得更完整：帶著兵器的希伯來語派生於指數字五的詞根，含有準備參戰之意；據推測，兩個半支派軍隊可能是採用了五人為一組的戰鬥隊型。
 
-STEP 這一層能確認的是本節的字形、Extended Strong 與詞義（armed／arrayed for battle）；字根與「第五」的關聯以及五人隊形的推測，是上述兩份 GT 子來源的說明，兩位作者自己也用了「可能」與「據推測」。
+STEP 這一層能確認的是本節的字形、Strong 編號與詞義（armed／arrayed for battle）；字根與「第五」的關聯以及五人隊形的推測，是上述兩份 GT 子來源的說明，兩位作者自己也用了「可能」與「據推測」。
 
 ### 人數的估算
 

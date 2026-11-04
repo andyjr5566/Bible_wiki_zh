@@ -15,7 +15,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「違背」是 yam.Reh（H4784，形態 HVhi3ms），本節譯義是 he will rebel toward，簡要詞典義是 ma.rah: to rebel。緊接的受詞是 'et- Pi./kha（H6310I，簡要詞典義 peh: lip: word），字面是「你的口」；下半句「不聽從你所吩咐他的一切話」是 yish.Ma'（H8085H，簡要詞典義 sha.ma: to hear: obey）加 de.va.Rei./kha（H1697G，簡要詞典義 da.var: word）。末尾的「就必治死他」是 yu.Mat（H4191，形態 HVHi3ms，本節譯義 he will be put to death）。
+STEP 顯示「違背」是 yam.Reh（H4784，形態 HVhi3ms），本節譯義是 he will rebel toward，原形 ma.rah，字典的意思是「to rebel」（悖逆）。緊接的受詞是 'et- peh（H6310I，字典的意思是「lip: word」（嘴唇；話）），字面是「你的口」；下半句「不聽從你所吩咐他的一切話」是 yish.Ma'（H8085H，原形 sha.ma，字典的意思是「to hear: obey」（聽；順從））加 da.var（H1697G，字典的意思是「word」（話））。末尾的「就必治死他」是 yu.Mat（H4191，形態 HVHi3ms，本節譯義 he will be put to death）。
 
 CT 的原文字義給「違背」的是背逆的，抗拒的；給「治死」的是處死，殺死。
 

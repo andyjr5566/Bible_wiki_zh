@@ -16,19 +16,19 @@ source_scope: collected_only
 
 STEP 顯示這裡用了兩個動詞。
 
-| 節次 | 中文 | 原文 | Extended Strong | morphology | STEP 本節譯義 | 簡要詞典義 |
+| 節次 | 中文 | 原文 | Strong 編號 | 詞形標記 | 本節譯義 | 字典的意思 |
 |---|---|---|---|---|---|---|
-| 書1:7 | 順利 | tas.Kil | H7919A | HVhj2ms | you may prosper | sa.khal: be prudent |
-| 書1:8 | 亨通 | tatz.Li.ach | H6743B | HVhi2ms | you will make successful | tsa.lech: to prosper |
-| 書1:8 | 順利 | tas.Kil | H7919A | HVhi2ms | you will be successful | sa.khal: be prudent |
+| 書1:7 | 順利 | tas.Kil | H7919A | HVhj2ms | you may prosper | be prudent（謹慎，明智） |
+| 書1:8 | 亨通 | tatz.Li.ach | H6743B | HVhi2ms | you will make successful | to prosper（亨通） |
+| 書1:8 | 順利 | tas.Kil | H7919A | HVhi2ms | you will be successful | be prudent（謹慎，明智） |
 
-書1:8 的 tatz.Li.ach 帶著受詞：STEP 標出後面接的是 'et- de.ra.Khe./kha（H1870L，形態 HNcmpc/Sp2ms，gloss 作 ways/ your，簡要詞典義 de.rekh: way: journey），和合本譯作「你的道路」。CT 在書1:7 把同一組應許理解為「無論往哪裡去，都可以順利」。
+書1:8 的 tatz.Li.ach 帶著受詞：STEP 標出後面接的是 'et- de.rekh（H1870L，形態 HNcmpc/Sp2ms，本節譯義 ways 加 your，字典的意思是「way: journey」（路；旅程）），和合本譯作「你的道路」。CT 在書1:7 把同一組應許理解為「無論往哪裡去，都可以順利」。
 
-sa.khal 的簡要詞典義寫作 be prudent，本節譯義則是成功；CT 的原文字義給「順利」的是興盛，成功，給「亨通」的是奔騰，昌盛。詞典的義域與本節的譯法都在同一個字底下，兩層並存。
+sa.khal 字典的意思是「be prudent」（謹慎，明智），本節譯義則是成功；CT 的原文字義給「順利」的是興盛，成功，給「亨通」的是奔騰，昌盛。詞典的義域與本節的譯法都在同一個字底下，兩層並存。
 
 ### 這種順利指的是什麼
 
-BH 把範圍界定得很清楚：「Prosperity meant success in fulfilling the Lord's covenant purposes: receiving the land, establishing Israel in peace, and living under God's blessing.」（這裡的亨通指的是成就耶和華立約的心意——得地、使以色列安然立定、活在神的祝福之下。）BH 在書1:8 又說這應許包含在地上得勝、安全、多結果子與平安，而不是個人的財富或成就。
+BH 把範圍界定得很清楚：「Prosperity meant success in fulfilling the Lord's covenant purposes: receiving the land, establishing Israel in peace, and living under God's blessing.」（這裡的亨通指的是成就耶和華立約的心意——得地、使以色列安然立定、活在神的祝福之下。）BH 在書1:8 又說這應許包含在地上得勝、安全、多結果子與平安，並不只是個人的財富或成就。
 
 GT《聖經精讀本──約書亞記註解》指出這是附條件的應許：「本節論及了神對以色列百姓附有條件的應許。若神願意，他也能強制性地使不願順服的百姓順服自己，而成就自己的事情。然而，神不喜悅這種作法，他喜悅他的百姓自發地順服自己。」
 
