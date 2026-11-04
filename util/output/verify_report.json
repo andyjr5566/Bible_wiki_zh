@@ -1,7 +1,7 @@
 {
   "source": "offline-disk-scan",
   "broken_links_count": 0,
-  "pending_scripture_refs_count": 109,
+  "pending_scripture_refs_count": 107,
   "invalid_scripture_refs_count": 0,
   "unknown_links_count": 0,
   "broken_links": [],
@@ -55,11 +55,6 @@
       "entity": "27 但以理書/第7章",
       "book": "但以理書",
       "chapter": 7
-    },
-    {
-      "entity": "27 但以理書/第9章",
-      "book": "但以理書",
-      "chapter": 9
     },
     {
       "entity": "何西阿書",
@@ -235,11 +230,6 @@
       "entity": "56 提多書/第3章",
       "book": "提多書",
       "chapter": 3
-    },
-    {
-      "entity": "09 撒母耳記上/第1章",
-      "book": "撒母耳記上",
-      "chapter": 1
     },
     {
       "entity": "09 撒母耳記上/第16章",
