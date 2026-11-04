@@ -11,11 +11,11 @@ source_scope: collected_only
 
 ## 定義
 
-第3節說：「那時，耶和華─你的神必憐恤你，救回你這被擄的子民；耶和華─你的神要回轉過來，從分散你到的萬民中將你招聚回來。」
+申30:3 說：「那時，耶和華─你的神必憐恤你，救回你這被擄的子民；耶和華─你的神要回轉過來，從分散你到的萬民中將你招聚回來。」
 
-STEP 顯示這一句是 ve./Shav 加上受詞 she.vu.te./Kha（H7622，簡要詞典義 she.vut: captivity）——動詞是回轉，受詞是你的被擄。同一節接著用了兩個動作：ve./ri.cha.Me./kha（H7355，簡要詞典義 ra.cham: to have compassion，憐恤你）與 ve./ki.betz./Cha（H6908，簡要詞典義 qa.vats: to gather，招聚你）。
+STEP 顯示這一句是 shuv 加上受詞 she.vut（H7622，字典的意思是「captivity」（被擄））——動詞是回轉，受詞是你的被擄。同一節接著用了兩個動作：ra.cham（H7355，字典的意思是「to have compassion」（憐憫），憐恤你）與 qa.vats（H6908，字典的意思是「to gather」（聚集），招聚你）。
 
-第4節把範圍推到極限：即使人在 bi/k.Tzeh ha./sha.Ma.yim（H7097A qa.tseh 的 end 加 H8064 sha.ma.yim 的 heaven，和合本作在天涯的），神也要從那裡把他招聚回來。
+申30:4 把範圍推到極限：即使人在 qa.tseh sha.ma.yim（H7097A qa.tseh 的 end 加 H8064 sha.ma.yim 的 heaven，和合本作在天涯的），神也要從那裡把他招聚回來。
 
 ### 這件事什麼時候發生
 

@@ -11,9 +11,9 @@ source_scope: collected_only
 
 ## 定義
 
-第11節：「我今日所吩咐你的誡命不是你難行的，也不是離你遠的」。
+申30:11：「我今日所吩咐你的誡命不是你難行的，也不是離你遠的」。
 
-這一節在原文用了兩個形容詞。STEP 顯示「難行」是 nif.Let（H6381，Niphal，簡要詞典義 pa.la: to wonder，本節譯義 [is too] difficult），「離你遠」是 re.cho.Kah（H7350，簡要詞典義 ra.choq: distant）。
+這一節在原文用了兩個形容詞。STEP 顯示「難行」是 nif.Let（H6381，Niphal，字典的意思是「to wonder」（奇妙），本節譯義 [is too] difficult），「離你遠」是 re.cho.Kah（H7350，字典的意思是「distant」（遙遠））。
 
 ### 兩家中譯不完全一樣
 
