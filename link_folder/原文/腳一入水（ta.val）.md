@@ -14,9 +14,9 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「腳一入水」是 nit.be.Lu bi/k.Tzeh ha./Ma.yim——nit.be.Lu（H2881，簡要詞典義 ta.val: to dip，Niphal 完成式），加 bi/k.Tzeh（H7097A，簡要詞典義 qa.tseh: end）與 ha./Ma.yim（H4325G）。也就是祭司的腳被浸在水的邊緣。同節的「漲過兩岸」是 ma.Le' 'al- kol- ge.do.Ta/v（H4390 ma.le 加 H1415，簡要詞典義 ga.dah: bank），「收割的日子」是 kol ye.Mei ka.Tzir（H7105A，簡要詞典義 qa.tsir: harvest）。
+STEP 顯示「腳一入水」是 nit.be.Lu qa.tseh ma.yim——nit.be.Lu（H2881，原形 ta.val，字典的意思是「to dip」（浸），Niphal 完成式），加 qa.tseh（H7097A，字典的意思是「end」（尾端））與 ma.yim（H4325G）。也就是祭司的腳被浸在水的邊緣。同節的「漲過兩岸」是 ma.Le' 'al- kol- ga.dah（H4390 ma.le 加 H1415，字典的意思是「bank」（河岸）），「收割的日子」是 kol ye.Mei ka.Tzir（H7105A，原形 qa.tsir，字典的意思是「harvest」（收割））。
 
-書3:13 神事先交代的條件用的是另一個說法：ke./No.ach ka.Pot rag.Lei ha./ko.ha.Nim（H5117 nu.ach 加 H3709H kaph 加 H7272 re.gel），字面是祭司腳掌落定的時候。
+書3:13 神事先交代的條件用的是另一個說法：nu.ach ka.Pot rag.Lei ko.hen（H5117 nu.ach 加 H3709H kaph 加 H7272 re.gel），字面是祭司腳掌落定的時候。
 
 ### 順序是重點
 

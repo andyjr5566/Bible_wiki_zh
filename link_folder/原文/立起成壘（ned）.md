@@ -14,7 +14,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示兩處都是 ned 'e.Chad——ned（H5067，簡要詞典義 ned: heap）加 'e.Chad（H259，簡要詞典義 e.chad: one），字面是「一堆」。書3:13 前面的動詞是 ve./ya.'am.Du（H5975G），書3:16 是 Ka.mu（H6965B，簡要詞典義 qum: to arise: rise）。同節的「斷絕」是 yi.Ka.re.Tu/n（H3772G，簡要詞典義 ka.rat: to cut）。
+STEP 顯示兩處都是 ned 'e.Chad——ned（H5067，字典的意思是「heap」（堆））加 'e.Chad（H259，字典的意思是「one」（一）），字面是「一堆」。書3:13 前面的動詞是 a.mad（H5975G），書3:16 是 Ka.mu（H6965B，原形 qum，字典的意思是「to arise: rise」（起來））。同節的「斷絕」是 ka.rat（H3772G，字典的意思是「to cut」（切斷））。
 
 GT《約書亞記研經資料》給的中文最直白：「立起成壘」原文是「立起一堆」。
 
