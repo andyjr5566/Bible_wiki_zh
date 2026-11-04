@@ -13,7 +13,7 @@ source_scope: collected_only
 
 申命記第二十八章12節：「耶和華必為你開天上的府庫，按時降雨在你的地上。」
 
-STEP 顯示這句話的原文是 yif.Tach（H6605A，簡要詞典義 pa.tach: to open）＋ 'o.tza.R/o ha./Tov（H214，簡要詞典義 o.tsar: treasure；H2896A，簡要詞典義 tov: pleasant）＋ ha./sha.Ma.yim（H8064，諸天），字面是他要為你開他那美好的庫房，就是諸天。降雨的部分是 me.tar（H4306，簡要詞典義 ma.tar: rain）'ar.tze./Kha（H776G，你的地）be./'i.T/o（H6256，簡要詞典義 et: time，字面是在它的時候）。
+STEP 顯示這句話的原文是 yif.Tach（H6605A，字典的意思是「to open」（打開））＋ o.tsar tov（H214，字典的意思是「treasure」（府庫）；H2896A，字典的意思是「pleasant」（美好））＋ sha.ma.yim（H8064，諸天），字面是他要為你開他那美好的庫房，就是諸天。降雨的部分是 me.tar（H4306，字典的意思是「rain」（雨））e.rets（H776G，你的地）et（H6256，字典的意思是「time」（時候），字面是在它的時候）。
 
 ### 為什麼要特別說明是誰下的雨
 
