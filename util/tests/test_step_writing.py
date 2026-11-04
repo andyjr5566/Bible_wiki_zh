@@ -34,6 +34,12 @@ class FindIssuesTests(unittest.TestCase):
         for label in ("簡要詞典義", "簡要義域", "簡要辭典", "context gloss", "brief lexicon"):
             self.assertEqual([("詞典欄位", label)], self.kinds(f"{label} 是 x"))
 
+    def test_raw_lexicon_and_word_gloss_label(self):
+        self.assertIn(("字典原格式", "ge.vul: "), self.kinds("是 ge.vul（H1366G，ge.vul: border: boundary）"))
+        self.assertIn(("字典原格式", "army: "), self.kinds("是 tsa.va（H6635I，army: duty）"))
+        self.assertIn(("詞典欄位", "逐字解"), self.kinds("本節逐字解 you will cut"))
+        self.assertEqual([], self.kinds("字典的意思是「to make: offer」（做；獻）"))
+
     def test_ignores_morphology_urls_paths_and_quotes(self):
         for text in (
             "HNcfsc/Sp3ms 與 HR/Ncmsc/Sp2ms",

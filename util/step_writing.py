@@ -16,7 +16,9 @@ LATIN_SLASH_RE = re.compile(
     r"(?<![A-Za-z'/:.])[A-Za-z'.]*[A-Za-z'](?:\.[A-Za-z'.]*/|/[A-Za-z'.]*\.)[A-Za-z'./]*[A-Za-z']"
 )
 HEBREW_SLASH_RE = re.compile(r"[֐-׿]+(?:/[֐-׿]+)+")
-LABEL_RE = re.compile(r"簡要詞典義|簡要義域|簡要辭典|詞典義|context gloss|brief lexicon|lexicon", re.I)
+LABEL_RE = re.compile(r"簡要詞典義|簡要義域|簡要辭典|詞典義|context gloss|brief lexicon|lexicon|逐字解", re.I)
+# STEP 字典欄原樣照抄：括號或頓號後面接「字頭: 英文義」或「英文: 英文」（ge.vul: border: boundary、army: duty）。
+RAW_LEXICON_RE = re.compile(r"(?<=[，（、；])\s?[a-z'][a-z.' ]*[a-z']: (?=[A-Za-z<\[(])")
 
 _QUOTE_RE = re.compile(r"「(?:[^「」]|『[^『』]*』)*」")
 _MASK_RE = re.compile(r"\[\[[^\]]*\]\]|https?://\S+|`[^`]*`|<[^>]*>")
@@ -28,10 +30,11 @@ def _mask(text):
 
 
 def find_issues(text):
-    """回傳 [(類別, 命中字串)]，類別是「斜線音譯」「斜線原文字」「詞典欄位」。"""
+    """回傳 [(類別, 命中字串)]，類別是「斜線音譯」「斜線原文字」「詞典欄位」「字典原格式」。"""
     masked = _mask(text)
     out = []
-    for kind, pattern in (("斜線音譯", LATIN_SLASH_RE), ("斜線原文字", HEBREW_SLASH_RE), ("詞典欄位", LABEL_RE)):
+    for kind, pattern in (("斜線音譯", LATIN_SLASH_RE), ("斜線原文字", HEBREW_SLASH_RE), ("詞典欄位", LABEL_RE),
+                          ("字典原格式", RAW_LEXICON_RE)):
         out.extend((kind, m.group(0)) for m in pattern.finditer(masked))
     return out
 
@@ -53,7 +56,9 @@ def lemma_map(document):
 def describe(kind, token, lemmas=None):
     """一筆問題的白話說明；查得到原形就附上。"""
     if kind == "詞典欄位":
-        return f"欄位名「{token}」不寫進正文：簡要詞典義／簡要義域寫成「字典的意思是「…」」，context gloss 寫成「這一節譯作「…」」"
+        return f"欄位名「{token}」不寫進正文：簡要詞典義／簡要義域寫成「字典的意思是「…」」，context gloss／逐字解寫成「這一節譯作「…」」"
+    if kind == "字典原格式":
+        return f"STEP 字典欄照抄「{token.strip()}…」：寫成「字典的意思是「英文」（中譯）」，字頭跟前面的原形相同就不重複"
     info = (lemmas or {}).get(token) or (lemmas or {}).get(token.rstrip("-"))
     if info:
         lemma, strong, morph, gloss = info

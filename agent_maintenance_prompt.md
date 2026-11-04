@@ -129,6 +129,8 @@ rawdata 裡值得跨章累積、卻沒候選的概念 → 新增候選並補齊 
   - 帶斜線的希伯來字（`בְּ/יָד`）不照抄，也不自己拿掉斜線另造拼寫；改用白話交代組成（「介系詞加 יָד（yad，H3027G，hand）」）。
   - 欄位名不進正文：「簡要詞典義／詞典義／簡要義域 X」寫成「字典的意思是「X」」，「context gloss 作 X」寫成「這一節譯作「X」」；
     英文放「」、中譯緊接（）。字典的意思是可能義域，不寫成「這一節的意思是」。
+    「逐字解／本節逐字解 X」同樣寫成「這一節譯作「X」」；STEP 字典欄的原樣（「ge.vul: border: boundary」「army: duty」）不照抄，寫成「字典的意思是「border: boundary」（邊界）」，字頭跟前面的原形相同就不重複。
+    「」裡的英文要是 STEP 某一列的原文（引句閘門會去掉 STEP 的 / [ ] < > ( ) 記號後比對）；片語跨好幾列時逐字分開引（「to the number of」「the people of」「Israel」），不要自己拼成一句。
   - 工具會幫忙：`run_chapter_manual.py prompts` 與 MCP `query_step_context` 的 STEP 資料每個字都附「原形」欄；
     `run_chapter_manual.py check` 會列出 payload 裡照抄的斜線詞形與欄位名，並附 STEP 原形、Strong、morphology 與本節英文（判準在 `util/step_writing.py`）。
     新章（主檔還沒渲染）列為 error、擋 check；已完成的章做勘誤時列為 warning：改到的那段要照這個寫法改，其他舊稿不必順手全改。

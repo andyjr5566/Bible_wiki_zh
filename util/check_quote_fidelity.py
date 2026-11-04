@@ -57,6 +57,14 @@ ELLIPSIS_RE = re.compile(r"[⋯…]+")
 WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 MARKDOWN_EMPHASIS_RE = re.compile(r"\*+|=={2,}|==")
 CHAPTER_ORGANIZATION_HEADING = "## 本章整理"
+# STEP 字典義／本節譯法的英文寫成「字典的意思是「X」」「這一節譯作「X」」（agent_maintenance_prompt.md
+# 〈STEP 原文資料寫給讀者看的寫法〉）。這類引句回查 STEP 原檔：字典義常出自別章同一個字，
+# 本節譯法在原檔裡夾著 STEP 的分段記號（he took care of/ it、to [the] number of），比對時去掉。
+STEP_GLOSS_LEAD_RE = re.compile(r"(?:字典的意思是|這一節譯作|譯作|譯義|逐字解作?)\s*$")
+STEP_MARKUP_RE = re.compile(r"[/\[\]<>()]")
+# 前面沒有引導詞、但整句是短英文（「…」加「you will totally destroy them」這種並列）時，也拿 STEP 原檔比對。
+ENGLISH_GLOSS_RE = re.compile(r"^[A-Za-z][A-Za-z ,'\-]*$")
+_STEP_CORPUS = {}
 
 _CN_DIGITS = "一二三四五六七八九"
 
@@ -77,6 +85,23 @@ def normalize(text) -> str:
     # markdown 的強調記號不是內容：引句裡寫 **可能** 是排版，不是改了來源的字。
     text = MARKDOWN_EMPHASIS_RE.sub("", text)
     return "".join(text.split())
+
+
+def step_gloss_corpus(root: Path = ROOT) -> str:
+    key = str(root)
+    if key not in _STEP_CORPUS:
+        parts = [STEP_MARKUP_RE.sub("", normalize(p.read_text(encoding="utf-8", errors="ignore")))
+                 for p in sorted((root / "raw_data").glob("stepbible_*.txt"))]
+        _STEP_CORPUS[key] = "".join(parts)
+    return _STEP_CORPUS[key]
+
+
+def _is_step_gloss(text: str, start: int, quote: str, root: Path) -> bool:
+    """引句前面是「字典的意思是／這一節譯作」，而且去掉分段記號後在 STEP 原檔裡。"""
+    if not STEP_GLOSS_LEAD_RE.search(text[max(0, start - 12):start]) and not (
+            ENGLISH_GLOSS_RE.match(quote) and len(quote.split()) <= 6):
+        return False
+    return STEP_MARKUP_RE.sub("", normalize(quote)) in step_gloss_corpus(root)
 
 
 def chapter_corpus(book: str, chapter: int, root: Path = ROOT) -> tuple[str, list[str]]:
@@ -169,6 +194,8 @@ def check_entry_quotes(entry_path: Path, root: Path = ROOT, min_chars: int = MIN
                 seen.add(quote)
                 total += 1
                 if normalize(quote) in corpus:
+                    continue
+                if _is_step_gloss(text, match.start(), quote, root):
                     continue
                 if ELLIPSIS_RE.search(quote):
                     pieces = [f.strip() for f in ELLIPSIS_RE.split(quote) if f.strip()]
@@ -265,6 +292,8 @@ def check_quotes(book: str, chapter: int, root: Path = ROOT, min_chars: int = MI
                 seen.add(quote)
                 total += 1
                 if normalize(quote) in corpus:
+                    continue
+                if _is_step_gloss(text, match.start(), quote, root):
                     continue
                 if ELLIPSIS_RE.search(quote):
                     # 判準是「有沒有節錄記號」，不是「切出幾段」：以 ⋯ 結尾的引句
