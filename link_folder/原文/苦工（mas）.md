@@ -14,7 +14,7 @@ source_scope: collected_only
 
 書16:10 以法蓮沒有趕出住基色的迦南人，「迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日」。「苦工」是一種強迫勞動的編制，被征服的人被編成工隊替主人做工。
 
-**原文。** STEP 把「成為做苦工的僕人」標作 le./mas-（H4522，簡要詞典義 mas: taskworker；本節語境譯義 a slave gang of）接 'o.Ved（H5647I，簡要詞典義 to serve: labour），形態上是介系詞加名詞的附屬形，再接一個分詞。CT 的原文字義給「苦工」奴工，並說「成為作苦工的僕人」就是作以色列人的奴僕。GT《約書亞記研經資料》說這是「奴工隊」「勞工隊」，可參王上4:6、王上9:21。
+**原文。** STEP 把「成為做苦工的僕人」標作 mas-（H4522，字典的意思是「taskworker」（做苦工的人）；本節語境譯義 a slave gang of）接 'o.Ved（H5647I，字典的意思是「to serve: labour」（服事；勞動）），形態上是介系詞加名詞的附屬形，再接一個分詞。CT 的原文字義給「苦工」奴工，並說「成為作苦工的僕人」就是作以色列人的奴僕。GT《約書亞記研經資料》說這是「奴工隊」「勞工隊」，可參王上4:6、王上9:21。
 
 **古代的背景。** GT 所引《丁道爾聖經注釋》說，書17:13 的作苦工是 mas，這個字出現在主前十四世紀一封亞馬拿書信中，是米吉多的首領寫的；信裡提到一名被強迫勞動的人，在舒嫩一帶為法老耕種。丁道爾說在耶斯列谷的迦南城邑中用奴工是眾所周知的作法，此處所指的苦工便是以這類作法為背景，後來所羅門也同樣使用（王上4:6、王上9:21）。
 
@@ -56,4 +56,4 @@ mas 在約書亞記分地的幾章裡連續出現兩次，兩次都接在沒有�
 - 拾穗（ccbiblestudy GT）: 約書亞記第十六章拾穗 — 書十六10《丁道爾聖經注釋》《綜合解讀》《約書亞記研經資料》（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT16.htm>）
 - 研經註解（KingComments）: Joshua 16 — 10 Not All Enemies Are Driven Out（<https://www.kingcomments.com/en/bible-studies/Jos/16>）
 - 研經註解（BibleHub Study）: Joshua 16 — Joshua 16:10 — but they are forced laborers（<https://biblehub.com/study/joshua/16.htm>）
-- 原文資料（STEP Bible）: Jos 16:10 le./mas-（H4522）、'o.Ved（H5647I）（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Jos 16:10 mas（H4522）、a.vad（H5647I） — （<https://github.com/STEPBible/STEPBible-Data>）
