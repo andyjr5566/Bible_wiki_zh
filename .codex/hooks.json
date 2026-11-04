@@ -12,6 +12,18 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"C:/Obsidian/Hermes/scripture/.codex/vexp-hint.sh\"",
+            "commandWindows": "cmd /d /c call \"C:\\Obsidian\\Hermes\\scripture\\.codex\\vexp-hint.cmd\"",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }
