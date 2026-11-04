@@ -49,4 +49,4 @@ source_scope: collected_only
 - 逐節註解（ccbiblestudy CT）: 約書亞記第十二章註解 — 書十二8〔文意註解〕本句生動地描寫了迦南地全境的各種地貌（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT12.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第十二章拾穗 — 書十二8《約書亞記研經資料》《聖經精讀本》，書十二7~8《華爾頓約書亞記背景注釋》（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT12.htm>）
 - 研經註解（BibleHub Study）: Joshua 12:8 — the slopes（<https://biblehub.com/study/joshua/12.htm>）
-- 原文資料（STEP Bible）: Joshua 12:3, 12:8 — ash.dot hap.pis.gah hap.pis.gah（H798）與 a.she.dah（H794，字典的意思是「slope」（山坡））（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 12:3, 12:8 — ash.dot hap.pis.gah（H798）與 a.she.dah（H794，字典的意思是「slope」（山坡））（<https://github.com/STEPBible/STEPBible-Data>）

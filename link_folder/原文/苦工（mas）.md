@@ -56,4 +56,4 @@ mas 在約書亞記分地的幾章裡連續出現兩次，兩次都接在沒有�
 - 拾穗（ccbiblestudy GT）: 約書亞記第十六章拾穗 — 書十六10《丁道爾聖經注釋》《綜合解讀》《約書亞記研經資料》（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT16.htm>）
 - 研經註解（KingComments）: Joshua 16 — 10 Not All Enemies Are Driven Out（<https://www.kingcomments.com/en/bible-studies/Jos/16>）
 - 研經註解（BibleHub Study）: Joshua 16 — Joshua 16:10 — but they are forced laborers（<https://biblehub.com/study/joshua/16.htm>）
-- 原文資料（STEP Bible）: Jos 16:10 mas（H4522）、a.vad（H5647I） — （<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Jos 16:10 mas（H4522）、a.vad（H5647I）（<https://github.com/STEPBible/STEPBible-Data>）
