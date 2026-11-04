@@ -22,7 +22,7 @@ source_scope: collected_only
 
 CT 把三個動作的分工寫出來：「神命令摩西作好交棒：(1)『囑咐(charge)』指交代任務；(2)『勉勵(encourage)』指免除畏懼；(3)『膽壯』(strengthen)指加強勇氣。」CT 原文字義另給：「勉勵」加強，堅定；「膽壯」勇敢，大膽。
 
-**誰對誰做。** STEP 標的形態是第二人稱單數命令式加第三人稱單數受詞後綴（Vpv2ms/Sp3ms）——發出動作的是摩西，承受的是約書亞。這不是要約書亞自己剛強起來，是要摩西去使他剛強。
+**誰對誰做。** STEP 標的形態是第二人稱單數命令式加第三人稱單數受詞後綴（Vpv2ms/Sp3ms）——發出動作的是摩西，承受的是約書亞。
 
 **為什麼由摩西來做。** KC：「Moses knew what he was talking about when he handed over the leadership to Joshua and pointed out to him what to do. It must also have been an encouragement for Moses knowing that the work the LORD started with him would be completed by Joshua.」（摩西把領導權交給約書亞、指點他該做什麼的時候，是知道自己在說什麼的。而且這對摩西自己也是一種鼓勵——他知道耶和華藉他開始的工作，會由約書亞完成。）CT 從交棒的角度說同一件事：「優秀的領導人會為百姓預備，找到有領袖潛能的人，多加訓練並鼓勵他們，這樣舊的領袖不在時，一應事務仍可照常，不受影響。」
 
