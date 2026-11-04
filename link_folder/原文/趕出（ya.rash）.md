@@ -11,13 +11,13 @@ source_scope: collected_only
 
 ## 定義
 
-書13 有四處經文，和合本分別譯作「未得」「趕出」「趕逐」三種說法，STEP 原文資料顯示用的是同一個動詞 ya.rash（H3423H，簡要詞典義 to possess: take）：
+書13 有四處經文，和合本分別譯作「未得」「趕出」「趕逐」三種說法，STEP 原文資料顯示用的是同一個動詞 ya.rash（H3423H，字典的意思是「to possess: take」（得；佔有））：
 
 | 經文 | 和合本 | STEP 字形 | 形態碼 | 本節逐字譯義 |
 |---|---|---|---|---|
-| 書13:1 | 還有許多「未得」之地 | le./rish.Ta/h | HR/Vqcc/Sp3fs | to/ take possession of/ it |
-| 書13:6 | 我必在以色列人面前「趕出」他們去 | 'o.ri.She/m | HVhi1cs/Sp3mp | I will dispossess/ them |
-| 書13:12 | 這些地的人都是摩西所擊殺、所「趕逐」的 | va/i.yo.ri.She/m | Hc/Vhw3ms/Sp3mp | and/ he had dispossessed/ them |
+| 書13:1 | 還有許多「未得」之地 | ya.rash | HR/Vqcc/Sp3fs | to/ take possession of/ it |
+| 書13:6 | 我必在以色列人面前「趕出」他們去 | ya.rash | HVhi1cs/Sp3mp | I will dispossess/ them |
+| 書13:12 | 這些地的人都是摩西所擊殺、所「趕逐」的 | ya.rash | Hc/Vhw3ms/Sp3mp | and/ he had dispossessed/ them |
 | 書13:13 | 以色列人卻沒有「趕逐」基述人、瑪迦人 | ho.Ri.shu | HVhp3cp | they dispossessed |
 
 書13:1 的形態碼是 Vq，譯義是 take possession（取得、佔有）；後三處的形態碼都是 Vh，譯義是 dispossess（使人失去產業、把人趕出）。一邊是自己得地，一邊是把原來住的人趕走，在原文裡用的是同一個動詞。這三個 Vh 的主詞也不同：書13:6 是神自己以第一人稱說要趕出，書13:12 是摩西，書13:13 是以色列人，而且是否定句。
@@ -67,9 +67,9 @@ source_scope: collected_only
 
 這個動詞在約書亞記分地的幾章裡，一直在神的應許與人的未完成之間來回。
 
-書13:6 神以第一人稱說「我必在以色列人面前趕出他們去」，同一章的書13:13 卻記以色列人「沒有趕逐」基述人、瑪迦人。書14:12 迦勒用同一個動詞說出他的打算：「或者耶和華照他所應許的與我同在，我就把他們趕出去。」書15:14 他真的「從那裡趕出亞衲族的三個族長」，STEP 語言資料顯示這裡是 va/i.Yo.resh（H3423H，Vh 形，譯義 and he dispossessed）。
+書13:6 神以第一人稱說「我必在以色列人面前趕出他們去」，同一章的書13:13 卻記以色列人「沒有趕逐」基述人、瑪迦人。書14:12 迦勒用同一個動詞說出他的打算：「或者耶和華照他所應許的與我同在，我就把他們趕出去。」書15:14 他真的「從那裡趕出亞衲族的三個族長」，STEP 語言資料顯示這裡是 ya.rash（H3423H，Vh 形，譯義 and he dispossessed）。
 
-同一章結尾又回到未完成：書15:63 和合本作「猶大人不能把他們趕出去」，STEP 顯示這裡的動詞同樣是 H3423H 的 Vh 形（le./ho.ri.Sha/m，譯義 to dispossess them）。CT 把書15:14 與書15:63 放在一起讀：同一個支派能趕出亞衲族的三個族長，卻不能趕出耶布斯人，CT 認為差別在猶大人信心與順服的情況。
+同一章結尾又回到未完成：書15:63 和合本作「猶大人不能把他們趕出去」，STEP 顯示這裡的動詞同樣是 H3423H 的 Vh 形（ya.rash，譯義 to dispossess them）。CT 把書15:14 與書15:63 放在一起讀：同一個支派能趕出亞衲族的三個族長，卻不能趕出耶布斯人，CT 認為差別在猶大人信心與順服的情況。
 
 ## 相關條目
 
@@ -80,7 +80,7 @@ source_scope: collected_only
 
 ## 來源依據
 
-- 原文資料（STEP Bible）: Joshua 13:1, 13:6, 13:12, 13:13 — H3423H（ya.rash: to possess: take）字形、形態碼與逐字譯義（<https://github.com/STEPBible/STEPBible-Data>）
+- 原文資料（STEP Bible）: Joshua 13:1, 13:6, 13:12, 13:13 — H3423H（原形 ya.rash，字典的意思是「to possess: take」（得；佔有））字形、形態碼與逐字譯義（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 約書亞記第十三章註解 — 書十三1、13〔原文字義〕（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06CT13.htm>）
 - 拾穗（ccbiblestudy GT）: 約書亞記第十三章拾穗 — 書十三1《約書亞記研經資料》（<https://www.ccbiblestudy.org/Old%20Testament/06Josh/06GT13.htm>）
 - 研經註解（KingComments）: Joshua 13 — 1-7 Land Still to Be Possessed（<https://www.kingcomments.com/en/bible-studies/Jos/13>）
