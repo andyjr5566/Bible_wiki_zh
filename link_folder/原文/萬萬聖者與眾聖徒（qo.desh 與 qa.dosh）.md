@@ -16,9 +16,9 @@ source_scope: collected_only
 
 ### 原文是兩個不同的詞
 
-STEP 顯示申33:2 是 me./ri.Vot Ko.desh（H7233，簡要詞典義 re.va.vah: myriad；H6944G，簡要詞典義 qo.desh: holiness），申33:3 是 kol ke.do.Sha/v（H3605 加 H6918H，簡要詞典義 qa.dosh: holy: saint，本節譯義是 all holy [ones] his）。兩個 Strong 編號不同，詞形也不同。
+STEP 顯示申33:2 是 re.va.vah Ko.desh（H7233，字典的意思是「myriad」（萬萬）；H6944G，字典的意思是「holiness」（聖潔）），申33:3 是 kol qa.dosh（H3605 加 H6918H，字典的意思是「holy: saint」（聖潔；聖徒），本節譯義是 all holy [ones] his）。兩個 Strong 編號不同，詞形也不同。
 
-申33:3 同節其餘的字是 cho.Vev（H2245，簡要詞典義 cha.vav: to love）、be./ya.De./kha（H3027H 手）、tu.Ku le./rag.Le./kha（H8497，簡要詞典義 ta.khah: to follow，本節譯義 they were led，加 H7272 腳）、yi.Sa mi./da.be.ro.Tei./kha（H5375T 加 H1703，簡要詞典義 dab.ba.rah: word）。
+申33:3 同節其餘的字是 cho.Vev（H2245，字典的意思是「to love」（愛））、yad（H3027H 手）、tu.Ku re.gel（H8497，字典的意思是「to follow」（追隨），本節譯義 they were led，加 H7272 腳）、yi.Sa dab.ba.rah（H5375T 加 H1703，字典的意思是「word」（話））。
 
 ### 各家怎麼分
 
