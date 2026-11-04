@@ -16,9 +16,9 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示這是 ma.Le Ru.ach chokh.mah（H4392，簡要詞典義 ma.le: full；H7307G，簡要詞典義 ru.ach: spirit；H2451，簡要詞典義 chokh.mah: wisdom）。按手的動詞是 sa.Makh（H5564，簡要詞典義 sa.makh: to support），受詞是 ya.Da/v（H3027G，雙數，也就是雙手）。
+STEP 顯示這是 ma.Le Ru.ach chokh.mah（H4392，字典的意思是「full」（滿）；H7307G，字典的意思是「spirit」（靈）；H2451，字典的意思是「wisdom」（智慧））。按手的動詞是 sa.Makh（H5564，字典的意思是「to support」（扶持）），受詞是 yad（H3027G，雙數，也就是雙手）。
 
-同節後半是 va/i.yish.me.U（H8085H，簡要詞典義 sha.ma: to hear: obey）——聽從這個字在原文與「聽」是同一個。
+同節後半是 sha.ma（H8085H，字典的意思是「to hear: obey」（聽；順從））——聽從這個字在原文與「聽」是同一個。
 
 ### 各家怎麼讀
 

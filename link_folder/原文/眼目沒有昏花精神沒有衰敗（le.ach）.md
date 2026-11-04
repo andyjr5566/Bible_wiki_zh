@@ -16,7 +16,7 @@ source_scope: collected_only
 
 ### 原文
 
-STEP 顯示「昏花」是 kha.ha.Tah（H3543A，簡要詞典義 ka.hah: to grow dim），主詞是 ei.N/o（他的眼）。後半句是 ve./lo nas le.Cho/h——動詞 nas（H5127，簡要詞典義 nus: to flee），主詞 le.Cho/h（H3893，簡要詞典義 le.ach: vigor）；字面是他的精力沒有逃走。
+STEP 顯示「昏花」是 kha.ha.Tah（H3543A，字典的意思是「to grow dim」（昏花）），主詞是 a.yin（他的眼）。後半句是 lo nas le.ach——動詞 nas（H5127，字典的意思是「to flee」（逃跑）），主詞 le.ach（H3893，字典的意思是「vigor」（精力））；字面是他的精力沒有逃走。
 
 CT 的原文字義給的方向相同：「昏花」是逐漸微暗、逐漸衰弱，「衰敗」是消失、逃離。
 
