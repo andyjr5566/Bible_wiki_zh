@@ -39,6 +39,7 @@ from pathlib import Path
 
 import yaml
 
+import check_claims
 import check_prompt_read
 import check_source_read
 import run_chapter as rc
@@ -649,6 +650,17 @@ def cmd_check(args):
         if step_total > len(step_msgs):
             head += f"，以下列前 {len(step_msgs)} 處"
         (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(step_msgs))
+    # 轉述掛名要有查核回執、原句由程式回原檔驗到；絕對說法列經文反例候選（只提醒）
+    claim_msgs, claim_total = check_claims.issues(ctx.book, ctx.chapter, root=ctx.root)
+    if claim_msgs:
+        new_chapter = not (rc.book_directory(ctx.root, ctx.book) / f"第{ctx.chapter}章.md").exists()
+        head = (f"轉述掛名查核未過 {claim_total} 句（先跑 python util/check_claims.py {ctx.book} {ctx.chapter} judge，"
+                "或照 claims_packet.md 手填 claims_receipt.json）")
+        if claim_total > len(claim_msgs):
+            head += f"，以下列前 {len(claim_msgs)} 句"
+        (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(claim_msgs))
+    for sent, term, hits in check_claims.counterexamples(ctx.book, ctx.chapter, root=ctx.root):
+        warnings.append(f"絕對說法有經文反例候選：「{term}」也見於 {'、'.join(hits)}——{sent[:60]}")
 
     for item in warnings:
         print(f"⚠️ {item}")

@@ -99,6 +99,10 @@ review 預算）以 `AGENTS.md` 為準，這裡不重抄；架構與設計判斷
    - M3 gate 通過後重跑 `prompts` 取得正式 M6 prompt，手寫 `chapter_content.yaml`，過 M6 gate。
    - 接著 `python util/run_chapter_manual.py check 【書名】 X`，再 `run`。`run` 缺 payload 會直接
      報錯，不會自動產生內容。
+   - 轉述掛名查核：`check` 要每一句「」外掛了來源的句子都有查核回執。先跑
+     `python util/check_claims.py 【書名】 X judge`（交模型逐句判「支持／不支持」，支持的原句由程式回掛名來源的
+     本章 raw 驗證；`--runner manual` 改成照 `claims_packet.md` 手填 `claims_receipt.json`）。不支持的句子改成
+     來源真正說的話、改掛對的來源，或刪掉。`check` 另列「聖經第一次／唯一」的經文反例候選，逐條對經文判斷。
    - 本章整理的 wiki-link 只能連本章可連清單（A／B 既有條目＋本章實建 C 條目），清單外的概念用
      純文字。M3 的 alias 撞名由 `check` 報出，自己從 payload 移除。（§C）
    - **Reviewer gate**（M3、M6、B 類各一道）：
