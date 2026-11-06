@@ -24,7 +24,7 @@ GT《約書亞記綜合解讀》另外注意到用詞本身有斷代價值：這
 
 ### KC 從 a golden tongue 讀出的一層意思
 
-KC 說亞干指名的第三樣東西是「a bar of gold or 『a golden tongue』」（一條金子，或說金舌頭），並說金子代表神的榮耀，而「a golden tongue」（金舌頭）讓人想到談論神的事而心卻不在其中；它引羅3:13 的「with their tongues they keep deceiving」（他們用舌頭弄詭詐）與「the poison of asps is under their lips」（嘴唇裡有虺蛇的毒氣），並說只講神是愛、不講神是光的人，說的就是這種話。這是 KC 一貫的預表讀法，不是原文本身的語義。
+KC 說亞干指名的第三樣東西是「a bar of gold or 『a golden tongue』」（一條金子，或說金舌頭），並說金子代表神的榮耀，而「a golden tongue」（金舌頭）讓人想到談論神的事而心卻不在其中；它引羅3:13 的「with their tongues they keep deceiving」（他們用舌頭弄詭詐）與「the poison of asps is under their lips」（嘴唇裡有虺蛇的毒氣），並說只講神是愛、不講神是光的人，說的就是這種話。
 
 ## 按書卷累積
 
