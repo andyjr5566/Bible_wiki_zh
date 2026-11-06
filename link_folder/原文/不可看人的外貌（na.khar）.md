@@ -17,8 +17,8 @@ source_scope: collected_only
 
 | 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 |
 |---|---|---|---|---|
-| 不可看人的外貌 | na.khar ＋ pa.neh | H5234A ＋ H6440N | Hiphil 未完成 2mp ＋ 陽性複數 | you will pay regard to ＋ faces |
-| 不可懼怕人 | gur ＋ pa.neh（前面有介系詞） | H1481C ＋ H6440L | Qal 未完成 2mp | you will be afraid ＋ of the face of |
+| 不可看人的外貌 | na.khar ＋ pa.neh | H5234A ＋ H6440N | Hiphil（使役或宣告式）未完成 2mp ＋ 陽性複數 | you will pay regard to ＋ faces |
+| 不可懼怕人 | gur ＋ pa.neh（前面有介系詞） | H1481C ＋ H6440L | Qal（簡單主動）未完成 2mp | you will be afraid ＋ of the face of |
 
 H5234A 是 na.khar，字典的意思是「to recognize」（認出）；H6440N／H6440L 是 pa.neh（臉、面）。字面上，這句話是不可認臉；下半句「不可懼怕人」則是不可懼怕人的臉。
 

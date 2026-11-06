@@ -17,7 +17,7 @@ CT 在申30:1 把它數了出來：這段短短的經文裡，希伯來文字根
 
 ### STEP 可以逐節核對
 
-七處的字形依序是：申30:1 shuv（H7725N，Hiphil，本節譯義 you will bring [them] back，和合本作心裡追念）；申30:2 shuv（H7725G）；申30:3 shuv（H7725H，和合本作救回）與 shuv（H7725J，和合本作回轉過來）；申30:8 shuv（H7725J，和合本作你必歸回）；申30:9 shuv（H7725J，和合本作必再）；申30:10 shuv（H7725G，和合本作歸向）。
+七處的字形依序是：申30:1 shuv（H7725N，Hiphil（使役或宣告式），本節譯義 you will bring [them] back，和合本作心裡追念）；申30:2 shuv（H7725G）；申30:3 shuv（H7725H，和合本作救回）與 shuv（H7725J，和合本作回轉過來）；申30:8 shuv（H7725J，和合本作你必歸回）；申30:9 shuv（H7725J，和合本作必再）；申30:10 shuv（H7725G，和合本作歸向）。
 
 擴充編號的字尾不同，STEP 給的字典義也稍有分工：H7725G 是 to return，H7725H 是 rescue，H7725J 是 again，H7725N 是 recall。分工歸分工，底下掛的都是同一個 shuv。
 

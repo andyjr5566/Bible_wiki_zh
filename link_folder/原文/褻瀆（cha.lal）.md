@@ -18,9 +18,9 @@ source_scope: collected_only
 
 | 節 | 和合本用詞 | STEP 這一節的譯法 | 詞形（STEP morphology） |
 |---|---|---|---|
-| 4 | 從俗沾染自己 | to profane himself | Niphal 不定詞＋三單陽字尾 |
-| 6 | 褻瀆神的名 | they will profane | Piel 未完成三複陽 |
-| 9 | 辱沒自己 | she will profane herself | Hiphil 未完成三單陰 |
+| 4 | 從俗沾染自己 | to profane himself | Niphal（簡單被動）不定詞＋三單陽字尾 |
+| 6 | 褻瀆神的名 | they will profane | Piel（加強主動）未完成三複陽 |
+| 9 | 辱沒自己 | she will profane herself | Hiphil（使役或宣告式）未完成三單陰 |
 | 9 | 辱沒了父親 | [is] profaning | Piel 分詞單陰 |
 | 12 | 褻瀆神的聖所 | he will profane | Piel 未完成三單陽 |
 | 15 | 辱沒他的兒女 | he will profane | Piel 未完成三單陽 |

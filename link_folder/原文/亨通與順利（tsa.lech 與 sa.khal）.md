@@ -18,7 +18,7 @@ STEP 顯示這裡用了兩個動詞。
 
 | 節次 | 中文 | 原文 | Strong 編號 | 詞形標記 | 本節譯義 | 字典的意思 |
 |---|---|---|---|---|---|---|
-| 書1:7 | 順利 | sa.khal | H7919A | Hiphil 未完成式（祈願式），第二人稱陽性單數 | you may prosper | be prudent（謹慎，明智） |
+| 書1:7 | 順利 | sa.khal | H7919A | Hiphil（使役或宣告式）未完成式（祈願式），第二人稱陽性單數 | you may prosper | be prudent（謹慎，明智） |
 | 書1:8 | 亨通 | tsa.lech | H6743B | Hiphil 未完成式（陳述式或祈願式），第二人稱陽性單數 | you will make successful | to prosper（亨通） |
 | 書1:8 | 順利 | sa.khal | H7919A | Hiphil 未完成式（祈願式），第二人稱陽性單數 | you will be successful | be prudent（謹慎，明智） |
 

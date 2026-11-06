@@ -16,7 +16,7 @@ source_scope: collected_only
 
 ### 第二次說得更重
 
-STEP 顯示申31:17 是 sa.tar pa.neh（H5641，Hiphil，字典的意思是「to hide」（隱藏），加 H6440H pa.neh），也就是我要藏起我的臉。
+STEP 顯示申31:17 是 sa.tar pa.neh（H5641，Hiphil（使役或宣告式），字典的意思是「to hide」（隱藏），加 H6440H pa.neh），也就是我要藏起我的臉。
 
 申31:18 換了寫法：sa.tar——同一個 H5641 的不定詞絕對式加未完成式，本節譯義是 certainly to hide 加 I will hide。這是希伯來文把語氣加重的一種寫法，和合本用「必定」譯出來了。
 

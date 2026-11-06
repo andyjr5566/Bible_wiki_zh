@@ -17,8 +17,8 @@ source_scope: collected_only
 
 | 和合本 | 原文 | Strong | 形態 | STEP 本節譯義 | 字典的意思 |
 |---|---|---|---|---|---|
-| 講（前半） | ya.al | H2974 | Hiphil 完成式 | he undertook | ya.al: be willing |
-| 講（後半） | ba.ar | H874 | Piel 完成式 | he made clear | ba.ar: to make plain |
+| 講（前半） | ya.al | H2974 | Hiphil（使役或宣告式）完成式 | he undertook | ya.al: be willing |
+| 講（後半） | ba.ar | H874 | Piel（加強主動）完成式 | he made clear | ba.ar: to make plain |
 | 律法 | to.rah | H8451 | 定冠詞＋陰性單數 | the law | to.rah: instruction |
 
 三家註釋給的方向一致：CT 原文字義作「講」＝解釋，使明白；「律法」＝指引，教誨。GT《雷氏研讀本》：「『講』。直譯作：解釋。」GT《聖經精讀本》寫出音譯：「『講』的希伯來語『baar』意指『明確地闡明或講解』。」BH 說這個希伯來字也可以指使某件事清楚起來，或加以詳細解說。

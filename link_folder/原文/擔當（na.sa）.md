@@ -17,7 +17,7 @@ source_scope: collected_only
 
 | 節次 | 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 |
 |---|---|---|---|---|---|
-| 9 | 擔當 | na.sa | H5375H | Qal 不定詞 | to bear |
+| 9 | 擔當 | na.sa | H5375H | Qal（簡單主動）不定詞 | to bear |
 | 12 | 擔當 | na.sa | H5375H | Qal 未完成 1cs | will I bear |
 | 31 | 撫養（你們） | na.sa（加『你』字尾） | H5375H | Qal 完成 3ms＋2ms | he carried you |
 | 31 | 撫養（兒子） | na.sa | H5375H | Qal 未完成 3ms | he carries |

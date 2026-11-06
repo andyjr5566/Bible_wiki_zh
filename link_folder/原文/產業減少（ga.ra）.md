@@ -17,7 +17,7 @@ source_scope: collected_only
 
 | 節次 | 和合本 | 原文 | Strong | 形態 |
 |---|---|---|---|---|
-| 3 | 減少 | ga.ra | H1639 | Niphal |
+| 3 | 減少 | ga.ra | H1639 | Niphal（簡單被動） |
 | 3、4 | 加在 | ya.saph | H3254H | Niphal |
 | 4 | 減少 | ga.ra | H1639 | Niphal |
 

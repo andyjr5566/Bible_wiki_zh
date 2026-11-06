@@ -17,8 +17,8 @@ source_scope: collected_only
 
 | 和合本 | 原文 | Strong 編號 | 形態 | 本節譯義 |
 |---|---|---|---|---|
-| 不可加添 | ya.saph | H3254H | Hiphil 未完成 第二人稱陽性複數 | you must add |
-| 不可刪減 | ga.ra | H1639 | Qal 未完成 第二人稱陽性複數 | you must diminish |
+| 不可加添 | ya.saph | H3254H | Hiphil（使役或宣告式）未完成 第二人稱陽性複數 | you must add |
+| 不可刪減 | ga.ra | H1639 | Qal（簡單主動）未完成 第二人稱陽性複數 | you must diminish |
 
 字典的意思分別是 ya.saph「to add」（加添）與 ga.ra「to dimish」（減少）。CT〔原文字義〕給的是「加添」增加；「刪減」撤回。
 
