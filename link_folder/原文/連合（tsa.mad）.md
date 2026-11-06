@@ -10,7 +10,7 @@ source_scope: collected_only
 
 ## 定義
 
-民數記25:3、5 的「連合」是民25 的關鍵動詞。
+民數記25:3、5 都出現「連合」一詞。
 
 **STEP 給的形態。** 原文的原形是 צָמַד（tsa.mad，H6775），字典的意思是「to join」（連合），詞形標記 是 Hc/VNw3ms——Niphal（簡單被動），這一節譯作『and it joined itself』（它連合了自己）。也就是以色列把自己拴了上去。
 

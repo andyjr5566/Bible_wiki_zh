@@ -36,7 +36,7 @@ source_scope: collected_only
 
 **是不是出家**：GT 丁良才明確否認。「人雖許離俗歸耶和華之願，並不是避世，不做事，像那天主教的修道士一樣；乃是照常在家中盡他一切應盡的本分。」
 
-GT《民數記串珠聖經註釋》對譯名提出保留：拿細耳人「並不須離群獨處，仍照常人一樣生活，可見『離俗』（2）不是最貼切的譯法……若譯作『分別為聖』較為準確」。
+GT《串珠聖經註釋》對譯名提出保留：拿細耳人「並不須離群獨處，仍照常人一樣生活，可見『離俗』（2）不是最貼切的譯法……若譯作『分別為聖』較為準確」。
 
 KC 把重心放在方向，不在形式：「Separation is not negative, is not a goal in itself, but is a separation to the LORD.」（分別並非消極的，本身也不是目的，它是分別歸給耶和華。）他認為主耶穌是地上真正的拿細耳人，「not literally, but in its true meaning」（不照字面，乃照真義）——「He did drink wine, we do not read that He had long hair, and He touched the dead.」（祂確實喝酒，我們沒有讀到祂留長髮，祂也摸過死人。）可見獻身是內在的事。
 
