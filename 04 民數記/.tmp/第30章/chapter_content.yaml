@@ -54,9 +54,9 @@ organization: |
 
   | 中文 | 原文 | Strong | STEP 本節譯義 |
   |---|---|---|---|
-  | 許願 | yi.Dor ne.der | H5087＋H5088 | he will vow a vow |
-  | 起誓 | hi.Sha.va' she.vu.ah | H7650＋H7621 | he will swear an oath |
-  | 約束自己 | a.sar（不定詞）'i.Sar 'al- ne.phesh（帶『他的』字尾） | H631＋H632＋H5315I | to bind an obligation on his self |
+  | 許願 | na.dar ne.der | H5087＋H5088 | he will vow a vow |
+  | 起誓 | sha.va she.vu.ah | H7650＋H7621 | he will swear an oath |
+  | 約束自己 | a.sar（不定詞）'e.sar 'al- ne.phesh（帶『他的』字尾） | H631＋H632＋H5315I | to bind an obligation on his self |
 
   [[許願與約束自己的分別|兩種願的方向剛好相反]]。
 
@@ -64,7 +64,7 @@ organization: |
 
   「不可[[褻瀆（cha.lal）|食言]]」這句話的原文很重。
 
-  STEP 標為 H2490H ya.Chel 加上「他的話」，簡明字義是 חָלַל（cha.lal）——把分別出來的東西弄髒。
+  STEP 標為 H2490H cha.lal 加上「他的話」，簡明字義是 חָלַל——把分別出來的東西弄髒。
 
   CT 引《呂振中譯本》正是這樣譯：「不可褻瀆自己的話。」
 
@@ -74,8 +74,8 @@ organization: |
 
   | 中文 | 原文 | Strong | 字面 |
   |---|---|---|---|
-  | 為定、堅定 | ya.Kum、he.Kim，以及帶『它』字尾的使役形 | H6965I（qum） | 站立起來、使它站立 |
-  | 不應承 | he.Ni' | H5106（nu） | 攔阻、禁止 |
+  | 為定、堅定 | qum，以及帶『它』字尾的使役形 | H6965I | 站立起來、使它站立 |
+  | 不應承 | nu | H5106 | 攔阻、禁止 |
   | 廢了、廢去 | ya.Fer，以及帶『它』字尾的使役形 | H6565A（pa.rar） | 使它破裂 |
 
   [[為定與廢去（qum 與 pa.rar）|一個願是被立起來或被折斷]]，並非被登記或註銷。v13 把兩者並排在同一句：「他丈夫可以堅定，也可以廢去」——qum 與 pa.rar 都用使役形加『它』字尾，句型完全對稱。
@@ -85,8 +85,8 @@ organization: |
       A["女子許願或起誓（v3、v6、v10）"] --> B{"父親或丈夫聽見了嗎"}
       B -- "當日聽見" --> C{"當日開口不應承嗎"}
       B -- "始終沒聽見" --> D["願為定"]
-      C -- "當日不應承（he.Ni'）" --> E["願被折斷（pa.rar）<br/>耶和華赦免她"]
-      C -- "默默不言（he.che.Rish）" --> F["願站立起來（qum）"]
+      C -- "當日不應承（nu）" --> E["願被折斷（pa.rar）<br/>耶和華赦免她"]
+      C -- "默默不言（cha.resh）" --> F["願站立起來（qum）"]
       F --> G{"事後才反悔嗎"}
       G -- "事後才廢" --> H["願仍作廢<br/>丈夫擔當婦人的罪孽（v15）"]
       G -- "不反悔" --> I["願必須履行"]
@@ -122,7 +122,7 @@ organization: |
 
   CT 的讀法相反，它直接註明：「『出了嫁』指為人妻子」。BibleHub 也照婚後讀，說婚姻帶進一個新的權柄結構。
 
-  STEP 顯示原文是 ha.Yo tih.Yeh 加上帶介系詞的 ish（男人；不定詞絕對式加未完成式，譯義 certainly to belong／she will belong to a husband），未完成式指向尚未完成的歸屬，但同一節接著說她「有願在身」，原文的時態不足以獨力裁決。
+  STEP 顯示原文是 ha.yah ha.yah 加上帶介系詞的 ish（男人；不定詞絕對式加未完成式，譯義 certainly to belong／she will belong to a husband），未完成式指向尚未完成的歸屬，但同一節接著說她「有願在身」，原文的時態不足以獨力裁決。
 
   至於 v6、8 的「[[冒失發誓|冒失話]]」，STEP 標為 H4008 miv.ta，簡明字義就是 rash word。
 
@@ -140,7 +140,7 @@ organization: |
 
   v13 的「[[刻苦己心（禁食悔改）|刻苦約束自己]]」不是泛稱的克制。
 
-  STEP 標為 H6031B 的 Piel 不定詞，原形是 עָנָה（a.nah，H6031B），字典的意思是「to afflict」（苦待、刻苦），加 H5315I 的 Na.fesh，與[[大贖罪日（Yom Kippur）條例|民29:7 贖罪日]]的用字結構相同。
+  STEP 標為 H6031B 的 Piel 不定詞，原形是 עָנָה（a.nah，H6031B），字典的意思是「to afflict」（苦待、刻苦），加 H5315I 的 ne.phesh，與[[大贖罪日（Yom Kippur）條例|民29:7 贖罪日]]的用字結構相同。
 
   GT 丁良才也直接註「就是禁食等事（利十六29，民二十九7，參五十八5）」。
 

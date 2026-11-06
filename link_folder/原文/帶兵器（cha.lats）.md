@@ -15,13 +15,13 @@ source_scope: collected_only
 
 | 節次 | 詞形 | Morphology | 本節譯義 |
 |---|---|---|---|
-| 17 | ne.cha.Letz | HVNi1cp | we will equip ourselves |
-| 20 | te.Chal.Tzu | HVNi2mp | you will equip yourselves |
-| 21 | cha.Lutz | HVqsmsa | equipped [man] |
-| 27 | cha.Lutz | HVqsmsc | equipped [man] of |
-| 29 | cha.Lutz | HVqsmsa | equipped [man] |
-| 30 | cha.lu.Tzim | HVqsmpa | equipped |
-| 32 | cha.lu.Tzim | HVqsmpa | equipped |
+| 17 | cha.lats | 被動未完成式（第一人稱複數，提議式） | we will equip ourselves |
+| 20 | cha.lats | 被動未完成式（第二人稱陽性複數） | you will equip yourselves |
+| 21 | cha.lats | 被動分詞（陽性單數，絕對式） | equipped [man] |
+| 27 | cha.lats | 被動分詞（陽性單數，構造式） | equipped [man] of |
+| 29 | cha.lats | Qal 被動分詞（單數陽性，絕對形） | equipped [man] |
+| 30 | cha.lats | Qal 被動分詞（複數陽性，絕對形） | equipped |
+| 32 | cha.lats | Qal 被動分詞（複數陽性，絕對形） | equipped |
 
 **兩種語法形態，說的是兩件事。** 民32:17、20 是 Niphal 動詞——兩支派說的是自己要武裝起來，摩西回的是你們若武裝起來，主動權在人這一邊；其餘五處是被動分詞，指的是『已武裝的人』這個身分，也就是能出去打仗的成年男丁。
 

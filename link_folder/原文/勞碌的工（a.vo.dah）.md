@@ -42,7 +42,7 @@ GT 雷氏研讀本另記下後期的界定：「『勞碌的工』。後期定�
 
 <!-- accumulation:民數記:29:start -->
 #### [[04 民數記/第29章|第29章]]
-- 本章重點：v1、12、35 禁止「勞碌的工」；STEP 是 H4399 me.Le.khet 加 H5656I a.vo.dah，本節譯義 work of servitude。
+- 本章重點：v1、12、35 禁止「勞碌的工」；STEP 是 H4399 me.la.khah 加 H5656I a.vo.dah，本節譯義 work of servitude。
 - 與本章關聯：同一章的 v7（贖罪日）少掉 a.vo.dah，只寫 kol- me.la.khah（任何工作）——贖罪日禁工的範圍在原文層面就比其他三個節期日寬。
 <!-- accumulation:民數記:29:end -->
 ## 主題發展
