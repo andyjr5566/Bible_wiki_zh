@@ -15,9 +15,9 @@ source_scope: collected_only
 
 無殘疾是獻給耶和華的牲畜必須完好的要求。原文是 תָּמִים（tamim，H8549G），字典的意思是「unblemished」（無瑕疵），CT 的〔原文字義〕給的是「完全的，健全的」。同一個字的詞形在利3:9 形容整肥尾巴，STEP 這一節譯作「complete」（完整）。
 
-這項要求貫穿用牲畜獻的祭，從燔祭（利1:3、10）、平安祭（利3:1、6）到利22:19-25 的整段條例。CT 讀為「表徵奉獻給神的，必須是完好的」；BH 把它連到神自己的性情，供物要反映祂完全的本質。
+這項要求貫穿用牲畜獻的祭，從燔祭（利1:3、10）、平安祭（利3:1、6）到利22:19-25 的整段條例。CT 讀為「表徵奉獻給神的，必須是完好的」；BH 指出，無殘疾的要求反映神的聖潔。
 
-新約把這預表收在彼前1:19：基督是「無瑕疵、無玷污的羔羊」。KC 說：「However little we know about the Lord Jesus, it has to be clear to us that there is no defect in Him.」（無論我們對主耶穌所知的多麼少，有一件事必須是清楚的——祂裡面沒有瑕疵。）
+彼前1:19 把基督的寶血比作「無瑕疵、無玷污的羔羊之血」。KC 說：「However little we know about the Lord Jesus, it has to be clear to us that there is no defect in Him.」（無論我們對主耶穌所知的多麼少，有一件事必須是清楚的——祂裡面沒有瑕疵。）
 
 ## 按書卷累積
 
