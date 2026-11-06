@@ -264,7 +264,7 @@ A_use_directly:
   match_type: exact
   existing_title: 約瑟骸骨
   existing_path: link_folder/歷史/約瑟骸骨.md
-- name: 疏割
+- name: 疏割（埃及）
   suggested_type: 地點
   evidence: 20節；原文字義「貨攤」；考據為圖米拉特乾河東端的馬斯庫塔遺址
   surfaces:
@@ -272,8 +272,8 @@ A_use_directly:
     verses:
     - 20
   match_type: exact
-  existing_title: 疏割
-  existing_path: link_folder/地點/疏割.md
+  existing_title: 疏割（埃及）
+  existing_path: link_folder/地點/疏割（埃及）.md
 - name: 以倘
   suggested_type: 地點
   evidence: 20節；原文字義「海邊」或「與他們同在」；在曠野邊，確實地點不詳

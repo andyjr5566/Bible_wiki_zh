@@ -32,14 +32,14 @@ B_needs_update:
   match_type: exact
   existing_title: 蘭塞
   existing_path: link_folder/地點/蘭塞.md
-- name: 疏割
+- name: 疏割（埃及）
   suggested_type: 地點
   evidence: 第5、6節第二站；CT 給的字義是「畜棚，貨攤」；BH 註疏割意為「棚」或「臨時住處」，與住棚節的緣由相接（利23:42-43）。
   surfaces:
   - phrase: 疏割
   match_type: exact
-  existing_title: 疏割
-  existing_path: link_folder/地點/疏割.md
+  existing_title: 疏割（埃及）
+  existing_path: link_folder/地點/疏割（埃及）.md
 - name: 以倘
   suggested_type: 地點
   evidence: 第6、7節第三站「曠野邊的以倘」；CT 從字義「海邊」推它靠近紅海邊；GT 丁良才則說「本章6節的以倘，原來在死海旁邊」。

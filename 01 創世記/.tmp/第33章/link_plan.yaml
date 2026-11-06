@@ -53,7 +53,7 @@ A_use_directly:
   match_type: exact
   existing_title: 西珥
   existing_path: link_folder/地點/西珥.md
-- name: 疏割
+- name: 疏割（約但河東）
   suggested_type: 地點
   evidence: 17節；約但河東、雅博河北，雅各蓋房搭棚久居之地；地名意為「棚」（17節）
   surfaces:
@@ -61,8 +61,8 @@ A_use_directly:
     verses:
     - 17
   match_type: exact
-  existing_title: 疏割
-  existing_path: link_folder/地點/疏割.md
+  existing_title: 疏割（約但河東）
+  existing_path: link_folder/地點/疏割（約但河東）.md
 - name: 示劍（城）
   suggested_type: 地點
   evidence: 18節；迦南地之城，雅各買地築壇，日後底拿事件之地

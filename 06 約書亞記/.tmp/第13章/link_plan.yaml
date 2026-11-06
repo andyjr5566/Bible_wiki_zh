@@ -396,12 +396,12 @@ B_needs_update:
   match_type: exact
   existing_title: 瑪哈念
   existing_path: link_folder/地點/瑪哈念.md
-- name: 疏割
+- name: 疏割（約但河東）
   suggested_type: 地點
   evidence: 第27節
   match_type: exact
-  existing_title: 疏割
-  existing_path: link_folder/地點/疏割.md
+  existing_title: 疏割（約但河東）
+  existing_path: link_folder/地點/疏割（約但河東）.md
 - name: 基尼烈湖
   suggested_type: 地點
   evidence: 第27節「直到基尼烈海的極邊」
