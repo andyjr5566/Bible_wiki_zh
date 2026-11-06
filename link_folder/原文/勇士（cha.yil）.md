@@ -12,7 +12,7 @@ source_scope: collected_only
 
 申3:18 摩西對兩支派半下的命令：「你們所有的勇士都要帶著兵器，在你們的弟兄以色列人前面過去。」
 
-**「勇士」在原文是兩個字。** STEP 顯示是 be.nei- Cha.yil（H1121G，ben，兒子；加 H2428G，cha.yil，字典的意思是「strength」，力量）。CT 原文字義的拆法一樣：「『勇士(原文雙字)』有能力的，武力(首字)；兒子，少壯的(次字)」。
+**「勇士」在原文是兩個字。** STEP 顯示是 be.nei- cha.yil（H1121G，ben，兒子；加 H2428G，cha.yil，字典的意思是「strength」，力量）。CT 原文字義的拆法一樣：「『勇士(原文雙字)』有能力的，武力(首字)；兒子，少壯的(次字)」。
 
 **指的是誰。** CT 說得很平實：「『你們』意指流便和迦得兩個支派加上瑪拿西的半個支派；『所有的勇士』指可以上戰場的男人。」BH：「The phrase "men of valor" indicates the need for courage and readiness in fulfilling God's commands.」（「勇士」這個詞指出，遵行神的命令既需要勇氣，也需要預備好。）
 
@@ -26,7 +26,7 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:3:start -->
 #### [[05 申命記/第3章|第3章]]
-- 本章重點：第18節「你們所有的勇士都要帶著兵器」。STEP 顯示「勇士」是 be.nei- Cha.yil（H1121G ben ＋ H2428G cha.yil，字典的意思是「strength」）；CT 原文字義同樣拆成兩個字：「有能力的，武力(首字)；兒子，少壯的(次字)」，並說「『所有的勇士』指可以上戰場的男人」；BH 說這個詞指出遵行神命令需要勇氣與預備。同節「帶著兵器」是另一個字 cha.lu.Tzim（H2502B）。
+- 本章重點：第18節「你們所有的勇士都要帶著兵器」。STEP 顯示「勇士」是 be.nei- cha.yil（H1121G ben ＋ H2428G cha.yil，字典的意思是「strength」）；CT 原文字義同樣拆成兩個字：「有能力的，武力(首字)；兒子，少壯的(次字)」，並說「『所有的勇士』指可以上戰場的男人」；BH 說這個詞指出遵行神命令需要勇氣與預備。同節「帶著兵器」是另一個字 cha.lu.Tzim（H2502B）。
 - 與本章關聯：這個詞界定了誰必須過河：不是全部的人，是能打仗的男丁。第19節接著把妻子、孩子、牲畜留在河東的城裡——兩節合起來，就是兩支派半當年應許的具體內容。
 <!-- accumulation:申命記:3:end -->
 
@@ -46,7 +46,7 @@ source_scope: collected_only
 
 | 出處 | 「勇士」 | 「帶著兵器」 |
 | --- | --- | --- |
-| 申3:18 | be.nei- Cha.yil（H1121G 加 H2428G） | cha.lu.Tzim（H2502B，cha.lats） |
+| 申3:18 | be.nei- cha.yil（H1121G 加 H2428G） | cha.lu.Tzim（H2502B，cha.lats） |
 | 書1:14 | gi.bo.Rei（H1368）加 cha.yil（H2428G，前面有定冠詞） | cha.mu.Shim（H2571，cha.mush） |
 
 兩處共用的只有 cha.yil 這一個字。==命令的內容一字未改，用來說這件事的詞卻整組換過。==
