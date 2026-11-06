@@ -31,7 +31,6 @@ source_scope: collected_only
 ## 相關條目
 
 - [[王下7（Melakhim Bet 7）]]
-- [[何3（Hoshea 3）]]
 - [[賽66（Yeshayahu 66）]]
 - [[路17（Loukas 17）]]
 - 供物
