@@ -13,7 +13,7 @@ source_scope: collected_only
 
 申29:18在講背約的危險時，用了一個植物的比喻：「又怕你們中間有惡根生出苦菜和茵蔯來」。
 
-STEP 顯示這一句是四個字：Sho.resh（H8328，字典的意思是「root」（根），根）po.Reh（H6509，字典的意思是「be fruitful」（多結果子），結果子）rosh（H7219，字典的意思是「poison」（毒），毒）la.a.nah（H3939，字典的意思是「wormwood」（茵蔯），茵蔯）。字面是一條結出毒與茵蔯的根。
+STEP 顯示這一句是四個字：she.resh（H8328，字典的意思是「root」（根），根）pa.rah（H6509，字典的意思是「be fruitful」（多結果子），結果子）rosh（H7219，字典的意思是「poison」（毒），毒）la.a.nah（H3939，字典的意思是「wormwood」（茵蔯），茵蔯）。字面是一條結出毒與茵蔯的根。
 
 ### 這裡的「苦菜」不是逾越節那個苦菜
 

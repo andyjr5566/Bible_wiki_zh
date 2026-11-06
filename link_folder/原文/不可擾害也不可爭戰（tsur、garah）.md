@@ -14,9 +14,9 @@ source_scope: collected_only
 
 | 節次 | 對象 | 和合本 | 原文 | Strong 編號 | STEP 本節譯義 |
 |---|---|---|---|---|---|
-| 5 | 以東 | 不可與他們爭戰 | 'al- tit.ga.Ru | H1624 | you engage in strife |
-| 9 | 摩押 | 不可擾害 | 'al- ta.tzar | H6696B | you may provoke |
-| 9 | 摩押 | 也不可與他們爭戰 | 'al- tit.Gar ... mil.cha.mah（'al- 前面接連接詞） | H1624＋H4421 | engage in strife ... battle |
+| 5 | 以東 | 不可與他們爭戰 | 'al- ga.rah | H1624 | you engage in strife |
+| 9 | 摩押 | 不可擾害 | 'al- tsur | H6696B | you may provoke |
+| 9 | 摩押 | 也不可與他們爭戰 | 'al- ga.rah ... mil.cha.mah（'al- 前面接連接詞） | H1624＋H4421 | engage in strife ... battle |
 | 19 | 亞捫 | 不可擾害／不可與他們爭戰 | 同上兩字 | H6696B／H1624 | 同上 |
 
 「擾害」的原形是 tsur，字典的意思是「to provoke」（惹動），CT 給的原文字義則是「圍攻，封鎖」；「爭戰」的原形是 ga.rah，字典的意思是「to stir up」（挑動），形態是 Hithpael（自身投入的語態），申2:9、19、24 後面還跟著名詞 mil.cha.mah（battle）。
@@ -33,7 +33,7 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:2:start -->
 #### [[05 申命記/第2章|第2章]]
-- 本章重點：第5、9、19節三次禁令。STEP 顯示「擾害」是 ta.tzar（H6696B，tsur，字典的意思是「to provoke」），「爭戰」是 tit.ga.Ru／tit.Gar（H1624 ga.rah，to stir up，Hithpael），第9、19節另帶 mil.cha.mah（H4421 battle）。CT 原文字義給「擾害」作「圍攻，封鎖」。同一個 ga.rah 在第24節反過來成為命令：「你要與他爭戰」（ga.rah）。
+- 本章重點：第5、9、19節三次禁令。STEP 顯示「擾害」是 tsur（H6696B，字典的意思是「to provoke」），「爭戰」是 ga.rah（H1624，to stir up，Hithpael），第9、19節另帶 mil.cha.mah（H4421 battle）。CT 原文字義給「擾害」作「圍攻，封鎖」。同一個 ga.rah 在第24節反過來成為命令：「你要與他爭戰」（ga.rah）。
 - 與本章關聯：本章的結構就建在這組動詞上——第1-23節三次說不可，第24節同一個字改成要。GT《聖經精讀本》指出禁令的兩個理由：這三族都是以色列的兄弟民族，而且神已賜給他們產業之地。
 <!-- accumulation:申命記:2:end -->
 

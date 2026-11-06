@@ -4,10 +4,10 @@ secondary_types: []
 aliases:
 - 律例
 status: formal
-definition: |-
+definition: |
   申命記4:1 就把「律例」擺在最前面：「以色列人哪，現在我所教訓你們的律例典章，你們要聽從遵行」。這個詞在申4 出現在申4:1、5、6、8、14、40、45，是全章的骨架。
 
-  STEP 原文資料顯示，申4 的「律例」是 chu.Kim（複數，H2706G，原形 choq），字典的意思是「statute: decree」（律例、法令）；申4:40 與「誡命」並列時仍是同一個字根。
+  STEP 原文資料顯示，申4 的「律例」是 choq（複數，H2706G），字典的意思是「statute: decree」（律例、法令）；申4:40 與「誡命」並列時仍是同一個字根。
 
   **三家對這個字的界定。**
 
@@ -25,7 +25,7 @@ definition: |-
 accumulations:
 - book: 申命記
   chapter: 4
-  summary: '第1、5、6、8、14、40、45節反覆出現的骨架詞。STEP：chu.Kim（H2706G，choq，字典的意思是「statute: decree」）。CT〔原文字義〕「律例」法規，法令，條例；GT《串珠》：「律例」：專指一些永久性的列寫出來的行為規範；BH：「"Statutes" often denote permanent laws」（「律例」通常指常設的法律）。CT 並指出律例典章是細則法令，十條誡才是「猶如憲法」的基本原則法令。'
+  summary: '第1、5、6、8、14、40、45節反覆出現的骨架詞。STEP：choq（H2706G，字典的意思是「statute: decree」）。CT〔原文字義〕「律例」法規，法令，條例；GT《串珠》：「律例」：專指一些永久性的列寫出來的行為規範；BH：「"Statutes" often denote permanent laws」（「律例」通常指常設的法律）。CT 並指出律例典章是細則法令，十條誡才是「猶如憲法」的基本原則法令。'
   relation: 本章講的不是新頒律法，而是要新一代把已頒的律例接過去。第1節說聽從遵行才得存活進地，第40節說遵守才得福長久——同一個詞把全章的頭尾扣起來。
 related_entries:
 - 典章

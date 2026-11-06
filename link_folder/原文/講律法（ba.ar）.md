@@ -17,8 +17,8 @@ source_scope: collected_only
 
 | 和合本 | 原文 | Strong | 形態 | STEP 本節譯義 | 字典的意思 |
 |---|---|---|---|---|---|
-| 講（前半） | ho.'Il | H2974 | Hiphil 完成式 | he undertook | ya.al: be willing |
-| 講（後半） | be.'Er | H874 | Piel 完成式 | he made clear | ba.ar: to make plain |
+| 講（前半） | ya.al | H2974 | Hiphil 完成式 | he undertook | ya.al: be willing |
+| 講（後半） | ba.ar | H874 | Piel 完成式 | he made clear | ba.ar: to make plain |
 | 律法 | to.rah | H8451 | 定冠詞＋陰性單數 | the law | to.rah: instruction |
 
 三家註釋給的方向一致：CT 原文字義作「講」＝解釋，使明白；「律法」＝指引，教誨。GT《雷氏研讀本》：「『講』。直譯作：解釋。」GT《聖經精讀本》寫出音譯：「『講』的希伯來語『baar』意指『明確地闡明或講解』。」BH 說這個希伯來字也可以指使某件事清楚起來，或加以詳細解說。
@@ -35,13 +35,13 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:1:start -->
 #### [[05 申命記/第1章|第1章]]
-- 本章重點：第5節「摩西在約但河東的摩押地講律法說」。STEP 顯示是 ho.'Il be.'Er（H2974＋H874），本節譯義作 he undertook／he made clear，字典的意思是「to make plain」；「律法」是 to.rah（H8451，instruction）。CT 原文字義給「講」＝解釋，使明白；GT《雷氏研讀本》「直譯作：解釋」；GT《聖經精讀本》給音譯 baar；BH 說可指 to make clear 或 to expound。
+- 本章重點：第5節「摩西在約但河東的摩押地講律法說」。STEP 顯示是 ya.al ba.ar（H2974＋H874），本節譯義作 he undertook／he made clear，字典的意思是「to make plain」；「律法」是 to.rah（H8451，instruction）。CT 原文字義給「講」＝解釋，使明白；GT《雷氏研讀本》「直譯作：解釋」；GT《聖經精讀本》給音譯 baar；BH 說可指 to make clear 或 to expound。
 - 與本章關聯：這個動詞替全書定性。GT《啟導本》據此說申命記「不是一本新的律法書，而是神在西奈山所頒佈的律法的重申和講解」；CT 指出原文是「這律法」，即指本書全部內容。第5節是伏筆，真正的講解從第五章開始。
 <!-- accumulation:申命記:1:end -->
 
 <!-- accumulation:申命記:27:start -->
 #### [[05 申命記/第27章|第27章]]
-- 本章重點：第8節「你要將這律法的一切話明明的寫在石頭上」。STEP：ba.'Er（H874，字典的意思是「to make plain」）加 hei.Tev（H3190，字典的意思是「be good」），兩個不定詞連用；同一個 H874 也是申1:5「摩西…講律法」的那個動詞。CT 的原文字義：「明明的（原文雙字）」美好、令人滿意（首字）；清楚、使之明顯。KC 說要把律法的話寫得很清楚，好讓經過的人可以毫不費力地讀到（哈2:2），這也意味著不可從中減去或遺漏什麼。
+- 本章重點：第8節「你要將這律法的一切話明明的寫在石頭上」。STEP：ba.ar（H874，字典的意思是「to make plain」）加 ya.tav（H3190，字典的意思是「be good」），兩個不定詞連用；同一個 H874 也是申1:5「摩西…講律法」的那個動詞。CT 的原文字義：「明明的（原文雙字）」美好、令人滿意（首字）；清楚、使之明顯。KC 說要把律法的話寫得很清楚，好讓經過的人可以毫不費力地讀到（哈2:2），這也意味著不可從中減去或遺漏什麼。
 - 與本章關聯：這個字在申命記只出現兩次，一次在全書開頭、一次在全書結尾的儀式裡。開卷時是摩西一個人把律法講明白，收卷時是全體百姓要把律法寫明白——同一個要求換了主詞，也從口說換成刻在石頭上。
 <!-- accumulation:申命記:27:end -->
 ## 主題發展

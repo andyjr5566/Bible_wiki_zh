@@ -17,7 +17,7 @@ source_scope: collected_only
 
 | 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 | 字典的意思 |
 |---|---|---|---|---|---|
-| 使⋯消化 | he.Ma.su | H4549 | Hiphil 完成 3cp | they have made melt | ma.sas: to melt |
+| 使⋯消化 | ma.sas | H4549 | Hiphil 完成式，第三人稱複數 | they have made melt | to melt |
 | 心 | le.vav（加『我們的』字尾） | H3824 | 陽性單數＋1cp | heart/ our | le.vav: heart |
 
 Hiphil 是使役語態——有人使心化了。經文接著就指出是誰：「我們的弟兄」，也就是那十個探子。
@@ -32,13 +32,13 @@ Hiphil 是使役語態——有人使心化了。經文接著就指出是誰：�
 
 <!-- accumulation:申命記:1:start -->
 #### [[05 申命記/第1章|第1章]]
-- 本章重點：第28節「我們的弟兄使我們的心消化」。STEP 顯示是 he.Ma.su 'et- levav（H4549 ma.sas「to melt」Hiphil 使役＋H3824，levav 後面加「我們的」字尾），這一節譯作「they have made melt」。CT 原文字義「消化」＝溶化，溶解，並說是失去勇氣和膽量；GT《聖經精讀本》：「原文的字面意義是『使心消融並淌流』」；BH 說這是形容恐懼的生動說法。同節「高得頂天」原文是「設防到天上」，GT《啟導本》引考古指城牆實際只有10至15公尺高。
+- 本章重點：第28節「我們的弟兄使我們的心消化」。STEP 顯示是 ma.sas 'et- levav（H4549「to melt」Hiphil 使役＋H3824，levav 後面加「我們的」字尾），這一節譯作「they have made melt」。CT 原文字義「消化」＝溶化，溶解，並說是失去勇氣和膽量；GT《聖經精讀本》：「原文的字面意義是『使心消融並淌流』」；BH 說這是形容恐懼的生動說法。同節「高得頂天」原文是「設防到天上」，GT《啟導本》引考古指城牆實際只有10至15公尺高。
 - 與本章關聯：這句話是百姓拒絕上去的理由，而說話的人把責任推給了探子——原文的使役語態正好對上這個推諉。摩西在第29節的回應是「不要驚恐，也不要怕他們」，第30節給的理由是神必為他們爭戰。
 <!-- accumulation:申命記:1:end -->
 
 <!-- accumulation:申命記:20:start -->
 #### [[05 申命記/第20章|第20章]]
-- 本章重點：第8節「恐怕他弟兄的心消化，和他一樣」。STEP 顯示是 yi.Mas（H4549，ma.sas，字典的意思是「to melt」（融化）），Niphal 未完成，這一節譯作「it will be melted」；受詞是 'et- le.vav 與 ach（H3824 加 H251I，字典的意思是「brother: compatriot」（弟兄；同胞）；ach 後面加「他的」字尾）。同節形容這種人用了兩個詞：ya.re（H3373，前面有定冠詞，afraid）與 rakh 與 le.vav（H7390 rakh: tender 加 H3824；rakh 前面加連接詞，le.vav 前面有定冠詞）。CT 原文字義註「消化」溶化，溶解，並說「膽小者恐會影響士氣」。BH：「The metaphor of hearts melting conveys the contagious nature of fear and its potential to undermine collective strength.」（心融化的比喻表達了恐懼會傳染，也可能瓦解群體的力量。）
+- 本章重點：第8節「恐怕他弟兄的心消化，和他一樣」。STEP 顯示是 ma.sas（H4549，字典的意思是「to melt」（融化）），Niphal 未完成，這一節譯作「it will be melted」；受詞是 'et- le.vav 與 ach（H3824 加 H251I，字典的意思是「brother: compatriot」（弟兄；同胞）；ach 後面加「他的」字尾）。同節形容這種人用了兩個詞：ya.re（H3373，前面有定冠詞，afraid）與 rakh 與 le.vav（H7390 rakh: tender 加 H3824；rakh 前面加連接詞，le.vav 前面有定冠詞）。CT 原文字義註「消化」溶化，溶解，並說「膽小者恐會影響士氣」。BH：「The metaphor of hearts melting conveys the contagious nature of fear and its potential to undermine collective strength.」（心融化的比喻表達了恐懼會傳染，也可能瓦解群體的力量。）
 - 與本章關聯：申1:28 是百姓引述探子的話，用的是 Hiphil 使役——有人使我們的心消化；本章第8節是 Niphal，沒有指名施事者，而且經文擔心的是它會從一個人傳到弟兄身上。同一個字在兩章裡分別記下事情已經發生，和律法要防止它再發生。
 <!-- accumulation:申命記:20:end -->
 
@@ -65,9 +65,9 @@ Hiphil 是使役語態——有人使心化了。經文接著就指出是誰：�
 
 「心消化」在申命記出現兩次，語態不同，方向也相反。
 
-申1:28 是百姓引述探子的話：「我們的弟兄使我們的心消化」。STEP 顯示那裡是 he.Ma.su（H4549，Hiphil 完成 3cp），這一節譯作「they have made melt」（使……融化）——使役語態，是有人使它化了。
+申1:28 是百姓引述探子的話：「我們的弟兄使我們的心消化」。STEP 顯示那裡是 ma.sas（H4549，Hiphil 完成式，第三人稱複數），這一節譯作「they have made melt」（使……融化）——使役語態，是有人使它化了。
 
-申20:8 是律法的預防措施：「恐怕他弟兄的心消化，和他一樣」。STEP 顯示這裡是 yi.Mas（H4549，Niphal 未完成），這一節譯作「it will be melted」（被融化），沒有指名施事者；經文擔心的是這件事會從一個人蔓延到弟兄身上，所以官長要在上陣前把懼怕膽怯的人放回家。
+申20:8 是律法的預防措施：「恐怕他弟兄的心消化，和他一樣」。STEP 顯示這裡是 ma.sas（H4549，Niphal 未完成），這一節譯作「it will be melted」（被融化），沒有指名施事者；經文擔心的是這件事會從一個人蔓延到弟兄身上，所以官長要在上陣前把懼怕膽怯的人放回家。
 
 兩處合起來，這個字在申命記裡走了一趟從事後到事前的路。加低斯巴尼亞已經付過代價，而第二十章的免役條例就是為了不讓同一件事重演。CT 在申20:8 的說明只有一句：「膽小者恐會影響士氣」；BH 在同一節說心融化的比喻正好表達恐懼的傳染性，以及它瓦解群體力量的可能。
 

@@ -11,7 +11,7 @@ definition: |-
 accumulations:
 - book: 申命記
   chapter: 5
-  summary: '第6節「為奴之家」''a.va.Dim（H5650）、第9節「事奉」a.vad（H5647H）、第13節「勞碌」ta.''a.Vod（H5647I）、第14節「僕婢」e.ved（H5650）、第15節「作過奴僕」e.ved（H5650），STEP 顯示同屬 a.vad 字根。CT 的原文字義在第9節與第13節都作「工作，服事」。'
+  summary: '第6節「為奴之家」e.ved（H5650）、第9節「事奉」a.vad（H5647H）、第13節「勞碌」a.vad（H5647I）、第14節「僕婢」e.ved（H5650）、第15節「作過奴僕」e.ved（H5650），STEP 顯示同屬 a.vad 字根。CT 的原文字義在第9節與第13節都作「工作，服事」。'
   relation: 這個字根把本章三段本來分開的內容縫在一起：第二誡禁止事奉偶像、第四誡吩咐六日勞碌、第15節回頭指埃及的苦工。中文讀者看不出來的重複，正是安息日誡命在申命記改以救贖為理由的語言基礎——被贖出奴役的人，要讓自己家裡的僕婢也得安息。
 related_entries:
 - 奴僕
@@ -33,9 +33,9 @@ development: |
 
   | 節 | 和合本 | STEP 音譯 | Strong | 字典的意思 |
   |---|---|---|---|---|
-  | 6 | 為奴之家 | 'a.va.Dim | H5650 | servant/slave |
+  | 6 | 為奴之家 | e.ved | H5650 | servant/slave |
   | 9 | 也不可事奉他 | a.vad（後加『他們』字尾） | H5647H | to serve: minister |
-  | 13 | 六日要勞碌 | ta.'a.Vod | H5647I | to serve: labour |
+  | 13 | 六日要勞碌 | a.vad | H5647I | to serve: labour |
   | 14 | 你的僕婢 | e.ved（後加『你的』字尾） | H5650 | servant/slave |
   | 15 | 在埃及地作過奴僕 | e.ved | H5650 | servant/slave |
 

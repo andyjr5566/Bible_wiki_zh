@@ -17,10 +17,10 @@ source_scope: collected_only
 
 | 節次 | 和合本 | 原文 | Strong 編號 | 形態 | STEP 本節譯義 |
 |---|---|---|---|---|---|
-| 9 | 擔當 | se.'Et | H5375H | Qal 不定詞 | to bear |
-| 12 | 擔當 | 'e.Sa' | H5375H | Qal 未完成 1cs | will I bear |
+| 9 | 擔當 | na.sa | H5375H | Qal 不定詞 | to bear |
+| 12 | 擔當 | na.sa | H5375H | Qal 未完成 1cs | will I bear |
 | 31 | 撫養（你們） | na.sa（加『你』字尾） | H5375H | Qal 完成 3ms＋2ms | he carried you |
-| 31 | 撫養（兒子） | yi.sa'- | H5375H | Qal 未完成 3ms | he carries |
+| 31 | 撫養（兒子） | na.sa | H5375H | Qal 未完成 3ms | he carries |
 
 原形是 na.sa，字典的意思是「to lift: bear」——舉起、背負。
 
@@ -38,7 +38,7 @@ source_scope: collected_only
 
 <!-- accumulation:申命記:1:start -->
 #### [[05 申命記/第1章|第1章]]
-- 本章重點：第9、12節「擔當不起」與第31節「撫養」在原文同為 H5375H（na.sa，字典的意思是「to lift: bear」）：v9 se.'Et、v12 'e.Sa'、v31 na.sa 與 yi.sa'-。CT 在「擔當」與「撫養」兩處都給「舉起，承擔」的原文字義。KC：「What Moses was not able to do (Num 11:14), God did: He carried them like a man carries his child.」第12節的三樣重擔是 to.rach（H2960）、mas.sa（H4853A）、riv（H7379）。
+- 本章重點：第9、12節「擔當不起」與第31節「撫養」在原文同為 H5375H（na.sa，字典的意思是「to lift: bear」）。CT 在「擔當」與「撫養」兩處都給「舉起，承擔」的原文字義。KC：「What Moses was not able to do (Num 11:14), God did: He carried them like a man carries his child.」第12節的三樣重擔是 to.rach（H2960）、mas.sa（H4853A）、riv（H7379）。
 - 與本章關聯：摩西在第9-12節說自己背不動，第31節說神背得動——中文分成「擔當」與「撫養」兩個詞，原文是同一個動作。這條線把本章前半的行政難題與後半的曠野回顧接在一起。
 <!-- accumulation:申命記:1:end -->
 

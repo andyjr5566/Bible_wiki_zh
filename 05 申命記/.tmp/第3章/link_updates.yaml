@@ -64,7 +64,7 @@ updates:
       basis: single_chapter_only
 - title: 滅絕
   path: link_folder/原文/滅絕.md
-  summary: '第6節「我們將這些都毀滅了」。CT 原文字義：「毀滅」完全毀壞；「人煙」男人。STEP 顯示這一節連用兩次同一字根：cha.ram 與 ha.cha.Rem（H2763A，cha.ram，字典的意思是「to devote/destroy」），「有人煙的各城」的「人煙」是 me.Tim（H4962）。'
+  summary: '第6節「我們將這些都毀滅了」。CT 原文字義：「毀滅」完全毀壞；「人煙」男人。STEP 顯示這一節連用兩次同一字根：cha.ram（H2763A，字典的意思是「to devote/destroy」），「有人煙的各城」的「人煙」是 mat（H4962）。'
   relation: 本章第6節把這個字的處置對象講得最明確——「把有人煙的各城，連女人帶孩子」；緊接著的第7節保留牲畜與財物，兩種處置並排在相鄰兩節。
   overview_review:
     definition: keep
@@ -203,7 +203,7 @@ updates:
       basis: single_chapter_only
 - title: 哈倭特睚珥
   path: link_folder/地點/哈倭特睚珥.md
-  summary: 第14節「就按自己的名稱這巴珊地為哈倭特睚珥，直到今日」。CT 原文字義：「哈倭特睚珥」睚珥的村落；CT：「『哈倭特睚珥』直譯為「睚珥的一切城邑」(參書十三30；士十4；王上四13)，是一些沒有城牆的村落」；BH：「Renaming places was a common practice in ancient times, often signifying ownership or commemorating a significant event.」（在古代，替地方改名是常見的作法，通常表示所有權，或紀念一件重要的事。）BH 另指出「直到今日」說明這個名字延用了相當長的時間。STEP 把整個名字當一個編號：cha.Vot ya.ir（H2334）。
+  summary: '第14節「就按自己的名稱這巴珊地為哈倭特睚珥，直到今日」。CT 原文字義：「哈倭特睚珥」睚珥的村落；CT：「『哈倭特睚珥』直譯為「睚珥的一切城邑」(參書十三30；士十4；王上四13)，是一些沒有城牆的村落」；BH：「Renaming places was a common practice in ancient times, often signifying ownership or commemorating a significant event.」（在古代，替地方改名是常見的作法，通常表示所有權，或紀念一件重要的事。）BH 另指出「直到今日」說明這個名字延用了相當長的時間。STEP 把整個名字當一個編號：chau.vot ya.ir（H2334）。'
   relation: 這是本章第三個關於地名來歷的註記（前兩個是第9節黑門山的別名、第11節鐵床在拉巴）。CT 說哈倭特睚珥是沒有城牆的村落，正好與第5節「無城牆的鄉村」對得上。
   overview_review:
     definition:
@@ -268,7 +268,7 @@ updates:
       basis: single_chapter_only
 - title: 帶兵器（cha.lats）
   path: link_folder/原文/帶兵器（cha.lats）.md
-  summary: '第18節「你們所有的勇士都要帶著兵器」。STEP 顯示是 cha.lu.Tzim（H2502B，cha.lats，字典的意思是「to arm」），被動分詞，這一節譯作「equipped」——與民32:30、32 完全同形。CT 說這道命令的對象是「流便和迦得兩個支派加上瑪拿西的半個支派」。'
+  summary: '第18節「你們所有的勇士都要帶著兵器」。STEP 顯示是 cha.lats（H2502B，字典的意思是「to arm」），被動分詞，這一節譯作「equipped」——與民32:30、32 完全同形。CT 說這道命令的對象是「流便和迦得兩個支派加上瑪拿西的半個支派」。'
   relation: 民32 是兩支派半自己說要帶兵器過去的地方，申3 是摩西在渡河前把同一件事再說一次。詞形完全相同，說話的人換了。
   overview_review:
     definition: keep
@@ -312,7 +312,7 @@ updates:
     development: keep
 - title: 起首得那地（cha.lal）
   path: link_folder/原文/起首得那地（cha.lal）.md
-  summary: '第24節「你已將你的大力大能顯給僕人看」的「已將」。STEP 顯示是 ha.chi.Lo.ta（H2490C，字典的意思是「to profane/begin: begin」），這一節譯作「you have begun」，與申2:24-25「起首得那地」同一個 base Strong H2490。BH 讀出的正是這一層：「Moses is speaking here, recognizing that God has only just begun to reveal His full might and majesty.」（摩西在這裡說話，是意識到神才剛開始彰顯祂完全的大能與威嚴。）'
+  summary: '第24節「你已將你的大力大能顯給僕人看」的「已將」。STEP 顯示是 cha.lal（H2490C，字典的意思是「to profane/begin: begin」），這一節譯作「you have begun」，與申2:24-25「起首得那地」同一個 base Strong H2490。BH 讀出的正是這一層：「Moses is speaking here, recognizing that God has only just begun to reveal His full might and majesty.」（摩西在這裡說話，是意識到神才剛開始彰顯祂完全的大能與威嚴。）'
   relation: 申2 神叫以色列「起首得那地」，申3 摩西說神「已經開始」向他顯出大能——同一個字根，一次是命令，一次是回顧。KC 說摩西求的正是讓神把已經開始的作完。
   overview_review:
     definition: keep

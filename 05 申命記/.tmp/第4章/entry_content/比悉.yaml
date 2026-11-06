@@ -3,10 +3,10 @@ type: 地點
 secondary_types: []
 aliases: []
 status: formal
-definition: |-
+definition: |
   比悉是申命記4:43 分給流便人的逃城：「為流便人分定曠野平原的比悉」。
 
-  **名字與詞形。** CT〔原文字義〕：「比悉」金礦，遠方的營寨。STEP 原文資料顯示是 Be.tzer（H1221G），專名 Bezer。同節的「曠野平原」在原文是 mid.bar（H4057B，前面接介詞『在』，字典的意思是「wilderness」，曠野）加 mi.shor（H4334，前面有定冠詞，字典的意思是「plain」，平原）。
+  **名字與詞形。** CT〔原文字義〕：「比悉」金礦，遠方的營寨。STEP 原文資料顯示是 be.tser（H1221G），專名 Bezer。同節的「曠野平原」在原文是 mid.bar（H4057B，前面接介詞『在』，字典的意思是「wilderness」，曠野）加 mi.shor（H4334，前面有定冠詞，字典的意思是「plain」，平原）。
 
   **位置。** CT 指出「流便人所得地業在河東的最南邊」，並在文意註解裡把比悉的細節指向約書亞記21:36。
 
@@ -16,7 +16,7 @@ definition: |-
 accumulations:
 - book: 申命記
   chapter: 4
-  summary: '第43節「為流便人分定曠野平原的比悉」。CT〔原文字義〕「比悉」金礦，遠方的營寨，並指出流便人所得地業在河東的最南邊；STEP：Be.tzer（H1221G），同節「曠野平原」為 mid.bar（H4057B）＋mi.shor（H4334，字典的意思是「plain」）。BH：它位在高原曠野，這個位置說明那是一片相對孤立的區域，本身就構成天然屏障與保護。'
+  summary: '第43節「為流便人分定曠野平原的比悉」。CT〔原文字義〕「比悉」金礦，遠方的營寨，並指出流便人所得地業在河東的最南邊；STEP：be.tser（H1221G），同節「曠野平原」為 mid.bar（H4057B）＋mi.shor（H4334，字典的意思是「plain」）。BH：它位在高原曠野，這個位置說明那是一片相對孤立的區域，本身就構成天然屏障與保護。'
   relation: 三座河東逃城由南到北排開，比悉是最南的一座，落在流便支派的地界內。
 related_entries:
 - 摩西分定河東三座逃城（ba.dal）
@@ -30,6 +30,6 @@ sources:
 - '研經註解（BibleHub Study）: Deuteronomy 4:43 — Bezer 的高原曠野位置與天然屏障（https://biblehub.com/study/deuteronomy/4.htm）'
 - '原文資料（STEP Bible）: Deuteronomy 4:43 — Be.tzer（H1221G）與 ha./mi.Shor（H4334）（https://github.com/STEPBible/STEPBible-Data）'
 development: |
-  比悉在申4:43 和書20:8 各出現一次，兩次都是逃城。申4:43 摩西「為流便人分定曠野平原的比悉」，書20:8 以色列人「從流便支派中，在曠野的平原，設立比悉」，原文兩處都是 Be.tzer，所在的「平原」都是 mi.shor。
+  比悉在申4:43 和書20:8 各出現一次，兩次都是逃城。申4:43 摩西「為流便人分定曠野平原的比悉」，書20:8 以色列人「從流便支派中，在曠野的平原，設立比悉」，原文兩處都是 be.tser，所在的「平原」都是 mi.shor。
 
   CT 兩次都指它在流便的地界：申4 說流便的地業在河東的最南邊，書20 給了位置，在希實本東方約8公里、米底巴東北方約13公里。BH 在申4 說它所在的高原曠野本身就是天然屏障，在書20 說它服事河東的南部，使住在流便地業的人能就近得庇護。

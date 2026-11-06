@@ -4,14 +4,14 @@ secondary_types: []
 aliases:
 - ye.ru.shah
 status: formal
-definition: |-
-  申命記第二章講的是誰的地歸誰，用的名詞是 ye.ru.shah。同一個字在申命記第2章出現四次，其中三次講的不是以色列的地。
+definition: |
+  申命記第二章講的是誰的地歸誰，用的名詞是 ye.rush.shah。同一個字在申命記第2章出現四次，其中三次講的不是以色列的地。
 
   | 節次 | 得地的一方 | 原文 | Strong 編號 |
   |---|---|---|---|
-  | 5 | 以掃 | ye.ru.Shah | H3425 |
-  | 9 | 羅得的子孫（摩押） | ye.ru.Shah（本節出現兩次） | H3425 |
-  | 19 | 羅得的子孫（亞捫） | ye.ru.Shah | H3425 |
+  | 5 | 以掃 | ye.rush.shah | H3425 |
+  | 9 | 羅得的子孫（摩押） | ye.rush.shah（本節出現兩次） | H3425 |
+  | 19 | 羅得的子孫（亞捫） | ye.rush.shah | H3425 |
 
   STEP 原文資料的原形是 ye.rush.shah，字典的意思是「possession」（產業）。
 
@@ -23,7 +23,7 @@ definition: |-
 accumulations:
 - book: 申命記
   chapter: 2
-  summary: '第5、9（兩次）、19節的「為業」在原文都是名詞 ye.ru.Shah（H3425，字典的意思是「possession」），三次都用在以東、摩押、亞捫身上；第24節「得他的地為業」則是同一字根的動詞 Rash（H3423H ya.rash，字典的意思是「to possess: take」（得為業；取得））。KC：「God also has His involvement with these other peoples. He also gave the nations land (verses 9,19).」（神與這些別的民族也有關係，祂也把地賜給了列國。）'
+  summary: '第5、9（兩次）、19節的「為業」在原文都是名詞 ye.rush.shah（H3425，字典的意思是「possession」），三次都用在以東、摩押、亞捫身上；第24節「得他的地為業」則是同一字根的動詞 Rash（H3423H ya.rash，字典的意思是「to possess: take」（得為業；取得））。KC：「God also has His involvement with these other peoples. He also gave the nations land (verses 9,19).」（神與這些別的民族也有關係，祂也把地賜給了列國。）'
   relation: 這個字在本章的分布本身就是章旨：四次裡有三次講的是別人的產業。第5、9、19節的句型完全一樣——「我不賜給你們⋯因我已將⋯賜給⋯」，到第24節才反過來變成命令以色列去得地。
 related_entries:
 - 神所定的邊界
@@ -41,7 +41,7 @@ development: |
 
   第二章的四次全部指別人的地：以掃的西珥（v5）、摩押（v9 兩次）、亞捫（v19），而且三次都嵌在同一個否定句型裡——我不賜給你們為業。那一章要講的是以色列不能動的東西。
 
-  第三章把同一個名詞轉回以色列自己身上。申3:20 說兩支派半打完仗「才可以回到我所賜給你們為業之地」，原文是 ye.ru.shah（H3425，前面有介系詞，後面帶第三人稱陽性單數字尾），指的是他們自己已經到手的地。申3:18 則用同字根的動詞 ya.rash（H3423H），說神「已將這地賜給你們為業」：名詞講的是屬誰，動詞講的是還要去得。
+  第三章把同一個名詞轉回以色列自己身上。申3:20 說兩支派半打完仗「才可以回到我所賜給你們為業之地」，原文是 ye.rush.shah（H3425，前面有介系詞，後面帶第三人稱陽性單數字尾），指的是他們自己已經到手的地。申3:18 則用同字根的動詞 ya.rash（H3423H），說神「已將這地賜給你們為業」：名詞講的是屬誰，動詞講的是還要去得。
 
   兩章合起來，這個字根劃出同一條界線的兩邊——神給列國的不可動，神給以色列的要去取。
 
