@@ -30,7 +30,6 @@ source_scope: collected_only
 
 ## 相關條目
 
-- [[賽66（Yeshayahu 66）]]
 - [[路9（Loukas 9）]]
 - 供物
 - 首領（nāśîʾ）

@@ -30,7 +30,6 @@ source_scope: collected_only
 
 ## 相關條目
 
-- [[賽66（Yeshayahu 66）]]
 - [[路17（Loukas 17）]]
 - 供物
 - 平安祭牲畜

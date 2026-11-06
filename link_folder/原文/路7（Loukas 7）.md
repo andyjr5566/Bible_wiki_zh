@@ -30,7 +30,6 @@ source_scope: collected_only
 
 ## 相關條目
 
-- [[賽66（Yeshayahu 66）]]
 - [[路8（Loukas 8）]]
 - 供物
 - 膏抹

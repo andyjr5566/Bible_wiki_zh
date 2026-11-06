@@ -30,7 +30,6 @@ source_scope: collected_only
 
 ## 相關條目
 
-- [[賽66（Yeshayahu 66）]]
 - [[路14（Loukas 14）]]
 - 供物總數統計
 - 獻壇禮
