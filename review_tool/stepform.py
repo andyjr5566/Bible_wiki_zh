@@ -9,7 +9,8 @@ python -X utf8 review_tool/stepform.py [書名 ...] [--json 輸出.json] [--summ
     查無      該章 STEP 原檔找不到
   線索：同句有沒有講詞形意義的字眼（連用、重複、強調、語幹名、「這個寫法」等），只是線索。
 python -X utf8 review_tool/stepform.py --apply 決定.json
-  決定.json：[{"path", "line", "col", "old", "new"}]（--json 輸出改好 new 就能用；沒有 new 用 suggest）。
+  決定.json：[{"path", "line", "col", "old", "new", "block"}]（--json 輸出改好 new 就能用；沒有 new 用 suggest；
+  block 決定 yaml 同步哪些檔，見 apply()）。
   套用照 bareverse.py：有 col 就核對位置；同步改 .tmp 的 yaml（純文字 replace，前後文不唯一就列出交人工）。
   章節主檔同步 .tmp/第N章/chapter_content.yaml；〈按書卷累積〉改完另跑 review_tool/acc_sync.py --apply。
 """
@@ -179,21 +180,40 @@ def scan(books):
 
 
 def apply(decisions_path):
+    """依區塊分批套用，yaml 只同步對應的欄位所在的檔：〈定義〉〈主題發展〉→ entry_content；
+    〈按書卷累積〉→ link_updates 與 entry_content；本章整理 → chapter_content。
+    （前後文只要在檔內唯一就會被換掉，不分批的話〈定義〉的改動可能誤換到 link_updates 的 summary。）"""
+    import tempfile
     import bareverse
 
     original = bareverse.payload_files
 
-    def payload_files(md_path):
-        files = original(md_path)
-        m = re.search(r"第(\d+)章\.md$", md_path.name)
-        if m and md_path.parent.parent == ROOT:
-            y = md_path.parent / ".tmp" / f"第{m.group(1)}章" / "chapter_content.yaml"
-            if y.is_file():
-                files.append(y)
-        return files
+    def files_for(block):
+        def payload_files(md_path):
+            files = original(md_path)
+            if block in ("定義", "主題發展"):
+                files = [f for f in files if f.parent.name == "entry_content"]
+            elif block == "本章整理":
+                files = []
+            m = re.search(r"第(\d+)章\.md$", md_path.name)
+            if m and md_path.parent.parent == ROOT:
+                y = md_path.parent / ".tmp" / f"第{m.group(1)}章" / "chapter_content.yaml"
+                if y.is_file():
+                    files.append(y)
+            return files
+        return payload_files
 
-    bareverse.payload_files = payload_files
-    bareverse.apply(decisions_path)
+    decisions = json.loads(Path(decisions_path).read_text(encoding="utf-8"))
+    groups = {}
+    for d in decisions:
+        groups.setdefault(d.get("block", ""), []).append(d)
+    for block, ds in groups.items():
+        bareverse.payload_files = files_for(block)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump(ds, f, ensure_ascii=False)
+        bareverse.apply(f.name)
+        Path(f.name).unlink()
+    bareverse.payload_files = original
     print("〈按書卷累積〉有改的條目，接著跑：python -X utf8 review_tool/acc_sync.py --apply <條目.md ...>")
 
 
