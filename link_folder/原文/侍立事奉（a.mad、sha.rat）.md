@@ -21,7 +21,7 @@ source_scope: collected_only
 
 **職責的內容各家分工說明。** CT 逐項列出：抬約櫃由三個家族分別搬運會幕和各種聖器物（民4:1-33）；侍立事奉由祭司擔任獻祭、點燈、燒香、更換陳列餅等事工；奉名祝福可能屬於大祭司的職責（民6:23-27）。GT《申命記串珠聖經註釋》把中間一項解作統籌崇拜和獻祭的事。GT《聖經精讀本──申命記註解》強調抬約櫃是利未支派的義務與特權，只有被分別為聖的利未支派能獨擔此任。
 
-**KC 把三項職責讀成三個層次。** 他先把它們列出來——carry the ark、serve the LORD、bless in His Name——再說：「Knowing our blessings is one thing, but bearing those blessings on our hands through the wilderness is another.」（知道我們的福分是一回事，一路把這些福分捧在手上走過曠野是另一回事。）他把第二項連到進入聖所的敬拜，把第三項連到從聖所出來祝福周圍的人。BH 則指出侍立事奉包括會幕與後來聖殿裡的職事，是神與人之間需要中保的持續提醒。
+**KC 列出利未人的三項職責。** 他先把它們列出來——carry the ark、serve the LORD、bless in His Name——再說：「Knowing our blessings is one thing, but bearing those blessings on our hands through the wilderness is another.」（知道我們的福分是一回事，一路把這些福分捧在手上走過曠野是另一回事。）他把第二項連到進入聖所的敬拜，把第三項連到從聖所出來祝福周圍的人。BH 則指出侍立事奉包括會幕與後來聖殿裡的職事，是神與人之間需要中保的持續提醒。
 
 ## 按書卷累積
 

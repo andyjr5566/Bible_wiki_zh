@@ -24,7 +24,7 @@ CT 把三個動作的分工寫出來：「神命令摩西作好交棒：(1)『�
 
 **誰對誰做。** STEP 標的形態是第二人稱單數命令式加第三人稱單數受詞後綴（Vpv2ms/Sp3ms）——發出動作的是摩西，承受的是約書亞。
 
-**為什麼由摩西來做。** KC：「Moses knew what he was talking about when he handed over the leadership to Joshua and pointed out to him what to do. It must also have been an encouragement for Moses knowing that the work the LORD started with him would be completed by Joshua.」（摩西把領導權交給約書亞、指點他該做什麼的時候，是知道自己在說什麼的。而且這對摩西自己也是一種鼓勵——他知道耶和華藉他開始的工作，會由約書亞完成。）CT 從交棒的角度說同一件事：「優秀的領導人會為百姓預備，找到有領袖潛能的人，多加訓練並鼓勵他們，這樣舊的領袖不在時，一應事務仍可照常，不受影響。」
+**為什麼由摩西來做。** KC：「Moses knew what he was talking about when he handed over the leadership to Joshua and pointed out to him what to do. It must also have been an encouragement for Moses knowing that the work the LORD started with him would be completed by Joshua.」（摩西把領導權交給約書亞並指點他該做什麼時，知道自己在說什麼；摩西知道耶和華藉他開始的工作將由約書亞完成，這想必也使他得到鼓勵。）CT 從交棒的角度說同一件事：「優秀的領導人會為百姓預備，找到有領袖潛能的人，多加訓練並鼓勵他們，這樣舊的領袖不在時，一應事務仍可照常，不受影響。」
 
 **這種鼓勵在聖經裡不是孤例。** BH：「The call to strengthen Joshua echoes the biblical theme of God empowering His chosen leaders, as seen with figures like Gideon (Judges 6:14) and David (1 Samuel 30:6).」（勉勵約書亞的這個呼召，呼應聖經裡神使祂所揀選的領袖得力的主題，如基甸（士6:14）與大衛（撒上30:6）。）BH 並指出約書亞記1:9 又把同樣的鼓勵說了一次。
 
