@@ -15,11 +15,11 @@ updates:
   relation: GT《民數記串珠聖經註釋》說「以上兩章主要記述節日當獻的祭物，這些是神清楚指明的（39），是必須獻上的。至於自願或許願獻的祭則是額外的，不在此列」。
 - title: 燔祭
   path: link_folder/神學/燔祭.md
-  summary: v2、8、13、36 每個節期日的主祭都是燔祭；STEP 一律標 H5930A 'o.Lah。
+  summary: v2、8、13、36 每個節期日的主祭都是燔祭；STEP 一律標 H5930A o.lah。
   relation: CT 說燔祭「指整個祭物須在祭壇上經過火燒，使馨香之氣上升，全部獻給神」；本章的燔祭全部是加在每日常獻的燔祭之上的。
 - title: 素祭（minchah）
   path: link_folder/原文/素祭（minchah）.md
-  summary: v3、9、14、18 起每隻祭牲都配同獻的素祭，分量按祭牲大小分三、二、一份；STEP 標 H4503G min.chah，細麵是 H5560 So.let、調油是 H1101A be.lu.Lah。
+  summary: v3、9、14、18 起每隻祭牲都配同獻的素祭，分量按祭牲大小分三、二、一份；STEP 標 H4503G min.chah，細麵是 H5560 so.let、調油是 H1101A be.lu.Lah。
   relation: CT 說「『調油的細麵』將磨細的生麵粉調和橄欖油，揉成生麵團(不可有酵)」；本章的素祭一律附屬於燔祭，沒有獨立獻上的情形。
 - title: 奠酒
   path: link_folder/文化/奠酒.md
@@ -31,11 +31,11 @@ updates:
   relation: KingComments 注意到即使在祭物最豐盛的住棚節，贖罪祭也一次都沒有缺席，說這表示無論蒙多大的福，人始終不會忘記自己的罪曾需要對付。
 - title: 火祭（isheh）
   path: link_folder/主題/火祭（isheh）.md
-  summary: v6、13、36 稱這些祭為火祭；STEP 標 H801 'i.Sheh，v13 是 'i.Sheh Rei.ach ni.Cho.ach 的三重構造鏈，直譯是舒暢香氣的火祭。
+  summary: v6、13、36 稱這些祭為火祭；STEP 標 H801 'i.Sheh，v13 是 'i.Sheh Rei.ach ni.cho.ach 的三重構造鏈，直譯是舒暢香氣的火祭。
   relation: CT 說「『火祭』指經過火燒的一種獻祭；在任何的獻祭中，凡把全部或一部分供物燒在壇上的，都稱為火祭」。
 - title: 馨香之氣
   path: link_folder/神學/馨香之氣.md
-  summary: v2、6、8、13、36 反覆用「馨香」；STEP 是 H7381 Rei.ach（氣味）加 H5207 ni.Cho.ach（舒坦）兩個字。
+  summary: v2、6、8、13、36 反覆用「馨香」；STEP 是 H7381 Rei.ach（氣味）加 H5207 ni.cho.ach（舒坦）兩個字。
   relation: CT 也註明這是原文雙字，並說「『馨香』指聞起來會覺得心曠神怡、心平氣和的氣味」；BibleHub 則把它與弗5:2 基督的馨香之祭相連。
 - title: 每日獻祭（常獻燔祭）
   path: link_folder/神學/每日獻祭（常獻燔祭）.md
@@ -55,8 +55,8 @@ updates:
   relation: 本章的第四個聖日 v35 用的卻是另一個字 'a.Tze.ret（嚴肅會），不是 mik.ra' ko.desh；中文的「聖會」與「嚴肅會」正對應原文的兩種寫法。
 - title: 勞碌的工（a.vo.dah）
   path: link_folder/原文/勞碌的工（a.vo.dah）.md
-  summary: v1、12、35 禁止「勞碌的工」；STEP 是 H4399 me.Le.khet 加 H5656I 'a.vo.Dah，本節譯義 work of servitude。
-  relation: 同一章的 v7（贖罪日）少掉 'a.vo.Dah，只寫 kol- me.la.Khah（任何工作）——贖罪日禁工的範圍在原文層面就比其他三個節期日寬。
+  summary: v1、12、35 禁止「勞碌的工」；STEP 是 H4399 me.Le.khet 加 H5656I a.vo.dah，本節譯義 work of servitude。
+  relation: 同一章的 v7（贖罪日）少掉 a.vo.dah，只寫 kol- me.la.khah（任何工作）——贖罪日禁工的範圍在原文層面就比其他三個節期日寬。
 - title: 月朔
   path: link_folder/歷史/月朔.md
   summary: 'v6 說吹角節的祭是在「月朔的燔祭」以外；STEP 在此用 H2320H cho.desh，本節譯義 the new moon。'
@@ -72,7 +72,7 @@ updates:
 - title: 吹角節（七月初一）
   path: link_folder/歷史/吹角節（七月初一）.md
   summary: v1-6 列出吹角節當日的祭：公牛犢一隻、公綿羊一隻、一歲公羊羔七隻為燔祭，另加公山羊一隻為贖罪祭，並在月朔與常獻的祭以外。
-  relation: 本章補上利23:23-25 沒給的祭物數目。原文只稱這天為 Yom te.ru.'Ah（大聲呼喊的日子），沒有指名樂器；GT 丁良才記下當日祭司吹銀號筒、百姓從日出到日落吹角，GT《舊約聖經背景註釋》則說是公綿羊的角。
+  relation: 本章補上利23:23-25 沒給的祭物數目。原文只稱這天為 Yom te.ru.ah（大聲呼喊的日子），沒有指名樂器；GT 丁良才記下當日祭司吹銀號筒、百姓從日出到日落吹角，GT《舊約聖經背景註釋》則說是公綿羊的角。
 - title: 大贖罪日（Yom Kippur）條例
   path: link_folder/歷史/大贖罪日（Yom Kippur）條例.md
   summary: v7-11 列出贖罪日的節期祭：刻苦己心、什麼工都不可做，並獻公牛犢一隻、公綿羊一隻、一歲公羊羔七隻為燔祭，另加一隻公山羊為贖罪祭。
@@ -91,7 +91,7 @@ updates:
   relation: CT 說這個名詞在希伯來文表示和好或福祉，並說它是私人的獻祭，所獻的可為感謝、還願或甘心獻的，藉此顯明神與人及人與鄰舍的和諧關係。
 - title: 細麵
   path: link_folder/主題/細麵.md
-  summary: v3、9、14 的素祭一律用「調油的細麵」；STEP 標 H5560 So.let，調油是 H1101A be.lu.Lah。
+  summary: v3、9、14 的素祭一律用「調油的細麵」；STEP 標 H5560 so.let，調油是 H1101A be.lu.Lah。
   relation: CT 說是把磨細的生麵粉調和橄欖油、揉成不可有酵的麵團；本章的細麵分量嚴格跟著祭牲大小走，公牛三份、公羊兩份、羊羔一份。
 - title: 公牛犢
   path: link_folder/主題/公牛犢.md
@@ -99,7 +99,7 @@ updates:
   relation: STEP 顯示原文是 H6499 par 加 H1121H be.nei- 與 H1241 ba.Kar，字面是牛群中的幼公牛；公牛是本章唯一逐日變動的祭牲，七天合計七十隻。
 - title: 公綿羊
   path: link_folder/主題/公綿羊.md
-  summary: v2、8 吹角節與贖罪日各一隻，v13 起住棚節每日兩隻，v36 第八日一隻；STEP 標 H352A 'A.yil。
+  summary: v2、8 吹角節與贖罪日各一隻，v13 起住棚節每日兩隻，v36 第八日一隻；STEP 標 H352A a.yil。
   relation: GT 丁良才比較各節期的數目：「在大贖罪日，也是一隻（8）。在月朔（二十八11），無酵節（二十八17），卻是兩隻。在吹角節所獻的，和大贖罪日（8），並住棚節第八日（36）所獻一樣。」
 - title: 許願
   path: link_folder/文化/許願.md
@@ -124,7 +124,7 @@ updates:
 - title: 銀號
   path: link_folder/文化/銀號.md
   summary: GT 丁良才在 v6 指出「每月朔祭司就吹銀號筒（十10）」，並記下猶太注釋家說吹角節當日除祭司的銀號外，百姓從日出到日落也吹角。
-  relation: 本章 v1 的原文只寫 te.ru.'Ah（大聲呼喊），沒有指名樂器；銀號與公綿羊角哪一種才是當日所吹的，各家說法不同，經文本身不作判定。
+  relation: 本章 v1 的原文只寫 te.ru.ah（大聲呼喊），沒有指名樂器；銀號與公綿羊角哪一種才是當日所吹的，各家說法不同，經文本身不作判定。
 - title: 銀號與主再來天使吹號（太24：31）
   path: link_folder/互文/銀號與主再來天使吹號（太24：31）.md
   summary: GT《聖經精讀本》說吹角節的角聲「象徵著告知耶穌基督的初臨和再臨的信息(太24:31;林前15:52;帖前4:16)」。

@@ -80,7 +80,7 @@ STEP 字典的意思是「food offering」（食物之祭）；BH 在利1 也說
 
 <!-- accumulation:民數記:29:start -->
 #### [[04 民數記/第29章|第29章]]
-- 本章重點：v6、13、36 稱這些祭為火祭；STEP 標 H801 'i.Sheh，v13 是 'i.Sheh Rei.ach ni.Cho.ach 的三重構造鏈，直譯是舒暢香氣的火祭。
+- 本章重點：v6、13、36 稱這些祭為火祭；STEP 標 H801 'i.Sheh，v13 是 'i.Sheh Rei.ach ni.cho.ach 的三重構造鏈，直譯是舒暢香氣的火祭。
 - 與本章關聯：CT 說「『火祭』指經過火燒的一種獻祭；在任何的獻祭中，凡把全部或一部分供物燒在壇上的，都稱為火祭」。
 <!-- accumulation:民數記:29:end -->
 
