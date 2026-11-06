@@ -71,7 +71,7 @@ updates:
     development: keep
 - title: 趕出（ya.rash）
   path: link_folder/原文/趕出（ya.rash）.md
-  summary: '第3節「你們耽延不去得」。STEP 語言資料：ya.rash（H3423H，to take possession of），前面的「耽延」是 mit.ra.Pim（H7503，to slacken）。CT 原文字義「得」佔有，剝奪；GT《研經資料》說「得」是「佔有」「繼承」。'
+  summary: '第3節「你們耽延不去得」。STEP 語言資料：ya.rash（H3423H，to take possession of），前面的「耽延」是 ra.phah（H7503，to slacken）。CT 原文字義「得」佔有，剝奪；GT《研經資料》說「得」是「佔有」「繼承」。'
   relation: 第17章同一個動詞是「不能趕出」，本章是「去得」：要得的不只是城裡的人，是整片還沒分的地。
   overview_review:
     signals: []
@@ -150,7 +150,7 @@ updates:
     development: keep
 - title: 產業（na.cha.lah）
   path: link_folder/原文/產業（na.cha.lah）.md
-  summary: '第4、7、20、28節「應得的地業」「就是他們的產業」「所得的地業」。STEP 語言資料：第4節 na.cha.lah（後面加「他們的」字尾）、第28節 na.cha.Lat（H5159）。第7節說利未人的產業是祭司的職任；BH 說以色列的產業不只是財產，是神應許給亞伯拉罕、經以撒雅各和摩西確認的約的恩賜。'
+  summary: '第4、7、20、28節「應得的地業」「就是他們的產業」「所得的地業」。STEP 語言資料：第4節 na.cha.lah（後面加「他們的」字尾）、第28節 na.cha.lah（H5159）。第7節說利未人的產業是祭司的職任；BH 說以色列的產業不只是財產，是神應許給亞伯拉罕、經以撒雅各和摩西確認的約的恩賜。'
   relation: 本章的產業一面是七個支派還沒得的地，一面是利未人不以地為業的祭司職任。
   overview_review:
     signals: []
@@ -198,7 +198,7 @@ updates:
       basis: standing_debt
 - title: 耶利哥
   path: link_folder/地點/耶利哥.md
-  summary: '第12節北界「往上貼近耶利哥的北邊」，第21節便雅憫的城邑第一個是耶利哥。STEP 語言資料：這裡是 Ke.tef ye.ri.cho（H3802，字典的意思是「shoulder」，這一節譯作「slope of」）接 tsa.phon（north），也就是耶利哥北邊的山坡；CT 說「貼近」二字原文沒有。GT《綜合解讀》說這裡的耶利哥不是已被燒毀的迦南人的耶利哥城（書6:26），而是在旁邊另建的城市；BH 說耶利哥原分給便雅憫，周圍地區也在與猶大的地界安排上有意義。'
+  summary: '第12節北界「往上貼近耶利哥的北邊」，第21節便雅憫的城邑第一個是耶利哥。STEP 語言資料：這裡是 ka.teph（H3802，字典的意思是「shoulder」，這一節譯作「slope of」）接 tsa.phon（north），也就是耶利哥北邊的山坡；CT 說「貼近」二字原文沒有。GT《綜合解讀》說這裡的耶利哥不是已被燒毀的迦南人的耶利哥城（書6:26），而是在旁邊另建的城市；BH 說耶利哥原分給便雅憫，周圍地區也在與猶大的地界安排上有意義。'
   relation: 第6章被毀的城，本章以便雅憫第一座城的身分出現；GT《綜合解讀》說這是另建的城。
   overview_review:
     signals: []
@@ -277,7 +277,7 @@ updates:
     development: keep
 - title: 基列耶琳
   path: link_folder/地點/基列耶琳.md
-  summary: '第14節「直達到猶大人的城基列巴力（基列巴力就是基列耶琳）」，第15節南界「從基列耶琳的盡邊起」，第28節城單的「基列」。STEP 語言資料：第28節 kir.Yat（H7157，字典的意思是「Kiriath-jearim」）。GT 所引華爾頓說它在便雅憫和猶大交界之處，又稱巴拉、基列巴力；GT《串珠》說第28節的基列可能是基列耶琳，GT《研經資料》說七十士譯本作基列耶琳；CT 說第28節的基列確實地點不詳；BH 說約櫃從非利士回來後在這裡停了多年（撒上7:1-2）。'
+  summary: '第14節「直達到猶大人的城基列巴力（基列巴力就是基列耶琳）」，第15節南界「從基列耶琳的盡邊起」，第28節城單的「基列」。STEP 語言資料：第28節 qir.yat ye.a.rim（H7157，字典的意思是「Kiriath-jearim」）。GT 所引華爾頓說它在便雅憫和猶大交界之處，又稱巴拉、基列巴力；GT《串珠》說第28節的基列可能是基列耶琳，GT《研經資料》說七十士譯本作基列耶琳；CT 說第28節的基列確實地點不詳；BH 說約櫃從非利士回來後在這裡停了多年（撒上7:1-2）。'
   relation: 本章基列耶琳是便雅憫西界的終點和南界的起點；書18:28 的「基列」也可能就是它。
   overview_review:
     signals:
@@ -400,7 +400,7 @@ updates:
     development: *id001
 - title: 亞都冥坡
   path: link_folder/地點/亞都冥坡.md
-  summary: 第17節「達到亞都冥坡對面的基利綠」。STEP 語言資料：ma.a.leh 'a.du.Mim（H4608＋H131）。CT 字義「紅潤的人」「安靜的人」；BH 說亞都冥坡是耶利哥與耶路撒冷之間的陡路，意思是紅色地方的上坡，後來和好撒瑪利亞人比喻的那條路有關，這片難走的地形自然地把便雅憫和猶大分開。
+  summary: '第17節「達到亞都冥坡對面的基利綠」。STEP 語言資料：ma.a.leh a.dum.mim（H4608＋H131）。CT 字義「紅潤的人」「安靜的人」；BH 說亞都冥坡是耶利哥與耶路撒冷之間的陡路，意思是紅色地方的上坡，後來和好撒瑪利亞人比喻的那條路有關，這片難走的地形自然地把便雅憫和猶大分開。'
   relation: 第15章猶大北界寫「亞都冥坡對面的吉甲」，本章便雅憫南界寫「亞都冥坡對面的基利綠」。
   overview_review:
     signals:

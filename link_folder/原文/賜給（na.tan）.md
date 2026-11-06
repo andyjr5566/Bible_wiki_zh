@@ -23,10 +23,10 @@ source_scope: collected_only
 | 書1:2 | no.Ten | HVqrmsa（分詞） | [am] about to give |
 | 書1:3 | na.tan（加字尾） | HVqp1cs（完成式）＋第三人稱陽性單數後綴 | I have given/ it |
 | 書1:6 | na.tan（前面接介系詞） | HR/Vqcc（不定詞） | to/ give |
-| 書1:11 | no.Ten | HVqrmsa（分詞） | [is] about to give |
+| 書1:11 | na.tan | Qal 主動分詞（單數陽性、絕對形） | [is] about to give |
 | 書1:13 | na.tan（前面接連接詞） | Hc/Vqq3ms | and/ he will give |
 | 書1:14 | na.tan | HVqp3ms（完成式） | he gave |
-| 書1:15 | no.Ten／na.tan | HVqrmsa／HVqp3ms | [is] about to give／he gave |
+| 書1:15 | na.tan | HVqrmsa／HVqp3ms | [is] about to give／he gave |
 
 表上七節共八個字形，形態並不一致：書1:2、11、15 是分詞，本節譯義作 about to give；書1:3 是完成式加受詞後綴，本節譯義是 I have given it；書1:6 是不定詞；書1:13 是接續式（Hc/Vqq3ms），本節譯義作 and he will give；書1:14 與書1:15 另有一個完成式 na.tan，講的是摩西把河東的地給了兩支派半。註釋家取來討論的主要是分詞與書1:3 的完成式這兩處。
 

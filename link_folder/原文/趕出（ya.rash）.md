@@ -18,7 +18,7 @@ source_scope: collected_only
 | 書13:1 | 還有許多「未得」之地 | ya.rash | HR/Vqcc/Sp3fs | to/ take possession of/ it |
 | 書13:6 | 我必在以色列人面前「趕出」他們去 | ya.rash | HVhi1cs/Sp3mp | I will dispossess/ them |
 | 書13:12 | 這些地的人都是摩西所擊殺、所「趕逐」的 | ya.rash | Hc/Vhw3ms/Sp3mp | and/ he had dispossessed/ them |
-| 書13:13 | 以色列人卻沒有「趕逐」基述人、瑪迦人 | ho.Ri.shu | HVhp3cp | they dispossessed |
+| 書13:13 | 以色列人卻沒有「趕逐」基述人、瑪迦人 | ya.rash | HVhp3cp | they dispossessed |
 
 書13:1 的形態碼是 Vq，譯義是 take possession（取得、佔有）；後三處的形態碼都是 Vh，譯義是 dispossess（使人失去產業、把人趕出）。一邊是自己得地，一邊是把原來住的人趕走，在原文裡用的是同一個動詞。這三個 Vh 的主詞也不同：書13:6 是神自己以第一人稱說要趕出，書13:12 是摩西，書13:13 是以色列人，而且是否定句。
 
@@ -54,13 +54,13 @@ source_scope: collected_only
 
 <!-- accumulation:約書亞記:17:start -->
 #### [[06 約書亞記/第17章|第17章]]
-- 本章重點：第12節「不能趕出」，第13節「沒有把他們全然趕出」，第18節「你也能把他們趕出去」。STEP 語言資料：第12節 ya.rash（H3423H，前接 ya.khe.Lu「能夠」的否定），第13節 ya.rash lo' ya.rash（H3423H 不定詞獨立形接完成式），第18節 to.Rish（H3423H）。CT 說「全然趕出」原文是兩個相同的字；KC 說瑪拿西沒有取得這些城，是因為缺少力量，也就是缺少信心；GT《聖經精讀本》說他們征服初期曾一馬當先（書4:12），如今卻因信仰懈怠而不能驅逐殘餘勢力。
+- 本章重點：第12節「不能趕出」，第13節「沒有把他們全然趕出」，第18節「你也能把他們趕出去」。STEP 語言資料：第12節 ya.rash（H3423H，前接 ya.khol「能夠」的否定），第13節 ya.rash lo' ya.rash（H3423H 不定詞獨立形接完成式），第18節 ya.rash（H3423H）。CT 說「全然趕出」原文是兩個相同的字；KC 說瑪拿西沒有取得這些城，是因為缺少力量，也就是缺少信心；GT《聖經精讀本》說他們征服初期曾一馬當先（書4:12），如今卻因信仰懈怠而不能驅逐殘餘勢力。
 - 與本章關聯：同一個動詞在本章用了三種口氣：不能趕出、沒有全然趕出、你也能趕出。
 <!-- accumulation:約書亞記:17:end -->
 
 <!-- accumulation:約書亞記:18:start -->
 #### [[06 約書亞記/第18章|第18章]]
-- 本章重點：第3節「你們耽延不去得」。STEP 語言資料：ya.rash（H3423H，to take possession of），前面的「耽延」是 mit.ra.Pim（H7503，to slacken）。CT 原文字義「得」佔有，剝奪；GT《研經資料》說「得」是「佔有」「繼承」。
+- 本章重點：第3節「你們耽延不去得」。STEP 語言資料：ya.rash（H3423H，to take possession of），前面的「耽延」是 ra.phah（H7503，to slacken）。CT 原文字義「得」佔有，剝奪；GT《研經資料》說「得」是「佔有」「繼承」。
 - 與本章關聯：第17章同一個動詞是「不能趕出」，本章是「去得」：要得的不只是城裡的人，是整片還沒分的地。
 <!-- accumulation:約書亞記:18:end -->
 ## 主題發展
