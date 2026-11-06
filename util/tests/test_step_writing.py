@@ -65,5 +65,17 @@ class LemmaTests(unittest.TestCase):
         self.assertIn("原形 ne.phesh（H5315I", msg)
 
 
+class FormIssueTests(unittest.TestCase):
+    def setUp(self):
+        self.lemmas = step_writing.lemma_map(extract_stepbible.parse_rendered_markdown_text(SAMPLE_STEP))
+
+    def test_inflected_form_suggests_lemma(self):
+        self.assertEqual([("Ne.Phesh", "ne.phesh")], step_writing.find_form_issues("STEP 是 Ne.Phesh（H5315I）。", self.lemmas))
+
+    def test_lemma_and_hinted_sentence_pass(self):
+        self.assertEqual([], step_writing.find_form_issues("原形是 ne.phesh。", self.lemmas))
+        self.assertEqual([], step_writing.find_form_issues("這一節用的是 min- 的連寫詞形。", self.lemmas))
+
+
 if __name__ == "__main__":
     unittest.main()

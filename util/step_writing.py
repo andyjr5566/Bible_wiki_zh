@@ -68,3 +68,39 @@ def describe(kind, token, lemmas=None):
     if kind == "斜線原文字":
         return f"帶斜線的原文字「{token}」不照抄：改用白話交代組成；{hint}"
     return f"斜線詞形「{token}」改寫原形；要講字首字尾就寫「原形＋白話說明」；{hint}"
+
+
+# 不帶斜線、但不是原形的帶點音譯（Po.ked、ba.Nim）。句子講的正是這一節的詞形時可以保留，
+# 程式判不準是不是在講詞形，所以只當提醒：同句有下面這些線索字眼就不報。
+DOTTED_RE = re.compile(r"(?<![A-Za-z'’./\\-])['’A-Za-z]+(?:\.['’A-Za-z]+)+-?(?![A-Za-z'’./\\])")
+FORM_HINT_RE = re.compile(
+    r"連用|重複|疊用|強調|語幹|寫法|詞形|字形|字尾|字首|人稱|單數|複數|陰性|陽性|雙同字|不定詞|分詞|完成式|未完成式|命令|"
+    r"Qal|Niphal|Piel|Pual|Hiphil|Hophal|Hithpael|Hitpael|Polel|Pilpel")
+_SENT_END = "。！？；\n"
+
+
+def _fold(token):
+    return token.lower().replace("’", "").replace("'", "").replace("/", "").rstrip("-")
+
+
+def find_form_issues(text, lemmas):
+    """[(詞形, 建議原形)]：帶點音譯不是本章原形、同句也沒有講詞形的線索字眼。lemmas＝lemma_map() 的結果。"""
+    if not lemmas:
+        return []
+    originals = {info[0] for info in lemmas.values()}
+    folded = {_fold(o): o for o in originals}
+    masked = _mask(text)
+    out = []
+    for m in DOTTED_RE.finditer(masked):
+        token = m.group(0)
+        if token in originals:
+            continue
+        start = max(masked.rfind(c, 0, m.start()) for c in _SENT_END) + 1
+        ends = [i for i in (masked.find(c, m.end()) for c in _SENT_END) if i != -1]
+        if FORM_HINT_RE.search(masked[start:min(ends) if ends else len(masked)]):
+            continue
+        info = lemmas.get(token) or lemmas.get(token.rstrip("-"))
+        suggest = info[0] if info else folded.get(_fold(token))
+        if suggest and suggest != token:
+            out.append((token, suggest))
+    return out

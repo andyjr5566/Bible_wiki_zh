@@ -96,6 +96,9 @@ review 預算）以 `AGENTS.md` 為準，這裡不重抄；架構與設計判斷
      音譯寫原形（STEP 原檔該列最後一欄括號裡的拼寫），不寫斜線分段詞形；要講字首字尾時寫「原形＋白話說明」；
      不寫「簡要詞典義／簡要義域／context gloss」這類欄位名，改成「字典的意思是「X」」「這一節譯作「X」」。
      STEP 證據每個字都附「原形」欄可直接用；`check` 會擋照抄的斜線詞形與欄位名，並列出建議原形。
+     不帶斜線的詞形（Po.ked、ba.Nim）也寫原形；只有句子講的正是這一節的詞形、而且有註釋講出這個寫法的意義時才保留詞形
+     （先寫 STEP 的字形事實，再具名寫註釋讀出什麼）。詞形代碼（HNpf）改白話；語幹名（Hiphil）第一次出現接一句 STEP Morphology 欄的白話。
+     `check` 對新章提醒（warning）不是原形、同句又沒有詞形說明線索的帶點音譯。
    - M3 gate 通過後重跑 `prompts` 取得正式 M6 prompt，手寫 `chapter_content.yaml`，過 M6 gate。
    - 接著 `python util/run_chapter_manual.py check 【書名】 X`，再 `run`。`run` 缺 payload 會直接
      報錯，不會自動產生內容。

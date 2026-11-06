@@ -662,6 +662,15 @@ PLAIN_LANGUAGE_RULES = (
     "要講字首、字尾、單複數時寫『原形＋白話說明』（例：『男子是 ne.phesh 加「他的」字尾』），"
     "說明只取該字的 morphology 與英文義。context gloss 寫成『這一節譯作「…」』，"
     "brief lexicon 寫成『字典的意思是「…」』；『簡要詞典義』『簡要義域』『context gloss』這類欄位名不寫進正文。\n"
+    "- 不帶斜線、但不是原形的詞形（Po.ked、ba.Nim 這種 Transliteration 欄的拼寫）也改寫原形。"
+    "只有句子講的正是這一節用了哪個詞形（同一個字連用兩次、特別的語幹或人稱）才保留詞形，而且要讓讀者看懂"
+    "為什麼特別拿出來講、從中學到什麼：先寫 STEP 能確認的字形事實，再具名寫哪一家註釋從這個寫法讀出什麼；"
+    "來源沒講這個寫法的意義，就改回原形，不自己補意義。"
+    "例：『申4:26 的「速速滅盡」是 a.vad 連用兩次（不定詞絕對式接未完成式），「盡行除滅」是 sha.mad 同樣連用兩次（STEP）；"
+    "CT〔原文字義〕兩處都標了「原文雙同字」。』\n"
+    "- 詞形代碼（HNpf、HTd/Ncmsa、HVqp3ms）不寫進正文，改成白話（陰性複數名詞、加冠詞的名詞）；"
+    "動詞語幹名（Qal、Niphal、Piel、Hiphil、Hithpael……）可以寫，但每個條目或本章整理第一次出現時接一句白話，"
+    "只取 STEP Morphology 欄的英文（Hiphil (Causative/declarative, Active) →『Hiphil（使役或宣告式）』），之後不重複。\n"
     "- 只講內容，不談這份整理本身：不寫『我們把各家並列出來』『不替讀者下定論』"
     "『這裡需要稍微修正』『詳見該條目』這類編輯口吻或導覽句；要呈現分歧，就直接讓各家並陳。\n"
     "- 避免 AI 腔：不用『不是X而是Y』『不只是X更是Y』的對仗轉折，"
@@ -2435,6 +2444,51 @@ def _step_writing_issues(ctx, limit=40):
                 total += 1
                 if len(messages) < limit:
                     messages.append(f"{path.name}（{key}）: {step_writing.describe(kind, token, lemmas)}")
+    return messages, total
+
+
+def _step_form_issues(ctx, limit=40):
+    """payload 裡不帶斜線、但不是本章原形的帶點音譯（Po.ked），同句又沒有講詞形的線索字眼。
+
+    句子講的正是這一節的詞形時可以保留（agent_maintenance_prompt.md〈STEP 原文資料寫給讀者看的寫法〉），
+    程式判不準，所以 cmd_check 只對新章提醒，不擋。回傳 (訊息清單, 總筆數)。
+    """
+    try:
+        document = extract_stepbible.parse_rendered_markdown(
+            step_context.find_formal_step_source(ctx.root, ctx.book, ctx.chapter))
+        lemmas = step_writing.lemma_map(document)
+    except Exception:
+        return [], 0
+    targets = [ctx.path("chapter_content.yaml")]
+    out_dir = ctx.path("entry_content")
+    if out_dir.exists():
+        targets.extend(sorted(out_dir.glob("*.yaml")))
+
+    def strings(value, key=None):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k not in _STEP_WRITING_SKIP_KEYS:
+                    yield from strings(v, k)
+        elif isinstance(value, list):
+            for v in value:
+                yield from strings(v, key)
+        elif isinstance(value, str):
+            yield key, value
+
+    messages, total = [], 0
+    for path in targets:
+        if not path.exists():
+            continue
+        try:
+            data = _read_yaml(path) or {}
+        except Exception:
+            continue
+        for key, text in strings(data):
+            for token, suggest in step_writing.find_form_issues(text, lemmas):
+                total += 1
+                if len(messages) < limit:
+                    messages.append(f"{path.name}（{key}）: {token} 不是原形，改寫 {suggest}；"
+                                    "這句若在講這一節的詞形，要具名寫出哪家註釋讀出什麼意義")
     return messages, total
 
 

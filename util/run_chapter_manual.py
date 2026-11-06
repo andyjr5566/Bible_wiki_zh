@@ -702,6 +702,12 @@ def cmd_check(args):
         if step_total > len(step_msgs):
             head += f"，以下列前 {len(step_msgs)} 處"
         (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(step_msgs))
+    # 不是原形的帶點音譯：程式判不準句子是不是在講詞形，新章只提醒
+    if not (rc.book_directory(ctx.root, ctx.book) / f"第{ctx.chapter}章.md").exists():
+        form_msgs, form_total = rc._step_form_issues(ctx)
+        if form_msgs:
+            warnings.append(f"STEP 詞形不是原形 {form_total} 處（講詞形意義的句子可保留，要有具名出處）：\n      "
+                            + "\n      ".join(form_msgs))
     # 可讀性：判準與 check_readability 報告相同（新章 error、勘誤 warning；SAYLIST、概述欠帳等啟發式一律 warning）
     read_errors, read_warnings = _readability_issues(ctx)
     if read_errors:
