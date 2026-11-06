@@ -30,7 +30,6 @@ source_scope: collected_only
 
 ## 相關條目
 
-- [[王下7（Melakhim Bet 7）]]
 - [[路9（Loukas 9）]]
 - 會幕膏抹成聖
 - [[施恩座]]
