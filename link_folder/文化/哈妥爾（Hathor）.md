@@ -9,7 +9,7 @@ source_scope: collected_only
 # 哈妥爾（Hathor）
 
 ## 定義
-哈妥爾（Hathor）是埃及的愛神。GT《舊約聖經背景註釋》記其形象：「埃及愛神哈妥爾（Hathor）以母牛的形式出現」；BH 也把「Apis, the bull god, and Hathor, the cow goddess」（公牛神亞皮斯與母牛女神哈妥爾）並列，指出第五災擊打牲畜正是對這兩位神祇的直接挑戰。CT 的靈訓要義把本災的對象定為「埃及的牛神」。
+哈妥爾（Hathor）是埃及的愛神。GT《舊約聖經背景註釋》記其形象：「埃及愛神哈妥爾（Hathor）以母牛的形式出現」；BH 也把「Apis, the bull god, and Hathor, the cow goddess」（公牛神亞皮斯與母牛女神哈妥爾）並列，並指出第五災是對埃及神祇亞皮斯的直接挑戰。CT 的靈訓要義把本災的對象定為「埃及的牛神」。
 
 ## 按書卷累積
 
