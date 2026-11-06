@@ -33,3 +33,11 @@ sources:
 - '拾穗（ccbiblestudy GT）: 民數記第三十三章拾穗 — 第30節丁良才《民數記註釋》——這是多數字式，申十6節的摩西拉是單數字式（https://www.ccbiblestudy.org/Old%20Testament/04Num/04GT33.htm）'
 - '研經註解（BibleHub Study）: Numbers 33 — Numbers 33:30 and camped at Moseroth — 名字意為捆鎖或管教、申10:6 稱為摩西拉（https://biblehub.com/study/numbers/33.htm）'
 - '原文資料（STEP Bible）: Numbers 33 — 33:30 word 4 與 33:31 word 2 mo.se.Rot H4149B（https://github.com/STEPBible/STEPBible-Data）'
+development: |
+  這個地名在兩卷書裡各出現一次，寫法和位置都不一樣。
+
+  民33:30-31 把摩西錄列為曠野行程的第二十七站，介於哈摩拿與比尼亞干之間，是一份路線清單裡的一個點。申10:6 把同一個地方寫成「摩西拉」，並且記下發生在那裡的事：亞倫死在那裡、葬在那裡，他兒子以利亞撒接續他供祭司的職分。
+
+  兩處的差別在文法。CT 指出摩西錄是複數詞、摩西拉是單數詞，聖經學者認為兩者是同一地；STEP 也顯示民33:30、民33:31 的原文是 mo.se.Rot（H4149B），申10:6 則是 mo.se.Rah（H4149A）。
+
+  ==行程方向也對不上。== 民33 是從摩西錄走到比尼亞干，申10:6 卻是從比羅比尼亞干起行到了摩西拉，CT 直接記下「本節的先後次序與《民數記》剛好相反」。這個地名因此同時承載兩件事：亞倫死在哪裡，以及兩卷書怎麼各自安排同一段路。

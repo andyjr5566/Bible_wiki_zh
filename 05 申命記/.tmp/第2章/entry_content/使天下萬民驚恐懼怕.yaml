@@ -48,3 +48,11 @@ sources:
 - '拾穗（ccbiblestudy GT）: 申命記第二章拾穗 — 申二24~27《聖經精讀本》「征服亞摩利人的事件所帶來的教訓」段（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05GT02.htm）'
 - '研經註解（BibleHub Study）: Deuteronomy 2 — Deuteronomy 2:25 「the dread and fear of you」「and tremble in anguish because of you」等分段（Exodus 23:27、Joshua 2:9-11）（https://biblehub.com/study/deuteronomy/2.htm）'
 - '原文資料（STEP Bible）: Deuteronomy 2:25 — pach.de./Kha（H6343）、ve./yir.''A.te./kha（H3374）、ve./ra.ge.Zu（H7264）、ve./cha.Lu（H2342I）、''al- pe.Nei ha./''a.Mim（H6440H＋H5971A）、Ta.chat kol- ha./sha.Ma.yim（H8478G＋H8064）（https://github.com/STEPBible/STEPBible-Data）'
+development: |
+  **同一個應許說了兩次，配對的詞換了一個。** 申2:25 是「我要使天下萬民聽見你的名聲都驚恐懼怕」，STEP 顯示用的是 pa.chad（H6343）與 yir.ah（H3374）。申11:25 再說一次：「耶和華─你們的神必照他所說的，使懼怕驚恐臨到你們所踏之地的居民」，STEP 顯示第一個字仍是 pa.chad（H6343），第二個字卻換成 mo.ra（H4172A）。
+
+  **範圍也不一樣。** 申2:25 說的是「天下萬民」，申11:25 收在「你們所踏之地的居民」——從普天下縮到腳掌踩得到的地方，正好接上同一節前面那句「凡你們腳掌所踏之地都必歸你們」。應許的對象因此變得具體：以色列人走到哪裡，那裡的人就怕。
+
+  **書2 是這個應許第一次由被應許的那一方說出來。** 書2:9 喇合說「因你們的緣故我們都驚慌了」，書2:11 說「並無一人有膽氣」，書2:24 探子把同樣的話帶回營裡。BH 在申2:25 的註解已經預先舉喇合這番話為例（書2:9-11）。
+
+  **她用的不是申命記那兩組字。** STEP 顯示書2:9 的字是 na.phal（H5307G，字典的意思是「to fall」，落下）加 e.mah（H367，字典的意思是「terror」，驚駭），字面是驚駭落在我們身上；書2:11 的字是 qum（H6965B，字典的意思是「to arise」，升起）加 ru.ach（H7307G，靈），字面是人裡面的靈不再立起。==應許用了 pa.chad、yir.ah、mo.ra 三個字，驗收時城裡的人用的是另外兩個。==同一件事，宣告的一方與承受的一方各自有自己的說法。

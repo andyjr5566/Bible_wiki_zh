@@ -35,3 +35,11 @@ sources:
 - '逐節註解（ccbiblestudy CT）: 申命記第二章註解 — 申二5〔原文字義〕「可踏之處」踏腳之地，踏板與〔文意註解〕「形容寸土之地」（https://www.ccbiblestudy.org/Old%20Testament/05Deut/05CT02.htm）'
 - '研經註解（BibleHub Study）: Deuteronomy 2 — Deuteronomy 2:5 「not even a footprint」段（underscores the absolute nature of God''s command；Deuteronomy 32:8）（https://biblehub.com/study/deuteronomy/2.htm）'
 - '原文資料（STEP Bible）: Deuteronomy 2:5 — mid.Rakh（H4096）、kaf-（H3709H）、Ra.gel（H7272）（https://github.com/STEPBible/STEPBible-Data）'
+development: |
+  **同一個尺度，兩種相反的用法。** 申2:5 神說以東的地「連腳掌可踏之處，我都不給你們」，用的是名詞組 mid.Rakh kaf- Ra.gel（H4096 加 H3709H 加 H7272）。申11:24 把同一個意象翻了過來：「凡你們腳掌所踏之地都必歸你們」。STEP 顯示這裡改用動詞形式 tid.Rokh（H1869 da.rakh 踏），接 kaph（H3709H 腳掌）與 re.gel（H7272 腳，帶『你們的』字尾），申11:25 的「所踏」也是同一個動詞 tid.re.khu-。
+
+  **差別不在字，在對象。** 以東的地連一個腳掌都不給，迦南的地連腳掌踩到哪裡都算數。GT《啟導本聖經申命記註釋》替這個意象給了背景：腳是權力的象徵，「被踏在腳下表示征服」（詩一一〇1）。
+
+  **書1:3 把同一句話搬到了真要過河的那一刻。** 神對約書亞說「凡你們腳掌所踏之地，我都照著我所應許摩西的話賜給你們了」，STEP 的組合（動詞 da.rakh 加 kaph，再加帶『你們的』字尾的 re.gel）與申11:24 相同；GT《約書亞記研經資料》明說申11:24-25 是這一段的平行經文。差別在後半句：申11:24 說的是都必歸你們，書1:3 的「賜給」在原文是完成式，地在人踏上去之前就已經給了。
+
+  **三處合起來，這個說法像一把尺量了三件事。** 神所定的界線一寸都不可越過，祂所應許的地可以走到多遠，以及這片地在動身之前就已經算是給出去的。

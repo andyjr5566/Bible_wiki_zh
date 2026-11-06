@@ -13,3 +13,4 @@
 | `ed.py` | 字串替換，保留原檔換行（CRLF／LF） | `from ed import edit; edit(path, [(old, new)])` |
 | `rw.py` | 依規格檔改條目的定義、主題發展、累積區塊 | `rw.py <條目.md> <spec.txt>`；會直接改 md，改完看 diff |
 | `usage.py` | 從子代理對話紀錄加總 token 用量 | `usage.py <subagents/agent-*.jsonl>...` |
+| `mdyaml.py` | 條目 md 的〈定義〉〈主題發展〉與首建章 entry_content yaml 是否一致；`--backfill` 以 md 為準寫回（純文字，驗證只有這兩欄變了） | `mdyaml.py [--backfill]` |

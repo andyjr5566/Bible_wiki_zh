@@ -50,3 +50,9 @@ sources:
 - '研經註解（KingComments）: Numbers 35 — 4 - 5 Size of the Pasture Lands（牧草地供牲畜不供耕種、其大小也限定了利未人的家業規模）（https://www.kingcomments.com/en/bible-studies/Num/35）'
 - '研經註解（BibleHub Study）: Numbers 35 — Numbers 35:4 a thousand cubits 與 from the wall on every side（一肘約十八英寸／四十五公分、城牆顯示這些城設防）（https://biblehub.com/study/numbers/35.htm）'
 - '原文資料（STEP Bible）: Numbers 35:2-5, 7 — H4054 mig.Rash（pasture）、H7023 mi./Kir（wall）、H520A ''a.Mah（cubit）（https://github.com/STEPBible/STEPBible-Data）'
+development: |
+  mig.rash 在民35 和書14 各出現一次，兩次都和利未人的城連在一起。民35:2-5、7 五次說要把城四圍的郊野給利未人，STEP 顯示字典的意思是「pasture」（牧場），CT 把一千肘、二千肘換算成具體的範圍；書14:4 再說利未人得「城邑居住，並城邑的郊野，可以牧養他們的牲畜」，STEP 標的是同一個字。
+
+  BH 在書14 說，這些城周圍的草場為利未人的家庭和牲畜提供實際的供應。民35 給的是尺寸，書14 說的是用途：沒有地業的支派，靠城外這一圈牧草地養牲畜。
+
+  書21 是這個字出現最密集的一章：四十八座城，每一座都寫「和屬城的郊野」，書21:42 再總說一句「這些城四圍都有屬城的郊野，城城都是如此」，STEP 顯示仍是 mig.rash（H4054）。註釋在這裡給的尺寸並不一致：CT 說屬城的郊野是從城根起四圍往外量三千肘（民35:4-5），三千肘以外的田地和村莊才是書21:12 給迦勒的那一部分；GT《約書亞記研經資料》說原文是「共用土地」「空地」的意思，1000肘大約445公尺；GT《聖經精讀本》說是以各城為中心，前後左右各加912米。
