@@ -41,6 +41,7 @@ import yaml
 
 import check_claims
 import check_prompt_read
+import check_readability
 import check_source_read
 import run_chapter as rc
 from model_client import ModelError, ModelValidationError
@@ -611,6 +612,57 @@ def _check_chapter(ctx, problems, warnings, rewrite_aliases=True):
         problems.append(err)
 
 
+
+# 可讀性報告裡會擋新章的項目（2026-11 對創～書六卷 211 章、3,363 條目實測都是 0）
+READABILITY_CHAPTER_ERRORS = (("lead", "缺導覽段（第一個 ### 前要有一段不以來源代號開頭的白話導覽）"),
+                              ("jargon", "STEP 寫法沒轉白話"), ("style", "AI 腔／對仗／編輯口吻"),
+                              ("footnote", "一段 4 個以上帶來源的括號（註腳堆）"))
+READABILITY_ENTRY_ERRORS = ("E-節", "E-STYLE", "E-JARGON")
+# 只提醒：SAYLIST（創世記改版後仍有 14 段，改版標準是「看過、通常改到 0」）、小節以代號開頭、
+# E-本章（已改版條目仍有 9 個，多是引句或專名裡的「本章」）、E-概述欠帳（啟發式）
+READABILITY_ENTRY_WARNINGS = ("E-本章", "E-概述欠帳")
+
+
+def _readability_issues(ctx):
+    """chapter_content.yaml 的 organization 與 entry_content 的定義／主題發展，套 check_readability 的判準。"""
+    errors, warns = [], []
+    chapter_yaml = ctx.path("chapter_content.yaml")
+    if chapter_yaml.exists():
+        try:
+            org = (rc._read_yaml(chapter_yaml) or {}).get("organization") or ""
+        except Exception:
+            org = ""
+        if org.strip():
+            row = check_readability.audit_organization(org)
+            for key, label in READABILITY_CHAPTER_ERRORS:
+                value = row[key]
+                if key == "lead":
+                    if not value:
+                        errors.append(f"本章整理：{label}")
+                elif value:
+                    errors.append(f"本章整理：{label} {len(value)} 處（{str(value[0])[:40]}…）")
+            if row["saylist"]:
+                warns.append(f"可讀性提醒：本章整理 SAYLIST {len(row['saylist'])} 段（同一件事各家一句排成清單）："
+                             + "；".join(s[:30] for s in row["saylist"][:3]))
+            if row["open_label"]:
+                warns.append(f"可讀性提醒：{len(row['open_label'])} 個小節的第一段以來源代號開頭")
+    out_dir = ctx.path("entry_content")
+    for path in sorted(out_dir.glob("*.yaml")) if out_dir.exists() else []:
+        try:
+            data = rc._read_yaml(path) or {}
+        except Exception:
+            continue
+        text = f"## 定義\n{data.get('definition') or ''}\n## 主題發展\n{data.get('development') or ''}\n"
+        row = check_readability.audit_entry(text)
+        for code in READABILITY_ENTRY_ERRORS:
+            if row[code]:
+                errors.append(f"{path.name}：{code} {'、'.join(map(str, row[code][:3]))}")
+        for code in READABILITY_ENTRY_WARNINGS:
+            if row[code]:
+                warns.append(f"可讀性提醒：{path.name} {code}")
+    return errors, warns
+
+
 def cmd_check(args):
     ctx = rc.ChapterContext(args.book, args.chapter, root=getattr(args, "root", rc.ROOT))
     problems, warnings = [], []
@@ -650,6 +702,13 @@ def cmd_check(args):
         if step_total > len(step_msgs):
             head += f"，以下列前 {len(step_msgs)} 處"
         (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(step_msgs))
+    # 可讀性：判準與 check_readability 報告相同（新章 error、勘誤 warning；SAYLIST、概述欠帳等啟發式一律 warning）
+    read_errors, read_warnings = _readability_issues(ctx)
+    if read_errors:
+        new_chapter = not (rc.book_directory(ctx.root, ctx.book) / f"第{ctx.chapter}章.md").exists()
+        head = f"可讀性未過 {len(read_errors)} 項（判準見 util/check_readability.py）"
+        (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(read_errors[:30]))
+    warnings.extend(read_warnings)
     # 轉述掛名要有查核回執、原句由程式回原檔驗到；絕對說法列經文反例候選（只提醒）
     claim_msgs, claim_total = check_claims.issues(ctx.book, ctx.chapter, root=ctx.root)
     if claim_msgs:
