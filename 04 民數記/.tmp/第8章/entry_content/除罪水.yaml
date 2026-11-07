@@ -45,11 +45,9 @@ sources:
 - '研經註解（KingComments）: Numbers 8 — 潔淨不在於洗滌而在於灑、灑是價值的轉移（https://www.kingcomments.com/en/bible-studies/Num/8）'
 - '研經註解（BibleHub Study）: Numbers 8 — 潔淨的水與民19 紅母牛、灑水與新約洗禮（https://biblehub.com/study/numbers/8.htm）'
 - '原文資料（STEP Bible）: Numbers 8 — v7 mei（H4325G）＋cha.Tat（H2403I），H2403 於本章 v7、v8、v12 共 3 次；v7「彈」na.zah（H5137A）（https://github.com/STEPBible/STEPBible-Data）'
-development: >-
+development: |
   STEP 原文資料為這場爭論提供了一項可查證的語言事實。民8:7「除罪水」在原文是兩個字：מַי（ma.yim，H4325G），字典的意思是「water」（水）；配上 חַטָּאת（chat.tat，H2403I），STEP 這一節譯作「sin offering」（贖罪祭）。==字面就是 chat.tat 的水。==
-
 
   同一個 base Strong（H2403）在本章總共只出現三次，另外兩次都在民8:8 與民8:12，而那兩處和合本正是譯作「贖罪祭」。換句話說，除罪水的第二個字，就是同章兩次出現的贖罪祭那個字。GT《聖經精讀本》讀為紅母牛灰調成的水，理由正落在這一層——民19:9 的水本來就是焚燒贖罪祭紅母牛的灰調成的。
 
-
-  同節「彈」的原形是 נָזָה（na.zah，H5137A），字典的意思是「to sprinkle」（灑），這裡是 Hiphil（使役或宣告式）命令式，與 KC 所說潔淨在灑、不在洗滌相合。
+  同節「彈」的原形是 נָזָה（na.zah，H5137A），字典的意思是「to sprinkle」（灑），這裡是 Hiphil 命令式，與 KC 所說潔淨在灑、不在洗滌相合。
