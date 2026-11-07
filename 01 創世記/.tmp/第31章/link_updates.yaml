@@ -45,8 +45,7 @@ updates:
   source_files: [raw_data/biblehub_study_genesis_31.txt, raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt, raw_data/kingcomments_genesis_31.txt]
 - title: 伯拉大河
   path: link_folder/地點/伯拉大河.md
-  summary: |
-    雅各「起身過大河」（v.21），即伯拉大河（幼發拉底河），標誌離開巴旦亞蘭、進入基列地區。KC/BH/GT 均指此為應許之地邊界標記（創15:18）。
+  summary: '雅各「起身過大河」（v.21），即伯拉大河（幼發拉底河），標誌離開巴旦亞蘭、進入基列地區。GT《創世記雷氏研讀本》指出，創15:18首次說明應許地的界限。'
   relation: 本章過河行動象徵從客居之地進入神應許之地的過渡
   sources: [BH, CT, GT, KC]
   source_files: [raw_data/biblehub_study_genesis_31.txt, raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt, raw_data/kingcomments_genesis_31.txt]
@@ -66,8 +65,7 @@ updates:
   source_files: [raw_data/biblehub_study_genesis_31.txt, raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt, raw_data/kingcomments_genesis_31.txt]
 - title: 「拉結」名字含義
   path: link_folder/原文/「拉結」名字含義.md
-  summary: |
-    本章拉結為核心人物（偷神像、經期藉口），名字含義「母羊/溫柔」與其牧羊背景、柔弱卻有計謀的性格形成對比（CT、GT）。
+  summary: '本章拉結為核心人物（偷神像、經期藉口），CT 與《啟導本聖經創世記註釋》說她的名字有『母羊』之意；經文也記她牧放父親的羊群（創29:9）。'
   relation: 本章提供拉結行動的豐富素材支撐名字含義探討
   sources: [CT, GT]
   source_files: [raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt]
@@ -94,15 +92,13 @@ updates:
   source_files: [raw_data/biblehub_study_genesis_31.txt, raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt, raw_data/kingcomments_genesis_31.txt]
 - title: 雅各逃往哈蘭
   path: link_folder/主題/雅各逃往哈蘭.md
-  summary: |
-    本章為雅各第二次逃往/離開哈蘭（首次見創28:10-22）。v.3 神命令「回你祖、你父之地」；v.17-21 雅各帶全家秘密逃離；v.21 過伯拉大河面向基列山。與創28章首次逃往對比：首次孤身逃命、此次蒙神帶領帶全家歸回、攜二十年積蓄。
+  summary: '本章為雅各第二次逃往/離開哈蘭（首次見創28:10-22）。v.3 神命令「回你祖、你父之地」；v.17-21 雅各帶全家秘密逃離；v.21 過伯拉大河面向基列山。與創28章首次逃往對比：首次逃命、此次蒙神帶領帶全家歸回、攜二十年積蓄。'
   relation: 本章完成雅各哈蘭客居生涯的閉環，從逃往到歸回見證神信實
   sources: [BH, CT, GT, KC]
   source_files: [raw_data/biblehub_study_genesis_31.txt, raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt, raw_data/kingcomments_genesis_31.txt]
 - title: 亞伯拉罕之約的應驗
   path: link_folder/神學/亞伯拉罕之約的應驗.md
-  summary: |
-    神命令雅各「回你祖、你父之地」（v.3）直接應驗亞伯拉罕之約的地的應許（創12:7、15:18）。雅各二十年在巴旦亞蘭蒙神保護、財產增長（v.9、42），見證「亞伯拉罕的神與我同在」。KC 指本章為神七次對雅各說話中的第2、3次，推進約的應驗進程。
+  summary: '神命令雅各「回你祖、你父之地」（v.3）直接應驗亞伯拉罕之約的地的應許（創12:7、15:18）。雅各二十年在巴旦亞蘭蒙神保護、財產增長（v.9、42），見證「亞伯拉罕的神與我同在」。KC 指本章為神七次對雅各說話中的第2、3次。'
   relation: 本章展現亞伯拉罕之約在雅各身上從應許到具體實現的關鍵步驟
   sources: [BH, CT, GT, KC]
   source_files: [raw_data/biblehub_study_genesis_31.txt, raw_data/ccbiblestudy_CT_genesis_31.txt, raw_data/ccbiblestudy_GT_genesis_31.txt, raw_data/kingcomments_genesis_31.txt]

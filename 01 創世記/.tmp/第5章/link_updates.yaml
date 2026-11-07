@@ -34,13 +34,13 @@ updates:
 - title: 雅列
   path: link_folder/人物/雅列.md
   summary: 雅列是瑪勒列的兒子，一百六十二歲生以諾，共活九百六十二歲；STEP 將 יֶרֶד（H3382G）標作人物專名，註釋另有卑下、下降或世代相傳等釋名。
-  relation: 雅列作為以諾的父親，把家譜推向本章最重要的例外人物；CT 再選用「卑下」的釋名說明謙卑與蒙恩的屬靈次序。
+  relation: 'CT 以『卑下』的釋名，說明謙卑的人蒙神賜恩。'
   sources: [經文, CT, GT, BH]
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/ccbiblestudy_GT_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
 - title: 以諾
   path: link_folder/人物/以諾.md
   summary: 以諾六十五歲生瑪土撒拉後與神同行三百年，共活三百六十五歲；神將他取去，他就不在世了。
-  relation: 以諾是第5章死亡副歌中的唯一例外；來源都把他視為因信與神同行、蒙神喜悅、未經死亡被神接去的人，並連到希伯來書11章與猶大書。
+  relation: '以諾是第5章死亡副歌中的唯一例外；創世記記載他與神同行，希伯來書說他因信被接去、不至於見死，並蒙神喜悅（來11:5-6）；GT、KC、BH 另連到猶大書14-15節的預言。'
   sources: [經文, CT, GT, KC, BH]
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/ccbiblestudy_GT_genesis_5.txt, raw_data/kingcomments_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
 - title: 瑪土撒拉
@@ -75,7 +75,7 @@ updates:
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
 - title: 雅弗
   path: link_folder/人物/雅弗.md
-  summary: 雅弗是挪亞三子之一；STEP 將 יֶפֶת（H3315）標作人物專名，CT 再把名字解作擴張、增大、美好。第5章在結尾與閃、含同列。
+  summary: '雅弗是挪亞三子之一；STEP 將 יֶפֶת（H3315）對應本節英文 Japheth，CT 將名字解作『擴張、增大、美好』。第5章在結尾與閃、含同列。'
   relation: 雅弗在本章作洪水後民族分布的伏筆；來源也提到他的出生順序可能早於閃，需由創世記10至11章綜合判斷。
   sources: [經文, CT, GT, BH]
   source_files: [raw_scripture/創世記/第5章.txt, raw_data/ccbiblestudy_CT_genesis_5.txt, raw_data/ccbiblestudy_GT_genesis_5.txt, raw_data/biblehub_study_genesis_5.txt]
