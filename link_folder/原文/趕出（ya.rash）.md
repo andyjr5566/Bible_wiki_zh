@@ -15,10 +15,10 @@ source_scope: collected_only
 
 | 經文 | 和合本 | STEP 字形 | 形態碼 | 本節逐字譯義 |
 |---|---|---|---|---|
-| 書13:1 | 還有許多「未得」之地 | ya.rash | HR/Vqcc/Sp3fs | to/ take possession of/ it |
-| 書13:6 | 我必在以色列人面前「趕出」他們去 | ya.rash | HVhi1cs/Sp3mp | I will dispossess/ them |
-| 書13:12 | 這些地的人都是摩西所擊殺、所「趕逐」的 | ya.rash | Hc/Vhw3ms/Sp3mp | and/ he had dispossessed/ them |
-| 書13:13 | 以色列人卻沒有「趕逐」基述人、瑪迦人 | ya.rash | HVhp3cp | they dispossessed |
+| 書13:1 | 還有許多「未得」之地 | ya.rash | 介系詞＋Qal（簡單主動）不定詞附屬形＋第三人稱陰性單數後綴 | to/ take possession of/ it |
+| 書13:6 | 我必在以色列人面前「趕出」他們去 | ya.rash | 動詞 Hiphil（使役或宣告式，主動）未完成式（將來／現在直說語氣／願望式），第一人稱單數（性別不分），加第三人稱陽性複數字尾 | I will dispossess/ them |
+| 書13:12 | 這些地的人都是摩西所擊殺、所「趕逐」的 | ya.rash | 連續連接詞＋動詞 Hiphil（使役或宣告式，主動）連續未完成式（過去／現在直說語氣），第三人稱陽性單數，加第三人稱陽性複數字尾 | and/ he had dispossessed/ them |
+| 書13:13 | 以色列人卻沒有「趕逐」基述人、瑪迦人 | ya.rash | 動詞 Hiphil（使役或宣告式，主動）完成式（過去／現在直說語氣），第三人稱複數（性別不分） | they dispossessed |
 
 書13:1 的形態碼是 Vq，譯義是 take possession（取得、佔有）；後三處的形態碼都是 Vh，譯義是 dispossess（使人失去產業、把人趕出）。一邊是自己得地，一邊是把原來住的人趕走，在原文裡用的是同一個動詞。這三個 Vh 的主詞也不同：書13:6 是神自己以第一人稱說要趕出，書13:12 是摩西，書13:13 是以色列人，而且是否定句。
 
