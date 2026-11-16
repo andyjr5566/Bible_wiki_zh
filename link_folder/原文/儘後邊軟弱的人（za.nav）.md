@@ -16,7 +16,7 @@ source_scope: collected_only
 
 ### 動詞本身就是一個「尾」字
 
-STEP 顯示「擊殺你儘後邊」在原文裡是一個動詞：za.nav（H2179），字典的意思是「to cut off the tail」（砍尾巴），本節的語境義是攻擊隊伍的後方。字面的意思是向你的尾巴下手。
+STEP 將申25:18 第4個詞列為 za.nav（H2179），字典的意思是「to cut off the tail」（砍尾巴），該詞的 STEP 語境譯文為「and/ it attacked in [the] rear」（並攻擊後方）。字面的意思是向你的尾巴下手。
 
 受詞是 kol 加 cha.shal（H2826），字典的意思是「be feeble」（軟弱），Niphal（簡單被動）被動分詞的複數形，帶定冠詞，本節譯作軟弱的人；後面接 a.char（H310A，後面帶第二人稱字尾），在你後面。
 
