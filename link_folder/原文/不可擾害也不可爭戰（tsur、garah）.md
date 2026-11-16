@@ -19,7 +19,7 @@ source_scope: collected_only
 | 9 | 摩押 | 也不可與他們爭戰 | 'al- ga.rah ... mil.cha.mah（'al- 前面接連接詞） | H1624＋H4421 | engage in strife ... battle |
 | 19 | 亞捫 | 不可擾害／不可與他們爭戰 | 同上兩字 | H6696B／H1624 | 同上 |
 
-「擾害」的原形是 tsur，字典的意思是「to provoke」（惹動），CT 給的原文字義則是「圍攻，封鎖」；「爭戰」的原形是 ga.rah，字典的意思是「to stir up」（挑動），形態是 Hithpael（自身投入的語態），申2:9、24 後面還跟著名詞 mil.cha.mah（battle）。
+STEP 顯示「擾害」的原形是 tsur，字典的意思是「to provoke」（惹動）；CT 給的原文字義則是「圍攻，封鎖」。STEP 顯示「爭戰」的原形是 ga.rah，字典的意思是「to stir up」（挑動），形態是 Hithpael（自身投入的語態），申2:9、24 後面還跟著名詞 mil.cha.mah（battle）。
 
 **同一個字在申2:24 反過來用。** 神叫以色列人去打西宏時，用的是同一個 ga.rah 的命令式，後面同樣接 mil.cha.mah（battle）——「你要與他爭戰」。禁令與命令用的是同一個動詞，差別只在對象。
 
