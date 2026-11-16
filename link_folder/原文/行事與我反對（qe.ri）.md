@@ -16,7 +16,7 @@ source_scope: collected_only
 
 也就是說，這是一個幾乎專屬於利26章的字，而它撐起了整章後半的骨架。神與百姓的關係在這裡被寫成一場『頂著幹』的角力：v21、v23、v27 是百姓「與我反對」，v24、v28 是神回過頭來「與你們反對」，一來一往共五次；到了 v40-41 認罪的段落，這個字又出現兩次，成為百姓所要承認的內容。
 
-各家對這個字的解釋方向一致。CT 在 v21 的〔原文字義〕只給一個字：「相反」。GT 丁良才說得具體：「與主反對就是棄絕神的律法，違背祂的命令。」而在 v23-24 下，他點出這一來一往的因果：「人越反對神，就越發加增自己的苦難。」KC 則從神的一方描述同一件事：「He will act with hostility against them」（祂要以敵對的態度對待他們），並指出當事情走到這一步，「any measure to avert God’s wrath will prove a worthless, futile effort」（任何想要避開神忿怒的措施都會證明是毫無價值、徒勞無功的努力）。BH 特別留意到經文用「行」（walk）這個動詞來搭配它：「The term ‘walk’ suggests a lifestyle or pattern of behavior, indicating that hostility is not a one-time act but a persistent attitude.」（『行』意味著一種生活方式或行為模式，表示敵對並非一次性的行為，乃是一種持續的態度。）
+各家對這個字的解釋方向一致。CT 在 v21 的〔原文字義〕將「反對」解作相反。GT 丁良才說得具體：「與主反對就是棄絕神的律法，違背祂的命令。」而在 v23-24 下，他點出這一來一往的因果：「人越反對神，就越發加增自己的苦難。」KC 則從神的一方描述同一件事：「He will act with hostility against them」（祂要以敵對的態度對待他們），並指出當事情走到這一步，「any measure to avert God’s wrath will prove a worthless, futile effort」（任何想要避開神忿怒的措施都會證明是毫無價值、徒勞無功的努力）。BH 特別留意到經文用「行」（walk）這個動詞來搭配它：「The term ‘walk’ suggests a lifestyle or pattern of behavior, indicating that hostility is not a one-time act but a persistent attitude.」（『行』意味著一種生活方式或行為模式，表示敵對並非一次性的行為，乃是一種持續的態度。）
 
 ## 按書卷累積
 
