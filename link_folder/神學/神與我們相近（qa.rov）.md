@@ -19,7 +19,7 @@ source_scope: collected_only
 
 **古代近東的對照。** BH 指出：「Unlike the distant and capricious gods of other nations, the LORD is intimately involved with His people.」（不像別國那些遙遠而反覆無常的神明，耶和華與祂的子民有極深的牽連。）他並說這反問的重點在於「Israel's greatness is not in its military might or wealth but in its relationship with the LORD」（以色列的偉大不在軍力或財富，而在它與耶和華的關係）。
 
-**KC 把這節讀成一個提問。** 「He is so near that He hears them when they call. There is a real relationship. Do the people realize it? Are we aware of it?」（祂近到他們一呼求就聽見。這是真實的關係。百姓意識到了嗎？我們意識到了嗎？）
+**KC 接著追問百姓與讀者是否意識到這種關係。** 「He is so near that He hears them when they call. There is a real relationship. Do the people realize it? Are we aware of it?」（祂近到他們一呼求就聽見。這是真實的關係。百姓意識到了嗎？我們意識到了嗎？）
 
 GT《啟導本》則把它接到詩篇：「神與我們相近，凡求告祂的必蒙垂聽（詩一四五18）。」
 
