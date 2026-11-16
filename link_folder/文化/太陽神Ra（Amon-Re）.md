@@ -23,7 +23,7 @@ source_scope: collected_only
 
 ## 主題發展
 
-**祂在埃及宗教裡的位置。** GT《舊約聖經背景註釋》稱祂為「埃及的國神」，並點出祂與王權的關係——祂是「法老之父」。GT《每日研經叢書》把埃及的兩大神靈並列：尼羅與太陽，而十災先後打了這兩位。KC 說得最直接：在這一災裡，「the principal god, the sun (Ra), the source of light, warmth and life, is completely overpowered by God’s power and shrouded in darkness」（主要的神明，太陽（Ra），光、暖與生命的源頭，完全被神的能力所勝，籠罩在黑暗中）。BH 也指出這場黑暗「directly challenges the Egyptian sun god, Ra, highlighting the impotence of Egyptian deities against the God of Israel」（直接挑戰埃及的太陽神 Ra，顯出埃及諸神在以色列的神面前無能為力）。
+**祂在埃及宗教裡的位置。** GT《舊約聖經背景註釋》說：「經文將重點放在黑暗而非塵暴，可能表示這災所針對的，是埃及的國神、法老之父，太陽神亞孟─銳（Amon~Re）。」GT《每日研經叢書》把埃及的兩大神靈並列：尼羅與太陽，而十災先後打了這兩位。KC 說得最直接：在這一災裡，「the principal god, the sun (Ra), the source of light, warmth and life, is completely overpowered by God’s power and shrouded in darkness」（主要的神明，太陽（Ra），光、暖與生命的源頭，完全被神的能力所勝，籠罩在黑暗中）。BH 也指出這場黑暗「directly challenges the Egyptian sun god, Ra, highlighting the impotence of Egyptian deities against the God of Israel」（直接挑戰埃及的太陽神 Ra，顯出埃及諸神在以色列的神面前無能為力）。
 
 **日常的敬拜怎麼被打斷。** GT《聖經精讀本》記下一個宮廷的習慣：「據說，埃及宮中每天早晨向著初升的太陽，擊鼓讚美，舉行盛大的敬拜儀式。他們認為，一旦忽略了這場儀式，埃及將會面臨甚大的災難。但是連續三天的黑暗意味著埃及最高的太陽神沒有了。」
 

@@ -63,7 +63,7 @@ updates:
   source_files: [raw_data/ccbiblestudy_CT_exodus_1.txt, raw_data/ccbiblestudy_GT_exodus_1.txt, raw_data/biblehub_study_exodus_1.txt]
 - title: 拿弗他利
   path: link_folder/人物/拿弗他利.md
-  summary: 拿弗他利列於雅各眾子名單（4節），是辟拉所生的第二子；CT 的原文字義作「相爭，格鬥者，我的摔跤」。
+  summary: '拿弗他利列於雅各眾子名單（4節）；GT《中文聖經註釋》指出他是辟拉所生的第二子；CT 的原文字義作「相爭，格鬥者，我的摔跤」。'
   relation: GT《中文聖經註釋》記原義是「格鬥者」或「相爭」（創30:8），並說五經除雅各的祝福（創49:21）與後裔名單（創46:24）外沒有論到他的事跡；BH 記其地業在加利利肥沃之區，日後應驗賽9:1-2 大光照在加利利的預言。
   sources: [CT, GT, BH]
   source_files: [raw_data/ccbiblestudy_CT_exodus_1.txt, raw_data/ccbiblestudy_GT_exodus_1.txt, raw_data/biblehub_study_exodus_1.txt]
@@ -94,7 +94,7 @@ updates:
 - title: 古代收生婆
   path: link_folder/文化/古代收生婆.md
   summary: 施弗拉與普阿受命在希伯來婦人生產時殺死男嬰，卻因敬畏神而存留孩子性命（15-21節）。
-  relation: GT《舊約背景註釋》說收生婆「還是受孕、娠妊、生產、育嬰，這整個過程的顧問」，古時女子蹲著或跪著生產、用小凳子石頭磚頭支撐；CT 的背景註解指「臨盆」原文直譯是「兩塊石頭」或「兩個圓形轉輪」，KC 的腳註並指這字與耶18:3 陶匠的「輪」同字。CT 與 GT《啟導本》都認為兩人應是收生婆的主管。
+  relation: 'GT《舊約背景註釋》說收生婆「還是受孕、娠妊、生產、育嬰，這整個過程的顧問」，古時女子蹲著或跪著生產、用小凳子石頭磚頭支撐；CT 的背景註解指「臨盆」原文直譯是「兩塊石頭」或「兩個圓形轉輪」，KC 的腳註並指這字與耶18:3 陶匠的「輪」同字。CT 推測這兩人可能是奉派監督收生婆工作的人；GT《啟導本》則說：「這兩個只是主管。」'
   sources: [CT, GT, KC, BH]
   source_files: [raw_data/ccbiblestudy_CT_exodus_1.txt, raw_data/ccbiblestudy_GT_exodus_1.txt, raw_data/kingcomments_exodus_1.txt, raw_data/biblehub_study_exodus_1.txt]
 - title: 積貨城制度
@@ -166,6 +166,6 @@ updates:
 - title: 「河」是否專指尼羅河
   path: link_folder/解經爭議/「河」是否專指尼羅河.md
   summary: 第22節「你們都要丟在河裏」的「河」，CT 指出原文是單數，指尼羅河。
-  relation: GT《丁道爾聖經註釋》說這個希伯來字「是個外來語。這字源自埃及語，所指的是至重要的河，亦即是尼羅河」，並舉「蘆荻」「青蛙」等同屬埃及語的詞彙為旁證；GT《中文聖經註釋》給出判別法——以色列人講「河」特別是「大河」時指幼發拉底，「但當埃及人講河的時候，必然是指尼羅河」，而歌珊在三角洲一帶，故這命令也包括尼羅河的支流，但不包含西乃半島北端的埃及河；GT《串珠聖經註釋》同判為「尼羅河或其支流」。
+  relation: 'GT《丁道爾聖經註釋》說這個希伯來字「是個外來語。這字源自埃及語，所指的是至重要的河，亦即是尼羅河」，並提到「蘆荻」「青蛙」也可能是來自埃及語的詞彙；GT《中文聖經註釋》給出判別法——以色列人講「河」特別是「大河」時指幼發拉底，「但當埃及人講河的時候，必然是指尼羅河」，而歌珊在三角洲一帶，故這命令也包括尼羅河的支流，但不包含西乃半島北端的埃及河；GT《串珠聖經註釋》同判為「尼羅河或其支流」。'
   sources: [CT, GT]
   source_files: [raw_data/ccbiblestudy_CT_exodus_1.txt, raw_data/ccbiblestudy_GT_exodus_1.txt]
