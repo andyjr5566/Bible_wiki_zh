@@ -201,7 +201,7 @@ A3. 依結果修（讀者先看到的先修）
 - 第二次複量（a26483692，seed 20261116）：Haiku＋Codex 各判、任一家非「對」Opus 裁決，錯 4/200＝2.0%（entry/c 3/30、chapter/a 1/20；b 類 100 句 0 錯）。已改。
 - 第三輪（2330fc969）：Codex 重判全庫條目 c 類＋所有 a 類 4,951 句，非「對」390，改寫套用 271 行。
 - 第三次複量（75056db45，seed 20261117）：錯 5/200＝2.5%（entry/a 2/20、chapter/a 1/20、entry/b 1/50、entry/c 1/30）。已改。兩次複量裡，每一句錯都只被兩家中的一家或兩家抓到——單一判定者一輪大約只抓到一半，所以前三輪（Codex→Haiku→Codex 部分）之後仍在 2% 上下持平。
-- 未達 1%：要再降需要全庫「兩家並判＋Opus 裁決」的一輪（約 42,000 句：Haiku 約 1,700 包、Codex 約 20 小時），已列入 rewrite_log〈待決〉請使用者決定。
+- 未達 1%：要再降需要全庫「兩家並判＋Opus 裁決」的一輪（約 42,000 句：Haiku 約 1,700 包、Codex 約 20 小時），已列入 rewrite_log〈待決〉請使用者決定。11/16 使用者決定：只修「跟經文矛盾」一類；1% 目標不再追（其餘兩類錯約每 50 句 1 句，接受）。第四輪：Haiku 重判 a、c 類 5,733 句，只處理判矛盾的句子。
 - 全庫閘門（11/16）：validate_knowledge_base --base=HEAD 0 errors（3 warnings：H1 與檔名不一致 2、另 1，皆舊有）；verify_links 創出利民申書 PASS；check_accumulation_orphans --all PASS；mdyaml 0 不一致。
 
 ### 階段 0
