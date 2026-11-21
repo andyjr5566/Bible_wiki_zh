@@ -243,6 +243,12 @@ A3. 依結果修（讀者先看到的先修）
 - 批次、裁決和剩餘清單保存在 `.tmp/pending/claims/p4c_models/gemini-resume/evidence/`。額度恢復後可用 `python -X utf8 .tmp/pending/claims/p4c_gemini_evidence.py --resume` 從沒有有效回覆的批次續跑，再用 `p4c_gemini_evidence_finalize.py` 更新剩餘清單。
 - 已在本機設定 Windows 工作排程 `Hermes Scripture A3 Gemini Resume`，台北時間 11 月 22 日 02:15 開始，24 小時內每 15 分鐘檢查一次。試啟動成功，沿用已有的回覆，並依 Gemini 回報的額度恢復時間等待。續跑及結果記錄在同資料夾的 `scheduled-status.json` 和 `scheduled.log`。
 
+### A3 排程續跑與來源勘誤（2026-11-22 04:28）
+
+- 02:15 已啟動，首次因 Windows 鎖住暫存目錄而中斷。修正後重啟，並從漏列編號的回覆中逐筆核對可用結果。694 筆需補經文中，共有 692 筆取得 Gemini 回覆，餘下 2 筆直接回原檔查核，這批模型排程已無待送件。
+- 核對 Gemini 列出的 18 筆直接反例疑點，另查整卷詞例及現有註釋。此次新增 6 個勘誤 commit，包含利7 舉祭、利24 營外與城門、民15 寄居者、民25 摩西、申19 審判與長老、申27 摩利橡樹。結構 0 errors、全庫 BROKEN／INVALID／UNKNOWN 0、孤兒累積 0、條目與 payload 比對 0 不一致。6 個條目引句無缺，民15 章原有 9 處引句提醒與修改前相同。
+- **待辦從 480 降到 233 筆**，212 筆需補證據，19 筆待保護區裁決，2 筆已有勘誤稿但因申28、利23 候選驗證過期待套用。另兩筆同處保護區的文字已記在 `adjudication.md`，舊批整批比較的 14 筆變更也仍另列。
+
 ### 階段 0
 - 1 stepform.py、2 morphcode.py、3 quotelist.py、claims／claimpack（676f1a1a4；--apply 依區塊同步 yaml 的修正 ce70ca88c）。實量：STEP 音譯 2,678 處（本節詞形 1,912、原形 715、查無 51；同句有線索 596）；詞形代碼 137、語幹名 404（首見 265、首見缺白話 256）；舊引句 創 196 句（全庫查無 150、別處找得到 46）、出 338（330／8）、利民申書 0。
 - 4 可讀性檢查接進 check（1a6a89e0f）：211 份 payload 0 error。
