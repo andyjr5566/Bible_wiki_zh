@@ -235,6 +235,13 @@ A3. 依結果修（讀者先看到的先修）
 - 尚待處理 703 句，其中 694 句缺足夠經文反例，另有 9 筆涉及保護區的點狀勘誤有查核紀錄，仍待裁決。這 9 筆是本輪的新發現，先前整批驗收的 14 筆仍另待裁決。抽句裁決與剩餘清單更新至 `.tmp/pending/claims/p4c_models/gemini-resume/targeted-review.md` 和同資料夾的 `remaining.jsonl`。
 - 本輪範圍的結構 0 errors、全庫 BROKEN／INVALID／UNKNOWN 0、孤兒累積 0，條目和 payload 比對 0 不一致，引句檢查無新增問題。
 
+### A3 補經文複查（2026-11-22）
+
+- 從上輪 703 筆續查，其中 694 句補了指定經節、可容納的全章與現行段落。收到 Gemini 4 Hydrogen High 236 筆、Neon High 18 筆。兩個模型都回報個人額度已用完，預計台北時間 02:13 左右恢復。
+- 回原檔後保留 77 筆，另有 140 筆由模型排除疑點。已提交 6 處勘誤，涵蓋出4 長子、出31 安息日、利4 幔子、民20 聖衣、民21 嗎哪及申31 會幕。這 6 處引句回查無缺，結構 0 errors，全庫 BROKEN／INVALID／UNKNOWN 0、孤兒累積 0、條目與 payload 比對 0 不一致。
+- **剩 480 筆**。422 筆尚未取得模型回覆，44 筆待補證據，13 筆涉及保護區待裁決，1 筆已有勘誤稿、因申28 候選回執過期尚未套用。先前整批驗收的 14 筆保護區變更另計，未納入這 480 筆。
+- 批次、裁決和剩餘清單保存在 `.tmp/pending/claims/p4c_models/gemini-resume/evidence/`。額度恢復後可用 `python -X utf8 .tmp/pending/claims/p4c_gemini_evidence.py --resume` 從沒有有效回覆的批次續跑，再用 `p4c_gemini_evidence_finalize.py` 更新剩餘清單。
+
 ### 階段 0
 - 1 stepform.py、2 morphcode.py、3 quotelist.py、claims／claimpack（676f1a1a4；--apply 依區塊同步 yaml 的修正 ce70ca88c）。實量：STEP 音譯 2,678 處（本節詞形 1,912、原形 715、查無 51；同句有線索 596）；詞形代碼 137、語幹名 404（首見 265、首見缺白話 256）；舊引句 創 196 句（全庫查無 150、別處找得到 46）、出 338（330／8）、利民申書 0。
 - 4 可讀性檢查接進 check（1a6a89e0f）：211 份 payload 0 error。
