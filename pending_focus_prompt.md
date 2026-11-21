@@ -241,6 +241,7 @@ A3. 依結果修（讀者先看到的先修）
 - 回原檔後保留 77 筆，另有 140 筆由模型排除疑點。已提交 6 處勘誤，涵蓋出4 長子、出31 安息日、利4 幔子、民20 聖衣、民21 嗎哪及申31 會幕。這 6 處引句回查無缺，結構 0 errors，全庫 BROKEN／INVALID／UNKNOWN 0、孤兒累積 0、條目與 payload 比對 0 不一致。
 - **剩 480 筆**。422 筆尚未取得模型回覆，44 筆待補證據，13 筆涉及保護區待裁決，1 筆已有勘誤稿、因申28 候選回執過期尚未套用。先前整批驗收的 14 筆保護區變更另計，未納入這 480 筆。
 - 批次、裁決和剩餘清單保存在 `.tmp/pending/claims/p4c_models/gemini-resume/evidence/`。額度恢復後可用 `python -X utf8 .tmp/pending/claims/p4c_gemini_evidence.py --resume` 從沒有有效回覆的批次續跑，再用 `p4c_gemini_evidence_finalize.py` 更新剩餘清單。
+- 已在本機設定 Windows 工作排程 `Hermes Scripture A3 Gemini Resume`，台北時間 11 月 22 日 02:15 開始，24 小時內每 15 分鐘檢查一次。試啟動成功，沿用已有的回覆，並依 Gemini 回報的額度恢復時間等待。續跑及結果記錄在同資料夾的 `scheduled-status.json` 和 `scheduled.log`。
 
 ### 階段 0
 - 1 stepform.py、2 morphcode.py、3 quotelist.py、claims／claimpack（676f1a1a4；--apply 依區塊同步 yaml 的修正 ce70ca88c）。實量：STEP 音譯 2,678 處（本節詞形 1,912、原形 715、查無 51；同句有線索 596）；詞形代碼 137、語幹名 404（首見 265、首見缺白話 256）；舊引句 創 196 句（全庫查無 150、別處找得到 46）、出 338（330／8）、利民申書 0。
