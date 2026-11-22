@@ -1486,5 +1486,193 @@
         "quote": "God does not see the people in those who have fallen, but in those who have remained standing."
       }
     ]
+  },
+  {
+    "path": "link_folder/神學/人子 (但7_13).md",
+    "section": "主題發展",
+    "before_sha256": "8eb987d465bb4e7e54ac9ae5f5f65996a573c4fc1b7baf48928a61b1c022f9bb",
+    "reason": "詩8 與但7 分別寫出經文及解讀。把非逐字用語改成白話，並注明《聖經精讀本》的彌賽亞解讀。",
+    "evidence": [
+      {
+        "source": "raw_scripture/詩篇/第8章.txt",
+        "quote": "便說：人算什麼，你竟顧念他？世人算什麼，你竟眷顧他？"
+      },
+      {
+        "source": "raw_scripture/詩篇/第8章.txt",
+        "quote": "你派他管理你手所造的，使萬物，就是一切的牛羊、田野的獸、空中的鳥、海裡的魚，凡經行海道的，都服在他的腳下。"
+      },
+      {
+        "source": "raw_scripture/但以理書/第7章.txt",
+        "quote": "得了權柄、榮耀、國度，使各方、各國、各族的人都事奉他。他的權柄是永遠的，不能廢去；他的國必不敗壞。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_daniel_7.txt",
+        "quote": "像人子的: 意指將要拯救這世界的彌賽亞,即耶穌基督。"
+      }
+    ],
+    "after_sha256": "e54fcecc810af8dd62ff26e276935259c58f2ec7b996003270870610e95bf122"
+  },
+  {
+    "path": "link_folder/歷史/第二年二月二十日時間點_民10-11.md",
+    "section": "定義",
+    "before_sha256": "d45d5f36c23a7ad555a1868e896377d29ea853718648b7c6ac2a8cb183b99380",
+    "reason": "保留經文的出發時間與行程，移除引號所標示的現代分期名稱。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第10章.txt",
+        "quote": "第二年二月二十日，雲彩從法櫃的帳幕收上去。"
+      },
+      {
+        "source": "raw_scripture/民數記/第10章.txt",
+        "quote": "以色列人就按站往前行，離開西乃的曠野，雲彩停住在巴蘭的曠野。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第40章.txt",
+        "quote": "第二年正月初一日，帳幕就立起來。"
+      }
+    ],
+    "after_sha256": "4313e84050eff8d5ea8d05958e45de9b9724867cb95462e75e6757ce8e1de859"
+  },
+  {
+    "path": "link_folder/歷史/第二年二月二十日時間點_民10-11.md",
+    "section": "主題發展",
+    "before_sha256": "8f0a68520d0e1f059c52c7a8c4cf10b6a698e0287c7aab2d66dfdcda44abe71a",
+    "reason": "按來源分列西弗與伊亞。替換無正式來源可支持的古代書目與出埃及絕對年代。",
+    "evidence": [
+      {
+        "source": "raw_scripture/列王紀上/第6章.txt",
+        "quote": "以色列人出埃及地後四百八十年，所羅門作以色列王第四年西弗月，就是二月，開工建造耶和華的殿。"
+      },
+      {
+        "source": "raw_scripture/民數記/第9章.txt",
+        "quote": "他們要在二月十四日黃昏的時候，守逾越節。要用無酵餅與苦菜，和逾越節的羊羔同吃。"
+      },
+      {
+        "source": "raw_data/biblehub_study_numbers_9.txt",
+        "quote": "The second month, Iyar, provides a second chance for participation"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_numbers_10.txt",
+        "quote": "他們在西乃山已經逗留了差不多十一個月的時間"
+      }
+    ],
+    "after_sha256": "167c480c016d7fb0abc3d1f5e4d8d28400a53522ca93e16626b05a997d35a1bc"
+  },
+  {
+    "path": "link_folder/解經爭議/二月逾越節是否只有一天、不必除酵.md",
+    "section": "定義",
+    "before_sha256": "3d9f26644d1e75577c303f41a2bb9adac3a725b124c02e1b3b323b33271c199f",
+    "reason": "由民9:10–12 及出12:15–20 分別交代補守逾越節與七日除酵條例。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第9章.txt",
+        "quote": "你曉諭以色列人說：你們和你們後代中，若有人因死屍而不潔淨，或在遠方行路，還要向耶和華守逾越節。"
+      },
+      {
+        "source": "raw_scripture/民數記/第9章.txt",
+        "quote": "他們要在二月十四日黃昏的時候，守逾越節。要用無酵餅與苦菜，和逾越節的羊羔同吃。"
+      },
+      {
+        "source": "raw_scripture/民數記/第9章.txt",
+        "quote": "一點不可留到早晨；羊羔的骨頭一根也不可折斷。他們要照逾越節的一切律例而守。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第12章.txt",
+        "quote": "你們要吃無酵餅七日。頭一日要把酵從你們各家中除去；因為從頭一日起，到第七日為止，凡吃有酵之餅的，必從以色列中剪除。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第12章.txt",
+        "quote": "在你們各家中，七日之內不可有酵；因為凡吃有酵之物的，無論是寄居的，是本地的，必從以色列的會中剪除。"
+      }
+    ],
+    "after_sha256": "84fe554621f1ab335f8c7022a159fd992137ae99e10be54f09423b6ecdf970b5"
+  },
+  {
+    "path": "link_folder/解經爭議/二月逾越節是否只有一天、不必除酵.md",
+    "section": "主題發展",
+    "before_sha256": "3551585c7381dd22c05ac78dff715be36f077a71d6e689db0d0ca144a897200a",
+    "reason": "以有出處的猶太傳統及丁良才的明確異議呈現爭議。舊說法提到的拉姆班與現代學者沒有得到列明的來源支持。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第9章.txt",
+        "quote": "他們要在二月十四日黃昏的時候，守逾越節。要用無酵餅與苦菜，和逾越節的羊羔同吃。"
+      },
+      {
+        "source": "raw_scripture/民數記/第10章.txt",
+        "quote": "第二年二月二十日，雲彩從法櫃的帳幕收上去。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_numbers_9.txt",
+        "quote": "猶太人有遺傳說，第二月的逾越節只有一天，不必除酵，但這是與聖書不合"
+      }
+    ],
+    "after_sha256": "a1e2d8f9edd9c057be477a3f0743a8564d216009e0594619958a28838a900c7d"
+  },
+  {
+    "path": "link_folder/神學/女人的後裔 (創3_15).md",
+    "section": "定義",
+    "before_sha256": "8a495303b20a416c23be994a8af2450f81a3bb21015a98fb3efb4bd141e4abdc",
+    "reason": "和合本用『彼此為仇』。將彌賽亞預表及單數的可能用法分別交代來源。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第3章.txt",
+        "quote": "我又要叫你和女人彼此為仇；你的後裔和女人的後裔也彼此為仇。女人的後裔要傷你的頭；你要傷他的腳跟。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_genesis_3.txt",
+        "quote": "原文是單數的，指一個人，或一個集體的人類"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_3.txt",
+        "quote": "本節是神第一次應許降生彌賽亞。"
+      }
+    ],
+    "after_sha256": "cac8029c266cad942657ca048ca168b1b43573974c4730c6c4d322f49c874bb7"
+  },
+  {
+    "path": "link_folder/神學/創世記3章22節的三一體暗示.md",
+    "section": "定義",
+    "before_sha256": "a7d86d8d5c86d3a0208ef66d66c08292ad2607617d5ed06ce8a6ee6f16f4dce6",
+    "reason": "恢復和合本引句的截取位置。三一體暗示是艾基斯列出的讀法之一，他較傾向天使讀法。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第3章.txt",
+        "quote": "耶和華神說：那人已經與我們相似，能知道善惡；現在恐怕他伸手又摘生命樹的果子吃，就永遠活著。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_3.txt",
+        "quote": "但似乎更是指在天堂裡圍繞著神寶座的天使"
+      }
+    ],
+    "after_sha256": "6a432c1323f842e0a63a5afd8ff36c5f2abb08cceb26f758d84969a005237c59"
+  },
+  {
+    "path": "link_folder/神學/創世記3章22節的三一體暗示.md",
+    "section": "主題發展",
+    "before_sha256": "b101d127c12fa9093ff49d313dc84fc9d2d3dcfa7328df45f71a48335fb6e0ef",
+    "reason": "以兩處經文與正式註釋說明『我們』及人知道善惡的處境，避免把詮釋寫成經文明說。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第1章.txt",
+        "quote": "神說：我們要照著我們的形像、按著我們的樣式造人，使他們管理海裡的魚、空中的鳥、地上的牲畜，和全地，並地上所爬的一切昆蟲。"
+      },
+      {
+        "source": "raw_scripture/創世記/第1章.txt",
+        "quote": "神就照著自己的形像造人，乃是照著他的形像造男造女。"
+      },
+      {
+        "source": "raw_scripture/創世記/第3章.txt",
+        "quote": "耶和華神說：那人已經與我們相似，能知道善惡；現在恐怕他伸手又摘生命樹的果子吃，就永遠活著。"
+      },
+      {
+        "source": "raw_scripture/創世記/第3章.txt",
+        "quote": "耶和華神便打發他出伊甸園去，耕種他所自出之土。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_3.txt",
+        "quote": "前者是他們的本性（nature），後者是他們的狀況（state）"
+      }
+    ],
+    "after_sha256": "07675517f63b11c5da75ae285c003e54e228ce31ba9fdc27491ffbc19004327b"
   }
 ]
