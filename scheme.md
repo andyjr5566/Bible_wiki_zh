@@ -167,26 +167,21 @@ raw_scripture + 正式 raw_data
 - 正式 raw source 全文保留且可追溯，但 source truth 與 prompt context 分層。正式 manual production 中：每章四套 commentary 由 Agent 依 sources.md 各自全文閱讀一次；M3/M6 prompt 不重複內嵌 commentary 全文；STEP full raw 由 machine validation 驗證；M3/M6 只注入 deterministic task-aware STEP projection。
 - 累積標記 `<!-- accumulation:{書}:{章}:start/end -->` 由程式生成與定位；同書卷一個 `### 標題`、章次依序排列，重跑冪等。
 
-### 4.1 本章整理的分層標記（筆記庫與網站的契約，2026-11-22）
+### 4.1 本章整理的呈現（筆記庫與網站的契約，2026-11-23）
 
-讀者回饋（2026-11-20，出8）：經文、註釋、整理者的話、原文混在同一段，分不出誰說的。決定由內容標出層次、
-網站用通用元件呈現（網站設計記錄在網站 repo `dev-notes/reading-layers/`）。**所有章節共用同一套標記，網站不做每章專用的設計**：
-新書卷照標記寫，同步上站就自動有「經文｜研讀」分頁、本章導覽、來源說明卡與分層卡片。
+讀者回饋（2026-11-20，出8）：經文、註釋、整理者的話、原文混在同一段。使用者決定**不加寫作規則**，由程式處理，
+所有章節共用、網站不做每章專用的設計（網站設計記錄在網站 repo `dev-notes/reading-layers/`）：
 
-| 層次 | 標記 | 網站呈現 | 閘門（`util/check_layers.py`） |
-|---|---|---|---|
-| 經文原句 | 「」後面緊接經節括號：`「起初，神創造天地」（1節）`、`（詩33:9）`；註釋的話附經節佐證寫 `（見…）` | 褐色字＋可點的經節標籤 | SCRQ：「」要在那幾節經文找得到（標點、和合本版次異體字不算） |
-| 來源名稱 | 正文寫名稱（黃迦勒、拾穗、KingComments、BibleHub、《丁道爾》、丁良才……），不寫代號 | 點狀底線，點了看說明卡 | CODE：正文不得有 CT／GT／KC／BH；SRCNAME：沒登記的註釋書名（提醒） |
-| 原文 | `> [!original]- 標題` | 藍綠卡片，預設收起，底部附 STEP 出處 | ORIG：希伯來／希臘字母、Strong 編號只能在這種卡片裡 |
-| 背景 | `> [!background]- 標題` | 土黃卡片，預設收起 | CALLOUT：只准這三種 callout |
-| 應用 | `> [!application]- 標題` | 綠色卡片，預設收起 | 同上 |
-| 整理者的導覽 | 第一段導覽、`###` 小節、`#### 問題？` 小標、收束小節 | 本章導覽面板的目錄 | EVAL：不替來源下評語 |
+| 讀者的問題 | 筆記庫（程式，render 時自動做） | 網站（通用元件） |
+|---|---|---|
+| 哪句是聖經 | `util/present_organization.py`：「」引句比對和合本（標點、新舊版異體字不算），唯一對到就在後面補節數 `（3節）`／`（詩33:9）`；對不到或不只一處就不補 | 「」緊接經節括號 → 褐色字＋可點的經節標籤 |
+| 哪句是哪本註釋 | 同一支程式把 CT／GT／KC／BH 換成黃迦勒、拾穗、KingComments、BibleHub（名單 `_config/source_names.yaml`；標題、「」引句、[[連結]]不動） | 名稱加點狀底線，點了看說明卡 |
+| 原文打斷閱讀 | 不處理 | 句中的希伯來／希臘字與 Strong 編號收成「原文」小按鈕 |
 
-- 來源名單只維護一份：`_config/source_names.yaml`（`util/source_names.py` 讀取）。網站同步時複製成網站 repo 的
-  `config/source-names.yaml`；render 用它寫參考資料的「資料來源：」行（正文已無代號時；舊章照舊輸出「代號：」行）。
-- 閘門：`run_chapter_manual.py check` 對新章是 error、對已渲染過的舊章是提醒；`rerender` 渲染後列出還剩幾項。
-  舊章依 `agent_rewrite_prompt.md`〈2026-11 分層改版〉逐章改寫到 0。
-- 名稱改寫只影響讀者看的正文；程式、工作紀錄、共識票數照舊用 CT／GT／KC／BH 指稱四套註釋。
+- 可選用的卡片：`> [!original]-`／`> [!background]-`／`> [!application]-`，網站用不同顏色呈現；不強制。
+- 閘門 `util/check_layers.py` 只看內容問題：SCRQ（引句後的節數對不上那幾節經文，新章擋）、EVAL（替來源下評語）、
+  SRCNAME（沒登記的註釋書名）。`rerender` 渲染後會列出剩餘項目。
+- 程式改的是主檔的「本章整理」，`.tmp` 的 yaml 照舊（寫作者寫代號即可）；下次 render 從 yaml 再算出同樣的結果。
   掛名護欄（`run_chapter.py` 的 `_attributed_quotes`）同時認代號與名稱。
 
 ---

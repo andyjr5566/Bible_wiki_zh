@@ -1,25 +1,19 @@
-"""本章整理的分層寫法檢查（2026-11-22 定案；網站的分層閱讀介面靠這些標記運作）。
+"""本章整理的呈現檢查（2026-11-23）：只查程式處理不了的內容問題。
 
-寫法（完整說明見 AGENTS.md〈寫作要求〉與 scheme.md〈本章整理的分層標記〉）：
-- 來源寫名稱、不寫代號：黃迦勒、拾穗、KingComments、BibleHub；名單在 _config/source_names.yaml。
-- 經文原句：「」後面緊接經節括號——「起初，神創造天地」（1節）、「……」（詩33:9）。
-- 分層卡片：> [!original]- 原文／> [!background]- 背景／> [!application]- 應用，預設收起。
-- 希伯來／希臘字母與 Strong 編號只放在 [!original] 卡片裡。
-- 不替各家加評價（「說得最尖」「補了一刀」「很誠實的保留」……）。
+網站的分層呈現（代號換名稱、經文引句補節數、原文收成按鈕）由程式處理，見
+util/present_organization.py 與 scheme.md §4.1；寫作者不必為網站多守規則。這裡只查三件事：
 
-項目（新章 error、已渲染過的舊章 warning——舊章逐章改寫時要清到 0；SCRQ 尤其要清，網站會把它當經文上色）：
-  CODE     正文出現 CT／GT／KC／BH 代號
-  ORIG     [!original] 卡片以外有希伯來／希臘字母或 Strong 編號
-  CALLOUT  分層卡片以外的 callout 類型（note、important、example……）
-  EVAL     替來源加評價的字眼
-  SCRQ     「」後面緊接經節括號，但「」裡的字在那幾節經文找不到
-  SRCNAME  《書名》看起來是註釋書，卻沒登記在 source_names.yaml（只提醒）
+  SCRQ     「」後面緊接經節括號，但「」裡的字在那幾節經文找不到——網站會把它當經文上色，
+           所以節數標錯是真錯（新章擋下）。註釋的話要附經節佐證時寫（見…）。
+  EVAL     替來源下評語（「說得最尖」「補了一刀」「很誠實的保留」……）；讀者回饋 2026-11-20：
+           「客觀的比較，不要詮釋」。只提醒。
+  SRCNAME  《書名》看起來是註釋書，卻沒登記在 _config/source_names.yaml——網站的說明卡會缺這一本。只提醒。
 
 用法：
   python util/check_layers.py 創世記 1          # 讀章節主檔的本章整理
-  python util/check_layers.py --file path.md 創世記 1   # 讀改寫中的 organization 檔
+  python util/check_layers.py --file path.md 創世記 1
   python util/check_layers.py 創世記             # 整卷統計
-  加 --strict：有 error 級項目時回傳 1
+  加 --strict：有 SCRQ 時回傳 1
 """
 from __future__ import annotations
 
@@ -30,21 +24,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 try:
-    from . import source_names
+    from . import present_organization, source_names
     from .book_paths import book_directory
 except ImportError:
+    import present_organization
     import source_names
     from book_paths import book_directory
 
 ROOT = Path(__file__).resolve().parent.parent
-LAYER_TYPES = ("original", "background", "application")
 
-ORIG_SCRIPT_RE = re.compile(r"[֐-׿Ͱ-Ͽἀ-῿]")
-STRONG_RE = re.compile(r"(?<![A-Za-z0-9])[HG]\d{3,4}[A-Za-z]?(?![A-Za-z0-9])")
-CALLOUT_HEAD_RE = re.compile(r"^>\s*\[!([\w-]+)\][+-]?\s*(.*)$")
-FENCE_RE = re.compile(r"^```")
-# 替來源加評價的字眼（讀者回饋 2026-11-20：「客觀的比較，不要詮釋」）。只收全庫實測過、
-# 幾乎只用在評價註釋的寫法；「說得更直接」之類也算——那是整理者對註釋的評語，不是註釋的內容。
+# 替來源下評語的字眼。只收全庫實測過、幾乎只用在評價註釋的寫法。
 EVAL_RE = re.compile(
     r"說得(?:最|更|很|極)?(?:尖|狠|好|妙|直接|透|精彩|清楚|好記|實際)"
     r"|補(?:了)?一刀|補一筆|補一句關鍵|一針見血|一語道破|點破了?|問得(?:更)?狠"
@@ -56,8 +45,7 @@ SCRQ_RE = re.compile(
     r"「((?:[^「」]|「[^」]*」)+)」（(?:\[\[[^\]|]+\|)?(" + _REF + r")(?:\]\])?(?:[；;][^）]*)?）"
 )
 COMMENTARY_HINT_RE = re.compile(r"註|注|研讀|精讀|串珠|啟導|丁道爾|雷氏|背景|解讀|研經|查經|手冊|總解|叢書|彙編|問答")
-WIKI_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
-ERROR_RULES = ("CODE", "ORIG", "CALLOUT", "EVAL", "SCRQ")
+RULES = ("SCRQ", "EVAL", "SRCNAME")
 
 
 @dataclass
@@ -85,47 +73,8 @@ def organization_of(markdown: str) -> str:
     return body[:end] if end >= 0 else body
 
 
-def _blocks(org: str):
-    """→ [(kind, callout_type, text)]；kind 是 prose／callout／fence。"""
-    out, lines, i = [], org.splitlines(), 0
-    while i < len(lines):
-        line = lines[i]
-        if FENCE_RE.match(line.strip()):
-            j = i + 1
-            while j < len(lines) and not FENCE_RE.match(lines[j].strip()):
-                j += 1
-            out.append(("fence", None, "\n".join(lines[i:j + 1])))
-            i = j + 1
-            continue
-        head = CALLOUT_HEAD_RE.match(line)
-        if head:
-            j = i + 1
-            while j < len(lines) and lines[j].startswith(">"):
-                j += 1
-            body = "\n".join(re.sub(r"^>\s?", "", l) for l in lines[i:j])
-            out.append(("callout", head.group(1).lower(), body))
-            i = j
-            continue
-        out.append(("prose", None, line))
-        i += 1
-    return out
-
-
-def _plain(text: str) -> str:
-    """去掉 wiki 連結語法（保留顯示文字）與空白，供經文比對。"""
-    text = WIKI_RE.sub(lambda m: m.group(2) or m.group(1), text)
-    return re.sub(r"\s+", "", text)
-
-
-def _scripture_lines(root: Path, book: str, chapter: int):
-    path = root / "raw_scripture" / book / f"第{chapter}章.txt"
-    if not path.exists():
-        return None
-    return path.read_text(encoding="utf-8").splitlines()
-
-
 def _verses(ref: str, book: str, chapter: int, root: Path) -> str | None:
-    """經節括號 → 那幾節的經文（去空白）；查不到書卷或章檔回 None（不判）。"""
+    """經節括號 → 那幾節經文（正規化後）；查不到書卷或章檔回 None（不判）。"""
     ref = ref.lstrip("第")
     m = re.match(r"^([一-鿿]{1,2})(\d+):(.+)$", ref)
     if m:
@@ -133,85 +82,61 @@ def _verses(ref: str, book: str, chapter: int, root: Path) -> str | None:
             from verify_links import expand_book_abbrev
         except ImportError:
             from .verify_links import expand_book_abbrev
-        book, chapter, spec = expand_book_abbrev(m.group(1)), int(m.group(2)), m.group(3)
+        abbr = m.group(1)
+        full = {"拉": "以斯拉記", "斯": "以斯帖記"}.get(abbr) or expand_book_abbrev(abbr)
+        book, chapter, spec = full, int(m.group(2)), m.group(3)
     else:
         spec = ref.rstrip("節")
-    lines = _scripture_lines(root, book, chapter)
-    if lines is None:
+    path = root / "raw_scripture" / book / f"第{chapter}章.txt"
+    if not path.exists():
         return None
+    lines = path.read_text(encoding="utf-8").splitlines()
     picked = []
     for part in re.split(r"[、,]", spec):
         nums = [int(n) for n in re.findall(r"\d+", part)]
-        if not nums:
-            continue
-        lo, hi = nums[0], nums[-1]
-        picked.extend(lines[lo - 1:hi] if lo >= 1 else [])
-    return _plain("".join(picked)) if picked else ""
-
-
-PUNCT_RE = re.compile(r"[\s。，、；：！？「」『』（）()—─—\-·．.,;:!?\"'“”‘’]")
-
-
-# 和合本不同版次的異體字：註釋引的是舊版（罷、甚麼、裏），raw_scripture 是新版（吧、什麼、裡）
-_CUV_VARIANTS = str.maketrans({"罷": "吧", "甚": "什", "裏": "裡", "麽": "麼", "祇": "只", "着": "著", "纔": "才"})
+        if nums and nums[0] >= 1:
+            picked.extend(lines[nums[0] - 1:nums[-1]])
+    return present_organization.normalize("".join(picked)) if picked else ""
 
 
 def _quote_in(quote: str, scripture: str) -> bool:
-    """引句（可用……切段）每一段都在經文裡找得到。標點與和合本版次異體字不算。"""
-    body = PUNCT_RE.sub("", scripture).translate(_CUV_VARIANTS)
-    frags = [PUNCT_RE.sub("", f).translate(_CUV_VARIANTS) for f in re.split(r"[…⋯]+|\.\.\.", _plain(quote))]
+    frags = [present_organization.normalize(f) for f in re.split(r"[…⋯]+|\.\.\.", quote)]
     frags = [f for f in frags if f]
-    return bool(frags) and all(f in body for f in frags)
+    return bool(frags) and all(f in scripture for f in frags)
 
 
 def audit(org: str, book: str, chapter: int, root: Path = ROOT) -> Report:
     report = Report()
-    for kind, ctype, text in _blocks(org):
-        if kind == "fence":
-            continue  # mermaid／程式碼不檢查：節點文字是圖表標籤，網站也不處理
-        if kind == "callout" and ctype not in LAYER_TYPES:
-            head = CALLOUT_HEAD_RE.match("> " + (text.splitlines()[0] if text else ""))
-            report.add("CALLOUT", f"[!{ctype}] {head.group(2) if head else ''}")
-        for m in source_names.CODE_RE.finditer(text):
-            report.add("CODE", text[max(0, m.start() - 15):m.end() + 25])
-        if not (kind == "callout" and ctype == "original"):
-            hit = ORIG_SCRIPT_RE.search(text) or STRONG_RE.search(text)
-            if hit:
-                report.add("ORIG", text[max(0, hit.start() - 20):hit.end() + 20])
-        for m in EVAL_RE.finditer(text):
-            report.add("EVAL", text[max(0, m.start() - 15):m.end() + 15])
-        for m in SCRQ_RE.finditer(text):
-            verses = _verses(m.group(2), book, chapter, root)
-            if verses is not None and not _quote_in(m.group(1), verses):
-                report.add("SCRQ", f"「{m.group(1)[:30]}」（{m.group(2)}）")
-        spans = source_names.find_names(text)
-        for m in re.finditer(r"《[^》\n]{1,30}》", text):
-            title = m.group(0)
-            covered = any(s <= m.start() and m.end() <= e for s, e, _ in spans)
-            if COMMENTARY_HINT_RE.search(title) and not covered:
-                report.add("SRCNAME", title)
+    in_fence = False
+    lines = []
+    for line in org.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            lines.append(line)
+    text = "\n".join(lines)
+    for m in SCRQ_RE.finditer(text):
+        verses = _verses(m.group(2), book, chapter, root)
+        if verses is not None and not _quote_in(m.group(1), verses):
+            report.add("SCRQ", f"「{m.group(1)[:30]}」（{m.group(2)}）")
+    for m in EVAL_RE.finditer(text):
+        report.add("EVAL", text[max(0, m.start() - 15):m.end() + 15].replace("\n", " "))
+    spans = source_names.find_names(text)
+    for m in re.finditer(r"《[^》\n]{1,30}》", text):
+        covered = any(s <= m.start() and m.end() <= e for s, e, _ in spans)
+        if COMMENTARY_HINT_RE.search(m.group(0)) and not covered:
+            report.add("SRCNAME", m.group(0))
     return report
 
 
-def errors_of(report: Report) -> list[Finding]:
-    return [f for f in report.findings if f.rule in ERROR_RULES]
-
-
 def issues_for_check(org: str, book: str, chapter: int, new_chapter: bool, root: Path = ROOT):
-    """給 run_chapter_manual.py check 用 → (errors, warnings) 字串清單。
-
-    新章：ERROR_RULES 全擋；已渲染過的舊章做勘誤時只提醒——舊章要逐章改寫成分層寫法
-    （2026-11-22 全庫實測：CODE 8,684、ORIG 1,608、CALLOUT 411、SCRQ 44、EVAL 43），
-    不能讓一次無關的勘誤被整章的改寫工作量擋住。
-    """
+    """給 run_chapter_manual.py check 用 → (errors, warnings)。SCRQ 對新章是 error，其餘都是提醒。"""
     report = audit(org, book, chapter, root)
     errors, warns = [], []
     for f in report.findings:
-        msg = f"分層寫法 {f.rule}：{f.text}"
-        if new_chapter and f.rule in ERROR_RULES:
-            errors.append(msg)
-        else:
-            warns.append(msg)
+        msg = f"呈現檢查 {f.rule}：{f.text}"
+        (errors if (new_chapter and f.rule == "SCRQ") else warns).append(msg)
     return errors, warns
 
 
@@ -225,11 +150,11 @@ def _chapter_files(book: str, chapter: int | None, root: Path):
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="本章整理的分層寫法檢查")
+    parser = argparse.ArgumentParser(description="本章整理的呈現檢查（節數標錯、評語、沒登記的書名）")
     parser.add_argument("book")
     parser.add_argument("chapter", nargs="?", type=int)
-    parser.add_argument("--file", help="改寫中的 organization 檔（不含 ## 本章整理 標題也可以）")
-    parser.add_argument("--strict", action="store_true", help="有 error 級項目時回傳 1")
+    parser.add_argument("--file", help="要檢查的檔（不含 ## 本章整理 標題也可以）")
+    parser.add_argument("--strict", action="store_true", help="有 SCRQ 時回傳 1")
     args = parser.parse_args(argv)
 
     if args.file:
@@ -244,18 +169,17 @@ def main(argv=None) -> int:
                 n = int(re.sub(r"\D", "", path.stem))
                 reports.append((path, audit(organization_of(path.read_text(encoding="utf-8")), args.book, n)))
 
-    rules = ERROR_RULES + ("SRCNAME",)
-    total_err = 0
+    scrq = 0
     for path, report in reports:
-        counts = "｜".join(f"{r} {report.count(r)}" for r in rules)
-        print(f"{path.parent.name}/{path.name}：{counts}")
+        print(f"{path.parent.name}/{path.name}：" + "｜".join(f"{r} {report.count(r)}" for r in RULES))
         if len(reports) == 1:
             for f in report.findings:
                 print(f"  [{f.rule}] {f.text}")
-        total_err += len(errors_of(report))
+        scrq += report.count("SCRQ")
     if len(reports) > 1:
-        print(f"合計 {len(reports)} 章，error 級 {total_err} 處")
-    return 1 if (args.strict and total_err) else 0
+        totals = {r: sum(rep.count(r) for _, rep in reports) for r in RULES}
+        print(f"合計 {len(reports)} 章：" + "｜".join(f"{r} {n}" for r, n in totals.items()))
+    return 1 if (args.strict and scrq) else 0
 
 
 if __name__ == "__main__":

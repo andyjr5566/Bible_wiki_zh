@@ -21,9 +21,10 @@ import yaml
 
 try:
     from .book_paths import book_directory, canonical_book_name, ordered_book_dir_name
-    from . import source_names
+    from . import present_organization, source_names
 except ImportError:
     from book_paths import book_directory, canonical_book_name, ordered_book_dir_name
+    import present_organization
     import source_names
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,7 +196,7 @@ def source_legend(references, organization=None):
     「資料來源：」列出各來源全名（名單在 _config/source_names.yaml）。還沒改寫的舊章正文仍有
     代號，照舊輸出「代號：」行，讀者才看得懂。organization 為 None 時視為舊章。
     """
-    if organization is not None and not source_names.CODE_RE.search(organization):
+    if organization is not None and not _codes_left(organization):
         return source_names.references_legend(references)
     parts = [
         f"{code}＝{label}"
@@ -203,6 +204,14 @@ def source_legend(references, organization=None):
         if any(pattern.search(ref) for ref in references)
     ]
     return SOURCE_LEGEND_PREFIX + "；".join(parts) if parts else ""
+
+
+def _codes_left(organization):
+    """正文（不算標題與「」引句）還有沒有代號。present_organization 不改標題與引句，
+    那裡留下的代號網站有說明卡，不必為此改回舊的「代號：」行。"""
+    body = "\n".join(l for l in organization.splitlines() if not l.lstrip().startswith("#"))
+    body = re.sub(r"「[^」\n]*」", "", body)
+    return bool(source_names.CODE_RE.search(body))
 
 
 # 參考資料區塊裡由程式產生、不是網址的說明行（兩種寫法都要在 round-trip 時濾掉）
@@ -327,6 +336,8 @@ def render_chapter(verse_links_payload, chapter_content, *, raw_verses=None, map
     organization, inline_refs = split_references(
         coerce_organization(chapter_content["organization"])
     )
+    # 呈現前處理（2026-11-23）：代號換名稱、和合本經文引句補節數——寫作者不必為網站多守規則
+    organization = present_organization.present(organization, canonical_book_name(book), int(chapter))
     references = [
         str(r).strip() for r in (chapter_content.get("references") or []) if str(r).strip()
     ] or inline_refs

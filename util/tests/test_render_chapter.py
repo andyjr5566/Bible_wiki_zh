@@ -14,6 +14,7 @@ from render_chapter import (
     coerce_organization,
     parse_chapter,
     render_chapter,
+    source_legend,
     validate_chapter_content,
     validate_verse_links,
 )
@@ -182,18 +183,19 @@ class RenderChapterTests(unittest.TestCase):
             "https://www.kingcomments.com/en/bible-studies/Jos/24",
             "https://github.com/STEPBible/STEPBible-Data",
         ]
-        # 舊章正文還寫代號：說明行照舊解釋代號
-        legacy = dict(CHAPTER_CONTENT, organization="CT 說會幕是預表。", references=refs)
-        rendered = render_chapter(VERSE_LINKS, legacy, raw_verses=RAW)
-        legend_line = next(
-            line for line in rendered.splitlines() if line.startswith("代號：")
-        )
+        # 舊的「代號：」說明行仍由 source_legend 提供給還留著代號的正文（render 時代號已換成名稱）
+        legend_line = source_legend(refs, "CT 說會幕是預表。")
+        self.assertTrue(legend_line.startswith("代號："))
         self.assertIn("CT＝", legend_line)
         self.assertIn("KC＝KingComments", legend_line)
         self.assertIn("STEP＝", legend_line)
         self.assertNotIn("GT＝", legend_line)
         self.assertNotIn("BH＝", legend_line)
-        self.assertIn("**參考資料**\n代號：", rendered)
+        # render 會把正文的代號換成名稱，說明行跟著改列全名；round-trip 仍只剩網址
+        content = dict(CHAPTER_CONTENT, organization="CT 說會幕是預表。", references=refs)
+        rendered = render_chapter(VERSE_LINKS, content, raw_verses=RAW)
+        self.assertIn("黃迦勒說會幕是預表。", rendered)
+        self.assertIn("**參考資料**\n資料來源：", rendered)
         _, parsed, _ = parse_chapter(rendered)
         self.assertEqual(refs, parsed["references"])
 
