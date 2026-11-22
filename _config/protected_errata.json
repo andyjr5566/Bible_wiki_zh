@@ -1,0 +1,270 @@
+[
+  {
+    "path": "link_folder/神學/人子 (但7_13).md",
+    "section": "定義",
+    "before_sha256": "1a66dabcb9363184a144ebdac193df9936ee2dd584cf0998689057fd8ee786eb",
+    "reason": "恢復但7:13 的和合本引句。",
+    "evidence": [
+      {
+        "source": "raw_scripture/但以理書/第7章.txt",
+        "quote": "我在夜間的異象中觀看，見有一位像人子的，駕著天雲而來，被領到亙古常在者面前，"
+      }
+    ],
+    "after_sha256": "90fcdb90f005a4f90b79db383f30aaf93550d660dbe6930d90b706ab0154f4ec"
+  },
+  {
+    "path": "link_folder/人物/流便.md",
+    "section": "定義",
+    "before_sha256": "6ab6cad679a7badd9a6e97e2a5da457a057022d040e7fc8cff526e0940a55ae3",
+    "reason": "流便是雅各的長子，創42:22 的對象是他的弟兄。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第35章.txt",
+        "quote": "利亞所生的是雅各的長子流便，還有西緬、利未、猶大、以薩迦、西布倫。"
+      },
+      {
+        "source": "raw_scripture/創世記/第42章.txt",
+        "quote": "流便說：我豈不是對你們說過，不可傷害那孩子嗎？只是你們不肯聽，所以流他血的罪向我們追討。"
+      }
+    ],
+    "after_sha256": "442c95dd3310acd4b5b3fb0e749aa68546064999af464c6a9e708345252f1624"
+  },
+  {
+    "path": "link_folder/背景/摩利橡樹.md",
+    "section": "定義",
+    "before_sha256": "fe6a66f87a7a04a85a912b2dfb98f5a80a98261f4e6505617c50e9794c74f1c6",
+    "reason": "創12:7 的顯現發生在迦南，徒7:2 另記亞伯拉罕抵達哈蘭前的顯現。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第12章.txt",
+        "quote": "亞伯蘭經過那地，到了示劍地方、摩利橡樹那裡。那時迦南人住在那地。"
+      },
+      {
+        "source": "raw_scripture/創世記/第12章.txt",
+        "quote": "耶和華向亞伯蘭顯現，說：我要把這地賜給你的後裔。亞伯蘭就在那裡為向他顯現的耶和華築了一座壇。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第7章.txt",
+        "quote": "司提反說：諸位父兄請聽！當日我們的祖宗亞伯拉罕在米所波大米還未住哈蘭的時候，榮耀的神向他顯現，"
+      }
+    ],
+    "after_sha256": "4296b33bc62a50b75c274aee5be34be874d4268a8c51feb72c0072699b4daa42"
+  },
+  {
+    "path": "link_folder/人物/亞伯拉罕.md",
+    "section": "主題發展",
+    "before_sha256": "2b3228620215b0444799872d9f2b2c49f67329466a02546612cf54ef189a6f34",
+    "reason": "分清本章神呼叫亞伯拉罕與使者從天上呼叫的敘述。 保留丁良才的具名觀察，正文依據事件記載敘述。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第22章.txt",
+        "quote": "這些事以後，神要試驗亞伯拉罕，就呼叫他說：亞伯拉罕！他說：我在這裡。"
+      },
+      {
+        "source": "raw_scripture/創世記/第22章.txt",
+        "quote": "耶和華的使者從天上呼叫他說：亞伯拉罕！亞伯拉罕！他說：我在這裡。"
+      },
+      {
+        "source": "raw_scripture/創世記/第22章.txt",
+        "quote": "耶和華的使者第二次從天上呼叫亞伯拉罕說："
+      },
+      {
+        "source": "raw_scripture/創世記/第22章.txt",
+        "quote": "耶和華說：你既行了這事，不留下你的兒子，就是你獨生的兒子，我便指著自己起誓說："
+      }
+    ],
+    "after_sha256": "fb4fac60cf7eabeee7b302d345af6c95e9f8814d7a400a7fef4981edf2976f4d"
+  },
+  {
+    "path": "link_folder/原文/胸牌（決斷胸牌）.md",
+    "section": "主題發展",
+    "before_sha256": "d9f8b4a237b8a92c6bce43ad9e81c08019d81779ff2e9a0626240a4063926db2",
+    "reason": "出28 和出39 分段記載兩件器物的規格與製作。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第28章.txt",
+        "quote": "他們要拿金線和藍色、紫色、朱紅色線，並撚的細麻，用巧匠的手工做以弗得。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第28章.txt",
+        "quote": "你要用巧匠的手工做一個決斷的胸牌。要和以弗得一樣的做法：用金線和藍色、紫色、朱紅色線，並撚的細麻做成。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第39章.txt",
+        "quote": "他用金線和藍色、紫色、朱紅色線，並撚的細麻做以弗得；"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第39章.txt",
+        "quote": "他用巧匠的手工做胸牌，和以弗得一樣的做法，用金線與藍色、紫色、朱紅色線，並撚的細麻做的。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第39章.txt",
+        "quote": "用一條藍細帶子把胸牌的環子和以弗得的環子繫住，使胸牌貼在以弗得巧工織的帶子上，不可與以弗得離縫，是照耶和華所吩咐摩西的。"
+      }
+    ],
+    "after_sha256": "0d7880135582f76bca9d7f691bdd51819a900d8e9430245d89dd801db610d2d2"
+  },
+  {
+    "path": "link_folder/神學/謀殺與誤殺的區分.md",
+    "section": "主題發展",
+    "before_sha256": "fb254b5b6b13b83a2404e1d168a92305c4fa15eca46782f4d87c1208e90649bd",
+    "reason": "民35:24 交代會眾審判，申19:12 交代長老移交蓄意殺人者。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第35章.txt",
+        "quote": "會眾就要照典章，在打死人的和報血仇的中間審判。"
+      },
+      {
+        "source": "raw_scripture/申命記/第19章.txt",
+        "quote": "若有人恨他的鄰舍，埋伏著起來擊殺他，以致於死，便逃到這些城的一座城，"
+      },
+      {
+        "source": "raw_scripture/申命記/第19章.txt",
+        "quote": "本城的長老就要打發人去，從那裡帶出他來，交在報血仇的手中，將他治死。"
+      }
+    ],
+    "after_sha256": "86b2ab841c9a9e865cf294c2d2206746ab4e2c8d12f49c9246311a1c67583cbd"
+  },
+  {
+    "path": "link_folder/人物/猶滴.md",
+    "section": "主題發展",
+    "before_sha256": "51c35189de84e67d876a11747cbe4ddb0197c346f4074acce40c2aa8208843aa",
+    "reason": "經文妻子名單用名有異，瑪哈拉也只以此名出現於創28:9。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第26章.txt",
+        "quote": "以掃四十歲的時候娶了赫人比利的女兒猶滴，與赫人以倫的女兒巴實抹為妻。"
+      },
+      {
+        "source": "raw_scripture/創世記/第28章.txt",
+        "quote": "便往以實瑪利那裡去，在他二妻之外又娶了瑪哈拉為妻。他是亞伯拉罕兒子以實瑪利的女兒，尼拜約的妹子。"
+      },
+      {
+        "source": "raw_scripture/創世記/第36章.txt",
+        "quote": "以掃娶迦南的女子為妻，就是赫人以倫的女兒亞大和希未人祭便的孫女、亞拿的女兒阿何利巴瑪，"
+      },
+      {
+        "source": "raw_scripture/創世記/第36章.txt",
+        "quote": "又娶了以實瑪利的女兒、尼拜約的妹子巴實抹。"
+      }
+    ],
+    "after_sha256": "52d6a0714d96f83a69b4ad0c4bddefea7237bc2d849d8d0ccff898df06e59a2c"
+  },
+  {
+    "path": "link_folder/互文/創37：28.md",
+    "section": "主題發展",
+    "before_sha256": "d6404dfe5a02f1a3cb73b3108152ad5d867b54b35b80c60ffa5e822b7000e0ec",
+    "reason": "出21:32 的三十舍客勒是牛牴死奴僕時的賠付款。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第37章.txt",
+        "quote": "有些米甸的商人從那裡經過，哥哥們就把約瑟從坑裡拉上來，講定二十舍客勒銀子，把約瑟賣給以實瑪利人。他們就把約瑟帶到埃及去了。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第21章.txt",
+        "quote": "牛若觸死男人或是女人，總要用石頭打死那牛，卻不可吃他的肉；牛的主人可算無罪。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第21章.txt",
+        "quote": "牛若觸了奴僕或是婢女，必將銀子三十舍客勒給他們的主人，也要用石頭把牛打死。"
+      },
+      {
+        "source": "raw_scripture/馬太福音/第26章.txt",
+        "quote": "說：我把他交給你們，你們願意給我多少錢？他們就給了他三十塊錢。"
+      }
+    ],
+    "after_sha256": "8444bf902f2f60b6d17f76f762a0fc50d83d516924329ae574cff80f452b6d15"
+  },
+  {
+    "path": "link_folder/互文/啟15：2-4 羔羊之歌.md",
+    "section": "主題發展",
+    "before_sha256": "3a1af9a4bfeceef39f1fd759caa5c83c38e19c250d97ea045df21205ebed5326",
+    "reason": "並列 BH 的首首有記載之歌與創世記早先用說字引出的拉麥詩句。",
+    "evidence": [
+      {
+        "source": "raw_data/biblehub_study_exodus_15.txt",
+        "quote": "This marks the first recorded song in the Bible"
+      },
+      {
+        "source": "raw_scripture/創世記/第4章.txt",
+        "quote": "拉麥對他兩個妻子說：亞大、洗拉，聽我的聲音；拉麥的妻子，細聽我的話語：壯年人傷我，我把他殺了；少年人損我，我把他害了【或作我殺壯士卻傷自己，我害幼童卻損本身。】"
+      },
+      {
+        "source": "raw_scripture/創世記/第4章.txt",
+        "quote": "若殺該隱，遭報七倍，殺拉麥，必遭報七十七倍。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第15章.txt",
+        "quote": "那時，摩西和以色列人向耶和華唱歌說：我要向耶和華歌唱，因他大大戰勝，將馬和騎馬的投在海中。"
+      }
+    ],
+    "after_sha256": "cf2663a43c18a3663f1531bda3171edad3fd6d52b332eba0d1a9b0dea3d430bd"
+  },
+  {
+    "path": "link_folder/主題/拉麥之歌.md",
+    "section": "主題發展",
+    "before_sha256": "67e43153ba171aef291b50306fb33905d947de716c2080ccbaa99ab0ff6eab2c",
+    "reason": "將最古詩歌的判斷限於丁良才的說法。",
+    "evidence": [
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_4.txt",
+        "quote": "這兩節所記的是存留世界最古的詩歌。"
+      },
+      {
+        "source": "raw_scripture/創世記/第4章.txt",
+        "quote": "拉麥對他兩個妻子說：亞大、洗拉，聽我的聲音；拉麥的妻子，細聽我的話語：壯年人傷我，我把他殺了；少年人損我，我把他害了【或作我殺壯士卻傷自己，我害幼童卻損本身。】"
+      },
+      {
+        "source": "raw_scripture/創世記/第4章.txt",
+        "quote": "若殺該隱，遭報七倍，殺拉麥，必遭報七十七倍。"
+      }
+    ],
+    "after_sha256": "223f001546b329f617fc8f2a0dc30b8915c623df7096c8a346c963e579ed8038"
+  },
+  {
+    "path": "link_folder/人物/撒拉.md",
+    "section": "定義",
+    "before_sha256": "430379976067613c69a43146243d168139f59dd0c09179fb645450848791ce6d",
+    "reason": "區分撒拉一生的歲數與亞拿在敘事中的年齡或寡居年數。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第23章.txt",
+        "quote": "撒拉享壽一百二十七歲，這是撒拉一生的歲數。"
+      },
+      {
+        "source": "raw_scripture/路加福音/第2章.txt",
+        "quote": "又有女先知，名叫亞拿，是亞設支派法內力的女兒，年紀已經老邁，從作童女出嫁的時候，同丈夫住了七年就寡居了，"
+      },
+      {
+        "source": "raw_scripture/路加福音/第2章.txt",
+        "quote": "現在已經八十四歲（或作：就寡居了八十四年），並不離開聖殿，禁食祈求，晝夜事奉神。"
+      }
+    ],
+    "after_sha256": "c2c4d2260d0a65060202e8e96a428cb82125f744ec6da4291bf6e8c757371755"
+  },
+  {
+    "path": "link_folder/神學/法老心剛硬.md",
+    "section": "定義",
+    "before_sha256": "8d8d3d2078366710a1a97f2e04a41a198b25950bae416e582f20f61ae4ea6abb",
+    "reason": "出14:17 對象是追趕以色列的埃及人，出14:4、8 才單指法老。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第14章.txt",
+        "quote": "我要使法老的心剛硬，他要追趕他們，我便在法老和他全軍身上得榮耀；埃及人就知道我是耶和華。於是以色列人這樣行了。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第14章.txt",
+        "quote": "耶和華使埃及王法老的心剛硬，他就追趕以色列人，因為以色列人是昂然無懼地出埃及。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第14章.txt",
+        "quote": "我要使埃及人的心剛硬，他們就跟著下去。我要在法老和他的全軍、車輛、馬兵上得榮耀。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第9章.txt",
+        "quote": "耶和華使法老的心剛硬，不聽他們，正如耶和華對摩西所說的。"
+      }
+    ],
+    "after_sha256": "2c757fe7278ffbb1de5cc3046342d3b4634c9a0e7fe9da2b5cd8204d97a1ad8f"
+  }
+]
