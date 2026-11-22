@@ -1162,5 +1162,329 @@
       }
     ],
     "after_sha256": "3a11305c5041c2d1db01c866349d5cbb82e59f773dcb311e708ef79dd68fcc29"
+  },
+  {
+    "path": "link_folder/主題/公綿羊.md",
+    "section": "定義",
+    "before_sha256": "5b310d6c8454111a36d950001cee99f7ae0288d0d5b20341acc50e1d166c512b",
+    "after_sha256": "23a7720fa3ee87d63ddfc67a3232e967935f726a8a9fc8d57e3760453d6b0d76",
+    "reason": "利5:15、18 都指定公綿羊。丁良才另指出潔淨禮用公羊羔，不能把本章的統一祭牲推廣為所有情形。",
+    "evidence": [
+      {
+        "source": "raw_scripture/利未記/第5章.txt",
+        "quote": "人若在耶和華的聖物上誤犯了罪，有了過犯，就要照你所估的，按聖所的舍客勒拿銀子，將贖愆祭牲─就是羊群中一隻沒有殘疾的公綿羊─牽到耶和華面前為贖愆祭；"
+      },
+      {
+        "source": "raw_scripture/利未記/第5章.txt",
+        "quote": "也要照你所估定的價，從羊群中牽一隻沒有殘疾的公綿羊來，給祭司作贖愆祭。至於他誤行的那錯事，祭司要為他贖罪，他必蒙赦免。"
+      },
+      {
+        "source": "raw_scripture/利未記/第14章.txt",
+        "quote": "祭司要取一隻公羊羔獻為贖愆祭，和那一羅革油一同作搖祭，在耶和華面前搖一搖；"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_leviticus_5.txt",
+        "quote": "所獻的贖愆祭乃是公羊羔（就是公綿羊羔）"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/主題/寡婦與被休的婦人可以自主許願.md",
+    "section": "定義",
+    "before_sha256": "4d207784f7726e2da7896c99c82cfd280d82ee1d5fd2325d1dbbb96e6572d84a",
+    "after_sha256": "f194630e071f81f777df2f42f38a693ee3916e1ece1fe3d924a661b3b461a4fa",
+    "reason": "民30:9 指定寡婦與被休婦人自己的願都要為定。同章也允許父親或丈夫沉默時，女子所許的願生效。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第30章.txt",
+        "quote": "他父親也聽見他所許的願並約束自己的話，卻向他默默不言，他所許的願並約束自己的話就都要為定。"
+      },
+      {
+        "source": "raw_scripture/民數記/第30章.txt",
+        "quote": "他丈夫聽見的日子，卻向他默默不言，他所許的願並約束自己的話就都要為定。"
+      },
+      {
+        "source": "raw_scripture/民數記/第30章.txt",
+        "quote": "寡婦或是被休的婦人所許的願，就是他約束自己的話，都要為定。"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/主題/有殘疾的祭司不可近前獻祭.md",
+    "section": "定義",
+    "before_sha256": "51669e45c3cdc632e1c0129d9508e7b504124190ac3c357c3290a1213eeed0c6",
+    "after_sha256": "67078933deaed875c43a907e843d4517cfaa65bb396460ce56029d43fc0ff73f",
+    "reason": "利22:23 明說肢體有餘或缺少的公牛或綿羊羔可以用作甘心祭。",
+    "evidence": [
+      {
+        "source": "raw_scripture/利未記/第22章.txt",
+        "quote": "無論是公牛是綿羊羔，若肢體有餘的，或是缺少的，只可作甘心祭獻上；用以還願，卻不蒙悅納。"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/主題/皮肉頭腿臟腑糞.md",
+    "section": "定義",
+    "before_sha256": "f51db512a85e39cb600a86abafb1181274c41befcd6ebfcec14819beadab922c",
+    "after_sha256": "260fcf8d454785c2697bff2a43a1ecb62fe9fba719cceccb5140f35de2e4986f",
+    "reason": "利4:9、10 說腰子和肝上的網子在壇上焚燒，利4:11、12 列出帶到營外的公牛部位，另保留 CT 的解釋。",
+    "evidence": [
+      {
+        "source": "raw_scripture/利未記/第4章.txt",
+        "quote": "並兩個腰子和腰子上的脂油，就是靠腰兩旁的脂油，與肝上的網子和腰子，一概取下，"
+      },
+      {
+        "source": "raw_scripture/利未記/第4章.txt",
+        "quote": "與平安祭公牛上所取的一樣；祭司要把這些燒在燔祭的壇上。"
+      },
+      {
+        "source": "raw_scripture/利未記/第4章.txt",
+        "quote": "公牛的皮和所有的肉，並頭、腿、臟、腑、糞，"
+      },
+      {
+        "source": "raw_scripture/利未記/第4章.txt",
+        "quote": "就是全公牛，要搬到營外潔淨之地、倒灰之所，用火燒在柴上。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_leviticus_4.txt",
+        "quote": "『全公牛』指牛身上除血和脂油以外所有的部位"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/事件/摩西完了工.md",
+    "section": "定義",
+    "before_sha256": "6deb1234de31cbf7b7a8cb324b0edb5ecc257c2d725081e29724e149886d5998",
+    "after_sha256": "49d6ab1e8d0ffb15d54f2ac990bde85e60e3a3d10d7e36edc5e93229eb0b9485",
+    "reason": "出40:17、33 記載會幕落成。民3:3 說明祭司所承接的職任，民1:1 則記下耶和華仍在會幕曉諭摩西。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第40章.txt",
+        "quote": "第二年正月初一日，帳幕就立起來。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第40章.txt",
+        "quote": "在帳幕和壇的四圍立了院帷，把院子的門簾掛上。這樣，摩西就完了工。"
+      },
+      {
+        "source": "raw_scripture/民數記/第3章.txt",
+        "quote": "這是亞倫兒子的名字，都是受膏的祭司，是摩西叫他們承接聖職供祭司職分的。"
+      },
+      {
+        "source": "raw_scripture/民數記/第1章.txt",
+        "quote": "以色列人出埃及地後，第二年二月初一日，耶和華在西乃的曠野、會幕中曉諭摩西說："
+      }
+    ]
+  },
+  {
+    "path": "link_folder/事件/約書亞最後分得地業.md",
+    "section": "定義",
+    "before_sha256": "af0c8881961769f1894e833a538259b0a93a898de92755f73941e487fd445866",
+    "after_sha256": "b64faa593c09431df4c6bcec453ed30fffc97e684739d8014a74a67ac2a150f3",
+    "reason": "書13:8、14:1–3 區分摩西在約但河東分地與河西分地，書19:49、50 則交代約書亞得地。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約書亞記/第13章.txt",
+        "quote": "瑪拿西那半支派和流便、迦得二支派已經受了產業，就是耶和華的僕人摩西在約但河東所賜給他們的："
+      },
+      {
+        "source": "raw_scripture/約書亞記/第14章.txt",
+        "quote": "以色列人在迦南地所得的產業，就是祭司以利亞撒和嫩的兒子約書亞，並以色列各支派的族長所分給他們的，都記在下面，"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第14章.txt",
+        "quote": "原來，摩西在約但河東已經把產業分給那兩個半支派，只是在他們中間沒有把產業分給利未人。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第19章.txt",
+        "quote": "以色列人按著境界分完了地業，就在他們中間將地給嫩的兒子約書亞為業，"
+      },
+      {
+        "source": "raw_data/kingcomments_joshua_19.txt",
+        "quote": "Caleb was the first to receive his inheritance"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/人物/人.md",
+    "section": "主題發展",
+    "before_sha256": "c6f79c24af35b7b2f56474f6948ef57fdb6230949a1ccd1e300abc1cf6f43813",
+    "after_sha256": "68a3481aaf3b6a42a1043c12e86dd04efe7a8194f312872ee1b0838396392d93",
+    "reason": "創1:26 記載神造人前所說的話。三一神慎重看待造人是 CT 對「我們」的解讀。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第1章.txt",
+        "quote": "神說：我們要照著我們的形像、按著我們的樣式造人，使他們管理海裡的魚、空中的鳥、地上的牲畜，和全地，並地上所爬的一切昆蟲。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_genesis_1.txt",
+        "quote": "本節暗示三一神對於創造人，態度相當慎重"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/人物/人.md",
+    "section": "主題發展",
+    "before_sha256": "c6f79c24af35b7b2f56474f6948ef57fdb6230949a1ccd1e300abc1cf6f43813",
+    "after_sha256": "6811459a37bcbad9e6ab9eeefef62d33f438ff5a549256213ad6a1d290d7aa0f",
+    "reason": "創1:26 記載神造人前所說的話。三一神慎重看待造人是 CT 對「我們」的解讀。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第1章.txt",
+        "quote": "神說：我們要照著我們的形像、按著我們的樣式造人，使他們管理海裡的魚、空中的鳥、地上的牲畜，和全地，並地上所爬的一切昆蟲。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_genesis_1.txt",
+        "quote": "本節暗示三一神對於創造人，態度相當慎重"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/人物/人.md",
+    "section": "主題發展",
+    "before_sha256": "68a3481aaf3b6a42a1043c12e86dd04efe7a8194f312872ee1b0838396392d93",
+    "after_sha256": "6811459a37bcbad9e6ab9eeefef62d33f438ff5a549256213ad6a1d290d7aa0f",
+    "reason": "創1:26 記載神造人前所說的話。三一神慎重看待造人是 CT 對「我們」的解讀。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第1章.txt",
+        "quote": "神說：我們要照著我們的形像、按著我們的樣式造人，使他們管理海裡的魚、空中的鳥、地上的牲畜，和全地，並地上所爬的一切昆蟲。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_genesis_1.txt",
+        "quote": "本節暗示三一神對於創造人，態度相當慎重"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/人物/拿單.md",
+    "section": "主題發展",
+    "before_sha256": "c44548637c7eeaf230832466ace05947f8e979ca8a9b7c0e7265ef71bf1ea254",
+    "after_sha256": "b0aa3d4936420798fb8b050a3ca2492f2090c134124f5d3e3f136cf8c9aac883",
+    "reason": "代下29:25 記下拿單參與安排奏樂，代下29:30 指定頌讚所用的是大衛與亞薩的詩詞。",
+    "evidence": [
+      {
+        "source": "raw_scripture/歷代志下/第29章.txt",
+        "quote": "王又派利未人在耶和華殿中敲鈸，鼓瑟，彈琴，乃照大衛和他先見迦得，並先知拿單所吩咐的，就是耶和華藉先知所吩咐的。"
+      },
+      {
+        "source": "raw_scripture/歷代志下/第29章.txt",
+        "quote": "希西家王與眾首領又吩咐利未人用大衛和先見亞薩的詩詞頌讚耶和華；他們就歡歡喜喜地頌讚耶和華，低頭敬拜。"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/原文/快快地（ma.her）.md",
+    "section": "主題發展",
+    "before_sha256": "a7e7fd57e01b70d0c21243d12b15145b6fc12eb488a97e978f42e678b8983dc6",
+    "after_sha256": "cb202ed1d55b96c813c14fe950b2f0d59b71221f273d2dc14f131faaf0d461f5",
+    "reason": "申9:3 的後半句說以色列人要照耶和華所說的趕出當地居民，使他們速速滅亡。",
+    "evidence": [
+      {
+        "source": "raw_scripture/申命記/第9章.txt",
+        "quote": "你今日當知道，耶和華─你的神在你前面過去，如同烈火，要滅絕他們，將他們制伏在你面前。這樣，你就要照耶和華所說的趕出他們，使他們速速滅亡。"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/原文/聖膏油.md",
+    "section": "主題發展",
+    "before_sha256": "43e841a47059c800ae6fcb5ae189379e43ceddda5783ae093953b3ab5002dbe5",
+    "after_sha256": "d543e154cb9d1a7a96e34cb8cccbccae3556658c781a95ba5f0400b90816ba93",
+    "reason": "CT 明分靈意解讀並交叉引用約7:39，這節經文談信耶穌之人要受聖靈。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約翰福音/第7章.txt",
+        "quote": "耶穌這話是指著信他之人要受聖靈說的。那時還沒有賜下聖靈來，因為耶穌尚未得著榮耀。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_exodus_30.txt",
+        "quote": "聖膏油表徵聖靈；聖靈是基督經過受苦、受死、得榮耀之後才降下來的"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/原文/肝上的網子.md",
+    "section": "主題發展",
+    "before_sha256": "26500662c170a2b52fca31382eb6b8bc5d311adaddddfa9ae850d2a5bf36b84f",
+    "after_sha256": "945236405ab244987153a85d6908de92b74ad33fd7df2c308d7b834bad5c952e",
+    "reason": "利3:10 與利9:10 都提及腰子和肝上的網子，措辭不同。",
+    "evidence": [
+      {
+        "source": "raw_scripture/利未記/第3章.txt",
+        "quote": "兩個腰子和腰子上的脂油，就是靠腰兩旁的脂油，並肝上的網子和腰子，一概取下。"
+      },
+      {
+        "source": "raw_scripture/利未記/第9章.txt",
+        "quote": "惟有贖罪祭的脂油和腰子，並肝上取的網子，都燒在壇上，是照耶和華所吩咐摩西的；"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/歷史/無酵節重申.md",
+    "section": "主題發展",
+    "before_sha256": "0f404a74ec1c412e2df41183704349e0c975900685033102659b29fb0abde070",
+    "after_sha256": "02f13bdc5d74a8214b7d533f391f9ab2a5073ba95840d7d3c1d67e47d21f3774",
+    "reason": "KC 比較出13:9、16 的結尾。兩節的主旨呼應，和合本分別以『你』和『我們』敘述。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第13章.txt",
+        "quote": "這要在你手上作記號，在你額上作記念，使耶和華的律法常在你口中，因為耶和華曾用大能的手將你從埃及領出來。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第13章.txt",
+        "quote": "這要在你手上作記號，在你額上作經文，因為耶和華用大能的手將我們從埃及領出來。"
+      },
+      {
+        "source": "raw_data/kingcomments_exodus_13.txt",
+        "quote": "The end of the section on the firstborn is the same as the end of the section on unleavened bread"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/神學/摩西不能進會幕.md",
+    "section": "定義",
+    "before_sha256": "3a2cdc40baa2aff47bc7ac105688e1524ce04b0636bacf05cf82da19d6929209",
+    "after_sha256": "71b0971695c30291a882abcd19ed8cbe8c21bea609836a5f48ae22847129dd10",
+    "reason": "出40:35 記載摩西當時不能進會幕。祭司的承接是《中文聖經註釋》的解讀，民1:1 記載耶和華後來仍在會幕曉諭摩西。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第40章.txt",
+        "quote": "摩西不能進會幕；因為雲彩停在其上，並且耶和華的榮光充滿了帳幕。"
+      },
+      {
+        "source": "raw_scripture/民數記/第1章.txt",
+        "quote": "以色列人出埃及地後，第二年二月初一日，耶和華在西乃的曠野、會幕中曉諭摩西說："
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_exodus_40.txt",
+        "quote": "聖幕落成，祭司受職後，從此與神交通的工作，已要由摩西轉移到祭司身上去了。"
+      }
+    ]
+  },
+  {
+    "path": "link_folder/神學/神的回顧只記進度不記背叛.md",
+    "section": "定義",
+    "before_sha256": "94606ede7e8638e8766d3f5d738f4826bfd80739542617405f27563ed914ceaa",
+    "after_sha256": "7b2b0f6ef6212be32d46c9bc411637b675a40652916f363260cb89727dfd267c",
+    "reason": "民33:3 回顧出埃及，民26:64、65 限定死在曠野的對象為此前被數點的人，記明迦勒、約書亞例外。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第33章.txt",
+        "quote": "正月十五日，就是逾越節的次日，以色列人從蘭塞起行，在一切埃及人眼前昂然無懼地出去。"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "但被數的人中，沒有一個是摩西和祭司亞倫從前在西乃的曠野所數的以色列人，"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "因為耶和華論到他們說：他們必要死在曠野。所以，除了耶孚尼的兒子迦勒和嫩的兒子約書亞以外，連一個人也沒有存留。"
+      },
+      {
+        "source": "raw_data/kingcomments_numbers_33.txt",
+        "quote": "God does not see the people in those who have fallen, but in those who have remained standing."
+      }
+    ]
   }
 ]
