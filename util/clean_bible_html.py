@@ -269,7 +269,12 @@ def filter_ccb_text(text: str, is_gt: bool = True) -> str:
 
 
 def extract_ccb(root: Node, is_gt: bool = True) -> str:
-    content = root.find(class_="WordSection1") or root.find(tag="body") or root
+    content = (
+        root.find(class_="WordSection1")
+        or root.find(tag="article", class_="post-body")
+        or root.find(tag="body")
+        or root
+    )
     text = normalize_text(node_text(content))
     lines = text.splitlines()
     while lines and (
@@ -366,7 +371,7 @@ def detect_source(path: Path, root: Node, source: str) -> str:
     if source != "auto":
         return source
     name = path.name.lower()
-    if name.startswith("ccb_") or root.find(class_="WordSection1"):
+    if name.startswith(("ccb_", "ccbiblestudy_")) or root.find(class_="WordSection1"):
         return "ccb"
     if name.startswith("kc_") or root.find(tag="main", id_="main-container"):
         return "kingcomments"

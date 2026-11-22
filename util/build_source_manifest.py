@@ -64,6 +64,7 @@ def source_specs(book, chapter):
     ch = int(chapter)
     ch_str = f"{ch:0{pad}d}"
     ct_code = meta.get("ct_code", "CT")
+    gt_filename = meta.get("gt_filenames", {}).get(str(ch), f"{num}GT{ch_str}.htm")
     kc = meta["kc"]
     en = meta["en"]
     base_cc = f"https://www.ccbiblestudy.org/Old%20Testament/{cc_folder}"
@@ -71,7 +72,7 @@ def source_specs(book, chapter):
     return [
         ("ccbiblestudy CT", "逐節註解", f"{base_cc}/{num}{ct_code}{ch_str}.htm",
          f"ccbiblestudy_CT_{en}_{ch}.txt"),
-        ("ccbiblestudy GT", "拾穗", f"{base_cc}/{num}GT{ch_str}.htm",
+        ("ccbiblestudy GT", "拾穗", f"{base_cc}/{gt_filename}",
          f"ccbiblestudy_GT_{en}_{ch}.txt"),
         ("KingComments", "研經註解", f"https://www.kingcomments.com/en/bible-studies/{kc}/{ch}",
          f"kingcomments_{en}_{ch}.txt"),

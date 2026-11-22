@@ -3,10 +3,25 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from clean_bible_html import normalize_text, filter_ccb_text, extract_kingcomments, TreeParser, decode_html
+from clean_bible_html import clean_bytes, normalize_text, filter_ccb_text, extract_kingcomments, TreeParser, decode_html
 
 
 class CleanBibleHtmlTests(unittest.TestCase):
+    def test_extract_ccb_from_publisher_article(self):
+        paragraph = "祭司的職分與會幕的陳設，各有這一章所說的意義。" * 5
+        html = (
+            "<html><body><nav>返回目錄</nav><article class='post-body'>"
+            f"<h1>希伯來書第九章拾穗</h1><p>{paragraph}</p>"
+            "</article><footer>查經資料網站</footer></body></html>"
+        )
+
+        source, cleaned = clean_bytes("ccbiblestudy_New_Testament_58Heb_58GT09.html", html.encode("utf-8"))
+
+        self.assertEqual("ccb", source)
+        self.assertIn(paragraph, cleaned)
+        self.assertNotIn("返回目錄", cleaned)
+        self.assertNotIn("查經資料網站", cleaned)
+
     def test_repairs_big5_text_decoded_as_latin1(self):
         original = "創世記第三十六章註解\n\n【以掃的後裔】"
         mojibake = original.encode("cp950").decode("latin-1")

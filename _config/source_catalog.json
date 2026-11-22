@@ -42,5 +42,6 @@
   "40 馬太福音": {"cc_folder": "40Matt", "kc": "Mt", "en": "matthew", "nt": true},
   "41 馬可福音": {"cc_folder": "41Mark", "kc": "Mk", "en": "mark",    "nt": true},
   "42 路加福音": {"cc_folder": "42Luke", "kc": "Lk", "en": "luke",    "nt": true},
-  "43 約翰福音": {"cc_folder": "43John", "kc": "Jn", "en": "john",    "nt": true}
+  "43 約翰福音": {"cc_folder": "43John", "kc": "Jn", "en": "john",    "nt": true},
+  "58 希伯來書": {"cc_folder": "58Heb", "kc": "Heb", "en": "hebrews", "nt": true, "gt_filenames": {"9": "58GT09.html"}}
 }

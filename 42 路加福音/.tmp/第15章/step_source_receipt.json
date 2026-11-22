@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "book": "路加福音",
+  "chapter": 15,
+  "validation": "deterministic structured STEP source",
+  "sources": [
+    {
+      "validation": "machine",
+      "status": "PASS",
+      "path": "raw_data/stepbible_luke_15.txt",
+      "book": "Luke",
+      "book_code": "Luk",
+      "chapter": 15,
+      "verse_start": null,
+      "verse_end": null,
+      "verses": 32,
+      "words": 580,
+      "first": "Luk 15:1",
+      "last": "Luk 15:32",
+      "sha256": "b1d7ced6d9de3d43f2e73866a37623c471b07e327081248452dd749019b9d67f",
+      "bytes": 83987,
+      "chars": 72424,
+      "canonical_source": "原文資料（STEP Bible）"
+    }
+  ]
+}
