@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "book": "馬太福音",
+  "chapter": 8,
+  "validation": "deterministic structured STEP source",
+  "sources": [
+    {
+      "validation": "machine",
+      "status": "PASS",
+      "path": "raw_data/stepbible_matthew_8.txt",
+      "book": "Matthew",
+      "book_code": "Mat",
+      "chapter": 8,
+      "verse_start": null,
+      "verse_end": null,
+      "verses": 34,
+      "words": 605,
+      "first": "Mat 8:1",
+      "last": "Mat 8:34",
+      "sha256": "776fd99c870c9df1b2e71f13c5bfd959d0ddaf1ee10fe7d554d72f712645c6eb",
+      "bytes": 88938,
+      "chars": 76305,
+      "canonical_source": "原文資料（STEP Bible）"
+    }
+  ]
+}
