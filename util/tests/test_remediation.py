@@ -1,6 +1,10 @@
+import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 UTIL_DIR = Path(__file__).resolve().parents[1]
 if str(UTIL_DIR) not in sys.path:
@@ -63,6 +67,65 @@ class ValidateFixHintsTests(unittest.TestCase):
 
     def test_no_errors_no_hints(self):
         self.assertEqual([], vkb.fix_hints_for([]))
+
+
+class ProtectedErrataTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.name = "link_folder/主題/勘誤.md"
+        self.entry = self.root / self.name
+        self.entry.parent.mkdir(parents=True)
+        self.entry.write_text("## 定義\n原來的寫法\n", encoding="utf-8")
+        self.addCleanup(patch.stopall)
+        patch.object(vkb, "ROOT", self.root).start()
+        patch.object(vkb, "_git", side_effect=self.git).start()
+        self.record = {
+            "path": self.name,
+            "section": "定義",
+            "before_sha256": vkb.protected_section_sha256("原來的寫法"),
+            "after_sha256": vkb.protected_section_sha256("依來源更正的寫法"),
+            "reason": "修正定義中的引文",
+            "evidence": [{"source": "raw_data/source.txt", "quote": "依來源更正的寫法"}],
+        }
+        source = self.root / self.record["evidence"][0]["source"]
+        source.parent.mkdir()
+        source.write_text("這裡有依來源更正的寫法。", encoding="utf-8")
+        self.entry.write_text("## 定義\n依來源更正的寫法\n", encoding="utf-8")
+
+    def git(self, *args):
+        if args[0] == "diff":
+            self.assertEqual(args, ("diff", "--name-only", "-z", "HEAD", "--", "link_folder"))
+            return subprocess.CompletedProcess(args, 0, self.name + "\0", "")
+        self.assertEqual(args, ("show", f"HEAD:{self.name}"))
+        return subprocess.CompletedProcess(args, 0, "## 定義\n原來的寫法\n", "")
+
+    def write_record(self):
+        path = self.root / vkb.PROTECTED_ERRATA_PATH
+        path.parent.mkdir()
+        path.write_text(json.dumps([self.record], ensure_ascii=False), encoding="utf-8")
+
+    def test_protected_replacement_requires_exact_record(self):
+        self.assertIn("保護區被修改", vkb.validate_protected_changes("HEAD")[0])
+        self.write_record()
+        self.assertEqual([], vkb.validate_protected_changes("HEAD"))
+        self.entry.write_text("## 定義\n依來源更正的寫法，附帶其他改動\n", encoding="utf-8")
+        self.assertIn("保護區被修改", vkb.validate_protected_changes("HEAD")[0])
+
+    def test_erratum_evidence_must_match_source(self):
+        self.record["evidence"][0]["quote"] = "這句沒有出現在來源"
+        self.write_record()
+        self.assertIn("逐字證據", vkb.validate_protected_changes("HEAD")[0])
+
+    def test_erratum_evidence_must_be_in_source_directory(self):
+        self.record["evidence"][0]["source"] = "raw_data/../other.txt"
+        self.write_record()
+        self.assertIn("不適用的路徑", vkb.validate_protected_changes("HEAD")[0])
+
+    def test_existing_text_can_still_be_extended(self):
+        self.entry.write_text("## 定義\n原來的寫法\n補充說明\n", encoding="utf-8")
+        self.assertEqual([], vkb.validate_protected_changes("HEAD"))
 
 
 if __name__ == "__main__":

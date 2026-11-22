@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """知識庫結構、來源標記與保護區驗證。"""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import yaml
 
@@ -49,6 +50,8 @@ PROTECTED_CANONICAL = {
     "定定義／核心摘要": "定義",
     "核心摘要": "定義",
 }
+PROTECTED_ERRATA_PATH = "_config/protected_errata.json"
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
 MARKER_RE = re.compile(
     r"<!-- accumulation:(?P<book>[^:]+):(?P<chapter>\d+):"
     r"(?P<edge>start|end) -->"
@@ -349,12 +352,79 @@ def _git(*args):
         return subprocess.CompletedProcess(args, 1, "", f"無法執行 git：{exc}")
 
 
+def protected_section_sha256(content):
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def _repository_path(value, folders, suffix):
+    if not isinstance(value, str) or "\\" in value or "\0" in value:
+        raise ValueError("路徑必須使用儲存庫相對路徑")
+    relative = PurePosixPath(value)
+    if (
+        not relative.parts or relative.parts[0] not in folders
+        or ".." in relative.parts or relative.as_posix() != value
+        or relative.suffix != suffix
+    ):
+        raise ValueError(f"不適用的路徑 {value!r}")
+    path = ROOT / value
+    if not path.resolve().is_relative_to((ROOT / relative.parts[0]).resolve()):
+        raise ValueError(f"路徑超出指定資料夾 {value!r}")
+    return path
+
+
+def _protected_errata():
+    path = ROOT / PROTECTED_ERRATA_PATH
+    if not path.exists():
+        return set()
+    records = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(records, list):
+        raise ValueError("勘誤清單須為陣列")
+
+    allowed = set()
+    for number, record in enumerate(records, 1):
+        try:
+            _repository_path(record["path"], {"link_folder"}, ".md")
+            section = record["section"]
+            if section not in ("定義", "主題發展"):
+                raise ValueError("須指定定義或主題發展")
+            before, after = record["before_sha256"], record["after_sha256"]
+            if before == after or not all(SHA256_RE.fullmatch(digest) for digest in (before, after)):
+                raise ValueError("須提供兩個不同的段落 SHA-256")
+            if not isinstance(record["reason"], str) or not record["reason"].strip():
+                raise ValueError("須交代勘誤原因")
+            evidence = record["evidence"]
+            if not isinstance(evidence, list) or not evidence:
+                raise ValueError("須提供至少一段正式來源的逐字證據")
+            for citation in evidence:
+                source = _repository_path(citation["source"], {"raw_scripture", "raw_data"}, ".txt")
+                quote = citation["quote"]
+                if not isinstance(quote, str) or not quote.strip() or quote not in source.read_text(encoding="utf-8"):
+                    raise ValueError(f"逐字證據與 {citation['source']} 不符")
+            key = (record["path"], section, before, after)
+            if key in allowed:
+                raise ValueError("勘誤重複登記")
+            allowed.add(key)
+        except (KeyError, TypeError, OSError, ValueError) as exc:
+            raise ValueError(f"第 {number} 筆勘誤：{exc}") from exc
+    return allowed
+
+
+def _changed_link_paths(base):
+    # CI checkout 與本機未提交的勘誤，一律比較呼叫者指定的基準和目前檔案。
+    result = _git("diff", "--name-only", "-z", base, "--", "link_folder")
+    return {name for name in result.stdout.split("\0") if name}, result
+
+
 def validate_protected_changes(base):
     errors = []
-    result = _git("diff", "--name-only", f"{base}...HEAD", "--", "link_folder")
+    paths, result = _changed_link_paths(base)
     if result.returncode:
         return [f"無法取得 protected section diff：{result.stderr.strip()}"]
-    for name in result.stdout.splitlines():
+    try:
+        allowed = _protected_errata()
+    except (OSError, ValueError) as exc:
+        return [f"{PROTECTED_ERRATA_PATH} 保護區勘誤清單無法驗證：{exc}"]
+    for name in sorted(paths):
         path = ROOT / name
         if not path.exists() or path.suffix != ".md":
             continue
@@ -363,20 +433,22 @@ def validate_protected_changes(base):
             continue
         old_sections = extract_protected(old.stdout)
         new_sections = extract_protected(path.read_text(encoding="utf-8"))
-        changed = [
-            section for section, old_content in old_sections.items()
-            if old_content not in new_sections.get(section, "")
-        ]
+        changed = []
+        for section, old_content in old_sections.items():
+            new_content = new_sections.get(section, "")
+            if old_content in new_content:
+                continue
+            key = (name, section, protected_section_sha256(old_content), protected_section_sha256(new_content))
+            if not new_content or key not in allowed:
+                changed.append(section)
         if changed:
             errors.append(f"{name}: 既有正式條目的保護區被修改：{', '.join(changed)}")
     return errors
 
 
 def changed_link_files(base):
-    result = _git("diff", "--name-only", f"{base}...HEAD", "--", "link_folder")
-    if result.returncode:
-        return set()
-    return {name.replace("\\", "/") for name in result.stdout.splitlines()}
+    paths, result = _changed_link_paths(base)
+    return set() if result.returncode else paths
 
 
 def validate(base=None):
@@ -439,10 +511,10 @@ def fix_hints_for(errors):
         ))
     if any("保護區" in e for e in errors):
         hints.append((
-            "既有正式條目的保護區被手動修改（累積資料只能經標記區寫入）",
+            "既有正式條目的保護區被修改，請核對勘誤清單或累積方式",
             [
-                "還原被改的保護區（git checkout 該檔），改走 B 類："
-                "python util/link_updates.py prepare 【書名】 X 再 apply。",
+                f"內容有誤時依維護規則在 {PROTECTED_ERRATA_PATH} 記錄勘誤，"
+                "並用 --base HEAD 比對此次改動。逐章累積依 B 類 prepare、preview、apply。",
             ],
         ))
     if any("link_homonyms.yaml 無法解析" in e for e in errors):

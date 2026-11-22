@@ -313,6 +313,10 @@ render 後可用 `scan_unsourced_tokens` 補掃舊 A 類條目從未被 payload 
   （`_would_destroy_data`），不會再碰這個檔——此時 **md 本身就是活文件**：
   - 補累積：走 link_updates（情境 D），不要手貼區塊。
   - 修定義區的錯字／勘誤：直接改 md，commit 訊息註明勘誤依據。
+  - 勘誤若替換「定義」或「主題發展」原有文字，同步在 `_config/protected_errata.json` 登記條目路徑、段名、
+    修改前後段落的 SHA-256、勘誤原因及 `raw_scripture/` 或有效 `raw_data/` 的逐字證據。
+    段落內容以 `util/validate_knowledge_base.py` 的 `extract_protected` 抽出後計算。
+    提交前跑 `python util/validate_knowledge_base.py --base HEAD`；CI 會以同一規則驗證提交。
   - **改完跑 `python util/check_quote_fidelity.py --entry <條目路徑>`**。章節模式只掃
     `.tmp` 與章 md，從不掃 `link_folder`——維護回合寫進定義與主題發展的引句原本一道
     閘門都沒有。條目模式的語料是「該條目自己宣告累積過的每一章」，正好是它有權引用的
