@@ -1,7 +1,7 @@
 {
   "source": "offline-disk-scan",
   "broken_links_count": 0,
-  "pending_scripture_refs_count": 107,
+  "pending_scripture_refs_count": 97,
   "invalid_scripture_refs_count": 0,
   "unknown_links_count": 0,
   "broken_links": [],
@@ -15,16 +15,6 @@
       "entity": "26 以西結書/第21章",
       "book": "以西結書",
       "chapter": 21
-    },
-    {
-      "entity": "23 以賽亞書/第2章",
-      "book": "以賽亞書",
-      "chapter": 2
-    },
-    {
-      "entity": "23 以賽亞書/第8章",
-      "book": "以賽亞書",
-      "chapter": 8
     },
     {
       "entity": "23 以賽亞書/第9章",
@@ -42,11 +32,6 @@
       "chapter": 53
     },
     {
-      "entity": "23 以賽亞書/第66章",
-      "book": "以賽亞書",
-      "chapter": 66
-    },
-    {
       "entity": "27 但以理書/第2章",
       "book": "但以理書",
       "chapter": 2
@@ -60,11 +45,6 @@
       "entity": "何西阿書",
       "book": "何西阿書",
       "chapter": 0
-    },
-    {
-      "entity": "28 何西阿書/第3章",
-      "book": "何西阿書",
-      "chapter": 3
     },
     {
       "entity": "28 何西阿書/第12章",
@@ -115,11 +95,6 @@
       "entity": "11 列王紀上/第11章",
       "book": "列王紀上",
       "chapter": 11
-    },
-    {
-      "entity": "12 列王紀下/第7章",
-      "book": "列王紀下",
-      "chapter": 7
     },
     {
       "entity": "12 列王紀下/第18章",
@@ -467,34 +442,9 @@
       "chapter": 1
     },
     {
-      "entity": "42 路加福音/第7章",
-      "book": "路加福音",
-      "chapter": 7
-    },
-    {
-      "entity": "42 路加福音/第8章",
-      "book": "路加福音",
-      "chapter": 8
-    },
-    {
-      "entity": "42 路加福音/第9章",
-      "book": "路加福音",
-      "chapter": 9
-    },
-    {
-      "entity": "42 路加福音/第14章",
-      "book": "路加福音",
-      "chapter": 14
-    },
-    {
       "entity": "42 路加福音/第15章",
       "book": "路加福音",
       "chapter": 15
-    },
-    {
-      "entity": "42 路加福音/第17章",
-      "book": "路加福音",
-      "chapter": 17
     },
     {
       "entity": "42 路加福音/第22章",

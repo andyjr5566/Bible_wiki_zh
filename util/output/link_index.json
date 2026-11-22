@@ -14330,17 +14330,6 @@
       "住久了"
     ]
   },
-  "何3（Hoshea 3）": {
-    "path": "link_folder/原文/何3（Hoshea 3）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "何3（Hoshea 3）",
-    "status": "formal",
-    "aliases": [
-      "何西阿書 3",
-      "何西阿三章"
-    ]
-  },
   "何利名字含義": {
     "path": "link_folder/原文/何利名字含義.md",
     "type": "原文",
@@ -15843,17 +15832,6 @@
       "可摸的黑暗"
     ]
   },
-  "撒上1（Shmuel Aleph 1）": {
-    "path": "link_folder/原文/撒上1（Shmuel Aleph 1）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "撒上1（Shmuel Aleph 1）",
-    "status": "formal",
-    "aliases": [
-      "撒母耳記上 1",
-      "撒上第一章"
-    ]
-  },
   "撒發那忒巴內亞": {
     "path": "link_folder/原文/撒發那忒巴內亞.md",
     "type": "原文",
@@ -16561,17 +16539,6 @@
     "status": "formal",
     "aliases": [
       "獨一"
-    ]
-  },
-  "王下7（Melakhim Bet 7）": {
-    "path": "link_folder/原文/王下7（Melakhim Bet 7）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "王下7（Melakhim Bet 7）",
-    "status": "formal",
-    "aliases": [
-      "列王紀下 7",
-      "王下七章"
     ]
   },
   "瑪拿西（使之忘了）": {
@@ -17687,17 +17654,6 @@
     "status": "formal",
     "aliases": []
   },
-  "賽66（Yeshayahu 66）": {
-    "path": "link_folder/原文/賽66（Yeshayahu 66）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "賽66（Yeshayahu 66）",
-    "status": "formal",
-    "aliases": [
-      "以賽亞書 66",
-      "以賽亞六十六章"
-    ]
-  },
   "贖命的價銀": {
     "path": "link_folder/原文/贖命的價銀.md",
     "type": "原文",
@@ -17777,72 +17733,6 @@
     "status": "formal",
     "aliases": [
       "ya.rash"
-    ]
-  },
-  "路14（Loukas 14）": {
-    "path": "link_folder/原文/路14（Loukas 14）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "路14（Loukas 14）",
-    "status": "formal",
-    "aliases": [
-      "路加福音 14",
-      "路加十四章"
-    ]
-  },
-  "路17（Loukas 17）": {
-    "path": "link_folder/原文/路17（Loukas 17）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "路17（Loukas 17）",
-    "status": "formal",
-    "aliases": [
-      "路加福音 17",
-      "路加十七章"
-    ]
-  },
-  "路1（Loukas 1）": {
-    "path": "link_folder/原文/路1（Loukas 1）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "路1（Loukas 1）",
-    "status": "formal",
-    "aliases": [
-      "路加福音 1",
-      "路加第一章"
-    ]
-  },
-  "路7（Loukas 7）": {
-    "path": "link_folder/原文/路7（Loukas 7）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "路7（Loukas 7）",
-    "status": "formal",
-    "aliases": [
-      "路加福音 7",
-      "路加第七章"
-    ]
-  },
-  "路8（Loukas 8）": {
-    "path": "link_folder/原文/路8（Loukas 8）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "路8（Loukas 8）",
-    "status": "formal",
-    "aliases": [
-      "路加福音 8",
-      "路加第八章"
-    ]
-  },
-  "路9（Loukas 9）": {
-    "path": "link_folder/原文/路9（Loukas 9）.md",
-    "type": "原文",
-    "secondary_types": [],
-    "title": "路9（Loukas 9）",
-    "status": "formal",
-    "aliases": [
-      "路加福音 9",
-      "路加第九章"
     ]
   },
   "車兵長": {
@@ -20489,19 +20379,27 @@
     "status": "formal",
     "aliases": []
   },
-  "疏割": {
-    "path": "link_folder/地點/疏割.md",
+  "疏割（埃及）": {
+    "path": "link_folder/地點/疏割（埃及）.md",
+    "type": "地點",
+    "secondary_types": [
+      "歷史"
+    ],
+    "title": "疏割（埃及）",
+    "status": "formal",
+    "aliases": []
+  },
+  "疏割（約但河東）": {
+    "path": "link_folder/地點/疏割（約但河東）.md",
     "type": "地點",
     "secondary_types": [
       "歷史",
       "原文",
       "神學"
     ],
-    "title": "疏割",
+    "title": "疏割（約但河東）",
     "status": "formal",
     "aliases": [
-      "Succoth",
-      "棚",
       "疏割棚"
     ]
   },
@@ -22533,7 +22431,7 @@
     "status": "formal",
     "aliases": [
       "都帶著兵器上去",
-      "列陣而行"
+      "列陣"
     ]
   },
   "以色列人的怨言": {
@@ -35544,12 +35442,6 @@
   "住久了": {
     "alias_of": "住久了原文是睡著了（ya.shen）"
   },
-  "何西阿書 3": {
-    "alias_of": "何3（Hoshea 3）"
-  },
-  "何西阿三章": {
-    "alias_of": "何3（Hoshea 3）"
-  },
   "作見證的歌": {
     "alias_of": "作見證的歌（shi.rah 與 ed）"
   },
@@ -35907,12 +35799,6 @@
   "可摸的黑暗": {
     "alias_of": "摸得著的黑暗"
   },
-  "撒母耳記上 1": {
-    "alias_of": "撒上1（Shmuel Aleph 1）"
-  },
-  "撒上第一章": {
-    "alias_of": "撒上1（Shmuel Aleph 1）"
-  },
   "na.sa": {
     "alias_of": "擔當（na.sa）"
   },
@@ -36098,12 +35984,6 @@
   },
   "獨一": {
     "alias_of": "獨一（e.chad）"
-  },
-  "列王紀下 7": {
-    "alias_of": "王下7（Melakhim Bet 7）"
-  },
-  "王下七章": {
-    "alias_of": "王下7（Melakhim Bet 7）"
   },
   "Massah": {
     "alias_of": "瑪撒（Massah）"
@@ -36366,12 +36246,6 @@
   "na.tan": {
     "alias_of": "賜給（na.tan）"
   },
-  "以賽亞書 66": {
-    "alias_of": "賽66（Yeshayahu 66）"
-  },
-  "以賽亞六十六章": {
-    "alias_of": "賽66（Yeshayahu 66）"
-  },
   "贖愆祭": {
     "alias_of": "贖愆祭（asham）"
   },
@@ -36398,42 +36272,6 @@
   },
   "ya.rash": {
     "alias_of": "趕出（ya.rash）"
-  },
-  "路加福音 14": {
-    "alias_of": "路14（Loukas 14）"
-  },
-  "路加十四章": {
-    "alias_of": "路14（Loukas 14）"
-  },
-  "路加福音 17": {
-    "alias_of": "路17（Loukas 17）"
-  },
-  "路加十七章": {
-    "alias_of": "路17（Loukas 17）"
-  },
-  "路加福音 1": {
-    "alias_of": "路1（Loukas 1）"
-  },
-  "路加第一章": {
-    "alias_of": "路1（Loukas 1）"
-  },
-  "路加福音 7": {
-    "alias_of": "路7（Loukas 7）"
-  },
-  "路加第七章": {
-    "alias_of": "路7（Loukas 7）"
-  },
-  "路加福音 8": {
-    "alias_of": "路8（Loukas 8）"
-  },
-  "路加第八章": {
-    "alias_of": "路8（Loukas 8）"
-  },
-  "路加福音 9": {
-    "alias_of": "路9（Loukas 9）"
-  },
-  "路加第九章": {
-    "alias_of": "路9（Loukas 9）"
   },
   "追隨與臨到": {
     "alias_of": "追隨與臨到（na.sag）"
@@ -36777,14 +36615,8 @@
   "Marah": {
     "alias_of": "瑪拉"
   },
-  "Succoth": {
-    "alias_of": "疏割"
-  },
-  "棚": {
-    "alias_of": "疏割"
-  },
   "疏割棚": {
-    "alias_of": "疏割"
+    "alias_of": "疏割（約但河東）"
   },
   "示劍城": {
     "alias_of": "示劍（城）"
@@ -37200,7 +37032,7 @@
   "都帶著兵器上去": {
     "alias_of": "以色列人帶兵器"
   },
-  "列陣而行": {
+  "列陣": {
     "alias_of": "以色列人帶兵器"
   },
   "催逼放人": {
