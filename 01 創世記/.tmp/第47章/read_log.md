@@ -16,10 +16,10 @@
 - 引句：雅各已經壽高體弱,只好在床頭上敬拜神
 
 ## raw_data/kingcomments_genesis_47.txt
-- 行數：99
+- 行數：61
 - 引句：Five is the number of responsibility
-- 引句：Only the land of the priests he did not buy
-- 引句：you shall carry me out of Egypt and bury me in their burial place
+- 引句：There is a group of people who are not subjected to Joseph: the priests.
+- 引句：Jacob makes Joseph swear that he will be buried in the land.
 
 ## raw_data/biblehub_study_genesis_47.txt
 - 行數：437

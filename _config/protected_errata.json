@@ -266,5 +266,424 @@
       }
     ],
     "after_sha256": "2c757fe7278ffbb1de5cc3046342d3b4634c9a0e7fe9da2b5cd8204d97a1ad8f"
+  },
+  {
+    "path": "link_folder/主題/亞伯拉罕為所多瑪代求.md",
+    "section": "主題發展",
+    "before_sha256": "cb2d2e945b8a9e08dbe6d21c5a3fa5deef85ee2b9d7073f7e1d91de853c2ba94",
+    "reason": "具名保留 KC 的解讀，另列創4:26 更早記載人求告耶和華。",
+    "evidence": [
+      {
+        "source": "raw_data/kingcomments_genesis_18.txt",
+        "quote": "This prayer of Abraham is the first prayer we find in the Bible"
+      },
+      {
+        "source": "raw_scripture/創世記/第4章.txt",
+        "quote": "塞特也生了一個兒子，起名叫以挪士。那時候，人才求告耶和華的名。"
+      },
+      {
+        "source": "raw_scripture/創世記/第18章.txt",
+        "quote": "亞伯拉罕近前來，說：無論善惡，你都要剿滅嗎？"
+      },
+      {
+        "source": "raw_scripture/創世記/第14章.txt",
+        "quote": "將被擄掠的一切財物奪回來，連他姪兒羅得和他的財物，以及婦女、人民也都奪回來。"
+      }
+    ],
+    "after_sha256": "6c382fd2eb7cf753c49f80298955030a0619006e0c91d29db460fbf6329b0c0a"
+  },
+  {
+    "path": "link_folder/主題/基土拉的地位.md",
+    "section": "主題發展",
+    "before_sha256": "038cdc50ea1bdb1e93c687164c1b1d75a873459e7d2bdc2f36378560ea3b0071",
+    "reason": "將合法妻子與地位次要歸回艾基斯的解釋。",
+    "evidence": [
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_25.txt",
+        "quote": "基土拉是亞伯拉罕暮年時的唯一合法妻子"
+      },
+      {
+        "source": "raw_scripture/創世記/第25章.txt",
+        "quote": "亞伯拉罕又娶了一妻，名叫基土拉。"
+      },
+      {
+        "source": "raw_scripture/歷代志上/第1章.txt",
+        "quote": "亞伯拉罕的妾基土拉所生的兒子，就是心蘭、約珊、米但、米甸、伊施巴、書亞。約珊的兒子是示巴、底但。"
+      }
+    ],
+    "after_sha256": "0c2103937792d5ae246b3d3391e03cd7116b4c7e28bacd5ccf3ac44fa7bdd000"
+  },
+  {
+    "path": "link_folder/主題/漸漸的墮落.md",
+    "section": "主題發展",
+    "before_sha256": "c27c65dc0af4928aed29c4299647c3a301b50da2df2a947dc4fee364c2e0ec2d",
+    "reason": "南行與離開迦南下埃及發生在不同經節，南界和邊界的靈意分別說明。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第12章.txt",
+        "quote": "亞伯蘭將他妻子撒萊和姪兒羅得，連他們在哈蘭所積蓄的財物、所得的人口，都帶往迦南地去。他們就到了迦南地。"
+      },
+      {
+        "source": "raw_scripture/創世記/第12章.txt",
+        "quote": "後來亞伯蘭又漸漸遷往南地去。"
+      },
+      {
+        "source": "raw_scripture/創世記/第12章.txt",
+        "quote": "那地遭遇饑荒。因饑荒甚大，亞伯蘭就下埃及去，要在那裡暫居。"
+      },
+      {
+        "source": "raw_scripture/民數記/第34章.txt",
+        "quote": "南角要從尋的曠野，貼著以東的邊界；南界要從鹽海東頭起，"
+      },
+      {
+        "source": "raw_scripture/民數記/第34章.txt",
+        "quote": "繞到亞克拉濱坡的南邊，接連到尋，直通到加低斯巴尼亞的南邊，又通到哈薩亞達，接連到押們，"
+      },
+      {
+        "source": "raw_scripture/民數記/第34章.txt",
+        "quote": "從押們轉到埃及小河，直通到海為止。"
+      },
+      {
+        "source": "raw_data/kingcomments_genesis_12.txt",
+        "quote": "He goes to a border area. It is always dangerous for a believer to live in a border area."
+      }
+    ],
+    "after_sha256": "64b07644b65696258ca0c338eb8f3fc43ffb2e6b67c8c14431c92524f5d91107"
+  },
+  {
+    "path": "link_folder/互文/來13：12-13.md",
+    "section": "定義",
+    "before_sha256": "29f8cf17b97fdb6030e048b67a1db4e032388e137c7cd6e2c91b528432a20a54",
+    "reason": "交代丁良才所引的互文與經文對處刑地點的不同規定。",
+    "evidence": [
+      {
+        "source": "raw_scripture/希伯來書/第13章.txt",
+        "quote": "所以，耶穌要用自己的血叫百姓成聖，也就在城門外受苦。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第13章.txt",
+        "quote": "這樣，我們也當出到營外，就了他去，忍受他所受的凌辱。"
+      },
+      {
+        "source": "raw_scripture/利未記/第24章.txt",
+        "quote": "把那咒詛聖名的人帶到營外。叫聽見的人都放手在他頭上；全會眾就要用石頭打死他。"
+      },
+      {
+        "source": "raw_scripture/利未記/第24章.txt",
+        "quote": "於是，摩西曉諭以色列人，他們就把那咒詛聖名的人帶到營外，用石頭打死。以色列人就照耶和華所吩咐摩西的行了。"
+      },
+      {
+        "source": "raw_scripture/申命記/第22章.txt",
+        "quote": "你們就要把這二人帶到本城門，用石頭打死─女子是因為雖在城裡卻沒有喊叫；男子是因為玷污別人的妻。這樣，就把那惡從你們中間除掉。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_leviticus_24.txt",
+        "quote": "一切犯死罪的人，也是在營外治死的（來十三12-13）"
+      }
+    ],
+    "after_sha256": "38f3b1081449534c35c1a9bb311587b3268c3f23d55c826a306aba5d811c09c6"
+  },
+  {
+    "path": "link_folder/原文/滅絕.md",
+    "section": "主題發展",
+    "before_sha256": "e21a954d432b4e2e8bec99501532646b20c6e56f281620c3981e003ddf8d779d",
+    "reason": "區分耶利哥一役和後續仍未取得的土地。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "又將城中所有的，不拘男女老少，牛羊和驢，都用刀殺盡。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第13章.txt",
+        "quote": "約書亞年紀老邁，耶和華對他說：你年紀老邁了，還有許多未得之地，"
+      },
+      {
+        "source": "raw_scripture/士師記/第1章.txt",
+        "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，他納和屬他納鄉村的居民，多珥和屬多珥鄉村的居民，以伯蓮和屬以伯蓮鄉村的居民，米吉多和屬米吉多鄉村的居民；迦南人卻執意住在那些地方。"
+      }
+    ],
+    "after_sha256": "b50b5547accc3056ae59b8ec0628760ffea0942949ee9a46d6b53b26b51676a0"
+  },
+  {
+    "path": "link_folder/地點/以法他.md",
+    "section": "主題發展",
+    "before_sha256": "2d53281ab2fa4e043eba9124d345dc65d9840c09b37b3c36e1e14065307a991c",
+    "reason": "耶31:15 寫拉結哭泣，華爾頓將此連到墓地傳統。",
+    "evidence": [
+      {
+        "source": "raw_scripture/耶利米書/第31章.txt",
+        "quote": "耶和華如此說：在拉瑪聽見號咷痛哭的聲音，是拉結哭他兒女，不肯受安慰，因為他們都不在了。"
+      },
+      {
+        "source": "raw_scripture/創世記/第35章.txt",
+        "quote": "拉結死了，葬在以法他的路旁；以法他就是伯利恆。"
+      },
+      {
+        "source": "raw_scripture/創世記/第35章.txt",
+        "quote": "雅各在他的墳上立了一統碑，就是拉結的墓碑，到今日還在。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_35.txt",
+        "quote": "此地仍是有名的朝聖地點"
+      }
+    ],
+    "after_sha256": "bd75eb35de4d5106add6f2deed0f04d2f871ac60b039ae7faae2911450c1b4f0"
+  },
+  {
+    "path": "link_folder/歷史/拉結之墓.md",
+    "section": "主題發展",
+    "before_sha256": "b7ac0f366e26689876d29544fc31bf7b0873b695ccffa887dc0f81e4d1068a00",
+    "reason": "押沙龍生前立柱留名，耶31:15 記錄在拉瑪聽見哭聲。",
+    "evidence": [
+      {
+        "source": "raw_scripture/撒母耳記下/第18章.txt",
+        "quote": "押沙龍活著的時候，在王谷立了一根石柱，因他說：我沒有兒子為我留名。他就以自己的名稱那石柱叫押沙龍柱，直到今日。"
+      },
+      {
+        "source": "raw_scripture/耶利米書/第31章.txt",
+        "quote": "耶和華如此說：在拉瑪聽見號咷痛哭的聲音，是拉結哭他兒女，不肯受安慰，因為他們都不在了。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_35.txt",
+        "quote": "此地仍是有名的朝聖地點"
+      }
+    ],
+    "after_sha256": "876655bfd9a28a0bd764a6606cbe616aa6039a562796dd8df875f3165bb9ee96"
+  },
+  {
+    "path": "link_folder/地點/監獄（王的囚犯被囚之處）.md",
+    "section": "定義",
+    "before_sha256": "fe92a06934b91e8ccef36105661b6f9e4ff53c0bf2fc5099899a338b7812c97f",
+    "reason": "創41:1 的兩年接續酒政復職後的敘事，未給約瑟全部被囚時長。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第40章.txt",
+        "quote": "使酒政官復原職，他仍舊遞杯在法老手中；"
+      },
+      {
+        "source": "raw_scripture/創世記/第40章.txt",
+        "quote": "酒政卻不記念約瑟，竟忘了他。"
+      },
+      {
+        "source": "raw_scripture/創世記/第41章.txt",
+        "quote": "過了兩年，法老做夢，夢見自己站在河邊，"
+      },
+      {
+        "source": "raw_scripture/創世記/第41章.txt",
+        "quote": "那時酒政對法老說：我今日想起我的罪來。"
+      },
+      {
+        "source": "raw_scripture/創世記/第41章.txt",
+        "quote": "法老遂即差人去召約瑟，他們便急忙帶他出監，他就剃頭，刮臉，換衣裳，進到法老面前。"
+      },
+      {
+        "source": "raw_scripture/創世記/第41章.txt",
+        "quote": "法老對約瑟說：我做了一夢，沒有人能解；我聽見人說，你聽了夢就能解。"
+      }
+    ],
+    "after_sha256": "417a84846ee8839369f2d13d4eb24c1c96bbc7cd9e8165c6e947c22d096dbc54"
+  },
+  {
+    "path": "link_folder/地點/西珥.md",
+    "section": "主題發展",
+    "before_sha256": "d7e2673b1ae3ad31d8392431e45977467125cd539eac02df66ac7d0fd7f7842b",
+    "reason": "區分以撒的祝福與耶和華的應許。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第28章.txt",
+        "quote": "願全能的神賜福給你，使你生養眾多，成為多族，"
+      },
+      {
+        "source": "raw_scripture/創世記/第28章.txt",
+        "quote": "將應許亞伯拉罕的福賜給你和你的後裔，使你承受你所寄居的地為業，就是神賜給亞伯拉罕的地。"
+      },
+      {
+        "source": "raw_scripture/創世記/第28章.txt",
+        "quote": "耶和華站在梯子以上【或作站在他旁邊】，說：我是耶和華─你祖亞伯拉罕的神，也是以撒的神；我要將你現在所躺臥之地賜給你和你的後裔。"
+      },
+      {
+        "source": "raw_scripture/創世記/第28章.txt",
+        "quote": "你的後裔必像地上的塵沙那樣多，必向東西南北開展；地上萬族必因你和你的後裔得福。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_32.txt",
+        "quote": "以撒為雅各所祝福的"
+      }
+    ],
+    "after_sha256": "04efe71d477b65380c13de3aa40964985d522e5c0509a36f650cf668285b7ee9"
+  },
+  {
+    "path": "link_folder/神學/亞伯拉罕之約.md",
+    "section": "主題發展",
+    "before_sha256": "15a0d7d50959ee7c7715b011b555b1325f850531bbacd63facd5322d89bb4739",
+    "reason": "出32:13、申9:27 的祈求是摩西為百姓代求。 保留 KC 分享的四處及其主題，賽54:9 另有關於洪水與怒氣的誓言。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第32章.txt",
+        "quote": "摩西便懇求耶和華─他的神說：耶和華啊，你為什麼向你的百姓發烈怒呢？這百姓是你用大力和大能的手從埃及地領出來的。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第32章.txt",
+        "quote": "求你記念你的僕人亞伯拉罕、以撒、以色列。你曾指著自己起誓說：我必使你們的後裔像天上的星那樣多，並且我所應許的這全地，必給你們的後裔，他們要永遠承受為業。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第32章.txt",
+        "quote": "於是耶和華後悔，不把所說的禍降與他的百姓。"
+      },
+      {
+        "source": "raw_scripture/申命記/第9章.txt",
+        "quote": "我祈禱耶和華說：主耶和華啊，求你不要滅絕你的百姓。他們是你的產業，是你用大力救贖的，用大能從埃及領出來的。"
+      },
+      {
+        "source": "raw_scripture/申命記/第9章.txt",
+        "quote": "求你記念你的僕人亞伯拉罕、以撒、雅各，不要想念這百姓的頑梗、邪惡、罪過，"
+      },
+      {
+        "source": "raw_data/kingcomments_deuteronomy_6.txt",
+        "quote": "God swears on four occasions, each time in connection with the land"
+      },
+      {
+        "source": "raw_scripture/以賽亞書/第54章.txt",
+        "quote": "這事在我好像挪亞的洪水。我怎樣起誓不再使挪亞的洪水漫過遍地，我也照樣起誓不再向你發怒，也不斥責你。"
+      }
+    ],
+    "after_sha256": "8f784a330a4c8b2bc394fbdd93b24297384b84c5bfcfe028745b0bfb5dd34a4c"
+  },
+  {
+    "path": "link_folder/神學/以色列是我的兒子我的長子.md",
+    "section": "定義",
+    "before_sha256": "cefedd3cd8079d8449df2eed40fec28b64874458bb73a1be7f1e708f38f24d33",
+    "reason": "出4:22、何11:1、耶31:9 所用的稱呼及對象各有差異。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第4章.txt",
+        "quote": "你要對法老說：耶和華這樣說：以色列是我的兒子，我的長子。"
+      },
+      {
+        "source": "raw_scripture/何西阿書/第11章.txt",
+        "quote": "以色列年幼的時候，我愛他，就從埃及召出我的兒子來。"
+      },
+      {
+        "source": "raw_scripture/耶利米書/第31章.txt",
+        "quote": "他們要哭泣而來。我要照他們懇求的引導他們，使他們在河水旁走正直的路，在其上不致絆跌；因為我是以色列的父，以法蓮是我的長子。"
+      }
+    ],
+    "after_sha256": "572142251dffcc199fec4eb2fdb6af5e050a6437ab0172f741a2c4946ae4ea76"
+  },
+  {
+    "path": "link_folder/神學/悔改與良心的覺醒.md",
+    "section": "定義",
+    "before_sha256": "8698476345ebfa613345e6b729bc03b749175f0cfc33c8c6ebc32a90b5df6956",
+    "reason": "具名保留觀察，列出在創42 之前猶大已承認自己所做的事。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第42章.txt",
+        "quote": "他們彼此說：我們在兄弟身上實在有罪。他哀求我們的時候，我們見他心裡的愁苦，卻不肯聽，所以這場苦難臨到我們身上。"
+      },
+      {
+        "source": "raw_scripture/創世記/第38章.txt",
+        "quote": "猶大承認說：他比我更有義，因為我沒有將他給我的兒子示拉。從此猶大不再與他同寢了。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_42.txt",
+        "quote": "是聖經中第一次認罪的句子"
+      }
+    ],
+    "after_sha256": "aaf04b907de1fe3a6ba8ee87429f71c4ddb4713330b78edb5c468fabf148ef59"
+  },
+  {
+    "path": "link_folder/神學/悔改與良心的覺醒.md",
+    "section": "主題發展",
+    "before_sha256": "785ddd4b176acd1d2712d4d8d08f2d3b71a7a1e9e67df15718cb2b8ffd2ffb01",
+    "reason": "具名保留《聖經精讀本》的說法並列出創38:26 的先例。",
+    "evidence": [
+      {
+        "source": "raw_scripture/創世記/第42章.txt",
+        "quote": "他們彼此說：我們在兄弟身上實在有罪。他哀求我們的時候，我們見他心裡的愁苦，卻不肯聽，所以這場苦難臨到我們身上。"
+      },
+      {
+        "source": "raw_scripture/創世記/第38章.txt",
+        "quote": "猶大承認說：他比我更有義，因為我沒有將他給我的兒子示拉。從此猶大不再與他同寢了。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_42.txt",
+        "quote": "是聖經中第一次認罪的句子"
+      }
+    ],
+    "after_sha256": "cec37bba88d02e7c0d15b16b360414cbc556e7592e48ab641e1e82836a6ec35b"
+  },
+  {
+    "path": "link_folder/人物/約書亞.md",
+    "section": "主題發展",
+    "before_sha256": "268d75f454efe4b7973c20f01612c852f10582e2519ff18451c6b6822fa59ff6",
+    "reason": "把神的繞城吩咐、約書亞的靜默命令和 KC 對攻艾前是否求問的判斷各自交代。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "你們的一切兵丁要圍繞這城，一日圍繞一次，六日都要這樣行。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "約書亞吩咐百姓說：你們不可呼喊，不可出聲，連一句話也不可出你們的口，等到我吩咐你們呼喊的日子，那時才可以呼喊。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "到了第七次，祭司吹角的時候，約書亞吩咐百姓說：呼喊吧，因為耶和華已經把城交給你們了！"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "耶和華與約書亞同在，約書亞的聲名傳揚遍地。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第7章.txt",
+        "quote": "他們回到約書亞那裡，對他說：眾民不必都上去，只要二三千人上去就能攻取艾城；不必勞累眾民都去，因為那裡的人少。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第7章.txt",
+        "quote": "於是民中約有三千人上那裡去，竟在艾城人面前逃跑了。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第7章.txt",
+        "quote": "約書亞便撕裂衣服；他和以色列的長老把灰撒在頭上，在耶和華的約櫃前俯伏在地，直到晚上。"
+      },
+      {
+        "source": "raw_data/kingcomments_joshua_7.txt",
+        "quote": "Joshua gives a command without consulting the LORD."
+      }
+    ],
+    "after_sha256": "13844119f9100edbeff42148119f1fbd991f098e69428ee30f4c565cd9bfce31"
+  },
+  {
+    "path": "link_folder/歷史/約瑟的饑荒土地政策.md",
+    "section": "主題發展",
+    "before_sha256": "30d54a21bd2724065d40681b1319af4da3ce5bc335d846103a137d1bf342897a",
+    "reason": "出22:26–27 明文是衣物抵押，出21:2 才是奴僕服事年限，另保留背景註釋的推論。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第22章.txt",
+        "quote": "你即或拿鄰舍的衣服作當頭，必在日落以先歸還他；"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第22章.txt",
+        "quote": "因他只有這一件當蓋頭，是他蓋身的衣服，若是沒有，他拿什麼睡覺呢？他哀求我，我就應允，因為我是有恩惠的。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第21章.txt",
+        "quote": "你若買希伯來人作奴僕，他必服事你六年；第七年他可以自由，白白地出去。"
+      },
+      {
+        "source": "raw_scripture/創世記/第47章.txt",
+        "quote": "後來打糧食的時候，你們要把五分之一納給法老，四分可以歸你們做地裡的種子，也做你們和你們家口孩童的食物。"
+      },
+      {
+        "source": "raw_scripture/創世記/第47章.txt",
+        "quote": "於是約瑟為埃及地定下常例，直到今日：法老必得五分之一，惟獨祭司的地不歸法老。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_47.txt",
+        "quote": "為奴的期限可以是一日（出二十二26～27），也可以是幾年"
+      }
+    ],
+    "after_sha256": "f3e88b9bce5e75468a7a0037ea2e186b91796c41c1e3f87753c1481a7c019e30"
   }
 ]
