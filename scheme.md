@@ -167,6 +167,28 @@ raw_scripture + 正式 raw_data
 - 正式 raw source 全文保留且可追溯，但 source truth 與 prompt context 分層。正式 manual production 中：每章四套 commentary 由 Agent 依 sources.md 各自全文閱讀一次；M3/M6 prompt 不重複內嵌 commentary 全文；STEP full raw 由 machine validation 驗證；M3/M6 只注入 deterministic task-aware STEP projection。
 - 累積標記 `<!-- accumulation:{書}:{章}:start/end -->` 由程式生成與定位；同書卷一個 `### 標題`、章次依序排列，重跑冪等。
 
+### 4.1 本章整理的分層標記（筆記庫與網站的契約，2026-11-22）
+
+讀者回饋（2026-11-20，出8）：經文、註釋、整理者的話、原文混在同一段，分不出誰說的。決定由內容標出層次、
+網站用通用元件呈現（網站設計記錄在網站 repo `dev-notes/reading-layers/`）。**所有章節共用同一套標記，網站不做每章專用的設計**：
+新書卷照標記寫，同步上站就自動有「經文｜研讀」分頁、本章導覽、來源說明卡與分層卡片。
+
+| 層次 | 標記 | 網站呈現 | 閘門（`util/check_layers.py`） |
+|---|---|---|---|
+| 經文原句 | 「」後面緊接經節括號：`「起初，神創造天地」（1節）`、`（詩33:9）`；註釋的話附經節佐證寫 `（見…）` | 褐色字＋可點的經節標籤 | SCRQ：「」要在那幾節經文找得到（標點、和合本版次異體字不算） |
+| 來源名稱 | 正文寫名稱（黃迦勒、拾穗、KingComments、BibleHub、《丁道爾》、丁良才……），不寫代號 | 點狀底線，點了看說明卡 | CODE：正文不得有 CT／GT／KC／BH；SRCNAME：沒登記的註釋書名（提醒） |
+| 原文 | `> [!original]- 標題` | 藍綠卡片，預設收起，底部附 STEP 出處 | ORIG：希伯來／希臘字母、Strong 編號只能在這種卡片裡 |
+| 背景 | `> [!background]- 標題` | 土黃卡片，預設收起 | CALLOUT：只准這三種 callout |
+| 應用 | `> [!application]- 標題` | 綠色卡片，預設收起 | 同上 |
+| 整理者的導覽 | 第一段導覽、`###` 小節、`#### 問題？` 小標、收束小節 | 本章導覽面板的目錄 | EVAL：不替來源下評語 |
+
+- 來源名單只維護一份：`_config/source_names.yaml`（`util/source_names.py` 讀取）。網站同步時複製成網站 repo 的
+  `config/source-names.yaml`；render 用它寫參考資料的「資料來源：」行（正文已無代號時；舊章照舊輸出「代號：」行）。
+- 閘門：`run_chapter_manual.py check` 對新章是 error、對已渲染過的舊章是提醒；`rerender` 渲染後列出還剩幾項。
+  舊章依 `agent_rewrite_prompt.md`〈2026-11 分層改版〉逐章改寫到 0。
+- 名稱改寫只影響讀者看的正文；程式、工作紀錄、共識票數照舊用 CT／GT／KC／BH 指稱四套註釋。
+  掛名護欄（`run_chapter.py` 的 `_attributed_quotes`）同時認代號與名稱。
+
 ---
 
 ## 5. 程式強制界線

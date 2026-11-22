@@ -182,9 +182,9 @@ class RenderChapterTests(unittest.TestCase):
             "https://www.kingcomments.com/en/bible-studies/Jos/24",
             "https://github.com/STEPBible/STEPBible-Data",
         ]
-        rendered = render_chapter(
-            VERSE_LINKS, dict(CHAPTER_CONTENT, references=refs), raw_verses=RAW
-        )
+        # 舊章正文還寫代號：說明行照舊解釋代號
+        legacy = dict(CHAPTER_CONTENT, organization="CT 說會幕是預表。", references=refs)
+        rendered = render_chapter(VERSE_LINKS, legacy, raw_verses=RAW)
         legend_line = next(
             line for line in rendered.splitlines() if line.startswith("代號：")
         )
@@ -194,6 +194,24 @@ class RenderChapterTests(unittest.TestCase):
         self.assertNotIn("GT＝", legend_line)
         self.assertNotIn("BH＝", legend_line)
         self.assertIn("**參考資料**\n代號：", rendered)
+        _, parsed, _ = parse_chapter(rendered)
+        self.assertEqual(refs, parsed["references"])
+
+    def test_names_legend_when_organization_has_no_codes(self):
+        # 分層寫法的新章正文寫名稱、不寫代號：說明行改列各來源全名，round-trip 仍只剩網址
+        refs = [
+            "https://www.ccbiblestudy.org/Old%20Testament/01Gen/01GT01.htm",
+            "https://biblehub.com/study/genesis/1.htm",
+        ]
+        content = dict(CHAPTER_CONTENT, organization="拾穗說會幕是預表（BibleHub）。", references=refs)
+        rendered = render_chapter(VERSE_LINKS, content, raw_verses=RAW)
+        legend_line = next(
+            line for line in rendered.splitlines() if line.startswith("資料來源：")
+        )
+        self.assertIn("《拾穗》", legend_line)
+        self.assertIn("BibleHub", legend_line)
+        self.assertNotIn("黃迦勒", legend_line)
+        self.assertNotIn("代號：", rendered)
         _, parsed, _ = parse_chapter(rendered)
         self.assertEqual(refs, parsed["references"])
 

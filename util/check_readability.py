@@ -58,7 +58,9 @@ from util import step_writing  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 LINK_FOLDER = ROOT / "link_folder"
 
-SOURCE_LABEL_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH|STEP)(?![A-Za-z])")
+# 2026-11-22 分層寫法：正文改寫名稱（黃迦勒、拾穗、KingComments、BibleHub），代號與名稱都算來源標籤，
+# 否則改寫後的章節 LEAD／OPEN 與密度指標會看不見來源。
+SOURCE_LABEL_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH|STEP|KingComments|BibleHub|黃迦勒|拾穗)(?![A-Za-z])")
 # GT 子來源的作者（raw 標記「──丁良才《…》」的作者欄，出現 ≥3 次者）與常見簡稱。
 SOURCE_AUTHORS = (
     "蔡哲民|丁良才|唐佑之|李道生|華爾頓|柯勒|艾基斯|包忠傑|賈斯樂郝威|賈斯樂|郝威|倪柝聲|張向晨"
@@ -66,7 +68,7 @@ SOURCE_AUTHORS = (
     "|巴斯德|石新我|賈玉銘|雷建生|鄭天福|陳希曾|李慕聖|克萊格季納|江守道|黃迦勒|丁道爾"
 )
 SOURCE_NAME_RE = re.compile(
-    r"(?<![A-Za-z])(?:CT|GT|KC|BH|STEP|BibleHub|Kingcomments)(?![A-Za-z])"
+    r"(?<![A-Za-z])(?:CT|GT|KC|BH|STEP|BibleHub|Kingcomments|KingComments|拾穗)(?![A-Za-z])"
     r"|《(?![^》]*史詩)[^》]{1,30}》"
     r"|(?:" + SOURCE_AUTHORS + r")"
 )

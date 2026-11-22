@@ -21,8 +21,10 @@ import yaml
 
 try:
     from .book_paths import book_directory, canonical_book_name, ordered_book_dir_name
+    from . import source_names
 except ImportError:
     from book_paths import book_directory, canonical_book_name, ordered_book_dir_name
+    import source_names
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK_CHAPTERS = json.loads(
@@ -186,13 +188,25 @@ SOURCE_LEGEND = (
 )
 
 
-def source_legend(references):
+def source_legend(references, organization=None):
+    """參考資料開頭的說明行。
+
+    2026-11-22 分層寫法：正文改寫來源名稱（黃迦勒、拾穗……）、不再寫代號，說明行就改成
+    「資料來源：」列出各來源全名（名單在 _config/source_names.yaml）。還沒改寫的舊章正文仍有
+    代號，照舊輸出「代號：」行，讀者才看得懂。organization 為 None 時視為舊章。
+    """
+    if organization is not None and not source_names.CODE_RE.search(organization):
+        return source_names.references_legend(references)
     parts = [
         f"{code}＝{label}"
         for code, pattern, label in SOURCE_LEGEND
         if any(pattern.search(ref) for ref in references)
     ]
     return SOURCE_LEGEND_PREFIX + "；".join(parts) if parts else ""
+
+
+# 參考資料區塊裡由程式產生、不是網址的說明行（兩種寫法都要在 round-trip 時濾掉）
+LEGEND_PREFIXES = (SOURCE_LEGEND_PREFIX, "資料來源：")
 
 
 def split_references(text):
@@ -203,7 +217,7 @@ def split_references(text):
     references = [
         line.strip().lstrip("- ").strip()
         for line in match.group("body").splitlines()
-        if line.strip() and not line.strip().startswith(SOURCE_LEGEND_PREFIX)
+        if line.strip() and not line.strip().startswith(LEGEND_PREFIXES)
     ]
     return text[: match.start()].strip(), references
 
@@ -326,7 +340,7 @@ def render_chapter(verse_links_payload, chapter_content, *, raw_verses=None, map
     blocks.append("---")
     organization_block = f"## 本章整理\n\n{organization}"
     if references:
-        legend = source_legend(references)
+        legend = source_legend(references, organization)
         organization_block += "\n\n**參考資料**\n" + "\n".join(
             ([legend] if legend else []) + references
         )

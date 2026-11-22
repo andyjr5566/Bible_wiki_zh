@@ -1680,6 +1680,16 @@ class AttributedQuotesTests(unittest.TestCase):
         self.assertNotIn("描述異象得到圓解的典籍", quotes)
         self.assertNotIn("這是另一句註解", quotes)
 
+    def test_source_names_map_to_codes(self):
+        # 分層寫法：正文寫名稱不寫代號，掛名護欄要把名稱對回同一套來源
+        org = (
+            "黃迦勒說「摩西對神的話相當有把握」。\n"
+            "這是重訂的約「重訂昔日在西奈山的約」（拾穗、KingComments）。\n"
+        )
+        got = [(sorted(labels), sub, quote) for labels, sub, quote in run_chapter._attributed_quotes(org)]
+        self.assertIn((["CT"], None, "摩西對神的話相當有把握"), got)
+        self.assertIn((["GT", "KC"], None, "重訂昔日在西奈山的約"), got)
+
     def test_chapter_scripture_is_skipped(self):
         org = "第15節「今日就可以選擇所要事奉的」，約書亞先表明自己的選擇（GT《研經資料》）。"
         scripture = "若是你們以事奉耶和華為不好，今日就可以選擇所要事奉的"

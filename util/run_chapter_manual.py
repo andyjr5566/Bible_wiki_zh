@@ -42,6 +42,7 @@ import yaml
 import check_claims
 import check_prompt_read
 import check_readability
+import check_layers
 import check_source_read
 import run_chapter as rc
 from model_client import ModelError, ModelValidationError
@@ -715,6 +716,19 @@ def cmd_check(args):
         head = f"可讀性未過 {len(read_errors)} 項（判準見 util/check_readability.py）"
         (problems if new_chapter else warnings).append(head + "：\n      " + "\n      ".join(read_errors[:30]))
     warnings.extend(read_warnings)
+    # 分層寫法（網站的經文｜研讀與分層卡片靠這些標記）：新章 error、舊章勘誤 warning
+    cc_path = ctx.path("chapter_content.yaml")
+    org_text = str((rc._read_yaml(cc_path) or {}).get("organization") or "") if cc_path.exists() else ""
+    if org_text.strip():
+        new_chapter = not (rc.book_directory(ctx.root, ctx.book) / f"第{ctx.chapter}章.md").exists()
+        layer_errors, layer_warns = check_layers.issues_for_check(
+            org_text, ctx.book, ctx.chapter, new_chapter, root=ctx.root)
+        if layer_errors:
+            problems.append(f"分層寫法未過 {len(layer_errors)} 處（寫法見 AGENTS.md〈寫作要求〉、util/check_layers.py）：\n      "
+                            + "\n      ".join(layer_errors[:30]))
+        if layer_warns:
+            warnings.append(f"分層寫法提醒 {len(layer_warns)} 處（舊章改寫時要清到 0）：\n      "
+                            + "\n      ".join(layer_warns[:15]))
     # 轉述掛名要有查核回執、原句由程式回原檔驗到；絕對說法列經文反例候選（只提醒）
     claim_msgs, claim_total = check_claims.issues(ctx.book, ctx.chapter, root=ctx.root)
     if claim_msgs:
@@ -878,6 +892,10 @@ def cmd_rerender(args):
     # 舊章的 candidate_similarity 格式會擋住 check，掛名護欄在這裡補跑。
     ctx.manual_review.extend(rc._quote_attribution_review(ctx))
     ctx.manual_review.extend(rc._gt_subsource_review(ctx))
+    layer = check_layers.audit(check_layers.organization_of(after), ctx.book, ctx.chapter, ctx.root)
+    if layer.findings:
+        counts = "、".join(f"{r} {layer.count(r)}" for r in check_layers.ERROR_RULES + ("SRCNAME",) if layer.count(r))
+        ctx.manual_review.append(f"分層寫法還有 {counts}（python util/check_layers.py {ctx.book} {ctx.chapter} 看明細）")
     for item in ctx.manual_review:
         print(f"⚠️ {item}")
     if problems:
