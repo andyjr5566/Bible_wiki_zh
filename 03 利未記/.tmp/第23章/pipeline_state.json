@@ -1,7 +1,10 @@
 {
-  "link_candidates.yaml": "98c3863c41c43e336de951c5caa31fcfef67d2640141fd80e5ac069b847203cd",
+  "link_candidates.yaml": "9c95659625b06f48e6e693833d3eea5b77ecbfdde0607e965e15a811d90c9373",
   "link_plan.yaml": "96e64a7d07134668637b80a4ed8cc67d10f5068c9f33974056aeef1a7c9e51c9",
-  "entry_content": "4b3b40686645d7ea6819cceb07cc5cdaa758aefd2767185e9bdfd303df8c4456",
+  "link_plan.yaml#entries": "e45fab90d7565aa419a175a6f69df30529f3381b5590e4c146f37bd2a7bd76a2",
+  "link_plan.yaml#whitelist": "30ac7bb75a63cf40a57fb5e810d564e9700881d3ee310450337799c2ccac0d32",
+  "entry_content": "1c593f9059d696e870c07a84ff79909ab42946d8cd9e02e9cc833ee84c434a73",
+  "entry_content#identity": "8e9f438ad151f20c30d7f5d3826c477fba1b4545a8a16a20b410995c440cc891",
   "verse_links.yaml": "9b32bbd3915c575f5379d0ca3a2cf5a963105903f612f0ba00dc403ae73dac2b",
-  "chapter_content.yaml": "31b3d55ef32b683534708bba6e3bf025a2c5343ee033a4658bf4da6ce25b2133"
+  "chapter_content.yaml": "0d6937511c1b15fa2c72b2780d8a2a8c5893e9eb40bd892dd7d32194ab570d3b"
 }
