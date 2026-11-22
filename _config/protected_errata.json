@@ -1674,5 +1674,665 @@
       }
     ],
     "after_sha256": "07675517f63b11c5da75ae285c003e54e228ce31ba9fdc27491ffbc19004327b"
+  },
+  {
+    "path": "link_folder/互文/希伯來書12章.md",
+    "section": "定義",
+    "before_sha256": "0a548f193ec4dd6a6b91ae432ceb1f9d9050a516c0bb3ad5f9ba62751982096a",
+    "reason": "恢復來12:16–17、25 的經文內容，交代和合本第17節所說的父親心意。",
+    "evidence": [
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "我們既有這許多的見證人，如同雲彩圍著我們，就當放下各樣的重擔，脫去容易纏累我們的罪，存心忍耐，奔那擺在我們前頭的路程，"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們要追求與眾人和睦，並要追求聖潔；非聖潔沒有人能見主。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "恐怕有淫亂的，有貪戀世俗如以掃的，他因一點食物把自己長子的名分賣了。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "後來想要承受父所祝的福，竟被棄絕，雖然號哭切求，卻得不著門路使他父親的心意回轉。這是你們知道的。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們原不是來到那能摸的山；此山有火焰、密雲、黑暗、暴風、"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們乃是來到錫安山，永生神的城邑，就是天上的耶路撒冷。那裡有千萬的天使，"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們總要謹慎，不可棄絕那向你們說話的。因為，那些棄絕在地上警戒他們的尚且不能逃罪，何況我們違背那從天上警戒我們的呢？"
+      }
+    ],
+    "after_sha256": "1cfe694cafcfc478806cd07abc9199205456d9f40b67243f9c30a9a51aa63320"
+  },
+  {
+    "path": "link_folder/互文/希伯來書12章.md",
+    "section": "主題發展",
+    "before_sha256": "b0da98e747ef9b3140d8db3b48e350b58518cfc4ca6000c05c793ef1e0c952df",
+    "reason": "用本章的警戒寫明以掃所尋求的祝福，恢復和合本引句。",
+    "evidence": [
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們要追求與眾人和睦，並要追求聖潔；非聖潔沒有人能見主。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "恐怕有淫亂的，有貪戀世俗如以掃的，他因一點食物把自己長子的名分賣了。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "後來想要承受父所祝的福，竟被棄絕，雖然號哭切求，卻得不著門路使他父親的心意回轉。這是你們知道的。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們原不是來到那能摸的山；此山有火焰、密雲、黑暗、暴風、"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們乃是來到錫安山，永生神的城邑，就是天上的耶路撒冷。那裡有千萬的天使，"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "並新約的中保耶穌，以及所灑的血；這血所說的比亞伯的血所說的更美。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第12章.txt",
+        "quote": "你們總要謹慎，不可棄絕那向你們說話的。因為，那些棄絕在地上警戒他們的尚且不能逃罪，何況我們違背那從天上警戒我們的呢？"
+      },
+      {
+        "source": "raw_data/kingcomments_hebrews_12.txt",
+        "quote": "Esau had no remorse. He didn’t want to repent, he wanted the blessing."
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_hebrews_12.txt",
+        "quote": "他已經沒有機會改變現況"
+      }
+    ],
+    "after_sha256": "d5a27b904fd856c28cf266400a92a7c407e005168439ba60573e9d8b4d329b6d"
+  },
+  {
+    "path": "link_folder/互文/摩西禱告約櫃起行停住（詩68：1）.md",
+    "section": "定義",
+    "before_sha256": "324ac0e569d93339a71082291b5eea712c3934dc41785823bc8760f079f6e461",
+    "reason": "按詩68:1 補足原句，按民10 的正式註釋具名說明與摩西禱告的互文。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第10章.txt",
+        "quote": "約櫃往前行的時候，摩西就說：耶和華啊，求你興起！願你的仇敵四散！願恨你的人從你面前逃跑！"
+      },
+      {
+        "source": "raw_scripture/民數記/第10章.txt",
+        "quote": "約櫃停住的時候，他就說：耶和華啊，求你回到以色列的千萬人中！"
+      },
+      {
+        "source": "raw_scripture/詩篇/第68章.txt",
+        "quote": "（大衛的詩歌，交與伶長。）願神興起，使他的仇敵四散，叫那恨他的人從他面前逃跑。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_numbers_10.txt",
+        "quote": "這兩節的經文，就是起營安營的時候所用的禱告（參詩六十八1）。"
+      }
+    ],
+    "after_sha256": "09ccc6ca1c626035a4f7587d116da32211f8ab9890db3c52332096abd50d7570"
+  },
+  {
+    "path": "link_folder/互文/法櫃前杖作記號預表基督在神面前為證（來 9：24；約一 2：1）.md",
+    "section": "定義",
+    "before_sha256": "9540486a17383941e12268da5078d7baed67727a3ea5973214f2f847b18558a8",
+    "reason": "按約壹2:1 恢復中保的原句，分別呈現三處經文的敘述。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第17章.txt",
+        "quote": "耶和華吩咐摩西說：把亞倫的杖還放在法櫃前，給這些背叛之子留作記號。這樣，你就使他們向我發的怨言止息，免得他們死亡。"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第9章.txt",
+        "quote": "因為基督並不是進了人手所造的聖所（這不過是真聖所的影像），乃是進了天堂，如今為我們顯在神面前；"
+      },
+      {
+        "source": "raw_scripture/約翰一書/第2章.txt",
+        "quote": "我小子們哪，我將這些話寫給你們，是要叫你們不犯罪。若有人犯罪，在父那裡我們有一位中保，就是那義者耶穌基督。"
+      }
+    ],
+    "after_sha256": "bd026c1ab75ac8df433750a85bd6be193c6581196fadcb38a7a4625b8dba1f77"
+  },
+  {
+    "path": "link_folder/互文/路加福音15章.md",
+    "section": "定義",
+    "before_sha256": "7bcac6a691b1635e79ca8b7ea19a1a4f3f126088ed707d5d3b62eff5c56f7141",
+    "reason": "恢復路15:2 的引句。分別按路15:20 與創33:4 敘述相似的迎接動作。",
+    "evidence": [
+      {
+        "source": "raw_scripture/路加福音/第15章.txt",
+        "quote": "法利賽人和文士私下議論說：這個人接待罪人，又同他們吃飯。"
+      },
+      {
+        "source": "raw_scripture/路加福音/第15章.txt",
+        "quote": "你們中間誰有一百隻羊失去一隻，不把這九十九隻撇在曠野、去找那失去的羊，直到找著呢？"
+      },
+      {
+        "source": "raw_scripture/路加福音/第15章.txt",
+        "quote": "或是一個婦人有十塊錢，若失落一塊，豈不點上燈，打掃屋子，細細的找，直到找著嗎？"
+      },
+      {
+        "source": "raw_scripture/路加福音/第15章.txt",
+        "quote": "耶穌又說：一個人有兩個兒子。"
+      },
+      {
+        "source": "raw_scripture/路加福音/第15章.txt",
+        "quote": "於是起來，往他父親那裡去。相離還遠，他父親看見，就動了慈心，跑去抱著他的頸項，連連與他親嘴。"
+      },
+      {
+        "source": "raw_scripture/創世記/第33章.txt",
+        "quote": "以掃跑來迎接他，將他抱住，又摟著他的頸項，與他親嘴，兩個人就哭了。"
+      }
+    ],
+    "after_sha256": "fa9be3a4401dd78b8fd08491bd235663f06c9f903a34e519f9c832ed72fd0c6c"
+  },
+  {
+    "path": "link_folder/人物/所羅門.md",
+    "section": "主題發展",
+    "before_sha256": "91d77e82483a9a526b4dc9eefacb3fc0919dc61386df8e060fda516f03dcf88b",
+    "reason": "分別交代三卷經文怎樣稱呼作者，讓傳1:1 按和合本內容表述。",
+    "evidence": [
+      {
+        "source": "raw_scripture/箴言/第1章.txt",
+        "quote": "以色列王大衛兒子所羅門的箴言："
+      },
+      {
+        "source": "raw_scripture/雅歌/第1章.txt",
+        "quote": "所羅門的歌，是歌中的雅歌。（新娘）"
+      },
+      {
+        "source": "raw_scripture/傳道書/第1章.txt",
+        "quote": "在耶路撒冷作王、大衛的兒子、傳道者的言語。"
+      },
+      {
+        "source": "raw_scripture/傳道書/第1章.txt",
+        "quote": "傳道者說：虛空的虛空，虛空的虛空，凡事都是虛空。"
+      },
+      {
+        "source": "raw_scripture/傳道書/第12章.txt",
+        "quote": "這些事都已聽見了，總意就是：敬畏神，謹守他的誡命，這是人所當盡的本分（或譯：這是眾人的本分）。"
+      }
+    ],
+    "after_sha256": "375773e1106661fd97709742e2c2d2609c97fd4541db50178496faa56e619ee9"
+  },
+  {
+    "path": "link_folder/人物/押沙龍.md",
+    "section": "主題發展",
+    "before_sha256": "467ae8a0306e1911828e0cb424ae2323978ed395eee445f84e2ad0e786c3e100",
+    "reason": "回到大衛哀哭的經文，移除經文沒有指明的押沙龍內心描寫及誤引的林後7:10。",
+    "evidence": [
+      {
+        "source": "raw_scripture/撒母耳記下/第14章.txt",
+        "quote": "以色列全地之中，無人像押沙龍那樣俊美，得人的稱讚，從腳底到頭頂毫無瑕疵。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第18章.txt",
+        "quote": "王就心裡傷慟，上城門樓去哀哭，一面走一面說：我兒押沙龍啊！我兒，我兒押沙龍啊！我恨不得替你死，押沙龍啊，我兒！我兒！"
+      },
+      {
+        "source": "raw_scripture/哥林多後書/第7章.txt",
+        "quote": "因為依著神的意思憂愁，就生出沒有後悔的懊悔來。以致得救；但世俗的憂愁是叫人死。"
+      }
+    ],
+    "after_sha256": "bd2f110514244c7d459517d2d45ecd2e7354a950c0a7d6233ff7d632fdef0537"
+  },
+  {
+    "path": "link_folder/人物/拿單.md",
+    "section": "定義",
+    "before_sha256": "32b99751e6fefd25c280e0e7adc728b43b40c62fa886cf422b70f9bd23671336",
+    "reason": "恢復經文記載的人物職分，將名稱釋義歸給 CT。",
+    "evidence": [
+      {
+        "source": "raw_scripture/撒母耳記下/第7章.txt",
+        "quote": "當夜，耶和華的話臨到拿單說："
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第7章.txt",
+        "quote": "拿單就按這一切話，照這默示，告訴大衛。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "耶和華差遣拿單去見大衛。拿單到了大衛那裡，對他說：在一座城裡有兩個人：一個是富戶，一個是窮人。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第1章.txt",
+        "quote": "拿單對所羅門的母親拔示巴說：哈及的兒子亞多尼雅作王了，你沒有聽見嗎？我們的主大衛卻不知道。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第1章.txt",
+        "quote": "有人奏告王說：先知拿單來了。拿單進到王前，臉伏於地。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_2_samuel_7.txt",
+        "quote": "「拿單」賜予者"
+      }
+    ],
+    "after_sha256": "30d0c096dbc6d730a251cbed26971339636733e75e140ec7db6ef97e9f8b396e"
+  },
+  {
+    "path": "link_folder/人物/拿單.md",
+    "section": "主題發展",
+    "before_sha256": "b0aa3d4936420798fb8b050a3ca2492f2090c134124f5d3e3f136cf8c9aac883",
+    "reason": "以拿單實際所作的事呈現先知的工作，分辨他提供的建議與作決定的大衛。",
+    "evidence": [
+      {
+        "source": "raw_scripture/撒母耳記下/第7章.txt",
+        "quote": "拿單就按這一切話，照這默示，告訴大衛。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "拿單對大衛說：你就是那人！耶和華─以色列的神如此說：我膏你作以色列的王，救你脫離掃羅的手。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第1章.txt",
+        "quote": "現在我可以給你出個主意，好保全你和你兒子所羅門的性命。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第1章.txt",
+        "quote": "在那裡，祭司撒督和先知拿單要膏他作以色列的王；你們也要吹角，說：願所羅門王萬歲！"
+      },
+      {
+        "source": "raw_scripture/歷代志下/第29章.txt",
+        "quote": "王又派利未人在耶和華殿中敲鈸，鼓瑟，彈琴，乃照大衛和他先見迦得，並先知拿單所吩咐的，就是耶和華藉先知所吩咐的。"
+      }
+    ],
+    "after_sha256": "edaac095194fa33c0fef31c6d817c01122a4048265191a01b3112f0c5db5b8a3"
+  },
+  {
+    "path": "link_folder/人物/烏利亞.md",
+    "section": "主題發展",
+    "before_sha256": "71d682b066de16d071be56864158be2bf20a0cf14c1acdf0c2dbd8fcbca28570",
+    "reason": "按撒下11:11、12:9–10 更正三處引文及人物歸屬。",
+    "evidence": [
+      {
+        "source": "raw_scripture/撒母耳記下/第11章.txt",
+        "quote": "烏利亞對大衛說：約櫃和以色列與猶大兵都住在棚裡，我主約押和我主（或譯：王）的僕人都在田野安營，我豈可回家吃喝、與妻子同寢呢？我敢在王面前起誓（原文是我指著王和王的性命起誓）：我決不行這事！"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第11章.txt",
+        "quote": "信內寫著說：要派烏利亞前進，到陣勢極險之處，你們便退後，使他被殺。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第11章.txt",
+        "quote": "城裡的人出來和約押打仗；大衛的僕人中有幾個被殺的，赫人烏利亞也死了。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "你為什麼藐視耶和華的命令，行他眼中看為惡的事呢？你借亞捫人的刀殺害赫人烏利亞，又娶了他的妻為妻。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "你既藐視我，娶了赫人烏利亞的妻為妻，所以刀劍必永不離開你的家。"
+      }
+    ],
+    "after_sha256": "b78f0e2adaf93b89dbd0848827a8d9611be27b3161d69c1e708749ef70477ab8"
+  },
+  {
+    "path": "link_folder/人物/約押.md",
+    "section": "主題發展",
+    "before_sha256": "9a7f48c5188aaec6ad1f70f80851cd97848d4188ed0a0616a90acacea8551352",
+    "reason": "區分約押奉大衛命令安排烏利亞上前線，及所羅門所列兩宗殺人。用王上2:31–34 的明確理由取代兩處誤引。",
+    "evidence": [
+      {
+        "source": "raw_scripture/撒母耳記下/第3章.txt",
+        "quote": "押尼珥回到希伯崙，約押領他到城門的甕洞，假作要與他說機密話，就在那裡刺透他的肚腹，他便死了。這是報殺他兄弟亞撒黑的仇。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第18章.txt",
+        "quote": "約押說：我不能與你留連。約押手拿三杆短槍，趁押沙龍在橡樹上還活著，就刺透他的心。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第18章.txt",
+        "quote": "給約押拿兵器的十個少年人圍繞押沙龍，將他殺死。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第20章.txt",
+        "quote": "亞瑪撒沒有防備約押手裡所拿的刀；約押用刀刺入他的肚腹，他的腸子流在地上，沒有再刺他，就死了。約押和他兄弟亞比篩往前追趕比基利的兒子示巴。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第11章.txt",
+        "quote": "信內寫著說：要派烏利亞前進，到陣勢極險之處，你們便退後，使他被殺。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第11章.txt",
+        "quote": "約押圍城的時候，知道敵人哪裡有勇士，便將烏利亞派在那裡。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第11章.txt",
+        "quote": "城裡的人出來和約押打仗；大衛的僕人中有幾個被殺的，赫人烏利亞也死了。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第2章.txt",
+        "quote": "王說：你可以照著他的話行，殺死他，將他葬埋，好叫約押流無辜人血的罪不歸我和我的父家了。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第2章.txt",
+        "quote": "耶和華必使約押流人血的罪歸到他自己的頭上；因為他用刀殺了兩個比他又義又好的人，就是以色列元帥尼珥的兒子押尼珥和猶大元帥益帖的兒子亞瑪撒，我父親大衛卻不知道。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第2章.txt",
+        "quote": "故此，流這二人血的罪必歸到約押和他後裔的頭上，直到永遠；惟有大衛和他的後裔，並他的家與國，必從耶和華那裡得平安，直到永遠。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第2章.txt",
+        "quote": "於是耶何耶大的兒子比拿雅上去，將約押殺死，葬在曠野約押自己的墳墓【原文作房屋】裡。"
+      }
+    ],
+    "after_sha256": "edfc1d5b2bb07a60be8a84044043c7bd66cbfa3664e0bbe046ffe9fdbcbedc02"
+  },
+  {
+    "path": "link_folder/原文/詩篇51篇.md",
+    "section": "定義",
+    "before_sha256": "09fdfcc3d3da762861f606280521a55a652320ca47af5f05f05b109aec2ae7ec",
+    "reason": "按詩51 題註及撒下12 寫出詩篇背景，移除查無出處的稱譽。",
+    "evidence": [
+      {
+        "source": "raw_scripture/詩篇/第51章.txt",
+        "quote": "（大衛與拔示巴同室以後，先知拿單來見他；他作這詩，交與伶長。）神啊，求你按你的慈愛憐恤我！按你豐盛的慈悲塗抹我的過犯！"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "耶和華差遣拿單去見大衛。拿單到了大衛那裡，對他說：在一座城裡有兩個人：一個是富戶，一個是窮人。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "拿單對大衛說：你就是那人！耶和華─以色列的神如此說：我膏你作以色列的王，救你脫離掃羅的手。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "大衛對拿單說：我得罪耶和華了！拿單說：耶和華已經除掉你的罪，你必不至於死。"
+      }
+    ],
+    "after_sha256": "0cb21ba163dba4f7133d06194da73e6d17b3b67d590131e2b22380dd97b69a1f"
+  },
+  {
+    "path": "link_folder/原文/詩篇51篇.md",
+    "section": "主題發展",
+    "before_sha256": "a107080b23149e6a119e694102fdc72a5362d2d2da5d8d7457cc3d1773ec8d5d",
+    "reason": "恢復詩51:10 的祈求，說明『堅定』是另譯，分開詩篇本身與新約互文。",
+    "evidence": [
+      {
+        "source": "raw_scripture/詩篇/第51章.txt",
+        "quote": "因為，我知道我的過犯；我的罪常在我面前。"
+      },
+      {
+        "source": "raw_scripture/詩篇/第51章.txt",
+        "quote": "求你用牛膝草潔淨我，我就乾淨；求你洗滌我，我就比雪更白。"
+      },
+      {
+        "source": "raw_scripture/詩篇/第51章.txt",
+        "quote": "神啊，求你為我造清潔的心，使我裡面重新有正直（或譯：堅定）的靈。"
+      },
+      {
+        "source": "raw_scripture/詩篇/第51章.txt",
+        "quote": "神所要的祭就是憂傷的靈；神啊，憂傷痛悔的心，你必不輕看。"
+      },
+      {
+        "source": "raw_scripture/詩篇/第51章.txt",
+        "quote": "那時，你必喜愛公義的祭和燔祭並全牲的燔祭；那時，人必將公牛獻在你壇上。"
+      },
+      {
+        "source": "raw_scripture/約翰福音/第3章.txt",
+        "quote": "耶穌說：我實實在在的告訴你，人若不是從水和聖靈生的，就不能進神的國。"
+      },
+      {
+        "source": "raw_scripture/提多書/第3章.txt",
+        "quote": "他便救了我們；並不是因我們自己所行的義，乃是照他的憐憫，藉著重生的洗和聖靈的更新。"
+      }
+    ],
+    "after_sha256": "a666c537b0c4e801c80cd2a2f8ed4eb4831c86266e60d26694181922e194e0b9"
+  },
+  {
+    "path": "link_folder/神學/受苦僕人 (賽53).md",
+    "section": "主題發展",
+    "before_sha256": "7770939d157a814746fb51139a48a9a37e5d3c803d81ef3fb0f72317d1f68390",
+    "reason": "逐條對回賽53、太8、彼前2、徒8。移除錯連以賽亞書第2和第8章的互文標題，區分醫病敘事和彼得論基督擔罪。",
+    "evidence": [
+      {
+        "source": "raw_scripture/以賽亞書/第53章.txt",
+        "quote": "他誠然擔當我們的憂患，背負我們的痛苦；我們卻以為他受責罰，被神擊打苦待了。"
+      },
+      {
+        "source": "raw_scripture/以賽亞書/第53章.txt",
+        "quote": "哪知他為我們的過犯受害，為我們的罪孽壓傷。因他受的刑罰，我們得平安；因他受的鞭傷，我們得醫治。"
+      },
+      {
+        "source": "raw_scripture/以賽亞書/第53章.txt",
+        "quote": "我們都如羊走迷；各人偏行己路；耶和華使我們眾人的罪孽都歸在他身上。"
+      },
+      {
+        "source": "raw_scripture/以賽亞書/第53章.txt",
+        "quote": "他被欺壓，在受苦的時候卻不開口（或譯：他受欺壓，卻自卑不開口）；他像羊羔被牽到宰殺之地，又像羊在剪毛的人手下無聲，他也是這樣不開口。"
+      },
+      {
+        "source": "raw_scripture/以賽亞書/第53章.txt",
+        "quote": "因受欺壓和審判，他被奪去，至於他同世的人，誰想他受鞭打、從活人之地被剪除，是因我百姓的罪過呢？"
+      },
+      {
+        "source": "raw_scripture/馬太福音/第8章.txt",
+        "quote": "到了晚上，有人帶著許多被鬼附的來到耶穌跟前，他只用一句話就把鬼都趕出去，並且治好了一切有病的人。"
+      },
+      {
+        "source": "raw_scripture/馬太福音/第8章.txt",
+        "quote": "這是要應驗先知以賽亞的話，說：他代替我們的軟弱，擔當我們的疾病。"
+      },
+      {
+        "source": "raw_scripture/彼得前書/第2章.txt",
+        "quote": "他被掛在木頭上，親身擔當了我們的罪，使我們既然在罪上死，就得以在義上活。因他受的鞭傷，你們便得了醫治。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第8章.txt",
+        "quote": "腓利就起身去了，不料，有一個埃提阿伯（即古實，見賽18:1）人，是個有大權的太監，在埃提阿伯女王干大基的手下總管銀庫，他上耶路撒冷禮拜去了。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第8章.txt",
+        "quote": "他所念的那段經，說：他像羊被牽到宰殺之地，又像羊羔在剪毛的人手下無聲；他也是這樣不開口。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第8章.txt",
+        "quote": "腓利就開口從這經上起，對他傳講耶穌。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_isaiah_53.txt",
+        "quote": "只是說明基督在世上醫病的工作"
+      }
+    ],
+    "after_sha256": "a10fccffbe4b0e79d8d139ef4b89ae37bb981af8ba0719325cd624aefff58f03"
+  },
+  {
+    "path": "link_folder/神學/大衛之約.md",
+    "section": "主題發展",
+    "before_sha256": "6325b9d5fde03c255b9b760e453c230cce19439fbd6df742681a78c31fc9c609",
+    "reason": "把天使、彼得與來1:5 各自所說的話逐一對回正式經文，並恢復兩處逐字引句。",
+    "evidence": [
+      {
+        "source": "raw_scripture/路加福音/第1章.txt",
+        "quote": "他要為大，稱為至高者的兒子；主神要把他祖大衛的位給他。"
+      },
+      {
+        "source": "raw_scripture/路加福音/第1章.txt",
+        "quote": "他要作雅各家的王，直到永遠；他的國也沒有窮盡。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第2章.txt",
+        "quote": "大衛指著他說：我看見主常在我眼前；他在我右邊，叫我不至於搖動。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第2章.txt",
+        "quote": "大衛既是先知，又曉得神曾向他起誓，要從他的後裔中立一位坐在他的寶座上，"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第2章.txt",
+        "quote": "就預先看明這事，講論基督復活說：他的靈魂不撇在陰間；他的肉身也不見朽壞。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第2章.txt",
+        "quote": "大衛並沒有升到天上，但自己說：主對我主說：你坐在我的右邊，"
+      },
+      {
+        "source": "raw_scripture/希伯來書/第1章.txt",
+        "quote": "所有的天使，神從來對哪一個說，你是我的兒子，我今日生你？又指著哪一個說：我要作他的父，他要作我的子？"
+      },
+      {
+        "source": "raw_scripture/詩篇/第2章.txt",
+        "quote": "受膏者說：我要傳聖旨。耶和華曾對我說：你是我的兒子，我今日生你。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第7章.txt",
+        "quote": "我要作他的父，他要作我的子；他若犯了罪，我必用人的杖責打他，用人的鞭責罰他。"
+      }
+    ],
+    "after_sha256": "ff7cf95f973538663070345084446d04aec32437c83f5f9fdb3b63ab204c938e"
+  },
+  {
+    "path": "link_folder/神學/永恆國度.md",
+    "section": "定義",
+    "before_sha256": "0a58313664a81472655b8f73e0eb39ab973462fec61dcef4a38071d0d53840ac",
+    "reason": "按但2:44 與路1:32–33 恢復經文的措辭，原有的初臨與再臨解讀由《聖經精讀本》具名。",
+    "evidence": [
+      {
+        "source": "raw_scripture/但以理書/第2章.txt",
+        "quote": "當那列王在位的時候，天上的神必另立一國，永不敗壞，也不歸別國的人，卻要打碎滅絕那一切國，這國必存到永遠。"
+      },
+      {
+        "source": "raw_scripture/路加福音/第1章.txt",
+        "quote": "他要為大，稱為至高者的兒子；主神要把他祖大衛的位給他。"
+      },
+      {
+        "source": "raw_scripture/路加福音/第1章.txt",
+        "quote": "他要作雅各家的王，直到永遠；他的國也沒有窮盡。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_daniel_2.txt",
+        "quote": "它始於基督的道成肉身,而成就在基督再來的時候"
+      }
+    ],
+    "after_sha256": "2ef362c7291003fee528ba29afa287cd9e444188d643f8c818789faa0b25235c"
+  },
+  {
+    "path": "link_folder/神學/重生.md",
+    "section": "定義",
+    "before_sha256": "c643a327fa122ba1ab0e09730eec29737909edc8d323c16c75d48ee75bf27122",
+    "reason": "區分約3 的從上頭生與彼前1 的重生表達，逐條核對原稿使用的經文。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約翰福音/第3章.txt",
+        "quote": "耶穌回答說：我實實在在的告訴你，人若不重生，就不能見神的國。"
+      },
+      {
+        "source": "raw_scripture/約翰福音/第3章.txt",
+        "quote": "耶穌說：我實實在在的告訴你，人若不是從水和聖靈生的，就不能進神的國。"
+      },
+      {
+        "source": "raw_scripture/約翰福音/第1章.txt",
+        "quote": "這等人不是從血氣生的，不是從情慾生的，也不是從人意生的，乃是從神生的。"
+      },
+      {
+        "source": "raw_scripture/彼得前書/第1章.txt",
+        "quote": "願頌讚歸與我們主耶穌基督的父神！他曾照自己的大憐憫，藉耶穌基督從死裡復活，重生了我們，叫我們有活潑的盼望，"
+      },
+      {
+        "source": "raw_scripture/哥林多後書/第5章.txt",
+        "quote": "若有人在基督裡，他就是新造的人，舊事已過，都變成新的了。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_john_3.txt",
+        "quote": "「重生」再生一次，從上頭生，從起頭生。"
+      }
+    ],
+    "after_sha256": "f12eaebdaa33b53bd6c1529e8fc12eadace01b658d0b26df68c12e0449397725"
+  },
+  {
+    "path": "link_folder/解經爭議/銅蛇是否後來成了偶像.md",
+    "section": "定義",
+    "before_sha256": "cba16bef180b1da5000193398698d7531ded18ec9840e8421bdd159351536ae1",
+    "reason": "恢復王下18:4 的事實，用民21 原有的用途對照後來的誤用，並具名說明偶像的評語。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第21章.txt",
+        "quote": "耶和華對摩西說：你製造一條火蛇，掛在杆子上；凡被咬的，一望這蛇，就必得活。"
+      },
+      {
+        "source": "raw_scripture/民數記/第21章.txt",
+        "quote": "摩西便製造一條銅蛇，掛在杆子上；凡被蛇咬的，一望這銅蛇就活了。"
+      },
+      {
+        "source": "raw_scripture/列王紀下/第18章.txt",
+        "quote": "他廢去邱壇，毀壞柱像，砍下木偶，打碎摩西所造的銅蛇，因為到那時以色列人仍向銅蛇燒香。希西家叫銅蛇為銅塊【或作人稱銅蛇為銅像】。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_2_kings_18.txt",
+        "quote": "當時已經成為百姓膜拜的偶像"
+      }
+    ],
+    "after_sha256": "41d00d58bd1382ebd6fb365e3d62ef1669a1d9e5f2bd2208d31544214fe9e596"
+  },
+  {
+    "path": "link_folder/解經爭議/銅蛇是否後來成了偶像.md",
+    "section": "主題發展",
+    "before_sha256": "e18e67b0a9ecb2d02e0ba7c7d9da62d7065d87df8ab8042bed22220e1e568f8c",
+    "reason": "以經文所用的稱呼和實際註釋替換無出處的標籤及歷史推測。",
+    "evidence": [
+      {
+        "source": "raw_scripture/列王紀下/第18章.txt",
+        "quote": "他廢去邱壇，毀壞柱像，砍下木偶，打碎摩西所造的銅蛇，因為到那時以色列人仍向銅蛇燒香。希西家叫銅蛇為銅塊【或作人稱銅蛇為銅像】。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_2_kings_18.txt",
+        "quote": "希伯來文為 Nehushtan"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_2_kings_18.txt",
+        "quote": "希西家將錯誤的敬拜目標打成粉碎"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_2_kings_18.txt",
+        "quote": "“銅塊”的稱謂輕蔑地暴露那紀念物的本相"
+      }
+    ],
+    "after_sha256": "80b5a46b2534976a27fad9538c8afde3dba19fad15bb0d6a68b9a301af9c3aa4"
+  },
+  {
+    "path": "link_folder/人物/拿單.md",
+    "section": "主題發展",
+    "before_sha256": "c44548637c7eeaf230832466ace05947f8e979ca8a9b7c0e7265ef71bf1ea254",
+    "reason": "代下29:25 記下拿單參與安排奏樂，代下29:30 指定頌讚所用的是大衛與亞薩的詩詞。 以拿單實際所作的事呈現先知的工作，分辨他提供的建議與作決定的大衛。",
+    "evidence": [
+      {
+        "source": "raw_scripture/歷代志下/第29章.txt",
+        "quote": "王又派利未人在耶和華殿中敲鈸，鼓瑟，彈琴，乃照大衛和他先見迦得，並先知拿單所吩咐的，就是耶和華藉先知所吩咐的。"
+      },
+      {
+        "source": "raw_scripture/歷代志下/第29章.txt",
+        "quote": "希西家王與眾首領又吩咐利未人用大衛和先見亞薩的詩詞頌讚耶和華；他們就歡歡喜喜地頌讚耶和華，低頭敬拜。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第7章.txt",
+        "quote": "拿單就按這一切話，照這默示，告訴大衛。"
+      },
+      {
+        "source": "raw_scripture/撒母耳記下/第12章.txt",
+        "quote": "拿單對大衛說：你就是那人！耶和華─以色列的神如此說：我膏你作以色列的王，救你脫離掃羅的手。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第1章.txt",
+        "quote": "現在我可以給你出個主意，好保全你和你兒子所羅門的性命。"
+      },
+      {
+        "source": "raw_scripture/列王紀上/第1章.txt",
+        "quote": "在那裡，祭司撒督和先知拿單要膏他作以色列的王；你們也要吹角，說：願所羅門王萬歲！"
+      }
+    ],
+    "after_sha256": "edaac095194fa33c0fef31c6d817c01122a4048265191a01b3112f0c5db5b8a3"
   }
 ]
