@@ -2334,5 +2334,22 @@
       }
     ],
     "after_sha256": "edaac095194fa33c0fef31c6d817c01122a4048265191a01b3112f0c5db5b8a3"
+  },
+  {
+    "path": "link_folder/歷史/亞伯拉罕買麥比拉洞 (創23).md",
+    "section": "主題發展",
+    "before_sha256": "3beb7f6f377166b561b01f71453db2aa15152027e11d589d47589df333157130",
+    "reason": "丁良才在創23 只是記下「有人以為」的說法，原句寫成他自己的解法；創33 他另說兩個哈抹不是一人。",
+    "evidence": [
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_23.txt",
+        "quote": "有人以為哈抹的子孫可能占了亞伯拉罕的墳地，雅各不顯意和他們相爭，所以又把這地買回來"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_genesis_33.txt",
+        "quote": "然而這哈抹與徒七16節的哈抹不是一人，乃是他的後裔"
+      }
+    ],
+    "after_sha256": "c54d9529d4507e96178a308671907bc9677c220f1d9a4fdef119745159e2c10f"
   }
 ]
