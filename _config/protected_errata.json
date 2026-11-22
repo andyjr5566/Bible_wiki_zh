@@ -685,5 +685,482 @@
       }
     ],
     "after_sha256": "f3e88b9bce5e75468a7a0037ea2e186b91796c41c1e3f87753c1481a7c019e30"
+  },
+  {
+    "path": "link_folder/主題/不可心裡恨弟兄總要指摘鄰舍.md",
+    "section": "定義",
+    "before_sha256": "007404427bb062c8300680c0abaa6999d4c7f9757c31d2b38c9bd908fa171351",
+    "reason": "區分耶穌在太5:21–22 的話與約一3:15 的說法。",
+    "evidence": [
+      {
+        "source": "raw_scripture/馬太福音/第5章.txt",
+        "quote": "你們聽見有吩咐古人的話，說：不可殺人；又說：凡殺人的難免受審判。"
+      },
+      {
+        "source": "raw_scripture/馬太福音/第5章.txt",
+        "quote": "只是我告訴你們：凡（有古卷在凡字下加：無緣無故地）向弟兄動怒的，難免受審斷；凡罵弟兄是拉加的，難免公會的審斷；凡罵弟兄是魔利的，難免地獄的火。"
+      },
+      {
+        "source": "raw_scripture/約翰一書/第3章.txt",
+        "quote": "凡恨他弟兄的，就是殺人的；你們曉得凡殺人的，沒有永生存在他裡面。"
+      }
+    ],
+    "after_sha256": "07697958bec480f70a19b2e448eeae26f9056c757c6725283deaaf14cddd936d"
+  },
+  {
+    "path": "link_folder/主題/不可效法外邦喪儀習俗（剃髮劃身刺花紋）.md",
+    "section": "主題發展",
+    "before_sha256": "cb7e0b2a04e469bc5ad20f2210661b0d08ac8da047a52360cc5ec8fc4bd3401d",
+    "reason": "耶16:6 預告不舉行哀悼儀式，其他兩處才正面記載儀式。",
+    "evidence": [
+      {
+        "source": "raw_scripture/耶利米書/第16章.txt",
+        "quote": "連大帶小，都必在這地死亡，不得葬埋。人必不為他們哀哭，不用刀劃身，也不使頭光禿。"
+      },
+      {
+        "source": "raw_scripture/耶利米書/第41章.txt",
+        "quote": "第二天，有八十人從示劍和示羅，並撒瑪利亞來，鬍鬚剃去，衣服撕裂，身體劃破，手拿素祭和乳香，要奉到耶和華的殿。"
+      },
+      {
+        "source": "raw_scripture/耶利米書/第48章.txt",
+        "quote": "各人頭上光禿，鬍鬚剪短，手有劃傷，腰束麻布。"
+      }
+    ],
+    "after_sha256": "ca8377010458449cd176cfae45a6de4a83a9a291ee870cfff686f9b8bb04e020"
+  },
+  {
+    "path": "link_folder/主題/五旬節兩個有酵餅的搖祭條例.md",
+    "section": "定義",
+    "before_sha256": "a694ed1a8d6153b40402700ef0bf33ef15fe2e1310c56073b12f6fb587ccf9f7",
+    "reason": "利9 已記為百姓獻平安祭，利23 的獨特處是節期及與餅同搖的規定。",
+    "evidence": [
+      {
+        "source": "raw_scripture/利未記/第23章.txt",
+        "quote": "你們要獻一隻公山羊為贖罪祭，兩隻一歲的公綿羊羔為平安祭。"
+      },
+      {
+        "source": "raw_scripture/利未記/第23章.txt",
+        "quote": "祭司要把這些和初熟麥子做的餅一同作搖祭，在耶和華面前搖一搖；這是獻與耶和華為聖物歸給祭司的。"
+      },
+      {
+        "source": "raw_scripture/利未記/第9章.txt",
+        "quote": "又取一隻公牛，一隻公綿羊作平安祭，獻在耶和華面前，並取調油的素祭，因為今天耶和華要向你們顯現。"
+      },
+      {
+        "source": "raw_scripture/利未記/第9章.txt",
+        "quote": "亞倫宰了那給百姓作平安祭的公牛和公綿羊。他兒子把血遞給他，他就灑在壇的周圍；"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_leviticus_23.txt",
+        "quote": "摩西律法上公眾之獨一無二的平安祭"
+      }
+    ],
+    "after_sha256": "b8b5da3b383a8c403e325201b07d9b0c10651a444cfcdd65e0d176525aeee9f9"
+  },
+  {
+    "path": "link_folder/主題/過河的四萬人與留守的七萬人.md",
+    "section": "主題發展",
+    "before_sha256": "c8ff3b2caed374216c6b63dd1e0dddec939f276ced82cad4d31cd12ff0c8527e",
+    "reason": "民32 的 CT 和丁良才來源可證其估算，書4:13 只明記過河人數。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約書亞記/第4章.txt",
+        "quote": "約有四萬人都準備打仗，在耶和華面前過去，到耶利哥的平原，等候上陣。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_numbers_32.txt",
+        "quote": "戰士總數超過十一萬人"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_numbers_32.txt",
+        "quote": "還有二十歲以外的七萬多人"
+      }
+    ],
+    "after_sha256": "65282de38cee45d46cd06bebd6cc3504055f6fa1a68b799ce92cbece1ad693f0"
+  },
+  {
+    "path": "link_folder/人物/亞設的女兒西拉.md",
+    "section": "定義",
+    "before_sha256": "9a1f8056695e54e0be6811c3b3453836728b91f4b977e94cc78caf2bda8a59f4",
+    "reason": "限定為民26:44–47 的亞設名單，同章還有其他女子的名字。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "希弗的兒子：西羅非哈沒兒子，只有女兒。西羅非哈女兒的名字就是瑪拉、挪阿、曷拉、密迦、得撒。"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "按著家族，亞設的眾子：屬音拿的，有音拿族；屬亦施韋的，有亦施韋族；屬比利亞的，有比利亞族。"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "比利亞的眾子：屬希別的，有希別族；屬瑪結的，有瑪結族。"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "亞設的女兒名叫西拉。"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "這就是亞設子孫的各族，照他們中間被數的，共有五萬三千四百名。"
+      },
+      {
+        "source": "raw_scripture/民數記/第26章.txt",
+        "quote": "暗蘭的妻名叫約基別，是利未女子，生在埃及。他給暗蘭生了亞倫、摩西，並他們的姊姊米利暗。"
+      }
+    ],
+    "after_sha256": "97d9b5e12656ff0e0b7845fba0424cf9beaf0c1ec181dbaf3ccb01505c101ebe"
+  },
+  {
+    "path": "link_folder/原文/帶兵器（cha.lats）.md",
+    "section": "主題發展",
+    "before_sha256": "e4ba4043cb4df60aa7c486291444b3ea0f341063af43e59c68d77dc3a391ec91",
+    "reason": "書4:12 同一詞已用來描述帶兵器過河。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約書亞記/第4章.txt",
+        "quote": "流便人、迦得人、瑪拿西半支派的人都照摩西所吩咐他們的，帶著兵器在以色列人前頭過去。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第4章.txt",
+        "quote": "約有四萬人都準備打仗，在耶和華面前過去，到耶利哥的平原，等候上陣。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "帶兵器的走在吹角的祭司前面，後隊隨著約櫃行。祭司一面走一面吹。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第6章.txt",
+        "quote": "七個祭司拿七個羊角在耶和華的約櫃前，時常行走吹角；帶兵器的在他們前面走，後隊隨著耶和華的約櫃行。祭司一面走一面吹。"
+      },
+      {
+        "source": "raw_data/stepbible_joshua_4.txt",
+        "quote": "<the> armed [men] of | H2502B"
+      }
+    ],
+    "after_sha256": "ea025b1e456cf6a9c44e55ec2fa39d20caaadd75bb202396b45a395eba5db931"
+  },
+  {
+    "path": "link_folder/文化/以女兒許配立功者.md",
+    "section": "定義",
+    "before_sha256": "693e37fbd41c4dcde927efd872f5ebe7075b914d540948508ce4a71cf0fede0a",
+    "reason": "保留華爾頓的制度並讀，照書15:16–19 交代敘事先後。",
+    "evidence": [
+      {
+        "source": "raw_scripture/約書亞記/第15章.txt",
+        "quote": "迦勒說：誰能攻打基列西弗將城奪取，我就把我女兒押撒給他為妻。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第15章.txt",
+        "quote": "迦勒兄弟基納斯的兒子俄陀聶奪取了那城，迦勒就把女兒押撒給他為妻。"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第15章.txt",
+        "quote": "押撒過門的時候，勸丈夫向他父親求一塊田，押撒一下驢，迦勒問他說：你要什麼？"
+      },
+      {
+        "source": "raw_scripture/約書亞記/第15章.txt",
+        "quote": "他說：求你賜福給我，你既將我安置在南地，求你也給我水泉。他父親就把上泉下泉賜給他。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+        "quote": "只是強調征服亞衲族人的重要性"
+      }
+    ],
+    "after_sha256": "4648525ba9e22c6a9d62b6a0f3ebf395f557a60e9d64ab16d1c873e28fc81b6b"
+  },
+  {
+    "path": "link_folder/歷史/住棚節（利23節期規定）.md",
+    "section": "定義",
+    "before_sha256": "4e61e1df443120647554fdcb8101a5dfa3c7ddf3b1062e55816ac42ec4f2bbf0",
+    "reason": "分清 H168G 帳棚及 H5521 節期棚，保留丁良才的比較。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第16章.txt",
+        "quote": "耶和華所吩咐的是這樣：你們要按著各人的飯量，為帳棚裡的人，按著人數收起來，各拿一俄梅珥。"
+      },
+      {
+        "source": "raw_scripture/何西阿書/第12章.txt",
+        "quote": "自從你出埃及地以來，我就是耶和華─你的神；我必使你再住帳棚，如在大會的日子一樣。"
+      },
+      {
+        "source": "raw_scripture/利未記/第23章.txt",
+        "quote": "你們要住在棚裡七日；凡以色列家的人都要住在棚裡，"
+      },
+      {
+        "source": "raw_scripture/利未記/第23章.txt",
+        "quote": "好叫你們世世代代知道，我領以色列人出埃及地的時候曾使他們住在棚裡。我是耶和華─你們的神。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_leviticus_23.txt",
+        "quote": "帳幕和棚卻都是人暫時居住的所在"
+      }
+    ],
+    "after_sha256": "4d87b0ba99ef3b16df205f278d198a784f890b6d8472138be04d696c6a1d8ba8"
+  },
+  {
+    "path": "link_folder/神學/亞倫發芽熟杏之杖表徵經歷死地步入復活生命力.md",
+    "section": "定義",
+    "before_sha256": "fb094beb9c1d1c37a25ebfdd50e24da23c0b0617335fac88e8e4e65239d483a8",
+    "reason": "分開背景註釋的解讀與耶1:12 明說要保守自己的話。",
+    "evidence": [
+      {
+        "source": "raw_scripture/耶利米書/第1章.txt",
+        "quote": "耶和華的話又臨到我說：耶利米，你看見什麼？我說：我看見一根杏樹枝。"
+      },
+      {
+        "source": "raw_scripture/耶利米書/第1章.txt",
+        "quote": "耶和華對我說：你看得不錯；因為我留意保守我的話，使得成就。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_numbers_17.txt",
+        "quote": "杏樹枝象徵神保守以色列"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_numbers_17.txt",
+        "quote": "因此可能也是象徵亞倫職位居首"
+      }
+    ],
+    "after_sha256": "a7d0317d7525cc91bd2a893e6594f3a0608384232d6559b65f97e026a946bc63"
+  },
+  {
+    "path": "link_folder/神學/本地人與寄居者同歸一例的律法精神.md",
+    "section": "定義",
+    "before_sha256": "10b914b83fe7554ad1157e0e77f829a7f1e0bbc3c1c0dd9b39b6bb8c11b76675",
+    "reason": "具名保留 KC 的解讀，出12:48–49 另有本地人和寄居者同例的規定。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第15章.txt",
+        "quote": "若有外人和你們同居，或有人世世代代住在你們中間，願意將馨香的火祭獻給耶和華，你們怎樣辦理，他也要照樣辦理。"
+      },
+      {
+        "source": "raw_scripture/民數記/第15章.txt",
+        "quote": "至於會眾，你們和同居的外人都歸一例，作為你們世世代代永遠的定例，在耶和華面前，你們怎樣，寄居的也要怎樣。"
+      },
+      {
+        "source": "raw_scripture/民數記/第15章.txt",
+        "quote": "你們並與你們同居的外人當有一樣的條例，一樣的典章。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第12章.txt",
+        "quote": "若有外人寄居在你們中間，願向耶和華守逾越節，他所有的男子務要受割禮，然後才容他前來遵守，他也就像本地人一樣；但未受割禮的，都不可吃這羊羔。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第12章.txt",
+        "quote": "本地人和寄居在你們中間的外人同歸一例。"
+      },
+      {
+        "source": "raw_data/kingcomments_numbers_15.txt",
+        "quote": "Therefore they both depend on the same grace"
+      }
+    ],
+    "after_sha256": "b6934d85ad566edb67ed1e884c83d9c30d65697f3c3d9648251250b04791c5ed"
+  },
+  {
+    "path": "link_folder/解經爭議/利未記十八22同性戀禁令是否隨儀文律法廢除之爭.md",
+    "section": "定義",
+    "before_sha256": "9793d7b1c531199aaed9a0315cb4c85dfa080aac25302d9e0cfb3ebef2553716",
+    "reason": "來源比較的是飲食規定，並非全部禮儀規定。出12:15、19 也使用剪除。",
+    "evidence": [
+      {
+        "source": "raw_scripture/利未記/第18章.txt",
+        "quote": "無論什麼人，行了其中可憎的一件事，必從民中剪除。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第12章.txt",
+        "quote": "你們要吃無酵餅七日。頭一日要把酵從你們各家中除去；因為從頭一日起，到第七日為止，凡吃有酵之餅的，必從以色列中剪除。"
+      },
+      {
+        "source": "raw_scripture/出埃及記/第12章.txt",
+        "quote": "在你們各家中，七日之內不可有酵；因為凡吃有酵之物的，無論是寄居的，是本地的，必從以色列的會中剪除。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_leviticus_18.txt",
+        "quote": "與犯同性戀的懲罰（死刑）有很大的不同"
+      }
+    ],
+    "after_sha256": "e94fb1d375946de7ccce66b52abd6ec17a35b91db7bc1e61fcb354eaf9317634"
+  },
+  {
+    "path": "link_folder/主題/攻擊你的七樣災害.md",
+    "section": "定義",
+    "before_sha256": "feeff0f85700b941fea0982f07bc20607b7812fb7f5960f00b4a6e65024b5fbf",
+    "reason": "區分舊約同詞與和合本在新約使用相同譯詞。",
+    "evidence": [
+      {
+        "source": "raw_scripture/申命記/第28章.txt",
+        "quote": "耶和華要用癆病、熱病、火症、瘧疾、刀劍、旱風（或作：乾旱）、霉爛攻擊你。這都要追趕你，直到你滅亡。"
+      },
+      {
+        "source": "raw_scripture/利未記/第26章.txt",
+        "quote": "我待你們就要這樣：我必命定驚惶，叫眼目乾癟、精神消耗的癆病熱病轄制你們。你們也要白白地撒種，因為仇敵要吃你們所種的。"
+      },
+      {
+        "source": "raw_scripture/馬太福音/第8章.txt",
+        "quote": "耶穌到了彼得家裡，見彼得的岳母害熱病躺著。"
+      },
+      {
+        "source": "raw_scripture/使徒行傳/第28章.txt",
+        "quote": "當時，部百流的父親患熱病和痢疾躺著。保羅進去，為他禱告，按手在他身上，治好了他。"
+      }
+    ],
+    "after_sha256": "769625b7490454d881ac2d48153cd712ecfa15f941d66866085a2e44a8b4b4cd"
+  },
+  {
+    "path": "link_folder/主題/攻艾城失敗的原因.md",
+    "section": "定義",
+    "before_sha256": "65d6049d93db5a6578acc7887d2a83994eac49cb15a9347c758645fbe1a1ded8",
+    "reason": "補回《丁道爾聖經注釋》所限定的前十二章。",
+    "evidence": [
+      {
+        "source": "raw_data/ccbiblestudy_GT_joshua_7.txt",
+        "quote": "約書亞記前十二章的戰爭記錄中，對這場戰役的描述，可謂獨一無二，只有這裡沒有提到約書亞在率領"
+      }
+    ],
+    "after_sha256": "957c0d96e1f62c6f0c6e80065a240637ee1f0792144ee438e169fd773288485f"
+  },
+  {
+    "path": "link_folder/解經爭議/住棚裡是棚或帳的難題.md",
+    "section": "定義",
+    "before_sha256": "90c8f6a76b174a8fe6af0f64897ad6e98d3b0818f58f4e500b953a1c8afa23f6",
+    "reason": "說明何12:9 的帳棚與利23 的棚為不同原文詞。",
+    "evidence": [
+      {
+        "source": "raw_scripture/出埃及記/第16章.txt",
+        "quote": "耶和華所吩咐的是這樣：你們要按著各人的飯量，為帳棚裡的人，按著人數收起來，各拿一俄梅珥。"
+      },
+      {
+        "source": "raw_scripture/何西阿書/第12章.txt",
+        "quote": "自從你出埃及地以來，我就是耶和華─你的神；我必使你再住帳棚，如在大會的日子一樣。"
+      },
+      {
+        "source": "raw_scripture/利未記/第23章.txt",
+        "quote": "你們要住在棚裡七日；凡以色列家的人都要住在棚裡，"
+      },
+      {
+        "source": "raw_scripture/利未記/第23章.txt",
+        "quote": "好叫你們世世代代知道，我領以色列人出埃及地的時候曾使他們住在棚裡。我是耶和華─你們的神。"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_leviticus_23.txt",
+        "quote": "帳幕和棚卻都是人暫時居住的所在"
+      }
+    ],
+    "after_sha256": "8d4ac962f977f5d53e10b90876ee564dd90424b8dc4b9b9cf8aa1fa53307edc0"
+  },
+  {
+    "path": "link_folder/神學/擅敢行事與褻瀆耶和華的剪除處分.md",
+    "section": "定義",
+    "before_sha256": "98993a4ee04f6f33ce97d334a0e109b3c146c85db66b2b7a1390c2ac848d53a9",
+    "reason": "補申17:13 的用例，並交代三種原文說法。用經節和詞條資訊呈現申命記的原文對照。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第15章.txt",
+        "quote": "但那擅敢行事的，無論是本地人是寄居的，他褻瀆了耶和華，必從民中剪除。"
+      },
+      {
+        "source": "raw_scripture/申命記/第17章.txt",
+        "quote": "若有人擅敢不聽從那侍立在耶和華─你神面前的祭司，或不聽從審判官，那人就必治死；這樣，便將那惡從以色列中除掉。"
+      },
+      {
+        "source": "raw_scripture/申命記/第17章.txt",
+        "quote": "眾百姓都要聽見害怕，不再擅敢行事。"
+      },
+      {
+        "source": "raw_scripture/申命記/第18章.txt",
+        "quote": "若有先知擅敢託我的名說我所未曾吩咐他說的話，或是奉別神的名說話，那先知就必治死。"
+      },
+      {
+        "source": "raw_scripture/申命記/第18章.txt",
+        "quote": "先知託耶和華的名說話，所說的若不成就，也無效驗，這就是耶和華所未曾吩咐的，是那先知擅自說的，你不要怕他。"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_17.txt",
+        "quote": "H2087 | HR/Ncmsa"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_17.txt",
+        "quote": "H2102 | HVhi3mp/Sn"
+      }
+    ],
+    "after_sha256": "0ef2bfa405c47669483958f879390711d7430fb85772302a2c76ea94c59b864a"
+  },
+  {
+    "path": "link_folder/神學/擅敢行事與褻瀆耶和華的剪除處分.md",
+    "section": "主題發展",
+    "before_sha256": "cca0c2402a6dca78d074ddd5bd6b5e293c31d3c3cf856a7681d73f31ea85d5b5",
+    "reason": "申17:12、13 的『擅敢』各有一處，原文分別是名詞和動詞。 申18:20 的動詞已見於申17:13，申18:22 則和申17:12 用同一個名詞。",
+    "evidence": [
+      {
+        "source": "raw_scripture/民數記/第15章.txt",
+        "quote": "但那擅敢行事的，無論是本地人是寄居的，他褻瀆了耶和華，必從民中剪除。"
+      },
+      {
+        "source": "raw_scripture/申命記/第17章.txt",
+        "quote": "若有人擅敢不聽從那侍立在耶和華─你神面前的祭司，或不聽從審判官，那人就必治死；這樣，便將那惡從以色列中除掉。"
+      },
+      {
+        "source": "raw_scripture/申命記/第17章.txt",
+        "quote": "眾百姓都要聽見害怕，不再擅敢行事。"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_17.txt",
+        "quote": "with/ presumption | H2087"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_17.txt",
+        "quote": "they will act presumptuously/ ! | H2102"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_GT_deuteronomy_17.txt",
+        "quote": "意指“驕傲”或“傲慢”"
+      },
+      {
+        "source": "raw_data/ccbiblestudy_CT_deuteronomy_17.txt",
+        "quote": "「擅敢行事」行為傲慢，行事叛逆"
+      },
+      {
+        "source": "raw_scripture/申命記/第18章.txt",
+        "quote": "若有先知擅敢託我的名說我所未曾吩咐他說的話，或是奉別神的名說話，那先知就必治死。"
+      },
+      {
+        "source": "raw_scripture/申命記/第18章.txt",
+        "quote": "先知託耶和華的名說話，所說的若不成就，也無效驗，這就是耶和華所未曾吩咐的，是那先知擅自說的，你不要怕他。"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_18.txt",
+        "quote": "he will act presumptuously | H2102"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_18.txt",
+        "quote": "with/ presumption | H2087"
+      }
+    ],
+    "after_sha256": "af81be2e6a7c0c17b313556a6c44978f1442739b798c753b578264715e3e2fe3"
+  },
+  {
+    "path": "link_folder/文化/衣服邊的繸子與藍細帶子.md",
+    "section": "主題發展",
+    "before_sha256": "0c1fc6150162f27e907a3116940cb89dcedb574d98bbada0909d020725475dc7",
+    "reason": "STEP 把 ge.di.Lim 標為複數詞形。分開陳述申22:12 的條例與 KC 對藍細帶子的讀法。",
+    "evidence": [
+      {
+        "source": "raw_scripture/申命記/第22章.txt",
+        "quote": "你要在所披的外衣上四圍做繸子。"
+      },
+      {
+        "source": "raw_scripture/民數記/第15章.txt",
+        "quote": "你吩咐以色列人，叫他們世世代代在衣服邊上做繸子，又在底邊的繸子上釘一根藍細帶子。"
+      },
+      {
+        "source": "raw_data/stepbible_deuteronomy_22.txt",
+        "quote": "ge.di.Lim | tassels | H1434 | HNcmpa"
+      },
+      {
+        "source": "raw_data/kingcomments_deuteronomy_22.txt",
+        "quote": "we do not need the memory of heaven, the cord of blue"
+      }
+    ],
+    "after_sha256": "3a11305c5041c2d1db01c866349d5cbb82e59f773dcb311e708ef79dd68fcc29"
   }
 ]

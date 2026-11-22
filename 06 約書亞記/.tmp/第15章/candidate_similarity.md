@@ -5,9 +5,9 @@ chapter: 15
 candidate_sha256: 0ecdf84156ebce989c88a70ee55de38a444227220f0d3dc509e100d0e62a8459
 candidate_identity_sha256: 8d7828c2124417f990d3987eac266dc7245f662c348ebe045de7fff653af55a1
 embedding_model: nvidia/nemotron-3-embed-1b
-embedding_index_fingerprint: 96b1d3c16dd50692
-link_index_sha256: e996c10f562e3699403d42157606a60715c73d2d90262c8087c02e44b7bca050
-homonyms_sha256: 4fafa9144b8f522a8084766b40bdffa8d8e98e76628597933befee9312cbf9cc
+embedding_index_fingerprint: 3affea848060e7a9
+link_index_sha256: caddb20320021ccc0e7e962d121dbe45f6782aee2e7e60d46174ae66b1367d55
+homonyms_sha256: 1b64860895f211af04e2159cdc61341ebc530b449339c3bd59eaba93cea19437
 rerank_model: none
 rerank_policy_version: 2026.08.4
 calibration_sha256: f63b1218023371bbbece396422aa7a02025bba0da119b49cae75232755734211
@@ -21,7 +21,7 @@ rerank_score_observed: none
 
 # 候選語義近鄰報告：約書亞記 第15章
 
-- 檢索模型：nvidia/nemotron-3-embed-1b｜重排模型：未啟用 (僅檢索)（未校準/保守模式）｜全庫 3377 條
+- 檢索模型：nvidia/nemotron-3-embed-1b｜重排模型：未啟用 (僅檢索)（未校準/保守模式）｜全庫 3355 條
 - 規則說明：字面確切匹配直接通過；其餘候選先檢索 Top 5 名再由 Reranker 重排，取前 5 名顯示。
   治理優先：同名歧義（D類）與分類不相容永遠標 ⚠。
   重排模型未校準時，⚠ 由檢索相似度規則（≥0.50 且 top-1 非同實體）決定，重排名次只當附加證據。

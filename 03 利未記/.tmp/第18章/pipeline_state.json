@@ -1,7 +1,10 @@
 {
   "link_candidates.yaml": "60b5a8b7a55cbb4aec3e354745e0c2df56b1b0e453d9d02cdb9e2f1f9096f2af",
   "link_plan.yaml": "08a5d4bd01515157c4a09a3ca6fb4049b0a3cddc92278857857fcfcccc6f520e",
-  "entry_content": "9ad5ccf11ae4fd54d7c9c600dc1ec952e9071bb9de97d0eb8d29acfc38d3f1c6",
+  "link_plan.yaml#entries": "92d53d0d12ed07f10857c7dfe9b315ac4afd45aba5e3f1b21e00afdeca541b49",
+  "link_plan.yaml#whitelist": "6a77dcd8a743e3db1363c3642672bdb75819d7e52a51d7702f588cdeac2d988b",
+  "entry_content": "b3543624b1880dbe9fb79b47e2224f79a0340099623df872c25377c482e7f18b",
+  "entry_content#identity": "bcd5062e8f1b98838e32ea2e47801474dc516e5325ea5b27d32590504b9a0a35",
   "verse_links.yaml": "ca16cb3be8282caa35b7b2dddf1bc9f41fdd976c712dee33209e30435e7e6f98",
-  "chapter_content.yaml": "22ce901d6307081f0d9c5e5d01d72491a3f1259370592e69d73017c87be4f849"
+  "chapter_content.yaml": "20b96202997e0d845253f1834a29bf96128558e1498e83a20c83b61f9ed2aab2"
 }
