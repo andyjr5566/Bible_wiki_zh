@@ -213,6 +213,8 @@ def _joint_paren(sentence):
 
 
 _SCRIPTURE_REF_AFTER_RE = re.compile(r"^（(?:見|參)?(?:第?\d|[一-鿿]{1,2}\d+:)")
+# 從某處到句號為止（「」裡的句號不算），最多 200 字
+_REST_OF_SENTENCE_RE = re.compile(r"(?:「[^」]*」|[^。！？「]|「){0,200}")
 
 
 def quoted_sources(text):
@@ -220,12 +222,17 @@ def quoted_sources(text):
     plain = _plain(text)
     found = []
     for m in QUOTED_SOURCE_RE.finditer(plain):
-        q = QUOTE_RE.match(plain, m.end() - 1)
-        if not q or len(q.group(0)) - 2 < NAMEONLY_QUOTE_MIN:
-            continue
-        if _SCRIPTURE_REF_AFTER_RE.match(plain[q.end():]):
-            continue
-        found.append(m.group(1))
+        # 「丁良才說，「神」這個字「原文並非……」」：名稱後面同一句裡任何一段夠長的原句都算
+        window = _REST_OF_SENTENCE_RE.match(plain, m.end() - 1).group(0)
+        # 同一句裡又點名下一家，就只算到那裡（下一家的原句算下一家的）
+        masked = QUOTE_RE.sub(lambda q: "「" + " " * (len(q.group(0)) - 2) + "」", window)
+        nxt = NAME_ANY_RE.search(masked, 1)
+        if nxt:
+            window = window[:nxt.start()]
+        for q in QUOTE_RE.finditer(window):
+            if len(q.group(0)) - 2 >= NAMEONLY_QUOTE_MIN and not _SCRIPTURE_REF_AFTER_RE.match(window[q.end():]):
+                found.append(m.group(1))
+                break
     return list(dict.fromkeys(found))
 
 
