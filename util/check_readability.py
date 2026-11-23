@@ -19,6 +19,8 @@
 - NAMEONLY：掛名卻看不到來源原話的句子——作者自己的結論後面掛一串來源名（聯名括號
   「（BibleHub、丁良才）」）、幾家來源當主語（「BibleHub、黃迦勒與拾穗綜合……理解為」），或「部分學者認為……
   （X）」，而且同一句裡沒有 8 字以上的「」原句。使用者 2026-11-23：掛名的說法要先引原句、再下總結。
+- CROWD：同一段裡有兩家以上各自的「」原句——多家原話擠成一段。使用者 2026-10-28、2026-11-23 都說過：
+  每一家的原話各自成段（段首點名是誰），總結另起一段；同見解只寫「X、Y 也這樣解釋」、不另引的不算。
 - LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
 - OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
 - JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
@@ -97,6 +99,8 @@ GENERIC_SCHOLAR_RE = re.compile(
 # 句號在「」裡面不斷句
 SENTENCE_RE = re.compile(r"(?:「[^」]*」|[^。！？「]|「)+[。！？]?")
 NAMEONLY_QUOTE_MIN = 8
+# CROWD：來源名稱後面不隔句號就接「原句」，算那一家在這段有原話
+QUOTED_SOURCE_RE = re.compile(r"(" + _NAME_ALT + r")[^。！？「」\n]{0,20}「")
 SAME_VIEW_RE = re.compile(r"也(?:都)?(?:這樣|如此|同樣|是這個意思)|同樣(?:這樣)?(?:解釋|說|認為)")
 PAREN_RE = re.compile(r"（[^（）]*）")
 FOOTNOTE_MIN = 4
@@ -160,6 +164,10 @@ def _blocks(org):
                 body = body[1:]
             current = []
             for line in body + [""]:
+                # 卡片裡的條列一條算一段（每一家各一條，正是要的版面）
+                if re.match(r"^\s*(?:[-*+]|\d+[.、)])\s", line) and current:
+                    out.append(("callout", " ".join(current)))
+                    current = []
                 if line.strip() and not line.lstrip().startswith("|"):
                     current.append(line.strip())
                 elif current:
@@ -204,6 +212,23 @@ def _joint_paren(sentence):
     return False
 
 
+_SCRIPTURE_REF_AFTER_RE = re.compile(r"^（(?:見|參)?(?:第?\d|[一-鿿]{1,2}\d+:)")
+
+
+def quoted_sources(text):
+    """這一段裡有自己「」原句（8 字以上、後面不是經節括號）的來源，去重、照出現順序。"""
+    plain = _plain(text)
+    found = []
+    for m in QUOTED_SOURCE_RE.finditer(plain):
+        q = QUOTE_RE.match(plain, m.end() - 1)
+        if not q or len(q.group(0)) - 2 < NAMEONLY_QUOTE_MIN:
+            continue
+        if _SCRIPTURE_REF_AFTER_RE.match(plain[q.end():]):
+            continue
+        found.append(m.group(1))
+    return list(dict.fromkeys(found))
+
+
 def name_only_sentences(text):
     """掛名卻看不到原話的句子：[(原因, 句子)]。"""
     hits, prev_quoted = [], False
@@ -245,6 +270,8 @@ def audit_organization(org):
                 if sum(1 for m in PAREN_RE.finditer(_plain(t)) if SOURCE_NAME_RE.search(m.group(0)))
                 >= FOOTNOTE_MIN]
     nameonly = [f"{reason}「{sentence[:70]}」" for _k, t in prose for reason, sentence in name_only_sentences(t)]
+    crowd = [f"{'、'.join(srcs)}「{_plain(t)[:50]}」" for k, t in prose
+             if k in ("para", "callout") and len(srcs := quoted_sources(t)) >= 2]
     paragraphs = [t for k, t in prose if k in ("para", "callout")]
     label_led = [t for t in paragraphs if _starts_with_label(t)]
 
@@ -283,6 +310,7 @@ def audit_organization(org):
         "saylist": saylist,
         "footnote": footnote,
         "nameonly": nameonly,
+        "crowd": crowd,
         "paragraphs": len(paragraphs),
         "label_led": len(label_led),
         "label_led_pct": round(100 * len(label_led) / len(paragraphs)) if paragraphs else 0,
@@ -415,6 +443,7 @@ def _print_chapter_summary(rows, show_list):
           f"｜SAYLIST {sum(len(r['saylist']) for r in rows)}"
           f"｜FOOTNOTE {sum(len(r['footnote']) for r in rows)}"
           f"｜NAMEONLY {sum(len(r['nameonly']) for r in rows)}"
+          f"｜CROWD {sum(len(r['crowd']) for r in rows)}"
           f"｜代號開頭段落 {round(100 * led / paras) if paras else 0}%"
           f"｜缺導覽段 {sum(1 for r in rows if not r['lead'])}"
           f"｜小節以代號開頭 {sum(len(r['open_label']) for r in rows)}/{sum(r['sections'] for r in rows)}"
@@ -423,11 +452,12 @@ def _print_chapter_summary(rows, show_list):
     if show_list:
         for r in rows:
             print(f"- {r['path']}：每千字 {r['label_density']}｜含書名 {r['name_density']}"
-                  f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜FOOTNOTE {len(r['footnote'])}｜NAMEONLY {len(r['nameonly'])}｜代號開頭 {r['label_led_pct']}%"
+                  f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜FOOTNOTE {len(r['footnote'])}｜NAMEONLY {len(r['nameonly'])}｜CROWD {len(r['crowd'])}｜代號開頭 {r['label_led_pct']}%"
                   f"｜導覽 {'有' if r['lead'] else '缺'}｜小節以代號開頭 {len(r['open_label'])}/{r['sections']}"
                   f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}")
             for hit in ([f"SAYLIST「{s}…」" for s in r["saylist"]] + [f"FOOTNOTE「{s}…」" for s in r["footnote"]]
-                        + [f"NAMEONLY {s}" for s in r["nameonly"]] + r["jargon"] + r["style"]):
+                        + [f"NAMEONLY {s}" for s in r["nameonly"]] + [f"CROWD {s}" for s in r["crowd"]]
+                        + r["jargon"] + r["style"]):
                 print(f"    {hit}")
 
 

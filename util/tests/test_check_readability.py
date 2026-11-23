@@ -106,6 +106,19 @@ class OrganizationAuditTests(unittest.TestCase):
         self.assertEqual(len(cr.audit_organization(generic)["nameonly"]), 1)
         self.assertEqual(cr.audit_organization(quoted)["nameonly"], [])
 
+    def test_several_sources_quoted_in_one_paragraph_is_crowded(self):
+        # 使用者 2026-10-28、11-23：參考資料全部塞成一段會看起來很混亂
+        crowded = ("### 空虛混沌（v2）\n\n認為一開始就是未成形的，拾穗說：「這強調的是一種荒蕪而空曠的狀態。」"
+                   "《雷氏研讀本》說：「子句的結構不支持一個連續的陳述句」。\n")
+        split = ("### 空虛混沌（v2）\n\n認為一開始就是未成形的，拾穗說：「這強調的是一種荒蕪而空曠的狀態。」\n\n"
+                 "《雷氏研讀本》說：「子句的結構不支持一個連續的陳述句」。\n")
+        echo = ("### 虹（v13）\n\n丁良才說：「先前未必無虹，當時神才把虹當作立約的證據。」CT、《啟導本》也這樣解釋。\n")
+        scripture = "### 創造（v1）\n\n黃迦勒解釋「起初，神創造天地」（1節）這句話，丁良才說：「創造就是使無為有的意思」。\n"
+        self.assertEqual(len(cr.audit_organization(crowded)["crowd"]), 1)
+        self.assertEqual(cr.audit_organization(split)["crowd"], [])
+        self.assertEqual(cr.audit_organization(echo)["crowd"], [])
+        self.assertEqual(cr.audit_organization(scripture)["crowd"], [])
+
     def test_say_followed_by_quote_is_not_a_list(self):
         quoted = ("### 虹（v13）\n\n丁良才說：「先前未必無虹，當時神才把虹當作立約的證據。」"
                   "《啟導本》說：「神只是指定天上的虹為立約的記號。」"
