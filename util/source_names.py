@@ -34,9 +34,27 @@ def collections(path: str | None = None) -> list[dict]:
     return list(load(path)["collections"])
 
 
-def code_names(path: str | None = None) -> dict[str, str]:
-    """代號 → 正文名稱（CT → 黃迦勒）。"""
-    return {c["code"]: c["name"] for c in collections(path) if c.get("code")}
+def resolve(code: str, raw_text: str | None = None, path: str | None = None) -> dict | None:
+    """代號 → 這一章實際的集合。同一代號登記了幾位作者（CT：黃迦勒、周安娜）時，
+    看本章原檔署名：檔裡最後出現的 signed 那一位；都沒有署名就用第一位。"""
+    entries = [c for c in collections(path) if c.get("code") == code]
+    if not entries:
+        return None
+    best, best_pos = entries[0], -1
+    for entry in entries:
+        sig = entry.get("signed")
+        if not (sig and raw_text):
+            continue
+        hits = list(re.finditer(sig, raw_text))
+        if hits and hits[-1].start() > best_pos:
+            best, best_pos = entry, hits[-1].start()
+    return best
+
+
+def code_names(path: str | None = None, raw_texts: dict[str, str] | None = None) -> dict[str, str]:
+    """代號 → 正文名稱（CT → 黃迦勒；本章 CT 原檔署名周安娜時 CT → 周安娜）。"""
+    codes = dict.fromkeys(c["code"] for c in collections(path) if c.get("code"))
+    return {code: resolve(code, (raw_texts or {}).get(code), path)["name"] for code in codes}
 
 
 @lru_cache(maxsize=4)
@@ -66,10 +84,16 @@ def find_names(text: str, path: str | None = None) -> list[tuple[int, int, dict]
     return chosen
 
 
-def references_legend(references: list[str], path: str | None = None) -> str:
+def references_legend(references: list[str], path: str | None = None,
+                      raw_texts: dict[str, str] | None = None) -> str:
     """參考資料開頭的「資料來源：」行，只列 references 實際出現的來源。"""
-    parts = []
-    for c in collections(path):
+    parts, seen = [], set()
+    for entry in collections(path):
+        code = entry.get("code")
+        if code in seen:
+            continue
+        seen.add(code)
+        c = resolve(code, (raw_texts or {}).get(code), path) if code else entry
         hint = c.get("url_hint")
         if hint and any(re.search(hint, ref, re.I) for ref in references):
             parts.append(c.get("legend") or c["title"])

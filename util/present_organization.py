@@ -202,8 +202,33 @@ def _segments(line: str):
 _CJK = r"[一-鿿（）《》「」『』，。、；：！？]"
 
 
-def replace_codes(text: str) -> tuple[str, int]:
-    names = source_names.code_names()
+def chapter_raw_texts(book: str, chapter: int, root: Path = ROOT) -> dict[str, str]:
+    """本章 CT 原檔全文（看署名決定 CT 寫黃迦勒還是周安娜）；找不到就回空 dict。"""
+    try:
+        manifest = book_directory(root, book) / ".tmp" / f"第{chapter}章" / "source_manifest.md"
+        text = manifest.read_text(encoding="utf-8")
+    except (OSError, ValueError, KeyError):
+        return {}
+    m = re.search(r"ccbiblestudy CT[^\n]*?\|\s*(raw_data/[^|\s]+)\s*\|", text)
+    if not m:
+        return {}
+    try:
+        return {"CT": (root / m.group(1)).read_text(encoding="utf-8", errors="replace")}
+    except OSError:
+        return {}
+
+
+def _names_alt(cjk: bool) -> str:
+    """登記的集合名稱（中文：黃迦勒、周安娜、拾穗；英文：KingComments、BibleHub）。"""
+    names = [c["name"] for c in source_names.collections()
+             if c.get("code") in ("CT", "GT", "KC", "BH")
+             and bool(re.match(r"[一-鿿]", c["name"])) == cjk]
+    return "|".join(map(re.escape, names))
+
+
+def replace_codes(text: str, raw_texts: dict[str, str] | None = None) -> tuple[str, int]:
+    names = source_names.code_names(raw_texts=raw_texts)
+    cjk, latin = _names_alt(True), _names_alt(False)
     count = 0
     out_lines, in_fence = [], False
     for line in text.split("\n"):
@@ -233,15 +258,24 @@ def replace_codes(text: str) -> tuple[str, int]:
             parts.append(seg)
         line = "".join(parts)
         # 中文名字與中文之間不留空白（「黃迦勒 說」→「黃迦勒說」）；英文名字保留空白
-        line = re.sub(r"(黃迦勒|拾穗) (?=" + _CJK + ")", r"\1", line)
-        line = re.sub(r"(?<=" + _CJK + r") (黃迦勒|拾穗)", r"\1", line)
+        line = re.sub(r"(" + cjk + r") (?=" + _CJK + ")", r"\1", line)
+        line = re.sub(r"(?<=" + _CJK + r") (" + cjk + r")", r"\1", line)
         # 英文名字和中文字之間留一個空白（「與KingComments指出」→「與 KingComments 指出」）
-        line = re.sub(r"(KingComments|BibleHub)(?=[一-鿿])", r"\1 ", line)
-        line = re.sub(r"(?<=[一-鿿])(KingComments|BibleHub)", r" \1", line)
+        line = re.sub(r"(" + latin + r")(?=[一-鿿])", r"\1 ", line)
+        line = re.sub(r"(?<=[一-鿿])(" + latin + r")", r" \1", line)
         # 舊稿「CT（黃迦勒）」換完會變成「黃迦勒（黃迦勒）」
-        line = re.sub(r"(黃迦勒|拾穗|KingComments|BibleHub)（\1）", r"\1", line)
+        line = re.sub(r"(" + cjk + "|" + latin + r")（\1）", r"\1", line)
         out_lines.append(line)
     return "\n".join(out_lines), count
+
+
+def _after_link(line: str, start: int, end: int) -> int:
+    """引句在 [[目標|顯示文字]] 裡面時，節數要放在 ]] 後面，不放進連結文字。"""
+    opened = line.rfind("[[", 0, start)
+    if opened == -1 or line.rfind("]]", opened, start) != -1:
+        return end
+    closed = line.find("]]", end)
+    return closed + 2 if closed != -1 else end
 
 
 def annotate_scripture(text: str, book: str, chapter: int, root: Path = ROOT) -> tuple[str, list]:
@@ -259,24 +293,25 @@ def annotate_scripture(text: str, book: str, chapter: int, root: Path = ROOT) ->
         for m in _QUOTE_RE.finditer(line):
             if m.start() < pos:
                 continue
-            after = line[m.end():]
+            end = _after_link(line, m.start(), m.end())
+            after = line[end:]
             if _REF_AFTER_RE.match(after):
                 continue
             ref = locate(m.group(1), book, chapter, root)
             if not ref:
                 continue
-            pieces.append(line[pos:m.end()])
+            pieces.append(line[pos:end])
             near = _NEAR_REF_RE.match(after)
             if near and near.group(2) == ref.removesuffix("節"):
                 # 「起初，神創造天地」開始（第1節）→「起初，神創造天地」（1節）開始：節數搬到引句後面，不重複
                 pieces.append(f"（{ref}）{near.group(1)}")
-                pos = m.end() + near.end()
+                pos = end + near.end()
             elif after.startswith("（"):
                 pieces.append(f"（{ref}；")
-                pos = m.end() + 1
+                pos = end + 1
             else:
                 pieces.append(f"（{ref}）")
-                pos = m.end()
+                pos = end
             added.append((m.group(1), ref))
         pieces.append(line[pos:])
         out_lines.append("".join(pieces))
@@ -285,7 +320,7 @@ def annotate_scripture(text: str, book: str, chapter: int, root: Path = ROOT) ->
 
 def present(org: str, book: str, chapter: int, root: Path = ROOT) -> str:
     """render_chapter 用：代號換名稱＋經文引句補節數。"""
-    text, _ = replace_codes(org)
+    text, _ = replace_codes(org, chapter_raw_texts(book, chapter, root))
     text, _ = annotate_scripture(text, book, chapter, root)
     return text
 
@@ -300,7 +335,8 @@ def process_markdown(md: str, book: str, chapter: int, root: Path = ROOT):
     m = _ORG_BLOCK_RE.search(md)
     if not m:
         return md, 0, []
-    body, codes = replace_codes(m.group(2))
+    raw_texts = chapter_raw_texts(book, chapter, root)
+    body, codes = replace_codes(m.group(2), raw_texts)
     body, quotes = annotate_scripture(body, book, chapter, root)
     new = md[:m.start(2)] + body + md[m.end(2):]
     # 參考資料的「代號：」說明行：正文已沒有代號就換成「資料來源：」行
@@ -312,7 +348,7 @@ def process_markdown(md: str, book: str, chapter: int, root: Path = ROOT):
     if ref_m:
         lines = ref_m.group(1).splitlines()
         urls = [l.strip() for l in lines if l.strip().startswith("http")]
-        legend = source_legend(urls, body)
+        legend = source_legend(urls, body, raw_texts)
         kept = [l for l in lines if not l.startswith((SOURCE_LEGEND_PREFIX, "資料來源："))]
         block = "\n".join(([legend] if legend else []) + kept)
         new = new[:ref_m.start(1)] + block + ("\n" if ref_m.group(1).endswith("\n") else "") + new[ref_m.end(1):]

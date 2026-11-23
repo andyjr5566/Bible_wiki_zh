@@ -80,6 +80,11 @@ class AnnotateScriptureTests(unittest.TestCase):
     def test_wikilink_inside_quote(self):
         self.assertEqual("「[[神的靈的角色|神的靈]]運行在水面上」（2節）", self.ann("「[[神的靈的角色|神的靈]]運行在水面上」"))
 
+    def test_quote_as_link_text_gets_verse_after_link(self):
+        self.assertEqual("經文說[[神的靈|「神的靈運行在水面上」]]（2節）。",
+                         self.ann("經文說[[神的靈|「神的靈運行在水面上」]]。"))
+        self.assertEqual("[[神的靈|「神的靈運行在水面上」]]（2節）", self.ann("[[神的靈|「神的靈運行在水面上」]]（2節）"))
+
 
 if __name__ == "__main__":
     unittest.main()

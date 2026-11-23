@@ -189,7 +189,7 @@ SOURCE_LEGEND = (
 )
 
 
-def source_legend(references, organization=None):
+def source_legend(references, organization=None, raw_texts=None):
     """參考資料開頭的說明行。
 
     2026-11-22 分層寫法：正文改寫來源名稱（黃迦勒、拾穗……）、不再寫代號，說明行就改成
@@ -197,7 +197,7 @@ def source_legend(references, organization=None):
     代號，照舊輸出「代號：」行，讀者才看得懂。organization 為 None 時視為舊章。
     """
     if organization is not None and not _codes_left(organization):
-        return source_names.references_legend(references)
+        return source_names.references_legend(references, raw_texts=raw_texts)
     parts = [
         f"{code}＝{label}"
         for code, pattern, label in SOURCE_LEGEND
@@ -351,7 +351,8 @@ def render_chapter(verse_links_payload, chapter_content, *, raw_verses=None, map
     blocks.append("---")
     organization_block = f"## 本章整理\n\n{organization}"
     if references:
-        legend = source_legend(references, organization)
+        legend = source_legend(references, organization, present_organization.chapter_raw_texts(
+            canonical_book_name(book), int(chapter)))
         organization_block += "\n\n**參考資料**\n" + "\n".join(
             ([legend] if legend else []) + references
         )

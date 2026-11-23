@@ -42,7 +42,7 @@ RECEIPT_NAME = "claims_receipt.json"
 
 # 「」外的來源標記。GT 的子來源（書名、作者）都在 GT 原檔裡。
 SOURCE_RE = re.compile(
-    r"CT|GT|KC|BH|KingComments|BibleHub|《[^》]{1,30}》|丁良才|黃迦勒|雷氏|丁道爾|啟導本|精讀本|串珠|李道生|馬唐納|馬有藻")
+    r"CT|GT|KC|BH|KingComments|BibleHub|《[^》]{1,30}》|丁良才|黃迦勒|周安娜|雷氏|丁道爾|啟導本|精讀本|串珠|李道生|馬唐納|馬有藻")
 SOURCE_FILE_PREFIX = {"CT": "ccbiblestudy_CT_", "KC": "kingcomments_", "BH": "biblehub_study_",
                       "KingComments": "kingcomments_", "BibleHub": "biblehub_study_"}
 ENGLISH_PREFIXES = ("kingcomments_", "biblehub_study_")
