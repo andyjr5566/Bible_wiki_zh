@@ -15,7 +15,10 @@
 - FOOTNOTE：一段裡有 4 個以上帶來源的括號（「……（CT）。……（KC）。……（《精讀本》）」），
   是 SAYLIST 的另一端——每句尾掛一個出處，讀起來像註腳堆；同一家連講時點名一次、同見解合句。
 - SAYLIST：一段裡有 3 處以上「X說」——同一件事各家一句排成清單，正是要改掉的寫法；
-  看法相同的應合成一句、出處併在句尾。
+  看法相同的引一兩家原句、其他家寫「也這樣解釋」。後面緊接「」原句的「X說」不算（那是要的寫法）。
+- NAMEONLY：掛名卻看不到來源原話的句子——作者自己的結論後面掛一串來源名（聯名括號
+  「（BibleHub、丁良才）」）、幾家來源當主語（「BibleHub、黃迦勒與拾穗綜合……理解為」），或「部分學者認為……
+  （X）」，而且同一句裡沒有 8 字以上的「」原句。使用者 2026-11-23：掛名的說法要先引原句、再下總結。
 - LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
 - OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
 - JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
@@ -60,12 +63,12 @@ LINK_FOLDER = ROOT / "link_folder"
 
 # 2026-11-22 分層寫法：正文改寫名稱（黃迦勒、拾穗、KingComments、BibleHub），代號與名稱都算來源標籤，
 # 否則改寫後的章節 LEAD／OPEN 與密度指標會看不見來源。
-SOURCE_LABEL_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH|STEP|KingComments|BibleHub|黃迦勒|拾穗)(?![A-Za-z])")
+SOURCE_LABEL_RE = re.compile(r"(?<![A-Za-z])(CT|GT|KC|BH|STEP|KingComments|BibleHub|黃迦勒|周安娜|拾穗)(?![A-Za-z])")
 # GT 子來源的作者（raw 標記「──丁良才《…》」的作者欄，出現 ≥3 次者）與常見簡稱。
 SOURCE_AUTHORS = (
     "蔡哲民|丁良才|唐佑之|李道生|華爾頓|柯勒|艾基斯|包忠傑|賈斯樂郝威|賈斯樂|郝威|倪柝聲|張向晨"
     "|王國顯|蘇佐揚|馬唐納|黃共明|陳則信|葉靈力|曾祥新|何曉東|馬有藻|趙世光|衛恩禮|陳瑞庭|張慕皚"
-    "|巴斯德|石新我|賈玉銘|雷建生|鄭天福|陳希曾|李慕聖|克萊格季納|江守道|黃迦勒|丁道爾"
+    "|巴斯德|石新我|賈玉銘|雷建生|鄭天福|陳希曾|李慕聖|克萊格季納|江守道|黃迦勒|周安娜|丁道爾"
 )
 SOURCE_NAME_RE = re.compile(
     r"(?<![A-Za-z])(?:CT|GT|KC|BH|STEP|BibleHub|Kingcomments|KingComments|拾穗)(?![A-Za-z])"
@@ -77,6 +80,24 @@ SAY_RE = re.compile(
     r"(?:說|認為|指出|主張|提到|強調|解作|解釋|表示|寫道|記載|註)"
 )
 SAYLIST_MIN = 3
+# 「X說：「……」」：後面緊接原句的點名是要的寫法，不算進 SAYLIST
+SAY_THEN_QUOTE_RE = re.compile(r"^[：:，,]?\s*「")
+# NAMEONLY（掛名卻沒有原句）
+_NAME_ALT = SOURCE_NAME_RE.pattern + r"|黃迦勒|KingComments"
+NAME_ANY_RE = re.compile(_NAME_ALT)
+_NAME_SEP = r"[、，,；;與和及跟\s]|以及|還有|等"
+SUBJECT_LIST_RE = re.compile(
+    r"(?:" + _NAME_ALT + r")(?:\s*(?:" + _NAME_SEP + r")\s*(?:" + _NAME_ALT + r"))+"
+    r"[^。！？「」]{0,6}?(?:都|皆|均|一致|綜合|同樣|也)?"
+    r"(?:說|認為|指出|主張|解釋|理解|讀|視為|看作|強調|綜合|歸納|提到|一致)")
+GENERIC_SCHOLAR_RE = re.compile(
+    r"(?:部分|有些|有的|多數|不少|許多|一些|各家|多位|多家|幾家|有)(?:的)?"
+    r"(?:學者|註釋家|註釋書|註釋|解經家|解經者|釋經者)"
+    r"[^。！？]{0,4}?(?:認為|主張|指出|理解|解釋|看作|視為|讀作|說)")
+# 句號在「」裡面不斷句
+SENTENCE_RE = re.compile(r"(?:「[^」]*」|[^。！？「]|「)+[。！？]?")
+NAMEONLY_QUOTE_MIN = 8
+SAME_VIEW_RE = re.compile(r"也(?:都)?(?:這樣|如此|同樣|是這個意思)|同樣(?:這樣)?(?:解釋|說|認為)")
 PAREN_RE = re.compile(r"（[^（）]*）")
 FOOTNOTE_MIN = 4
 QUOTE_RE = re.compile(r"「[^」]*」")
@@ -168,6 +189,45 @@ def _pattern_hits(patterns, text):
     return hits
 
 
+def _count_says(text):
+    """「X說」次數；後面緊接「」原句的不算。text 已是 _outside_quotes 後的字串。"""
+    return sum(1 for m in SAY_RE.finditer(text) if not SAY_THEN_QUOTE_RE.match(text[m.end():]))
+
+
+def _joint_paren(sentence):
+    for m in PAREN_RE.finditer(sentence):
+        inner = m.group(0)[1:-1]
+        names = {n.group(0) for n in NAME_ANY_RE.finditer(inner)}
+        rest = re.sub(_NAME_SEP, "", NAME_ANY_RE.sub("", inner))
+        if len(names) >= 2 and len(rest) <= 4:
+            return True
+    return False
+
+
+def name_only_sentences(text):
+    """掛名卻看不到原話的句子：[(原因, 句子)]。"""
+    hits, prev_quoted = [], False
+    for sentence in SENTENCE_RE.findall(_plain(text)):
+        quoted = any(len(q) - 2 >= NAMEONLY_QUOTE_MIN for q in QUOTE_RE.findall(sentence))
+        # 「丁良才說：「……」CT、《啟導本》也這樣解釋。」：接在原句後面的「也這樣解釋」是要的寫法
+        echo = prev_quoted and SAME_VIEW_RE.search(sentence)
+        prev_quoted = quoted
+        if quoted or echo:
+            continue
+        outside = _outside_quotes(sentence)
+        if _joint_paren(sentence):
+            reason = "聯名括號"
+        elif SUBJECT_LIST_RE.search(outside):
+            reason = "多家當主語"
+        elif GENERIC_SCHOLAR_RE.search(outside) and any(
+                NAME_ANY_RE.search(m.group(0)) for m in PAREN_RE.finditer(sentence)):
+            reason = "泛稱學者"
+        else:
+            continue
+        hits.append((reason, sentence.strip()))
+    return hits
+
+
 def organization_of(md_text):
     match = ORG_RE.search(md_text)
     return match.group(1).strip() if match else None
@@ -179,11 +239,12 @@ def audit_organization(org):
     chars = sum(len(_plain(t)) for _k, t in prose)
     labels = sum(len(SOURCE_LABEL_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose)
     names = sum(len(SOURCE_NAME_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose)
-    says_per = [len(SAY_RE.findall(_outside_quotes(_plain(t)))) for _k, t in prose]
+    says_per = [_count_says(_outside_quotes(_plain(t))) for _k, t in prose]
     saylist = [_plain(t)[:60] for (_k, t), n in zip(prose, says_per) if n >= SAYLIST_MIN]
     footnote = [_plain(t)[:60] for _k, t in prose
                 if sum(1 for m in PAREN_RE.finditer(_plain(t)) if SOURCE_NAME_RE.search(m.group(0)))
                 >= FOOTNOTE_MIN]
+    nameonly = [f"{reason}「{sentence[:70]}」" for _k, t in prose for reason, sentence in name_only_sentences(t)]
     paragraphs = [t for k, t in prose if k in ("para", "callout")]
     label_led = [t for t in paragraphs if _starts_with_label(t)]
 
@@ -221,6 +282,7 @@ def audit_organization(org):
         "say_density": round(1000 * sum(says_per) / chars, 1) if chars else 0.0,
         "saylist": saylist,
         "footnote": footnote,
+        "nameonly": nameonly,
         "paragraphs": len(paragraphs),
         "label_led": len(label_led),
         "label_led_pct": round(100 * len(label_led) / len(paragraphs)) if paragraphs else 0,
@@ -352,6 +414,7 @@ def _print_chapter_summary(rows, show_list):
           f"｜「X說」每千字 {round(1000 * says / chars, 1) if chars else 0}"
           f"｜SAYLIST {sum(len(r['saylist']) for r in rows)}"
           f"｜FOOTNOTE {sum(len(r['footnote']) for r in rows)}"
+          f"｜NAMEONLY {sum(len(r['nameonly']) for r in rows)}"
           f"｜代號開頭段落 {round(100 * led / paras) if paras else 0}%"
           f"｜缺導覽段 {sum(1 for r in rows if not r['lead'])}"
           f"｜小節以代號開頭 {sum(len(r['open_label']) for r in rows)}/{sum(r['sections'] for r in rows)}"
@@ -360,11 +423,11 @@ def _print_chapter_summary(rows, show_list):
     if show_list:
         for r in rows:
             print(f"- {r['path']}：每千字 {r['label_density']}｜含書名 {r['name_density']}"
-                  f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜FOOTNOTE {len(r['footnote'])}｜代號開頭 {r['label_led_pct']}%"
+                  f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜FOOTNOTE {len(r['footnote'])}｜NAMEONLY {len(r['nameonly'])}｜代號開頭 {r['label_led_pct']}%"
                   f"｜導覽 {'有' if r['lead'] else '缺'}｜小節以代號開頭 {len(r['open_label'])}/{r['sections']}"
                   f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}")
             for hit in ([f"SAYLIST「{s}…」" for s in r["saylist"]] + [f"FOOTNOTE「{s}…」" for s in r["footnote"]]
-                        + r["jargon"] + r["style"]):
+                        + [f"NAMEONLY {s}" for s in r["nameonly"]] + r["jargon"] + r["style"]):
                 print(f"    {hit}")
 
 

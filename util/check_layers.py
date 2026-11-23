@@ -38,6 +38,11 @@ EVAL_RE = re.compile(
     r"說得(?:最|更|很|極)?(?:尖|狠|好|妙|直接|透|精彩|清楚|好記|實際)"
     r"|補(?:了)?一刀|補一筆|補一句關鍵|一針見血|一語道破|點破了?|問得(?:更)?狠"
     r"|很誠實|很有分量|很有意思|很務實|數得很細|轉得很|最好記|最精彩|列得最全|最具體的推測"
+    # 使用者 2026-11-23：替來源的話定性（說得更直白、進一步：、提醒這件事的分量）也是評語，寫「X 說」就好
+    r"|說得(?:更|最|很|極)[一-鿿]{1,2}|講得(?:更|最|很)|說得直白|直白"
+    r"|進一步[：:]|提醒[^。，\n]{0,10}分量|另給(?:了)?一個"
+    r"|給了(?:一個)?[^。，「」\n]{0,8}(?:評價|譯法|答案|保留|比喻)"
+    r"|打了(?:一)?個[^。，\n]{0,4}比方|很(?:實際|樸素|生動)的|就有了意思|有意思的是"
 )
 # 經節括號：同章（1節、第3-5節、11-12節）或他卷簡稱（詩33:9、林後6:14）；可以是 [[連結|顯示文字]]
 _REF = r"(?:第?\d+(?:[-–]\d+)?(?:[、,]\d+(?:[-–]\d+)?)*節|[一-鿿]{1,2}\d+:\d+(?:[-–]\d+)?(?:[、,]\d+)*)"
@@ -120,7 +125,9 @@ def audit(org: str, book: str, chapter: int, root: Path = ROOT) -> Report:
         verses = _verses(m.group(2), book, chapter, root)
         if verses is not None and not _quote_in(m.group(1), verses):
             report.add("SCRQ", f"「{m.group(1)[:30]}」（{m.group(2)}）")
-    for m in EVAL_RE.finditer(text):
+    # 評語只看作者自己的話：「」原句裡的字不算
+    outside = re.sub(r"「[^」\n]*」", lambda q: "「" + "　" * (len(q.group(0)) - 2) + "」", text)
+    for m in EVAL_RE.finditer(outside):
         report.add("EVAL", text[max(0, m.start() - 15):m.end() + 15].replace("\n", " "))
     spans = source_names.find_names(text)
     for m in re.finditer(r"《[^》\n]{1,30}》", text):

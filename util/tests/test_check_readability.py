@@ -93,6 +93,25 @@ class OrganizationAuditTests(unittest.TestCase):
         self.assertEqual(b["says"], 0)
         self.assertEqual(b["saylist"], [])
 
+    def test_name_only_attribution_is_flagged_quote_first_is_not(self):
+        # 使用者 2026-11-23：只有結論＋一串來源名，讀者看不到各家實際說了什麼
+        merged = ("### 虹（v13）\n\n虹不是洪水後才第一次出現，神是在這時才指定它作立約的記號"
+                  "（丁良才、CT、《啟導本》、《精讀本》）。\n")
+        subjects = "### 創造（v1）\n\nBibleHub、黃迦勒與拾穗綜合整本聖經的用法，進一步理解為從無到有的創造。\n"
+        generic = "### 神（v1）\n\n部分學者認為這裡隱含三位一體的啟示（丁良才《創世紀註釋》）。\n"
+        quoted = ("### 虹（v13）\n\n丁良才說：「先前未必無虹，當時神才把虹當作立約的證據。」"
+                  "CT、《啟導本》也這樣解釋。所以虹早就有，神這時才指定它作立約的記號。\n")
+        self.assertEqual(len(cr.audit_organization(merged)["nameonly"]), 1)
+        self.assertEqual(len(cr.audit_organization(subjects)["nameonly"]), 1)
+        self.assertEqual(len(cr.audit_organization(generic)["nameonly"]), 1)
+        self.assertEqual(cr.audit_organization(quoted)["nameonly"], [])
+
+    def test_say_followed_by_quote_is_not_a_list(self):
+        quoted = ("### 虹（v13）\n\n丁良才說：「先前未必無虹，當時神才把虹當作立約的證據。」"
+                  "《啟導本》說：「神只是指定天上的虹為立約的記號。」"
+                  "《雷氏研讀本》說：「極可能是一種新的自然現象。」\n")
+        self.assertEqual(cr.audit_organization(quoted)["saylist"], [])
+
     def test_footnote_heap_is_flagged(self):
         heap = ("### 一（v1）\n\n三年表示少壯（CT）。也是牲畜成熟的年期（《啟導本》）。"
                 "這五樣是獻祭的主要牲畜（丁良才）。鳥沒有劈開可能因為太小（《雷氏研讀本》）。\n")
