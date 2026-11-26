@@ -96,6 +96,9 @@ GENERIC_SCHOLAR_RE = re.compile(
     r"(?:部分|有些|有的|多數|不少|許多|一些|各家|多位|多家|幾家|有)(?:的)?"
     r"(?:學者|註釋家|註釋書|註釋|解經家|解經者|釋經者)"
     r"[^。！？]{0,4}?(?:認為|主張|指出|理解|解釋|看作|視為|讀作|說)")
+# 單一來源當主語、後面是轉述（沒有原句）：「《丁道爾》認為，第24節的三類動物……」（創1 實例）
+SINGLE_SAY_RE = re.compile(
+    r"(?:" + _NAME_ALT + r")[^。！？「」，,]{0,6}?(?:說(?![法明])|認為|指出|主張|解釋|提到|寫道|讀成|看作|視為)")
 # 句號在「」裡面不斷句
 SENTENCE_RE = re.compile(r"(?:「[^」]*」|[^。！？「]|「)+[。！？]?")
 NAMEONLY_QUOTE_MIN = 8
@@ -251,6 +254,8 @@ def name_only_sentences(text):
             reason = "聯名括號"
         elif SUBJECT_LIST_RE.search(outside):
             reason = "多家當主語"
+        elif SINGLE_SAY_RE.search(outside) and not SAME_VIEW_RE.search(outside):
+            reason = "單家轉述"
         elif GENERIC_SCHOLAR_RE.search(outside) and any(
                 NAME_ANY_RE.search(m.group(0)) for m in PAREN_RE.finditer(sentence)):
             reason = "泛稱學者"

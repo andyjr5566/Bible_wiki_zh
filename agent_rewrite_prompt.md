@@ -321,7 +321,7 @@ goal 的完成條件：範圍內每章都有 `本章整理改版` commit；`rewr
    存成 `.tmp/rewrite/書N_org.md`（不含標題）。
 2. 程式列清單（找得到的一定要處理）：
    ```text
-   python util/check_readability.py .tmp/rewrite/書N_org.md --list    # NAMEONLY：掛名卻沒有原話；CROWD：多家原話擠一段；SAYLIST
+   python util/check_readability.py .tmp/rewrite/書N_org.md --list    # NAMEONLY：掛名卻沒有原話（含單家轉述）；CROWD：多家原話擠一段；SAYLIST
    python util/check_layers.py 書名 N --file .tmp/rewrite/書N_org.md  # EVAL：替來源下評語、定性
    ```
    程式抓不到全部：作者自己的鋪陳、比喻、評價要從頭到尾讀一遍本章整理才找得到。

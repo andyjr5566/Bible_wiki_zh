@@ -106,6 +106,17 @@ class OrganizationAuditTests(unittest.TestCase):
         self.assertEqual(len(cr.audit_organization(generic)["nameonly"]), 1)
         self.assertEqual(cr.audit_organization(quoted)["nameonly"], [])
 
+    def test_single_source_paraphrase_is_flagged(self):
+        # 創1 實例（2026-11-27）：單一來源＋認為／指出＋轉述，沒有原話
+        para = "### 第六天（v24-25）\n\n《丁道爾》認為，第24節的三類動物可能廣泛而言，是指家畜、小動物和野獸。\n"
+        quoted = ("### 第六天（v24-25）\n\n第24節的三類動物，「可能廣泛而言，是指家畜、小動物和野獸」（《丁道爾》）。\n")
+        intro = "### 我們（v26）\n\n賈斯樂郝威列出幾種說法。有人說這是神向天使說話，他認為：「這種解釋並不太對」。\n"
+        hits = cr.audit_organization(para)["nameonly"]
+        self.assertEqual(len(hits), 1)
+        self.assertIn("單家轉述", hits[0])
+        self.assertEqual(cr.audit_organization(quoted)["nameonly"], [])
+        self.assertEqual(cr.audit_organization(intro)["nameonly"], [])
+
     def test_several_sources_quoted_in_one_paragraph_is_crowded(self):
         # 使用者 2026-10-28、11-23：參考資料全部塞成一段會看起來很混亂
         crowded = ("### 空虛混沌（v2）\n\n認為一開始就是未成形的，拾穗說：「這強調的是一種荒蕪而空曠的狀態。」"
