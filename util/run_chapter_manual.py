@@ -617,7 +617,8 @@ def _check_chapter(ctx, problems, warnings, rewrite_aliases=True):
 # 可讀性報告裡會擋新章的項目（2026-11 對創～書六卷 211 章、3,363 條目實測都是 0）
 READABILITY_CHAPTER_ERRORS = (("lead", "缺導覽段（第一個 ### 前要有一段不以來源代號開頭的白話導覽）"),
                               ("jargon", "STEP 寫法沒轉白話"), ("style", "AI 腔／對仗／編輯口吻"),
-                              ("footnote", "一段 4 個以上帶來源的括號（註腳堆）"))
+                              ("footnote", "一段 4 個以上帶來源的括號（註腳堆）"),
+                              ("stack", "引號黏著引號（補字接成句子，或改用表格）"))
 READABILITY_ENTRY_ERRORS = ("E-節", "E-STYLE", "E-JARGON")
 # 只提醒：SAYLIST（創世記改版後仍有 14 段，改版標準是「看過、通常改到 0」）、小節以代號開頭、
 # E-本章（已改版條目仍有 9 個，多是引句或專名裡的「本章」）、E-概述欠帳（啟發式）
