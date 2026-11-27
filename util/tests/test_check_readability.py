@@ -154,6 +154,18 @@ class OrganizationAuditTests(unittest.TestCase):
         self.assertEqual(row["paragraphs"], 2)
         self.assertEqual(row["label_led"], 2)
 
+    def test_stacked_quotes_are_flagged(self):
+        org = ("### 一（v1）\n\n『形像』「指裏面的性情，包括心思」（黃迦勒）。\n\n"
+               "『形像』是指「裏面的性情，包括心思」（黃迦勒）。\n\n"
+               "這字有『跌倒者』『墮落者』的意思。\n")
+        row = cr.audit_organization(org)
+        self.assertEqual(len(row["stack"]), 1)
+        self.assertEqual(row["frag"], [])
+
+    def test_fragment_pile_is_flagged(self):
+        org = "### 一（v1）\n\n" + "".join(f"甲「第{i}句話」，" for i in range(6)) + "。\n"
+        self.assertEqual(len(cr.audit_organization(org)["frag"]), 1)
+
     def test_mermaid_and_tables_are_ignored(self):
         org = ("### 一（v1）\n\n經文說神領他們出來。\n\n"
                "| 來源 | 看法 |\n|---|---|\n| CT | 甲 |\n\n"

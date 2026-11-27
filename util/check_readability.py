@@ -21,6 +21,10 @@
   （X）」，而且同一句裡沒有 8 字以上的「」原句。使用者 2026-11-23：掛名的說法要先引原句、再下總結。
 - CROWD：同一段裡有兩家以上各自的「」原句——多家原話擠成一段。使用者 2026-10-28、2026-11-23 都說過：
   每一家的原話各自成段（段首點名是誰），總結另起一段；同見解只寫「X、Y 也這樣解釋」、不另引的不算。
+- STACK：引號和引號黏在一起、中間沒有字把它們接成句子（『形像』「指裏面的性情……」、
+  「……」「……」），其中一邊是 6 字以上的「」原句。讀者分不出哪個是詞、哪個是誰的話（使用者 2026-11-27
+  創1〈什麼是神的形像？〉）。修法：補上連接的字寫成句子；對照的材料改用表格。『A』『B』這種詞的並列不算。
+- FRAG：一段裡有 6 處以上「」——原話被切成碎片堆在一起，通常該拆段或改用表格。
 - LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
 - OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
 - JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
@@ -265,6 +269,24 @@ def name_only_sentences(text):
     return hits
 
 
+STACK_GAP_RE = re.compile(r"\s*[：:]?\s*")
+STACK_QUOTE_MIN = 6
+FRAG_MIN = 6
+
+
+def stacked_quotes(text):
+    """引號黏著引號（中間只有空白或冒號），且其中一邊是 6 字以上的「」原句。"""
+    spans = [(m.start(), m.end(), True, len(m.group(0)) - 2) for m in QUOTE_RE.finditer(text)]
+    masked = QUOTE_RE.sub(lambda m: "＃" * len(m.group(0)), text)
+    spans += [(m.start(), m.end(), False, 0) for m in re.finditer(r"『[^』]*』", masked)]
+    spans.sort()
+    hits = []
+    for a, b in zip(spans, spans[1:]):
+        if STACK_GAP_RE.fullmatch(text[a[1]:b[0]]) and any(q and n >= STACK_QUOTE_MIN for _s, _e, q, n in (a, b)):
+            hits.append(text[a[0]:b[1]][:60])
+    return hits
+
+
 def organization_of(md_text):
     match = ORG_RE.search(md_text)
     return match.group(1).strip() if match else None
@@ -284,6 +306,8 @@ def audit_organization(org):
     nameonly = [f"{reason}「{sentence[:70]}」" for _k, t in prose for reason, sentence in name_only_sentences(t)]
     crowd = [f"{'、'.join(srcs)}「{_plain(t)[:50]}」" for k, t in prose
              if k in ("para", "callout") and len(srcs := quoted_sources(t)) >= 2]
+    stack = [h for _k, t in prose for h in stacked_quotes(_plain(t))]
+    frag = [_plain(t)[:50] for _k, t in prose if len(QUOTE_RE.findall(_plain(t))) >= FRAG_MIN]
     paragraphs = [t for k, t in prose if k in ("para", "callout")]
     label_led = [t for t in paragraphs if _starts_with_label(t)]
 
@@ -323,6 +347,8 @@ def audit_organization(org):
         "footnote": footnote,
         "nameonly": nameonly,
         "crowd": crowd,
+        "stack": stack,
+        "frag": frag,
         "paragraphs": len(paragraphs),
         "label_led": len(label_led),
         "label_led_pct": round(100 * len(label_led) / len(paragraphs)) if paragraphs else 0,
@@ -460,16 +486,20 @@ def _print_chapter_summary(rows, show_list):
           f"｜缺導覽段 {sum(1 for r in rows if not r['lead'])}"
           f"｜小節以代號開頭 {sum(len(r['open_label']) for r in rows)}/{sum(r['sections'] for r in rows)}"
           f"｜JARGON {sum(len(r['jargon']) for r in rows)}"
-          f"｜STYLE {sum(len(r['style']) for r in rows)}")
+          f"｜STYLE {sum(len(r['style']) for r in rows)}"
+          f"｜STACK {sum(len(r['stack']) for r in rows)}"
+          f"｜FRAG {sum(len(r['frag']) for r in rows)}")
     if show_list:
         for r in rows:
             print(f"- {r['path']}：每千字 {r['label_density']}｜含書名 {r['name_density']}"
                   f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜FOOTNOTE {len(r['footnote'])}｜NAMEONLY {len(r['nameonly'])}｜CROWD {len(r['crowd'])}｜代號開頭 {r['label_led_pct']}%"
                   f"｜導覽 {'有' if r['lead'] else '缺'}｜小節以代號開頭 {len(r['open_label'])}/{r['sections']}"
-                  f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}")
+                  f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}"
+                  f"｜STACK {len(r['stack'])}｜FRAG {len(r['frag'])}")
             for hit in ([f"SAYLIST「{s}…」" for s in r["saylist"]] + [f"FOOTNOTE「{s}…」" for s in r["footnote"]]
                         + [f"NAMEONLY {s}" for s in r["nameonly"]] + [f"CROWD {s}" for s in r["crowd"]]
-                        + r["jargon"] + r["style"]):
+                        + r["jargon"] + r["style"]
+                        + [f"STACK「{s}」" for s in r["stack"]] + [f"FRAG「{s}…」" for s in r["frag"]]):
                 print(f"    {hit}")
 
 
