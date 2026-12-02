@@ -56,10 +56,10 @@ npm.cmd run hydro:check
 blender --background --factory-startup --python scripts/blender/build_relief.py
 ```
 
-城址採用依[位置考證](位置考證.md)的裁決。若要從提案重做第二版城邑裁決，先執行 `node scripts/apply-city-rulings.mjs`。改了底璧、西緬或加拿河的實例輸入時，先執行 `npm.cmd run examples`。`geometry-v0.json` 保留固定的勘地停駐點，必要時用 `npm.cmd run geometry` 由示意稿重建。
+城址採用依[位置考證](位置考證.md)的裁決。若要從提案重做第二版城邑裁決，先執行 `node scripts/apply-city-rulings.mjs`。幾何重建使用[固定輸入](spec/geometry-v1-fixed-inputs.json)中的勘地停駐點、未得之地清單及加拿河試算摘要。
 
 ```powershell
-node scripts/build-geometry-v1.mjs
+npm.cmd run geometry
 python -B scripts/render-geometry-v1.py
 npm.cmd run build
 ```

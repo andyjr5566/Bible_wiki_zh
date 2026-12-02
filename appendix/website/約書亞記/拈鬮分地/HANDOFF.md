@@ -12,7 +12,7 @@
 - 2026-12-01 晚：階段 2 完成並發佈樣張版本 2（同一連結），等使用者試用回饋，再進階段 3（整理區、新手教學、暗色模式、直達連結、單檔大小）與階段 4（交叉驗收、掛載）。Sol 幾何的 Codex session：`01a231ea-f758-7121-a902-8a7963390cee`。
 - 各執行者的 thread／session：Neon `96378963-b6fd-490b-89cb-63cfee4d4940`；Hydrogen `635c7945-f785-4178-86d1-9799d926d366`；Codex 每次新開。
 - 2026-12-02：階段 3、4 完成（細節在 `進度.md`）。樣張版本 5。已掛載到書13–21、民32／34／35（士1、代上6 主檔建好後自動生效）。**尚未 commit**，等使用者指示。Sol（4D 之後）的 Codex session：`01a2338d-f2cd-7621-baee-5fd89d0e7a03`。
-- 重跑 `appendix/website/build.py` 會把 `index.md`「從亞當到耶穌」那一行縮短、把書24 移位，跑完要照 HEAD 還原那兩行。`src/data/examples.json`、`geometry-v0.json` 仍被 `scripts/build-geometry-v1.mjs` 讀，不可刪。
+- 重跑 `appendix/website/build.py` 會把 `index.md`「從亞當到耶穌」那一行縮短、把書24 移位，跑完要照 HEAD 還原那兩行。本站正式幾何用 `npm.cmd run geometry` 重出，固定輸入位在 `spec/geometry-v1-fixed-inputs.json`。
 
 ## 呼叫方式（從 repo 根目錄 `C:\Obsidian\Hermes\scripture` 跑）
 
