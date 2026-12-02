@@ -1,0 +1,9 @@
+/node_modules/
+/dist/
+/collect/openbible/*.jsonl
+/collect/natural-earth/*.geojson
+/collect/terrain-tiles/*
+!/collect/terrain-tiles/SOURCE.md
+/tools/out/
+/lab/preview-*.html
+/design/*.png

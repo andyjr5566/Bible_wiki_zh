@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="900" viewBox="0 0 1180 900">
+  <defs>
+    <style>
+      .h1 { font: 700 22px 'Noto Serif TC', 'Songti TC', serif; fill: #22252a; }
+      .sub { font: 400 13px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #575b63; }
+      .sec { font: 700 14px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; }
+      .cap { font: 500 12px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #3e4249; }
+      .dim { font: 400 11px ui-monospace, 'Cascadia Mono', Consolas, monospace; fill: #575b63; }
+      .map-d-city { font: 700 14px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4px; stroke-linejoin: round; }
+      .map-d-sel  { font: 700 15px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4.5px; stroke-linejoin: round; }
+      .map-d-tribe{ font: 700 16px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4.5px; stroke-linejoin: round; }
+      .map-m-city { font: 700 15px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4px; stroke-linejoin: round; }
+      .map-m-sel  { font: 700 16px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4.5px; stroke-linejoin: round; }
+      .map-m-tribe{ font: 700 16px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; paint-order: stroke; stroke: #fbfaf7; stroke-width: 4.5px; stroke-linejoin: round; }
+      .touch-ring { fill: none; stroke: #284a7c; stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 3; }
+    </style>
+    <!-- Subtle simulated terrain midtone with hillshade ribs -->
+    <linearGradient id="terr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ded8c5"/>
+      <stop offset="50%" stop-color="#cfc7b2"/>
+      <stop offset="100%" stop-color="#c4bba3"/>
+    </linearGradient>
+    <pattern id="terr-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#783c2a" fill-opacity="0.08"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#783c2a" stroke-width="2" stroke-opacity="0.62"/>
+    </pattern>
+    <radialGradient id="cluster-halo">
+      <stop offset="0%" stop-color="#c98d34" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#c98d34" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#c98d34" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1180" height="900" fill="#f4f3ef"/>
+  <rect x="20" y="18" width="1140" height="864" rx="12" fill="#fbfaf7" stroke="#d6d3ca"/>
+
+  <!-- Header -->
+  <text x="44" y="56" class="h1">《拈鬮分地》地圖符號 1:1 實際顯示尺寸樣張</text>
+  <text x="44" y="78" class="sub">本圖以 100% 原寸（1 SVG 單位 = 1 CSS px）繪製於暈渲地形中調上；藍色虛線圓為 44×44 px 透明觸控熱區示意。</text>
+  <line x1="44" y1="94" x2="1136" y2="94" stroke="#d6d3ca"/>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL A: DESKTOP 1:1 (1440x900) -->
+  <!-- ====================================================================== -->
+  <g transform="translate(44, 112)">
+    <text x="0" y="14" class="sec">A. 桌機實際顯示尺寸（1440×900）— 城點 14px、利未 15px、取得 16px、選取本體 18px／紅環 32px、地名 14px、支派名 16px</text>
+    <rect x="0" y="24" width="1092" height="334" rx="10" fill="url(#terr-bg)" stroke="#b9b5aa"/>
+
+    <!-- Row 1: Cities, States, Landmarks, Surveyor -->
+    <text x="18" y="48" class="cap">城邑與互動狀態（含 3.5px 淺描邊與 44px 熱區）</text>
+
+    <!-- Default city 14px -->
+    <g transform="translate(56, 92)">
+      <circle r="22" class="touch-ring"/>
+      <circle r="7" fill="#22252a" stroke="#fbfaf7" stroke-width="3.5"/>
+      <text x="14" y="5" class="map-d-city">吉甲</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">預設 14px</text>
+    </g>
+
+    <!-- Hover city -->
+    <g transform="translate(178, 92)">
+      <circle r="11.5" fill="none" stroke="#22252a" stroke-width="2" stroke-dasharray="3 2.5"/>
+      <circle r="8" fill="#22252a" stroke="#fbfaf7" stroke-width="3.5"/>
+      <text x="16" y="5" class="map-d-city">伯特利</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">滑過 1.15×</text>
+    </g>
+
+    <!-- Selected city: 18px + 32px red ring -->
+    <g transform="translate(324, 92)">
+      <circle r="16" fill="#b53426" fill-opacity="0.14" stroke="#b53426" stroke-width="3"/>
+      <circle r="9" fill="#22252a" stroke="#fbfaf7" stroke-width="3"/>
+      <text x="22" y="5" class="map-d-sel">基色</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">選取 18 / 32px</text>
+    </g>
+
+    <!-- Focus-visible double ring -->
+    <g transform="translate(466, 92)">
+      <circle r="19" fill="none" stroke="#284a7c" stroke-width="3"/>
+      <circle r="16" fill="none" stroke="#fbfaf7" stroke-width="2"/>
+      <circle r="9" fill="#22252a" stroke="#fbfaf7" stroke-width="3"/>
+      <text x="24" y="5" class="map-d-city">希伯崙</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">鍵盤焦點雙環</text>
+    </g>
+
+    <!-- Alt >25km site -->
+    <g transform="translate(616, 92)">
+      <circle r="7" fill="#fbfaf7" fill-opacity="0.88" stroke="#575b63" stroke-width="2.4" stroke-dasharray="3 2.5"/>
+      <text x="14" y="5" class="map-d-city" fill-opacity="0.78">另一說</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">遠距替代說</text>
+    </g>
+
+    <!-- Shiloh tent 22x19 -->
+    <g transform="translate(758, 92)">
+      <circle r="22" class="touch-ring"/>
+      <path d="M-11,8 L0,-11 L11,8 Z" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-11,8 L0,-11 L11,8 Z" fill="#fbfaf7" stroke="#22252a" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="0" y1="-11" x2="0" y2="8" stroke="#22252a" stroke-width="1.6"/>
+      <text x="18" y="5" class="map-d-city">示羅</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">會幕 22×19px</text>
+    </g>
+
+    <!-- 21-man surveyor 20px tall -->
+    <g transform="translate(894, 92)">
+      <g stroke="#fbfaf7" stroke-width="4" stroke-linejoin="round">
+        <circle cx="0" cy="-7" r="3.6" fill="#22252a"/>
+        <path d="M-5.2,9 L-3.6,-2.5 Q0,-5 3.6,-2.5 L5.2,9 Z" fill="#22252a"/>
+      </g>
+      <circle cx="0" cy="-7" r="3.6" fill="#22252a"/>
+      <path d="M-5.2,9 L-3.6,-2.5 Q0,-5 3.6,-2.5 L5.2,9 Z" fill="#22252a"/>
+      <text x="0" y="38" text-anchor="middle" class="dim">勘地人 高20px</text>
+    </g>
+
+    <!-- Tribe Label 16px -->
+    <g transform="translate(1014, 92)">
+      <text x="0" y="6" text-anchor="middle" class="map-d-tribe">便雅憫</text>
+      <text x="0" y="38" text-anchor="middle" class="dim">支派名 16px</text>
+    </g>
+
+    <line x1="18" y1="146" x2="1074" y2="146" stroke="#fbfaf7" stroke-opacity="0.55"/>
+
+    <!-- Row 2: Levite 4 + Refuge + Taken 4 + Judges 1 dual -->
+    <text x="18" y="168" class="cap">利未四組（15px）與逃城外環（26px）</text>
+    <text x="530" y="168" class="cap">取得記載四符號（16px）與士師記 1 章雙記號</text>
+
+    <!-- Aaron circle + refuge -->
+    <g transform="translate(56, 204)">
+      <circle r="13" fill="none" stroke="#fbfaf7" stroke-width="5.2"/>
+      <circle r="13" fill="none" stroke="#b53426" stroke-width="2.6"/>
+      <circle r="7.5" fill="#b53426" stroke="#fbfaf7" stroke-width="2.6"/>
+      <text x="19" y="5" class="map-d-city">希伯崙</text>
+      <text x="0" y="35" text-anchor="middle" class="dim">亞倫＋逃城</text>
+    </g>
+    <!-- Kohath square -->
+    <g transform="translate(186, 204)">
+      <rect x="-7.5" y="-7.5" width="15" height="15" fill="#1c5f82" stroke="#fbfaf7" stroke-width="3.2"/>
+      <text x="14" y="5" class="map-d-city">基色</text>
+      <text x="0" y="35" text-anchor="middle" class="dim">哥轄 方15px</text>
+    </g>
+    <!-- Gershon triangle -->
+    <g transform="translate(298, 204)">
+      <path d="M0,-9 L9,7 L-9,7 Z" fill="#664091" stroke="#fbfaf7" stroke-width="3.2" stroke-linejoin="round"/>
+      <text x="15" y="5" class="map-d-city">基低斯</text>
+      <text x="0" y="35" text-anchor="middle" class="dim">革順 三角</text>
+    </g>
+    <!-- Merari diamond -->
+    <g transform="translate(420, 204)">
+      <path d="M0,-9.5 L9.5,0 L0,9.5 L-9.5,0 Z" fill="#2b6b36" stroke="#fbfaf7" stroke-width="3.2" stroke-linejoin="round"/>
+      <text x="15" y="5" class="map-d-city">比悉</text>
+      <text x="0" y="35" text-anchor="middle" class="dim">米拉利 菱</text>
+    </g>
+
+    <!-- Taken 1: 同住 half circle -->
+    <g transform="translate(558, 204)">
+      <circle r="8" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="5"/>
+      <circle r="8" fill="#fbfaf7" stroke="#783c2a" stroke-width="2.4"/>
+      <path d="M-8,0 A8,8 0 0 0 8,0 Z" fill="#783c2a"/>
+      <text x="0" y="35" text-anchor="middle" class="dim">仍同住 16px</text>
+    </g>
+    <!-- Taken 2: 做苦工 solid square -->
+    <g transform="translate(658, 204)">
+      <rect x="-8" y="-8" width="16" height="16" fill="#783c2a" stroke="#fbfaf7" stroke-width="3.5"/>
+      <text x="0" y="35" text-anchor="middle" class="dim">做苦工 16px</text>
+    </g>
+    <!-- Taken 3: 亞衲人 hollow triangle -->
+    <g transform="translate(758, 204)">
+      <path d="M0,-9.5 L9.5,7.5 L-9.5,7.5 Z" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M0,-9.5 L9.5,7.5 L-9.5,7.5 Z" fill="#fbfaf7" stroke="#783c2a" stroke-width="2.6" stroke-linejoin="round"/>
+      <text x="0" y="35" text-anchor="middle" class="dim">亞衲存留</text>
+    </g>
+    <!-- Taken 4: 攻取 flag -->
+    <g transform="translate(856, 204)">
+      <path d="M-4,9 L-4,-9 L9,-4.5 L-4,0 Z" fill="#783c2a" stroke="#fbfaf7" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-4,9 L-4,-9 L9,-4.5 L-4,0" fill="#783c2a" stroke="#783c2a" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="0" y="35" text-anchor="middle" class="dim">攻取 16px</text>
+    </g>
+    <!-- Dual: Joshua + Judges 1 (Gezer selected) -->
+    <g transform="translate(972, 204)">
+      <circle r="17" fill="#b53426" fill-opacity="0.14" stroke="#b53426" stroke-width="3"/>
+      <rect x="-8" y="-8" width="16" height="16" fill="#783c2a" stroke="#fbfaf7" stroke-width="3"/>
+      <!-- Judges 1 copper badge at (+10, -9) -->
+      <g transform="translate(11, -10)">
+        <circle r="7" fill="#fbfaf7" stroke="#8c5616" stroke-width="2.2"/>
+        <path d="M-7,0 A7,7 0 0 0 7,0 Z" fill="#8c5616"/>
+      </g>
+      <text x="23" y="5" class="map-d-sel">基色</text>
+      <text x="8" y="35" text-anchor="middle" class="dim">書16＋士1 雙記號</text>
+    </g>
+
+    <line x1="18" y1="254" x2="1074" y2="254" stroke="#fbfaf7" stroke-opacity="0.55"/>
+
+    <!-- Row 3: 3 Line Types + Selected Segment + Cluster Halo + Hatch -->
+    <text x="18" y="276" class="cap">疆界線型三級（non-scaling-stroke）、選取界段、城邑群光暈與未得斜紋</text>
+
+    <g transform="translate(24, 306)">
+      <line x1="0" y1="0" x2="96" y2="0" stroke="#2d5840" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="48" y="28" text-anchor="middle" class="dim">實線 2.4px（沿地形）</text>
+    </g>
+    <g transform="translate(174, 306)">
+      <line x1="0" y1="0" x2="96" y2="0" stroke="#4c3b7a" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/>
+      <text x="48" y="28" text-anchor="middle" class="dim">虛線 2.2px（推估走向）</text>
+    </g>
+    <g transform="translate(332, 306)">
+      <line x1="0" y1="0" x2="30" y2="0" stroke="#733864" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="36" y1="0" x2="60" y2="0" stroke="#733864" stroke-width="1.6" stroke-dasharray="1.5 6.5" stroke-opacity="0.65"/>
+      <line x1="66" y1="0" x2="96" y2="0" stroke="#733864" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="48" y="28" text-anchor="middle" class="dim">斷開（不自動閉合）</text>
+    </g>
+    <g transform="translate(494, 306)">
+      <path d="M0,4 Q48,-10 96,2" fill="none" stroke="#fbfaf7" stroke-width="9" stroke-linecap="round"/>
+      <path d="M0,4 Q48,-10 96,2" fill="none" stroke="#b53426" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="48" y="-10" text-anchor="middle" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif" fill="#b53426" stroke="#fbfaf7" stroke-width="3.5" paint-order="stroke">加拿河</text>
+      <text x="48" y="28" text-anchor="middle" class="dim">選取界段 4.5 / 9px</text>
+    </g>
+    <g transform="translate(684, 304)">
+      <circle cx="0" cy="0" r="24" fill="url(#cluster-halo)"/>
+      <circle cx="32" cy="-3" r="24" fill="url(#cluster-halo)"/>
+      <circle cx="16" cy="8" r="24" fill="url(#cluster-halo)"/>
+      <circle cx="0" cy="0" r="6" fill="#c98d34" stroke="#fbfaf7" stroke-width="2.5"/>
+      <circle cx="32" cy="-3" r="6" fill="#c98d34" stroke="#fbfaf7" stroke-width="2.5"/>
+      <circle cx="16" cy="8" r="6" fill="#c98d34" stroke="#fbfaf7" stroke-width="2.5"/>
+      <text x="16" y="32" text-anchor="middle" class="dim">城邑群光暈（無硬框）</text>
+    </g>
+    <g transform="translate(860, 286)">
+      <rect width="180" height="36" rx="4" fill="url(#terr-hatch)" stroke="#783c2a" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="90" y="23" text-anchor="middle" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif" fill="#783c2a" stroke="#fbfaf7" stroke-width="3.5" paint-order="stroke">非利士人的全境</text>
+      <text x="90" y="52" text-anchor="middle" class="dim">未得之地 45° 斜紋</text>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL B: MOBILE 1:1 (390x844) -->
+  <!-- ====================================================================== -->
+  <g transform="translate(44, 492)">
+    <text x="0" y="14" class="sec">B. 手機直式實際顯示尺寸（390×844）— 城點 16px、利未 17px、取得 18px、選取本體 20px／紅環 34px、地名 15px、支派名 16px</text>
+    <rect x="0" y="24" width="1092" height="346" rx="10" fill="url(#terr-bg)" stroke="#b9b5aa"/>
+
+    <text x="18" y="50" class="cap">手機放大尺寸與 44×44 px 觸控熱區（確保單手點選不誤觸）</text>
+
+    <!-- Mobile default city 16px -->
+    <g transform="translate(64, 102)">
+      <circle r="22" class="touch-ring"/>
+      <circle r="8" fill="#22252a" stroke="#fbfaf7" stroke-width="3.5"/>
+      <text x="16" y="5" class="map-m-city">示羅</text>
+      <text x="0" y="42" text-anchor="middle" class="dim">城點 16px</text>
+    </g>
+
+    <!-- Mobile selected 20px / 34px ring -->
+    <g transform="translate(216, 102)">
+      <circle r="24" class="touch-ring"/>
+      <circle r="17" fill="#b53426" fill-opacity="0.15" stroke="#b53426" stroke-width="3.2"/>
+      <circle r="10" fill="#22252a" stroke="#fbfaf7" stroke-width="3"/>
+      <text x="24" y="6" class="map-m-sel">基色</text>
+      <text x="0" y="42" text-anchor="middle" class="dim">選取 20 / 34px</text>
+    </g>
+
+    <!-- Mobile Shiloh tent 24x21 -->
+    <g transform="translate(384, 102)">
+      <circle r="22" class="touch-ring"/>
+      <path d="M-12,9 L0,-12 L12,9 Z" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M-12,9 L0,-12 L12,9 Z" fill="#fbfaf7" stroke="#22252a" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="0" y1="-12" x2="0" y2="9" stroke="#22252a" stroke-width="1.8"/>
+      <text x="19" y="5" class="map-m-city">示羅</text>
+      <text x="0" y="42" text-anchor="middle" class="dim">會幕 24×21px</text>
+    </g>
+
+    <!-- Mobile Surveyor 22px -->
+    <g transform="translate(534, 102)">
+      <g stroke="#fbfaf7" stroke-width="4" stroke-linejoin="round">
+        <circle cx="0" cy="-7.5" r="4" fill="#22252a"/>
+        <path d="M-5.8,10 L-4,-2.5 Q0,-5.5 4,-2.5 L5.8,10 Z" fill="#22252a"/>
+      </g>
+      <circle cx="0" cy="-7.5" r="4" fill="#22252a"/>
+      <path d="M-5.8,10 L-4,-2.5 Q0,-5.5 4,-2.5 L5.8,10 Z" fill="#22252a"/>
+      <text x="0" y="42" text-anchor="middle" class="dim">勘地人 高22px</text>
+    </g>
+
+    <!-- Mobile Levite 4 + Refuge 28px -->
+    <g transform="translate(684, 102)">
+      <circle r="14" fill="none" stroke="#fbfaf7" stroke-width="5.5"/>
+      <circle r="14" fill="none" stroke="#b53426" stroke-width="2.8"/>
+      <circle r="8.5" fill="#b53426" stroke="#fbfaf7" stroke-width="2.8"/>
+      <text x="20" y="5" class="map-m-city">希伯崙</text>
+      <text x="0" y="42" text-anchor="middle" class="dim">逃城外環 28px</text>
+    </g>
+
+    <g transform="translate(838, 102)">
+      <rect x="-8.5" y="-8.5" width="17" height="17" fill="#1c5f82" stroke="#fbfaf7" stroke-width="3.5"/>
+      <text x="0" y="42" text-anchor="middle" class="dim">哥轄 17px</text>
+    </g>
+    <g transform="translate(932, 102)">
+      <path d="M0,-10 L10,8 L-10,8 Z" fill="#664091" stroke="#fbfaf7" stroke-width="3.5" stroke-linejoin="round"/>
+      <text x="0" y="42" text-anchor="middle" class="dim">革順 17px</text>
+    </g>
+    <g transform="translate(1024, 102)">
+      <path d="M0,-10.5 L10.5,0 L0,10.5 L-10.5,0 Z" fill="#2b6b36" stroke="#fbfaf7" stroke-width="3.5" stroke-linejoin="round"/>
+      <text x="0" y="42" text-anchor="middle" class="dim">米拉利 17px</text>
+    </g>
+
+    <line x1="18" y1="168" x2="1074" y2="168" stroke="#fbfaf7" stroke-opacity="0.55"/>
+
+    <!-- Mobile Row 2: Taken 18px + Real 390px density test strip -->
+    <text x="18" y="194" class="cap">手機版取得記載符號（18px）與 390px 寬度實際密距示範（基色・耶路撒冷・伯特利）</text>
+
+    <g transform="translate(64, 248)">
+      <circle r="9" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="5"/>
+      <circle r="9" fill="#fbfaf7" stroke="#783c2a" stroke-width="2.6"/>
+      <path d="M-9,0 A9,9 0 0 0 9,0 Z" fill="#783c2a"/>
+      <text x="0" y="38" text-anchor="middle" class="dim">仍同住 18px</text>
+    </g>
+    <g transform="translate(174, 248)">
+      <rect x="-9" y="-9" width="18" height="18" fill="#783c2a" stroke="#fbfaf7" stroke-width="3.8"/>
+      <text x="0" y="38" text-anchor="middle" class="dim">做苦工 18px</text>
+    </g>
+    <g transform="translate(284, 248)">
+      <path d="M0,-10.5 L10.5,8.5 L-10.5,8.5 Z" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M0,-10.5 L10.5,8.5 L-10.5,8.5 Z" fill="#fbfaf7" stroke="#783c2a" stroke-width="2.8" stroke-linejoin="round"/>
+      <text x="0" y="38" text-anchor="middle" class="dim">亞衲存留 18px</text>
+    </g>
+    <g transform="translate(394, 248)">
+      <path d="M-4.5,10 L-4.5,-10 L10,-5 L-4.5,0 Z" fill="#783c2a" stroke="#fbfaf7" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-4.5,10 L-4.5,-10 L10,-5 L-4.5,0" fill="#783c2a" stroke="#783c2a" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="0" y="38" text-anchor="middle" class="dim">攻取 18px</text>
+    </g>
+
+    <!-- 390px real-width miniature viewport strip -->
+    <g transform="translate(524, 206)">
+      <rect width="390" height="140" rx="8" fill="#d8d1be" stroke="#7a756a" stroke-width="1.5"/>
+      <rect x="0" y="76" width="108" height="64" fill="url(#terr-hatch)" stroke="#783c2a" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <path d="M40,24 Q190,14 350,28" fill="none" stroke="#4d6320" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.55"/>
+      <!-- Gezer selected + Judges 1 -->
+      <g transform="translate(116, 78)">
+        <circle r="17" fill="#b53426" fill-opacity="0.15" stroke="#b53426" stroke-width="3.2"/>
+        <rect x="-9" y="-9" width="18" height="18" fill="#783c2a" stroke="#fbfaf7" stroke-width="3.2"/>
+        <g transform="translate(12, -11)">
+          <circle r="7.5" fill="#fbfaf7" stroke="#8c5616" stroke-width="2.4"/>
+          <path d="M-7.5,0 A7.5,7.5 0 0 0 7.5,0 Z" fill="#8c5616"/>
+        </g>
+        <text x="24" y="6" class="map-m-sel">基色</text>
+      </g>
+      <!-- Bethel -->
+      <g transform="translate(262, 50)">
+        <circle r="8" fill="#22252a" stroke="#fbfaf7" stroke-width="3.5"/>
+        <text x="15" y="5" class="map-m-city">伯特利</text>
+      </g>
+      <!-- Jerusalem -->
+      <g transform="translate(266, 108)">
+        <circle r="9" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="5"/>
+        <circle r="9" fill="#fbfaf7" stroke="#783c2a" stroke-width="2.6"/>
+        <path d="M-9,0 A9,9 0 0 0 9,0 Z" fill="#783c2a"/>
+        <text x="16" y="6" class="map-m-city">耶路撒冷</text>
+      </g>
+      <text x="380" y="18" text-anchor="end" class="dim">390px 實寬檢視</text>
+    </g>
+
+    <text x="934" y="256" class="cap">文字描邊規格</text>
+    <text x="934" y="278" class="dim">城名：15px / 描邊4px</text>
+    <text x="934" y="296" class="dim">選取：16px / 描邊4.5px</text>
+    <text x="934" y="314" class="dim">支派：16px / 描邊4.5px</text>
+    <text x="934" y="332" class="dim">縮放固定螢幕尺寸</text>
+  </g>
+</svg>

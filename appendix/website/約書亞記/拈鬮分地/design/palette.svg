@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060">
+  <defs>
+    <style>
+      .t-title { font: 700 24px 'Noto Serif TC', 'Songti TC', serif; fill: #22252a; }
+      .t-sub { font: 400 13px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #575b63; }
+      .t-sec { font: 700 15px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; letter-spacing: 0.04em; }
+      .t-lbl { font: 700 13px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; }
+      .t-meta { font: 400 11.5px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #575b63; font-variant-numeric: tabular-nums; }
+      .t-code { font: 500 11.5px ui-monospace, 'Cascadia Mono', Consolas, monospace; fill: #3e4249; }
+      .t-badge-w { font: 700 12.5px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #ffffff; }
+      .t-badge-k { font: 700 12.5px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #22252a; }
+      .t-dark-lbl { font: 700 12.5px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #f0eee8; }
+      .t-dark-meta { font: 400 11px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #c8c6be; }
+    </style>
+    <pattern id="hatch-light" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#783c2a" fill-opacity="0.08"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#783c2a" stroke-width="2" stroke-opacity="0.62"/>
+    </pattern>
+    <radialGradient id="halo-simeon">
+      <stop offset="0%" stop-color="#c98d34" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#c98d34" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c98d34" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo-dan">
+      <stop offset="0%" stop-color="#307d94" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#307d94" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#307d94" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="1060" fill="#f4f3ef"/>
+  <rect x="24" y="20" width="1152" height="1020" rx="12" fill="#fbfaf7" stroke="#d6d3ca" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="52" y="64" class="t-title">《拈鬮分地》視覺系統色票與對比規格</text>
+  <text x="52" y="88" class="t-sub">WCAG 2.1 相對亮度實測 ｜ 低飽和地形疊色 ｜ 13 支派相鄰明度差 ΔL* ≥ 8.2（色盲可辨） ｜ 亮／暗雙主題</text>
+  <line x1="52" y1="104" x2="1148" y2="104" stroke="#d6d3ca" stroke-width="1"/>
+
+  <!-- SECTION 1: UI Base Light & Semantic -->
+  <text x="52" y="134" class="t-sec">1. 介面基礎與語意色（亮色模式）</text>
+  <g transform="translate(52, 148)">
+    <!-- Row 1: 8 chips -->
+    <g transform="translate(0,0)">
+      <rect width="128" height="54" rx="6" fill="#f4f3ef" stroke="#b9b5aa"/>
+      <text x="10" y="32" class="t-lbl">頁面紙底</text>
+      <text x="0" y="70" class="t-code">#f4f3ef</text>
+      <text x="0" y="86" class="t-meta">--jld-bg</text>
+    </g>
+    <g transform="translate(138,0)">
+      <rect width="128" height="54" rx="6" fill="#fbfaf7" stroke="#b9b5aa"/>
+      <text x="10" y="32" class="t-lbl">卡片表面</text>
+      <text x="0" y="70" class="t-code">#fbfaf7</text>
+      <text x="0" y="86" class="t-meta">--jld-surface</text>
+    </g>
+    <g transform="translate(276,0)">
+      <rect width="128" height="54" rx="6" fill="#22252a"/>
+      <text x="10" y="25" class="t-badge-w">主文字（墨）</text>
+      <text x="10" y="43" fill="#d6d3ca" font-size="11" font-family="Noto Sans TC, sans-serif">對白面 14.73:1</text>
+      <text x="0" y="70" class="t-code">#22252a</text>
+      <text x="0" y="86" class="t-meta">--jld-ink (AAA)</text>
+    </g>
+    <g transform="translate(414,0)">
+      <rect width="128" height="54" rx="6" fill="#3e4249"/>
+      <text x="10" y="25" class="t-badge-w">次要正文</text>
+      <text x="10" y="43" fill="#d6d3ca" font-size="11" font-family="Noto Sans TC, sans-serif">對白面 9.67:1</text>
+      <text x="0" y="70" class="t-code">#3e4249</text>
+      <text x="0" y="86" class="t-meta">--jld-ink-2 (AAA)</text>
+    </g>
+    <g transform="translate(552,0)">
+      <rect width="128" height="54" rx="6" fill="#575b63"/>
+      <text x="10" y="25" class="t-badge-w">輔助字／經節</text>
+      <text x="10" y="43" fill="#e6e4de" font-size="11" font-family="Noto Sans TC, sans-serif">對紙底 6.14:1</text>
+      <text x="0" y="70" class="t-code">#575b63</text>
+      <text x="0" y="86" class="t-meta">--jld-ink-3 (AA)</text>
+    </g>
+    <g transform="translate(690,0)">
+      <rect width="128" height="54" rx="6" fill="#284a7c"/>
+      <text x="10" y="25" class="t-badge-w">強調藍／連結</text>
+      <text x="10" y="43" fill="#dce7f7" font-size="11" font-family="Noto Sans TC, sans-serif">白字 8.90:1</text>
+      <text x="0" y="70" class="t-code">#284a7c</text>
+      <text x="0" y="86" class="t-meta">--jld-accent (AAA)</text>
+    </g>
+    <g transform="translate(828,0)">
+      <rect width="128" height="54" rx="6" fill="#b53426"/>
+      <text x="10" y="25" class="t-badge-w">選取紅</text>
+      <text x="10" y="43" fill="#fce4e1" font-size="11" font-family="Noto Sans TC, sans-serif">白面5.77 / 地形3.72</text>
+      <text x="0" y="70" class="t-code">#b53426</text>
+      <text x="0" y="86" class="t-meta">--jld-select (AA)</text>
+    </g>
+    <g transform="translate(966,0)">
+      <rect width="130" height="54" rx="6" fill="#6e7787"/>
+      <text x="10" y="25" class="t-badge-w">未拈鬮素灰</text>
+      <text x="10" y="43" fill="#e8ebf0" font-size="11" font-family="Noto Sans TC, sans-serif">白字 4.51:1</text>
+      <text x="0" y="70" class="t-code">#6e7787</text>
+      <text x="0" y="86" class="t-meta">--jld-neutral (AA)</text>
+    </g>
+  </g>
+
+  <!-- SECTION 2: 13 Tribes -->
+  <text x="52" y="268" class="t-sec">2. 十三個支派地業色（上：地形中調 #d2cbb8 色洗＋加深描邊 ｜ 下：冊子徽章與配字對比）</text>
+  <text x="52" y="286" class="t-meta">每塊色卡上方顯示疊在暈渲地形上的實際視覺（fill-opacity 0.32–0.46 ＋ 加深界線）；下方顯示冊子徽章實色、明度 L* 與文字對比值。</text>
+
+  <!-- Row A: 7 tribes -->
+  <g transform="translate(52, 300)">
+    <!-- 1 流便 -->
+    <g transform="translate(0,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#8f4c31" fill-opacity="0.34" stroke="#6e3822" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#8f4c31"/>
+      <text x="10" y="71" class="t-badge-w">流便</text>
+      <text x="138" y="71" text-anchor="end" fill="#f7e6de" font-size="11" font-family="Noto Sans TC, sans-serif">L* 40.0</text>
+      <text x="0" y="100" class="t-code">#8f4c31 / #6e3822</text>
+      <text x="0" y="115" class="t-meta">線對地形 5.76 ｜ 字 6.47:1</text>
+    </g>
+    <!-- 2 迦得 -->
+    <g transform="translate(158,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#a6923d" fill-opacity="0.34" stroke="#6e5f20" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#a6923d"/>
+      <text x="10" y="71" class="t-badge-k">迦得</text>
+      <text x="138" y="71" text-anchor="end" fill="#22252a" font-size="11" font-family="Noto Sans TC, sans-serif">L* 60.8</text>
+      <text x="0" y="100" class="t-code">#a6923d / #6e5f20</text>
+      <text x="0" y="115" class="t-meta">線對地形 3.91 ｜ 字 4.98:1</text>
+    </g>
+    <!-- 3 瑪拿西（河東） -->
+    <g transform="translate(316,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#467554" fill-opacity="0.32" stroke="#2e543a" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#467554"/>
+      <text x="10" y="71" class="t-badge-w">瑪拿西（東）</text>
+      <text x="138" y="71" text-anchor="end" fill="#dff0e4" font-size="11" font-family="Noto Sans TC, sans-serif">L* 45.2</text>
+      <text x="0" y="100" class="t-code">#467554 / #2e543a</text>
+      <text x="0" y="115" class="t-meta">線對地形 5.31 ｜ 字 5.34:1</text>
+    </g>
+    <!-- 4 猶大 -->
+    <g transform="translate(474,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#9c4438" fill-opacity="0.34" stroke="#752f26" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#9c4438"/>
+      <text x="10" y="71" class="t-badge-w">猶大</text>
+      <text x="138" y="71" text-anchor="end" fill="#fae3e0" font-size="11" font-family="Noto Sans TC, sans-serif">L* 40.4</text>
+      <text x="0" y="100" class="t-code">#9c4438 / #752f26</text>
+      <text x="0" y="115" class="t-meta">線對地形 5.92 ｜ 字 6.37:1</text>
+    </g>
+    <!-- 5 以法蓮 -->
+    <g transform="translate(632,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#79963d" fill-opacity="0.34" stroke="#4d6320" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#79963d"/>
+      <text x="10" y="71" class="t-badge-k">以法蓮</text>
+      <text x="138" y="71" text-anchor="end" fill="#22252a" font-size="11" font-family="Noto Sans TC, sans-serif">L* 58.2</text>
+      <text x="0" y="100" class="t-code">#79963d / #4d6320</text>
+      <text x="0" y="115" class="t-meta">線對地形 4.16 ｜ 字 4.57:1</text>
+    </g>
+    <!-- 6 瑪拿西（河西） -->
+    <g transform="translate(790,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#2d5840" fill-opacity="0.34" stroke="#1d3d2b" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#2d5840"/>
+      <text x="10" y="71" class="t-badge-w">瑪拿西（西）</text>
+      <text x="138" y="71" text-anchor="end" fill="#d7ede0" font-size="11" font-family="Noto Sans TC, sans-serif">L* 33.8</text>
+      <text x="0" y="100" class="t-code">#2d5840 / #1d3d2b</text>
+      <text x="0" y="115" class="t-meta">線對地形 7.39 ｜ 字 8.13:1</text>
+    </g>
+    <!-- 7 便雅憫（第一鬮） -->
+    <g transform="translate(948,0)">
+      <rect width="148" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="136" height="32" rx="4" fill="#4c3b7a" fill-opacity="0.38" stroke="#352759" stroke-width="2.4"/>
+      <rect y="50" width="148" height="34" rx="5" fill="#4c3b7a"/>
+      <text x="10" y="71" class="t-badge-w">便雅憫・一鬮</text>
+      <text x="138" y="71" text-anchor="end" fill="#e4dff5" font-size="11" font-family="Noto Sans TC, sans-serif">L* 29.6</text>
+      <text x="0" y="100" class="t-code">#4c3b7a / #352759</text>
+      <text x="0" y="115" class="t-meta">線對地形 8.18 ｜ 字 9.49:1</text>
+    </g>
+  </g>
+
+  <!-- Row B: remaining 6 tribes (Lots 2-7) -->
+  <g transform="translate(52, 434)">
+    <!-- 8 西緬（二鬮・光暈） -->
+    <g transform="translate(0,0)">
+      <rect width="174" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="0" y="0" width="174" height="44" rx="6" fill="#9c4438" fill-opacity="0.24"/>
+      <circle cx="52" cy="22" r="20" fill="url(#halo-simeon)"/>
+      <circle cx="88" cy="24" r="20" fill="url(#halo-simeon)"/>
+      <circle cx="122" cy="20" r="20" fill="url(#halo-simeon)"/>
+      <circle cx="52" cy="22" r="5" fill="#c98d34" stroke="#fbfaf7" stroke-width="2"/>
+      <circle cx="88" cy="24" r="5" fill="#c98d34" stroke="#fbfaf7" stroke-width="2"/>
+      <circle cx="122" cy="20" r="5" fill="#c98d34" stroke="#fbfaf7" stroke-width="2"/>
+      <rect y="50" width="174" height="34" rx="5" fill="#c98d34"/>
+      <text x="10" y="71" class="t-badge-k">西緬・二鬮（光暈）</text>
+      <text x="164" y="71" text-anchor="end" fill="#22252a" font-size="11" font-family="Noto Sans TC, sans-serif">L* 63.1</text>
+      <text x="0" y="100" class="t-code">#c98d34 / #855814</text>
+      <text x="0" y="115" class="t-meta">猶大境內 ΔL*22.7 ｜ 字 5.38:1</text>
+    </g>
+    <!-- 9 西布倫（三鬮） -->
+    <g transform="translate(184,0)">
+      <rect width="174" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="162" height="32" rx="4" fill="#256c78" fill-opacity="0.38" stroke="#174b54" stroke-width="2.4"/>
+      <rect y="50" width="174" height="34" rx="5" fill="#256c78"/>
+      <text x="10" y="71" class="t-badge-w">西布倫・三鬮</text>
+      <text x="164" y="71" text-anchor="end" fill="#d8eff2" font-size="11" font-family="Noto Sans TC, sans-serif">L* 42.0</text>
+      <text x="0" y="100" class="t-code">#256c78 / #174b54</text>
+      <text x="0" y="115" class="t-meta">線對地形 5.98 ｜ 字 6.01:1</text>
+    </g>
+    <!-- 10 以薩迦（四鬮） -->
+    <g transform="translate(368,0)">
+      <rect width="174" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="162" height="32" rx="4" fill="#b88e2e" fill-opacity="0.38" stroke="#785a14" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <rect y="50" width="174" height="34" rx="5" fill="#b88e2e"/>
+      <text x="10" y="71" class="t-badge-k">以薩迦・四鬮</text>
+      <text x="164" y="71" text-anchor="end" fill="#22252a" font-size="11" font-family="Noto Sans TC, sans-serif">L* 61.4</text>
+      <text x="0" y="100" class="t-code">#b88e2e / #785a14</text>
+      <text x="0" y="115" class="t-meta">線對地形 3.97 ｜ 字 5.09:1</text>
+    </g>
+    <!-- 11 亞設（五鬮） -->
+    <g transform="translate(552,0)">
+      <rect width="174" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="162" height="32" rx="4" fill="#6d8ec2" fill-opacity="0.36" stroke="#3c5b8c" stroke-width="2.4"/>
+      <rect y="50" width="174" height="34" rx="5" fill="#6d8ec2"/>
+      <text x="10" y="71" class="t-badge-k">亞設・五鬮</text>
+      <text x="164" y="71" text-anchor="end" fill="#22252a" font-size="11" font-family="Noto Sans TC, sans-serif">L* 58.5</text>
+      <text x="0" y="100" class="t-code">#6d8ec2 / #3c5b8c</text>
+      <text x="0" y="115" class="t-meta">線對地形 4.23 ｜ 字 4.61:1</text>
+    </g>
+    <!-- 12 拿弗他利（六鬮） -->
+    <g transform="translate(736,0)">
+      <rect width="174" height="44" rx="6" fill="#d2cbb8"/>
+      <rect x="6" y="6" width="162" height="32" rx="4" fill="#733864" fill-opacity="0.36" stroke="#522447" stroke-width="2.4"/>
+      <rect y="50" width="174" height="34" rx="5" fill="#733864"/>
+      <text x="10" y="71" class="t-badge-w">拿弗他利・六鬮</text>
+      <text x="164" y="71" text-anchor="end" fill="#f0dceb" font-size="11" font-family="Noto Sans TC, sans-serif">L* 32.7</text>
+      <text x="0" y="100" class="t-code">#733864 / #522447</text>
+      <text x="0" y="115" class="t-meta">線對地形 7.62 ｜ 字 8.47:1</text>
+    </g>
+    <!-- 13 但（七鬮・光暈） -->
+    <g transform="translate(920,0)">
+      <rect width="176" height="44" rx="6" fill="#d2cbb8"/>
+      <circle cx="52" cy="22" r="20" fill="url(#halo-dan)"/>
+      <circle cx="90" cy="20" r="20" fill="url(#halo-dan)"/>
+      <circle cx="126" cy="25" r="20" fill="url(#halo-dan)"/>
+      <circle cx="52" cy="22" r="5" fill="#307d94" stroke="#fbfaf7" stroke-width="2"/>
+      <circle cx="90" cy="20" r="5" fill="#307d94" stroke="#fbfaf7" stroke-width="2"/>
+      <circle cx="126" cy="25" r="5" fill="#307d94" stroke="#fbfaf7" stroke-width="2"/>
+      <rect y="50" width="176" height="34" rx="5" fill="#307d94"/>
+      <text x="10" y="71" class="t-badge-w">但・七鬮（光暈）</text>
+      <text x="166" y="71" text-anchor="end" fill="#dcf0f5" font-size="11" font-family="Noto Sans TC, sans-serif">L* 48.8</text>
+      <text x="0" y="100" class="t-code">#307d94 / #1d586b</text>
+      <text x="0" y="115" class="t-meta">線對地形 4.88 ｜ 字 4.68:1</text>
+    </g>
+  </g>
+
+  <line x1="52" y1="572" x2="1148" y2="572" stroke="#d6d3ca" stroke-width="1"/>
+
+  <!-- SECTION 3: Levite 4 clans + Unconquered / Judges 1 -->
+  <text x="52" y="602" class="t-sec">3. 利未四組（顏色＋形狀）與未得／對照專色</text>
+  <g transform="translate(52, 616)">
+    <!-- Aaron -->
+    <g transform="translate(0,0)">
+      <rect width="174" height="66" rx="8" fill="#d2cbb8"/>
+      <circle cx="34" cy="33" r="14" fill="none" stroke="#fbfaf7" stroke-width="5"/>
+      <circle cx="34" cy="33" r="14" fill="none" stroke="#b53426" stroke-width="2.6"/>
+      <circle cx="34" cy="33" r="8" fill="#b53426" stroke="#fbfaf7" stroke-width="2.4"/>
+      <text x="56" y="29" class="t-lbl">亞倫的子孫</text>
+      <text x="56" y="47" class="t-meta">圓形・13 座（含逃城）</text>
+      <text x="0" y="84" class="t-code">#b53426</text>
+      <text x="0" y="99" class="t-meta">白面 5.77:1 ｜ 地形 3.72:1</text>
+    </g>
+    <!-- Kohath -->
+    <g transform="translate(184,0)">
+      <rect width="174" height="66" rx="8" fill="#d2cbb8"/>
+      <rect x="26" y="25" width="16" height="16" fill="#1c5f82" stroke="#fbfaf7" stroke-width="3"/>
+      <text x="56" y="29" class="t-lbl">哥轄其餘子孫</text>
+      <text x="56" y="47" class="t-meta">正方形・10 座</text>
+      <text x="0" y="84" class="t-code">#1c5f82</text>
+      <text x="0" y="99" class="t-meta">白面 6.69:1 ｜ 地形 4.31:1</text>
+    </g>
+    <!-- Gershon -->
+    <g transform="translate(368,0)">
+      <rect width="174" height="66" rx="8" fill="#d2cbb8"/>
+      <path d="M34,21 L44,41 L24,41 Z" fill="#664091" stroke="#fbfaf7" stroke-width="3" stroke-linejoin="round"/>
+      <text x="56" y="29" class="t-lbl">革順的子孫</text>
+      <text x="56" y="47" class="t-meta">正三角形・13 座</text>
+      <text x="0" y="84" class="t-code">#664091</text>
+      <text x="0" y="99" class="t-meta">白面 7.43:1 ｜ 地形 4.79:1</text>
+    </g>
+    <!-- Merari -->
+    <g transform="translate(552,0)">
+      <rect width="174" height="66" rx="8" fill="#d2cbb8"/>
+      <path d="M34,21 L45,33 L34,45 L23,33 Z" fill="#2b6b36" stroke="#fbfaf7" stroke-width="3" stroke-linejoin="round"/>
+      <text x="56" y="29" class="t-lbl">米拉利的子孫</text>
+      <text x="56" y="47" class="t-meta">菱形・12 座</text>
+      <text x="0" y="84" class="t-code">#2b6b36</text>
+      <text x="0" y="99" class="t-meta">白面 6.17:1 ｜ 地形 3.98:1</text>
+    </g>
+    <!-- Unconquered Hatch -->
+    <g transform="translate(736,0)">
+      <rect width="174" height="66" rx="8" fill="#d2cbb8"/>
+      <rect x="8" y="8" width="158" height="50" rx="4" fill="url(#hatch-light)" stroke="#783c2a" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="87" y="38" text-anchor="middle" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif" fill="#783c2a" stroke="#fbfaf7" stroke-width="4" paint-order="stroke">未得之地斜紋</text>
+      <text x="0" y="84" class="t-code">#783c2a (45° 2/8px)</text>
+      <text x="0" y="99" class="t-meta">白面 8.12:1 ｜ 地形 5.24:1</text>
+    </g>
+    <!-- Judges 1 Copper -->
+    <g transform="translate(920,0)">
+      <rect width="176" height="66" rx="8" fill="#d2cbb8"/>
+      <circle cx="34" cy="33" r="10" fill="#fbfaf7" stroke="#8c5616" stroke-width="3"/>
+      <path d="M24,33 A10,10 0 0 0 44,33 Z" fill="#8c5616"/>
+      <text x="56" y="29" class="t-lbl">士師記第 1 章</text>
+      <text x="56" y="47" class="t-meta">約書亞死後對照</text>
+      <text x="0" y="84" class="t-code">#8c5616</text>
+      <text x="0" y="99" class="t-meta">白面 6.27:1 ｜ 地形 4.04:1</text>
+    </g>
+  </g>
+
+  <line x1="52" y1="744" x2="1148" y2="744" stroke="#d6d3ca" stroke-width="1"/>
+
+  <!-- SECTION 4: Dark Mode Preview -->
+  <text x="52" y="774" class="t-sec">4. 深色模式對照（搭配暗版地形暈渲 #3a3c37，全部文字與符號對比 ≥ 3.6:1 / 5.1:1）</text>
+  <rect x="52" y="788" width="1096" height="224" rx="10" fill="#17191c"/>
+  <g transform="translate(72, 808)">
+    <!-- Dark UI chips -->
+    <rect x="0" y="0" width="140" height="46" rx="6" fill="#202328" stroke="#363b42"/>
+    <text x="12" y="21" class="t-dark-lbl">暗卡片 #202328</text>
+    <text x="12" y="37" class="t-dark-meta">主字 #f0eee8 (13.6:1)</text>
+
+    <rect x="152" y="0" width="140" height="46" rx="6" fill="#7aa7e8"/>
+    <text x="164" y="21" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif" fill="#17191c">強調藍 #7aa7e8</text>
+    <text x="164" y="37" font-size="11" font-family="Noto Sans TC, sans-serif" fill="#17191c">配暗字 7.15:1</text>
+
+    <rect x="304" y="0" width="140" height="46" rx="6" fill="#ef6a5b"/>
+    <text x="316" y="21" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif" fill="#17191c">選取紅 #ef6a5b</text>
+    <text x="316" y="37" font-size="11" font-family="Noto Sans TC, sans-serif" fill="#17191c">對暗面 5.17:1</text>
+
+    <rect x="456" y="0" width="140" height="46" rx="6" fill="#d98c74"/>
+    <text x="468" y="21" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif" fill="#17191c">未得褐 #d98c74</text>
+    <text x="468" y="37" font-size="11" font-family="Noto Sans TC, sans-serif" fill="#17191c">對暗地形 4.23:1</text>
+
+    <!-- Dark Levite 4 -->
+    <g transform="translate(616, 0)">
+      <rect width="440" height="46" rx="6" fill="#3a3c37"/>
+      <circle cx="28" cy="23" r="8" fill="#e86e5f" stroke="#1b1d21" stroke-width="2.5"/>
+      <text x="44" y="28" class="t-dark-lbl">亞倫 5.1</text>
+      <rect x="122" y="15" width="15" height="15" fill="#58a8cf" stroke="#1b1d21" stroke-width="2.5"/>
+      <text x="145" y="28" class="t-dark-lbl">哥轄 5.9</text>
+      <path d="M234,14 L243,31 L225,31 Z" fill="#a783d4" stroke="#1b1d21" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="251" y="28" class="t-dark-lbl">革順 5.1</text>
+      <path d="M338,13 L348,23 L338,33 L328,23 Z" fill="#63b36e" stroke="#1b1d21" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="355" y="28" class="t-dark-lbl">米拉利 6.2</text>
+    </g>
+
+    <!-- Dark 13 tribe strips on #3a3c37 dark terrain -->
+    <text x="0" y="72" class="t-dark-meta">13 支派暗色描邊（疊暗地形 #3a3c37，全部描邊對比 4.36:1 – 7.15:1）</text>
+    <g transform="translate(0, 84)">
+      <g transform="translate(0,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#c47c5e" fill-opacity="0.34" stroke="#d99a7e" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">流便</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">4.72:1</text></g>
+      <g transform="translate(82,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#c7b35a" fill-opacity="0.34" stroke="#dfd07c" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">迦得</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">7.15:1</text></g>
+      <g transform="translate(164,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#6da17c" fill-opacity="0.34" stroke="#8dc29c" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">瑪拿西東</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">5.49:1</text></g>
+      <g transform="translate(246,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#cf7366" fill-opacity="0.34" stroke="#e69487" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">猶大</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">4.76:1</text></g>
+      <g transform="translate(328,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#e0aa53" fill-opacity="0.36" stroke="#f0c578" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">西緬</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">6.89:1</text></g>
+      <g transform="translate(410,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#8a78bd" fill-opacity="0.36" stroke="#a998db" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">便雅憫</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">4.36:1</text></g>
+      <g transform="translate(492,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#5aa8bf" fill-opacity="0.36" stroke="#80c6db" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">但</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">5.86:1</text></g>
+      <g transform="translate(574,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#9db85d" fill-opacity="0.34" stroke="#b8d17b" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">以法蓮</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">6.61:1</text></g>
+      <g transform="translate(656,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#528c6c" fill-opacity="0.34" stroke="#74b08e" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">瑪拿西西</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">4.43:1</text></g>
+      <g transform="translate(738,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#d4ac4c" fill-opacity="0.36" stroke="#e8c66f" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">以薩迦</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">6.77:1</text></g>
+      <g transform="translate(820,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#4d9aa6" fill-opacity="0.36" stroke="#72bcc7" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">西布倫</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">5.17:1</text></g>
+      <g transform="translate(902,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#89a8d9" fill-opacity="0.36" stroke="#abc4eb" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">亞設</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">6.29:1</text></g>
+      <g transform="translate(984,0)"><rect width="76" height="40" rx="5" fill="#3a3c37"/><rect x="4" y="4" width="68" height="32" rx="3" fill="#b070a0" fill-opacity="0.36" stroke="#cc91bd" stroke-width="2.2"/><text x="38" y="25" text-anchor="middle" class="t-dark-lbl">拿弗他利</text><text x="38" y="55" text-anchor="middle" class="t-dark-meta">4.44:1</text></g>
+    </g>
+  </g>
+</svg>

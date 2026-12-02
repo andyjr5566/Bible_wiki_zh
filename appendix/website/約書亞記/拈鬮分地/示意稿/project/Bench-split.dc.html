@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>工作台：土地怎麼分</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2c4a7a}a:hover{color:#1c3358}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1000px; box-sizing: border-box; background: #f4f3ef; color: #22252a; font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #d9d7cf; background: #fbfaf7">
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <span style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.04em">拈鬮分地</span>
+      <span style="font-size: 13px; color: #5d6168">約書亞記 13–21 章・分地</span>
+    </div>
+    <nav style="display: flex; gap: 10px; align-items: center">
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a">目錄</button>
+      <button style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #2c4a7a; font: inherit; font-size: 14px; font-weight: 700; color: #ffffff">新手教學</button>
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a">動態：開</button>
+    </nav>
+  </header>
+  <div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #d9d7cf">
+    <div style="display: flex; gap: 4px; height: 100%" role="tablist">
+      <button role="tab" aria-selected="true" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid #22252a; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: #22252a">土地怎麼分</button>
+      <button role="tab" aria-selected="false" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-size: 15px; color: #5d6168">人怎麼住</button>
+      <button role="tab" aria-selected="false" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-size: 15px; color: #5d6168">實際取得多少</button>
+    </div>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5d6168">找地名或支派 <input type="search" id="find-split" value="" placeholder="例如：基色" style="width: 200px; height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px"></label>
+  </div>
+  <div style="flex: 1; display: flex; min-height: 0">
+    <section style="width: 600px; box-sizing: border-box; padding: 24px 32px 24px 28px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <button style="height: 30px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 15px; background: #fbfaf7; font: inherit; font-size: 13px; color: #22252a">書13 河東</button>
+        <button style="height: 30px; padding: 0 12px; border: 0; border-radius: 15px; background: #22252a; font: inherit; font-size: 13px; color: #ffffff">書14–17 吉甲</button>
+        <button style="height: 30px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 15px; background: #fbfaf7; font: inherit; font-size: 13px; color: #22252a">書18–19 示羅七鬮</button>
+        <button style="height: 30px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 15px; background: #fbfaf7; font: inherit; font-size: 13px; color: #22252a">書19:49 亭拿西拉</button>
+        <button style="height: 30px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 15px; background: #fbfaf7; font: inherit; font-size: 13px; color: #22252a">書20 逃城</button>
+        <button style="height: 30px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 15px; background: #fbfaf7; font: inherit; font-size: 13px; color: #22252a">書21 利未人的城</button>
+      </div>
+      <article style="background: #fbfaf7; border: 1px solid #d9d7cf; border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700">以法蓮與瑪拿西之間：加拿河</h3>
+          <span style="font-size: 12px; color: #b0412b; font-weight: 700">目前選取</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-family: 'Noto Serif TC', serif; font-size: 16px; line-height: 1.8">
+          <p style="margin: 0">「從他普亞往西，到加拿河，直通到海為止。」<span style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: #5d6168">書16:8</span></p>
+          <p style="margin: 0">「其界下到加拿河的南邊。……瑪拿西的地界是在河北直通到海為止；」<span style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: #5d6168">書17:9</span></p>
+        </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 12px; font-size: 14px; line-height: 1.7">
+          <dt style="color: #5d6168">經過哪些地方</dt><dd style="margin: 0">他普亞 → 加拿河 → 海</dd>
+          <dt style="color: #5d6168">怎麼畫</dt><dd style="margin: 0">順著河谷畫成實線。河的南邊歸以法蓮，北邊歸瑪拿西。</dd>
+          <dt style="color: #5d6168">有多確定</dt><dd style="margin: 0">河的走向大致清楚；他普亞在哪裡還有不同說法。</dd>
+          <dt style="color: #5d6168">各家說法</dt><dd style="margin: 0">〔加拿河與他普亞在哪裡，各家的原話與出處〕</dd>
+        </dl>
+        <div style="display: flex; gap: 16px; font-size: 14px">
+          <a href="#">在信望愛看〈書圖七〉（另開網頁）</a>
+          <a href="#">這張圖是怎麼畫的</a>
+        </div>
+      </article>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; font-size: 13px; color: #3a3d42">
+        <span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 0; border-top: 2px solid #22252a"></span>實線：順著河谷、山嶺</span>
+        <span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 0; border-top: 2px dashed #22252a"></span>虛線：只知道從哪裡到哪裡</span>
+        <span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; display: flex; justify-content: space-between"><span style="width: 10px; border-top: 2px solid #22252a"></span><span style="width: 10px; border-top: 2px solid #22252a"></span></span>斷開：中間的地方還找不到</span>
+        <span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 14px; border-radius: 7px; background: radial-gradient(#c3874f, transparent 70%)"></span>光暈：經文只列城名</span>
+      </div>
+    </section>
+    <figure style="margin: 0; flex: 1; position: relative; padding: 0 20px 0 0; display: flex; align-items: center">
+      <img src="/_blob/8a338cccebf2cf03253c3f3cd236a2c3" alt="示意地圖：十二支派的分配，加拿河一段標紅" style="width: 617px; height: 892px; display: block; border-radius: 4px">
+      <div style="position: absolute; left: 12px; top: 12px; padding: 8px 12px; background: rgba(251, 250, 247, 0.94); border: 1px solid #d9d7cf; border-radius: 6px; font-size: 12px; font-weight: 700">本站經文重建圖・第1版（2026）</div>
+    </figure>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

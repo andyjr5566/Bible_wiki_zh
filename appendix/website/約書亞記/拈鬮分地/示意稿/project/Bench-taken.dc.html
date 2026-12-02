@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>工作台：實際取得多少</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2c4a7a}a:hover{color:#1c3358}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1000px; box-sizing: border-box; background: #f4f3ef; color: #22252a; font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #d9d7cf; background: #fbfaf7">
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <span style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.04em">拈鬮分地</span>
+      <span style="font-size: 13px; color: #5d6168">約書亞記 13–21 章・分地</span>
+    </div>
+    <nav style="display: flex; gap: 10px; align-items: center">
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a">目錄</button>
+      <button style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #2c4a7a; font: inherit; font-size: 14px; font-weight: 700; color: #ffffff">新手教學</button>
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a">動態：開</button>
+    </nav>
+  </header>
+  <div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #d9d7cf">
+    <div style="display: flex; gap: 4px; height: 100%" role="tablist">
+      <button role="tab" aria-selected="false" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-size: 15px; color: #5d6168">土地怎麼分</button>
+      <button role="tab" aria-selected="false" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-size: 15px; color: #5d6168">人怎麼住</button>
+      <button role="tab" aria-selected="true" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid #22252a; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: #22252a">實際取得多少</button>
+    </div>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5d6168">找地名或支派 <input type="search" id="find-taken" value="基色" style="width: 200px; height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px"></label>
+  </div>
+  <div style="flex: 1; display: flex; min-height: 0">
+    <section style="width: 600px; box-sizing: border-box; padding: 24px 32px 24px 28px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3a3d42">這一頁只標出經文記下的事。地分給了誰，和當時拿到了沒有，是兩回事。</p>
+        <label style="flex: none; display: flex; align-items: center; gap: 6px; font-size: 14px"><input type="checkbox" id="judges-1">約書亞死後（士師記第1章）</label>
+      </div>
+      <blockquote style="margin: 0; padding: 14px 18px; background: #fbfaf7; border: 1px solid #d9d7cf; border-radius: 8px; font-size: 15px; line-height: 1.8">「Taking possession and dividing are two things.」（取得與分配是兩件事。）<span style="font-size: 12px; color: #5d6168">KingComments，書13</span></blockquote>
+      <article style="background: #fbfaf7; border: 2px solid #b0412b; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700">基色</h3>
+          <span style="font-size: 13px; color: #5d6168">分給以法蓮</span>
+        </div>
+        <p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 17px; line-height: 1.8">「他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。」<span style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: #5d6168">書16:10</span></p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3a3d42">基色也是利未人的城，給了哥轄其餘的子孫（書21:21）。<a href="#">到人怎麼住看</a></p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3a3d42">勾選上面的約書亞死後，可以對照士師記1:29 怎麼記這座城。</p>
+      </article>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; font-size: 13px; color: #3a3d42">
+        <span style="display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 14px; border: 1px dashed #7a3f2e; background: repeating-linear-gradient(45deg, #7a3f2e 0 2px, transparent 2px 6px)"></span>還沒有得到的地（書13:2–6）</span>
+        <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><circle cx="11" cy="8" r="6.5" fill="#fbf8f0" stroke="#7a3f2e" stroke-width="2"/><path d="M4.5 8 A6.5 6.5 0 0 0 17.5 8 Z" fill="#7a3f2e"/></svg>當地人仍住在當中</span>
+        <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="5" y="2" width="12" height="12" fill="#7a3f2e"/></svg>當地人做苦工</span>
+        <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M11 1 L18 14 L4 14 Z" fill="#fbf8f0" stroke="#7a3f2e" stroke-width="2"/></svg>還有亞衲人留下（書11:22）</span>
+        <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M8 15 L8 1 L18 4.5 L8 8" fill="#7a3f2e" stroke="#7a3f2e" stroke-width="1.6" stroke-linejoin="round"/></svg>打下來的城（書19:47）</span>
+      </div>
+    </section>
+    <figure style="margin: 0; flex: 1; position: relative; padding: 0 20px 0 0; display: flex; align-items: center">
+      <img src="/_blob/9d090b5220e3febc9a2e792213dac977" alt="示意地圖：支派的地只剩淡線，未得之地畫斜線，城的記載用符號標出，基色被圈起來" style="width: 617px; height: 892px; display: block; border-radius: 4px">
+      <div style="position: absolute; left: 12px; top: 12px; padding: 8px 12px; background: rgba(251, 250, 247, 0.94); border: 1px solid #d9d7cf; border-radius: 6px; font-size: 12px; font-weight: 700">本站經文重建圖・第1版（2026）</div>
+    </figure>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

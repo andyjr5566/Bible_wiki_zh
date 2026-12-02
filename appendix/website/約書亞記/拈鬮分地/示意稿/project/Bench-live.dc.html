@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>工作台：人怎麼住</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2c4a7a}a:hover{color:#1c3358}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1000px; box-sizing: border-box; background: #f4f3ef; color: #22252a; font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #d9d7cf; background: #fbfaf7">
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <span style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.04em">拈鬮分地</span>
+      <span style="font-size: 13px; color: #5d6168">約書亞記 13–21 章・分地</span>
+    </div>
+    <nav style="display: flex; gap: 10px; align-items: center">
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a">目錄</button>
+      <button style="height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #2c4a7a; font: inherit; font-size: 14px; font-weight: 700; color: #ffffff">新手教學</button>
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a">動態：開</button>
+    </nav>
+  </header>
+  <div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #d9d7cf">
+    <div style="display: flex; gap: 4px; height: 100%" role="tablist">
+      <button role="tab" aria-selected="false" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-size: 15px; color: #5d6168">土地怎麼分</button>
+      <button role="tab" aria-selected="true" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid #22252a; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: #22252a">人怎麼住</button>
+      <button role="tab" aria-selected="false" style="height: 100%; padding: 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-size: 15px; color: #5d6168">實際取得多少</button>
+    </div>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5d6168">找地名或支派 <input type="search" id="find-live" value="" placeholder="例如：基色" style="width: 200px; height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px"></label>
+  </div>
+  <div style="flex: 1; display: flex; min-height: 0">
+    <section style="width: 600px; box-sizing: border-box; padding: 24px 32px 24px 28px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+      <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px">
+        <legend style="padding: 0 0 8px 0; font-size: 12px; color: #5d6168; letter-spacing: 0.06em">地圖上顯示</legend>
+        <label style="display: flex; align-items: center; gap: 6px"><input type="checkbox" id="lyr-tribes" checked>各支派的地</label>
+        <label style="display: flex; align-items: center; gap: 6px"><input type="checkbox" id="lyr-levite" checked>利未人的四十八城</label>
+        <label style="display: flex; align-items: center; gap: 6px"><input type="checkbox" id="lyr-refuge" checked>六座逃城</label>
+      </fieldset>
+      <p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 17px; line-height: 1.8">「利未人在你們中間沒有分，因為供耶和華祭司的職任就是他們的產業。」<span style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: #5d6168">書18:7</span></p>
+      <p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 17px; line-height: 1.8">「利未人在以色列人的地業中所得的城，共四十八座，並有屬城的郊野。」<span style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: #5d6168">書21:41</span></p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a; text-align: left"><span style="width: 12px; height: 12px; border-radius: 6px; background: #b0412b"></span>亞倫的子孫・13 座</button>
+        <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border: 2px solid #1f6a8a; border-radius: 6px; background: #eef3f5; font: inherit; font-size: 14px; font-weight: 700; color: #22252a; text-align: left"><span style="width: 12px; height: 12px; background: #1f6a8a"></span>哥轄其餘的子孫・10 座</button>
+        <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a; text-align: left"><svg width="14" height="13" viewBox="0 0 14 13" aria-hidden="true"><path d="M7 0 L14 13 L0 13 Z" fill="#6a4c9c"/></svg>革順的子孫・13 座</button>
+        <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border: 1px solid #c9c6bc; border-radius: 6px; background: #fbfaf7; font: inherit; font-size: 14px; color: #22252a; text-align: left"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 L14 7 L7 14 L0 7 Z" fill="#3d7a37"/></svg>米拉利的子孫・12 座</button>
+      </div>
+      <article style="background: #fbfaf7; border: 1px solid #d9d7cf; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700">哥轄其餘的子孫得了十座城</h3>
+        <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; font-size: 14px; line-height: 1.7">
+          <dt style="color: #5d6168">以法蓮・書21:21–22</dt><dd style="margin: 0">示劍（逃城）、基色、基伯先、伯和崙</dd>
+          <dt style="color: #5d6168">但・書21:23–24</dt><dd style="margin: 0">伊利提基、基比頓、亞雅崙、迦特臨門</dd>
+          <dt style="color: #5d6168">瑪拿西半支派・書21:25</dt><dd style="margin: 0">他納、迦特臨門</dd>
+        </dl>
+        <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #5d6168">有兩座城都叫迦特臨門，一座在但，一座在瑪拿西。十座城裡有八座知道大概在哪裡；基伯先和瑪拿西那一座迦特臨門還找不到，只列在名冊上。</p>
+      </article>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #3a3d42"><span style="width: 16px; height: 16px; border-radius: 8px; border: 2px solid #22252a; box-sizing: border-box"></span>有外圈的是逃城：河西有基低斯、示劍、希伯崙，河東有比悉、拉末、哥蘭。</div>
+    </section>
+    <figure style="margin: 0; flex: 1; position: relative; padding: 0 20px 0 0; display: flex; align-items: center">
+      <img src="/_blob/7e43110216711fb13e9a9db769eae455" alt="示意地圖：支派底色變淡，利未人的城依四組用不同形狀標出" style="width: 617px; height: 892px; display: block; border-radius: 4px">
+      <div style="position: absolute; left: 12px; top: 12px; padding: 8px 12px; background: rgba(251, 250, 247, 0.94); border: 1px solid #d9d7cf; border-radius: 6px; font-size: 12px; font-weight: 700">本站經文重建圖・第1版（2026）</div>
+    </figure>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
