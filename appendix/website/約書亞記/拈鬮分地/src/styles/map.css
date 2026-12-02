@@ -157,6 +157,19 @@
   pointer-events: none;
 }
 
+.jld-boundary-casing {
+  fill: none;
+  stroke: var(--jld-halo, #fbfaf7);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.jld-boundary-gap-end {
+  pointer-events: none;
+}
+
 /* 文字標籤（6 級優先序碰撞退讓後） */
 .jld-map-label {
   font-family: var(--jld-font-sans);
@@ -223,7 +236,7 @@
 
 .jld-map-label--river-path {
   font-family: var(--jld-font-sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   fill: var(--jld-water-ink);
   paint-order: stroke;
@@ -235,14 +248,14 @@
 }
 
 .jld-map-label--valley {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   fill: var(--jld-valley-ink);
   stroke-width: 3.5px;
 }
 
 .jld-map-label--mtn {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   fill: var(--jld-mtn-ink);
   stroke-width: 3.5px;
@@ -335,6 +348,13 @@
   stroke: var(--jld-leader-mention);
 }
 
+.jld-leader-origin {
+  fill: var(--jld-leader-stroke);
+  stroke: var(--jld-halo);
+  stroke-width: 1.4px;
+  pointer-events: none;
+}
+
 /* 10.3 經文↔地圖互動漣漪（單次擴散，不循環閃爍） */
 @keyframes jld-ripple-once {
   0% {
@@ -415,11 +435,21 @@
 }
 
 @media (max-width: 1023px) {
-  .jld-map-label--city {
+  .jld-map-label--city,
+  .jld-label-city-mentioned {
     font-size: 15px;
   }
   .jld-map-label--selected {
     font-size: 16px;
+  }
+  .jld-map-label--unconq,
+  .jld-map-label--water,
+  .jld-map-label--river-path,
+  .jld-map-label--valley,
+  .jld-map-label--mtn,
+  .jld-map-label--region,
+  .jld-map-label--alt {
+    font-size: 14px;
   }
 }
 
@@ -431,7 +461,7 @@
 
 .jld-lot-pill-txt {
   font-family: var(--jld-font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   fill: var(--jld-surface);
   font-variant-numeric: tabular-nums;

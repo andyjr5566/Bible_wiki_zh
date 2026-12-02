@@ -222,12 +222,17 @@ function buildBankClipRings(): { eastRing: [number, number][]; westRing: [number
   const dsSplit = splitLakeEastWest(dsF.geometry.coordinates as [number, number][]);
   if (!galSplit.west.length || !galSplit.east.length || !dsSplit.west.length || !dsSplit.east.length) return null;
 
-  const [minLat, minLon, maxLat, maxLon] = RELIEF_META.image_bbox;
-  const northStart: [number, number] = [seg0[0][0], maxLat];
-  const southEnd: [number, number] = [dsSplit.west[dsSplit.west.length - 1][0], minLat];
+  const [minLon, minLat, maxLon, maxLat] = RELIEF_META.image_bbox;
+  // 北段沿約但河上游河谷微微斜向北伸（避免人工正南北直線邊界），南段順亞拉巴谷斜入地圖下緣
+  const northStart: [number, number] = [35.78, maxLat];
+  const northBridge: [number, number][] = [northStart, [35.72, 34.10], [35.64, 33.42]];
+  const southEndWest: [number, number] = [35.30, minLat];
+  const southEndEast: [number, number] = [35.38, minLat];
+  const southBridgeWest: [number, number][] = [[35.39, 30.60], southEndWest];
+  const southBridgeEast: [number, number][] = [[35.46, 30.60], southEndEast];
 
-  const eastAxis: [number, number][] = [northStart, ...seg0, ...galSplit.east, ...seg1, ...seg2, ...dsSplit.east, southEnd];
-  const westAxis: [number, number][] = [northStart, ...seg0, ...galSplit.west, ...seg1, ...seg2, ...dsSplit.west, southEnd];
+  const eastAxis: [number, number][] = [...northBridge, ...seg0, ...galSplit.east, ...seg1, ...seg2, ...dsSplit.east, ...southBridgeEast];
+  const westAxis: [number, number][] = [...northBridge, ...seg0, ...galSplit.west, ...seg1, ...seg2, ...dsSplit.west, ...southBridgeWest];
 
   return {
     eastRing: [...eastAxis, [maxLon, minLat], [maxLon, maxLat]],
@@ -305,6 +310,303 @@ const WATER_POLYS_SVG: WaterPolySvg[] = ['mediterranean', 'galilee', 'dead-sea']
     return { id, pts, minX, maxX, minY, maxY };
   })
   .filter((x): x is WaterPolySvg => x !== null);
+
+const BANK_CLIP_RINGS_CACHE = buildBankClipRings();
+const WEST_BANK_POLY_SVG: [number, number][] = (BANK_CLIP_RINGS_CACHE?.westRing ?? []).map(([lo, la]) => project(lo, la));
+const EAST_BANK_POLY_SVG: [number, number][] = (BANK_CLIP_RINGS_CACHE?.eastRing ?? []).map(([lo, la]) => project(lo, la));
+
+function pointInRingSvg(x: number, y: number, ring: ReadonlyArray<readonly [number, number]>): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0];
+    const yi = ring[i][1];
+    const xj = ring[j][0];
+    const yj = ring[j][1];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function pointInMultiPolySvg(x: number, y: number, mp: [number, number][][][]): boolean {
+  for (const poly of mp) {
+    if (poly.length && pointInRingSvg(x, y, poly[0])) {
+      let inHole = false;
+      for (let h = 1; h < poly.length; h++) {
+        if (pointInRingSvg(x, y, poly[h])) {
+          inHole = true;
+          break;
+        }
+      }
+      if (!inHole) return true;
+    }
+  }
+  return false;
+}
+
+const UNALLOTTED_7_IDS = [
+  'allot-benjamin',
+  'allot-simeon',
+  'allot-zebulun',
+  'allot-issachar',
+  'allot-asher',
+  'allot-naphtali',
+  'allot-dan',
+] as const;
+
+const UNALLOTTED_7_HALO_SVG: [number, number][][][][] = UNALLOTTED_7_IDS
+  .map((tid) => GEOM.tribes[tid]?.halo?.mask)
+  .filter((m): m is [number, number][][][] => Boolean(m?.length))
+  .map((mp) => mp.map((poly) => poly.map((ring) => ring.map(([lo, la]) => project(lo, la)))));
+
+const UPPER_GALILEE_FREE_RING_SVG: [number, number][] = [
+  project(35.15, 33.15),
+  project(35.60, 33.15),
+  project(35.62, 33.48),
+  project(35.15, 33.48),
+];
+
+function isPointWaterSvg(px: number, py: number): boolean {
+  for (const w of WATER_POLYS_SVG) {
+    if (px >= w.minX && px <= w.maxX && py >= w.minY && py <= w.maxY && pointInRingSvg(px, py, w.pts)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isDryWestBankSvg(px: number, py: number): boolean {
+  if (WEST_BANK_POLY_SVG.length && !pointInRingSvg(px, py, WEST_BANK_POLY_SVG)) return false;
+  if (EAST_BANK_POLY_SVG.length && pointInRingSvg(px, py, EAST_BANK_POLY_SVG)) return false;
+  if (isPointWaterSvg(px, py)) return false;
+  // 確保護照周緣 ~5 SVG 單位也不跨入河東或水域
+  for (const [ox, oy] of [[5, 0], [-5, 0], [0, 5], [0, -5]] as const) {
+    const cx = px + ox;
+    const cy = py + oy;
+    if (EAST_BANK_POLY_SVG.length && pointInRingSvg(cx, cy, EAST_BANK_POLY_SVG)) return false;
+    if (isPointWaterSvg(cx, cy)) return false;
+  }
+  return true;
+}
+
+function isSurveyorSpreadAllowedSvg(px: number, py: number): boolean {
+  if (!isDryWestBankSvg(px, py)) return false;
+  for (const mp of UNALLOTTED_7_HALO_SVG) {
+    if (pointInMultiPolySvg(px, py, mp)) return true;
+  }
+  return pointInRingSvg(px, py, UPPER_GALILEE_FREE_RING_SVG);
+}
+
+function clampToDryWestBankSvg(px: number, py: number): [number, number] {
+  if (isDryWestBankSvg(px, py)) return [px, py];
+  // 優先往西／微調避開河東或水域
+  for (let step = 8; step <= 180; step += 8) {
+    for (const [dx, dy] of [[-1, 0], [-0.9, 0.4], [-0.9, -0.4], [0, -1], [0, 1], [1, 0]] as const) {
+      const cx = px + dx * step;
+      const cy = py + dy * step;
+      if (isDryWestBankSvg(cx, cy)) return [cx, cy];
+    }
+  }
+  return [px, py];
+}
+
+const TERRITORY_POLYS_SVG = new Map<string, [number, number][][][]>();
+for (const [tid, t] of Object.entries(GEOM.tribes)) {
+  const rawMp = t.kind === 'polygon' ? GEOM.fills[tid]?.coordinates : t.halo?.mask;
+  if (!rawMp?.length) continue;
+  TERRITORY_POLYS_SVG.set(
+    tid,
+    rawMp.map((poly) => poly.map((ring) => ring.map(([lo, la]) => project(lo, la)))),
+  );
+}
+
+function isOnOwnBankSvg(tid: string, px: number, py: number): boolean {
+  const expectEast = EAST_BANK_TRIBES.has(tid);
+  if (expectEast) {
+    if (WEST_BANK_POLY_SVG.length && pointInRingSvg(px, py, WEST_BANK_POLY_SVG)) return false;
+    if (EAST_BANK_POLY_SVG.length && !pointInRingSvg(px, py, EAST_BANK_POLY_SVG)) return false;
+  } else {
+    if (EAST_BANK_POLY_SVG.length && pointInRingSvg(px, py, EAST_BANK_POLY_SVG)) return false;
+    if (WEST_BANK_POLY_SVG.length && !pointInRingSvg(px, py, WEST_BANK_POLY_SVG)) return false;
+  }
+  return true;
+}
+
+function isInsideTribeTerritorySvg(tid: string, px: number, py: number): boolean {
+  if (isPointWaterSvg(px, py)) return false;
+  if (!isOnOwnBankSvg(tid, px, py)) return false;
+  const mp = TERRITORY_POLYS_SVG.get(tid);
+  if (mp && pointInMultiPolySvg(px, py, mp)) return true;
+  if (tid === 'allot-simeon') {
+    const judahMp = TERRITORY_POLYS_SVG.get('allot-judah');
+    if (judahMp && pointInMultiPolySvg(px, py, judahMp)) return true;
+  }
+  return false;
+}
+
+const TERRITORY_ANCHORS_SVG = new Map<string, Array<[number, number]>>();
+
+const PREFERRED_CALLOUT_ANGLES: Record<string, readonly number[]> = {
+  'allot-asher': [180, -165, 165, -150, 150, -135, 135, -90, 90],
+  'allot-dan': [180, -165, 165, -150, 150, -135, 135, -90, 90],
+  'allot-zebulun': [180, -150, 150, -120, -90, 120, 90, -165, 165],
+  'allot-issachar': [-165, 180, 165, -135, 135, -110, 110, -90, 90],
+  'allot-naphtali': [-90, -115, -65, -145, 180, 155, -35, 130],
+  'allot-benjamin': [-165, 180, 165, -90, 90, -135, 135],
+};
+
+function isTribeCalloutBoxAllowedSvg(
+  tid: string,
+  minX: number,
+  minY: number,
+  maxX: number,
+  maxY: number,
+  midX: number,
+  midY: number,
+): boolean {
+  if (EAST_BANK_TRIBES.has(tid)) {
+    return (
+      isOnOwnBankSvg(tid, midX, midY) &&
+      isOnOwnBankSvg(tid, minX, midY) &&
+      isOnOwnBankSvg(tid, maxX, midY)
+    );
+  }
+  const checkPts: Array<readonly [number, number]> = [
+    [midX, midY],
+    [minX, midY],
+    [maxX, midY],
+    [minX, minY],
+    [maxX, minY],
+    [minX, maxY],
+    [maxX, maxY],
+  ];
+  for (const [qx, qy] of checkPts) {
+    if (EAST_BANK_POLY_SVG.length && pointInRingSvg(qx, qy, EAST_BANK_POLY_SVG)) return false;
+    if (WEST_BANK_POLY_SVG.length && !pointInRingSvg(qx, qy, WEST_BANK_POLY_SVG) && !isPointWaterSvg(qx, qy)) {
+      return false;
+    }
+  }
+  return true;
+}
+for (const [tid, t] of Object.entries(GEOM.tribes)) {
+  const mp = TERRITORY_POLYS_SVG.get(tid);
+  if (!mp?.length) continue;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const poly of mp) {
+    for (const ring of poly) {
+      for (const [x, y] of ring) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  const primary = t.label ? project(t.label[0], t.label[1]) : [(minX + maxX) * 0.5, (minY + maxY) * 0.5];
+  const cands: Array<{ pt: [number, number]; score: number }> = [];
+  const steps = 14;
+  for (let ix = 1; ix < steps; ix++) {
+    const x = minX + ((maxX - minX) * ix) / steps;
+    for (let iy = 1; iy < steps; iy++) {
+      const y = minY + ((maxY - minY) * iy) / steps;
+      if (!isInsideTribeTerritorySvg(tid, x, y)) continue;
+      let clearance = 0;
+      for (const d of [10, 22, 38]) {
+        for (const [ox, oy] of [[d, 0], [-d, 0], [0, d], [0, -d]] as const) {
+          if (isInsideTribeTerritorySvg(tid, x + ox, y + oy)) clearance++;
+        }
+      }
+      const distP = Math.hypot(x - primary[0], y - primary[1]);
+      cands.push({ pt: [x, y], score: clearance * 40 - distP * 0.2 });
+    }
+  }
+  cands.sort((a, b) => b.score - a.score);
+  const out: Array<[number, number]> = [];
+  if (isInsideTribeTerritorySvg(tid, primary[0], primary[1])) {
+    out.push([primary[0], primary[1]]);
+  }
+  for (const c of cands) {
+    if (!out.some((q) => Math.hypot(q[0] - c.pt[0], q[1] - c.pt[1]) < 14)) {
+      out.push(c.pt);
+      if (out.length >= 40) break;
+    }
+  }
+  TERRITORY_ANCHORS_SVG.set(tid, out);
+}
+
+interface GapEndPoint {
+  partId: string;
+  lon: number;
+  lat: number;
+}
+
+interface PendingGapEnd {
+  px: number;
+  py: number;
+  stroke: string;
+  opacity: number;
+  targetGroup: SVGGElement;
+}
+
+const OPEN_GAP_ENDS_BY_TRIBE: Map<string, GapEndPoint[]> = (() => {
+  const hydroPts: [number, number][] = [];
+  for (const hid of ['mediterranean', 'galilee', 'dead-sea', 'jordan']) {
+    const nat = GEOM.natural[hid];
+    if (!nat) continue;
+    if (nat.waterMask) hydroPts.push(...nat.waterMask);
+    if (nat.geometry.type === 'LineString') {
+      hydroPts.push(...(nat.geometry.coordinates as [number, number][]));
+    } else if (nat.geometry.type === 'MultiLineString') {
+      for (const ln of nat.geometry.coordinates as [number, number][][]) hydroPts.push(...ln);
+    }
+  }
+  const nearHydro = (pt: [number, number], threshDeg: number) =>
+    hydroPts.some((q) => Math.hypot(pt[0] - q[0], pt[1] - q[1]) < threshDeg);
+
+  const out = new Map<string, GapEndPoint[]>();
+  for (const [tid, parts] of PARTS_BY_TRIBE.entries()) {
+    const endpoints: Array<{ partId: string; pt: [number, number] }> = [];
+    for (const p of parts) {
+      if (!p.coords.length) continue;
+      endpoints.push({ partId: p.id, pt: p.coords[0] });
+      endpoints.push({ partId: p.id, pt: p.coords[p.coords.length - 1] });
+    }
+    const gaps: GapEndPoint[] = [];
+    for (let i = 0; i < endpoints.length; i++) {
+      const e = endpoints[i];
+      const touchesSameTribe = endpoints.some((o, j) => j !== i && Math.hypot(e.pt[0] - o.pt[0], e.pt[1] - o.pt[1]) < 0.008);
+      if (touchesSameTribe) continue;
+      if (nearHydro(e.pt, 0.015)) continue;
+      if (gaps.some((g) => Math.hypot(g.lon - e.pt[0], g.lat - e.pt[1]) < 0.004)) continue;
+      gaps.push({ partId: e.partId, lon: e.pt[0], lat: e.pt[1] });
+    }
+    if (gaps.length) out.set(tid, gaps);
+  }
+  return out;
+})();
+
+function renderGapEndCapSvg(px: number, py: number, stroke: string, opacity: number): SVGGElement {
+  const g = svgEl('g', {
+    class: 'jld-boundary-gap-end',
+    transform: `translate(${px.toFixed(2)}, ${py.toFixed(2)})`,
+    opacity: Math.min(1, opacity + 0.08).toFixed(2),
+    'aria-hidden': 'true',
+  });
+  const scaled = svgEl('g', {
+    class: 'jld-marker-group',
+    style: 'transform: scale(var(--jld-inv-zoom, 1)); transform-origin: 0 0; transform-box: view-box;',
+  });
+  scaled.append(
+    svgEl('circle', { r: '3.6', fill: 'none', stroke: 'var(--jld-halo, #fbfaf7)', 'stroke-width': '1.4' }),
+    svgEl('circle', { r: '2.6', fill: 'var(--jld-bg, #f4f3ef)', stroke, 'stroke-width': '1.8' }),
+  );
+  g.append(scaled);
+  return g;
+}
 
 function metersToSvgRadius(lon: number, lat: number, radiusM: number): number {
   const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
@@ -1737,6 +2039,7 @@ export class MapView {
     gBoundaries: SVGGElement;
     labels: LabelCandidate[];
     pendingDots: Array<{ px: number; py: number; fill: string; opacity: string; onClick?: () => void }>;
+    pendingGapEnds?: PendingGapEnd[];
     fillOpacity: number;
     strokeOpacity: number;
     showName: boolean;
@@ -1756,6 +2059,7 @@ export class MapView {
       gBoundaries,
       labels,
       pendingDots,
+      pendingGapEnds,
       fillOpacity,
       strokeOpacity,
       showName,
@@ -1774,7 +2078,11 @@ export class MapView {
     if (!t || !st) return;
 
     const fill = forceNeutral ? '#6e7787' : st.fill;
-    const stroke = forceNeutral ? '#fbfaf7' : isSelectedTribe ? '#b53426' : st.stroke;
+    const stroke = forceNeutral
+      ? 'var(--jld-neutral-stroke, #3e4249)'
+      : isSelectedTribe
+        ? 'var(--jld-select, #b53426)'
+        : `var(--jld-t-${st.cssKey}-stroke, ${st.stroke})`;
     const fillData = GEOM.fills[id];
 
     const bankKey = EAST_BANK_TRIBES.has(id) ? 'east' : 'west';
@@ -1860,14 +2168,28 @@ export class MapView {
 
     const boundaryWrap = svgEl('g', { 'data-tribe-boundary': id });
     const parts = PARTS_BY_TRIBE.get(id) ?? [];
+    const baseStrokeW = isSelectedTribe ? 3.0 : forceNeutral ? 1.8 : fillOpacity <= 0.11 ? 1.7 : 2.2;
+    const useCasing = strokeOpacity >= 0.45 && !forceNeutral;
     for (const part of parts) {
       if (suppressLineIds?.has(part.id)) continue;
       const isDashed = part.drawing === 'dashed';
+      const dStr = pointsToPath(part.coords, false);
+      if (useCasing) {
+        boundaryWrap.append(
+          svgEl('path', {
+            d: dStr,
+            class: 'jld-boundary-casing',
+            'stroke-width': (baseStrokeW + 1.5).toFixed(1),
+            'stroke-opacity': Math.min(0.84, strokeOpacity * 0.72).toFixed(2),
+            'stroke-dasharray': isDashed ? '7 5' : null,
+          }),
+        );
+      }
       const segLine = svgEl('path', {
-        d: pointsToPath(part.coords, false),
+        d: dStr,
         fill: 'none',
         stroke,
-        'stroke-width': isSelectedTribe ? '3.0' : forceNeutral ? '1.8' : '2.2',
+        'stroke-width': String(baseStrokeW),
         'stroke-opacity': strokeOpacity.toFixed(2),
         'stroke-dasharray': isDashed ? '7 5' : null,
         'stroke-linecap': 'round',
@@ -1883,22 +2205,66 @@ export class MapView {
       }
       boundaryWrap.append(segLine);
     }
+    if (!forceNeutral) {
+      for (const gapPt of OPEN_GAP_ENDS_BY_TRIBE.get(id) ?? []) {
+        if (suppressLineIds?.has(gapPt.partId)) continue;
+        const [gx, gy] = project(gapPt.lon, gapPt.lat);
+        if (pendingGapEnds) {
+          pendingGapEnds.push({ px: gx, py: gy, stroke, opacity: strokeOpacity, targetGroup: boundaryWrap });
+        } else {
+          boundaryWrap.append(renderGapEndCapSvg(gx, gy, stroke, strokeOpacity));
+        }
+      }
+    }
     gBoundaries.append(boundaryWrap);
 
     if (showName && t.label) {
-      const [lx, ly] = project(t.label[0], t.label[1] + labelShiftLat);
-      labels.push({
-        id: `lbl-${id}`,
-        text: st.name.replace(/（.+）/, ''),
-        subBadge: lotNum ? `第${['一', '二', '三', '四', '五', '六', '七'][lotNum - 1]}鬮` : undefined,
-        x: lx,
-        y: ly,
-        priority: labelPriority ?? 2,
-        variant: 'tribe',
-        centerAnchor: true,
-        allowLeader: Boolean(lotNum),
-        opacity: Math.max(0.7, Math.min(1, fillOpacity * 2.6)),
-      });
+      const activeVb = this.targetViewBox ?? this.viewBox;
+      const padSvg = 10 / Math.max(0.05, scale);
+      const inActiveVb = (pt: readonly [number, number]) =>
+        pt[0] >= activeVb.x + padSvg &&
+        pt[0] <= activeVb.x + activeVb.w - padSvg &&
+        pt[1] >= activeVb.y + padSvg &&
+        pt[1] <= activeVb.y + activeVb.h - padSvg;
+
+      const shiftedRaw = project(t.label[0], t.label[1] + labelShiftLat);
+      const shiftedValid = isInsideTribeTerritorySvg(id, shiftedRaw[0], shiftedRaw[1]) ? shiftedRaw : null;
+      const allAnchors = TERRITORY_ANCHORS_SVG.get(id) ?? [];
+      const orderedAnchors: Array<[number, number]> = [];
+      if (shiftedValid && inActiveVb(shiftedValid)) orderedAnchors.push(shiftedValid);
+      for (const a of allAnchors) {
+        if (inActiveVb(a) && !orderedAnchors.some((q) => Math.hypot(q[0] - a[0], q[1] - a[1]) < 4)) {
+          orderedAnchors.push(a);
+        }
+      }
+      if (orderedAnchors.length > 0) {
+        const [lx, ly] = orderedAnchors[0];
+        const mustShowTribe = Boolean(lotNum) || (labelPriority ?? 2) <= 2;
+        labels.push({
+          id: `lbl-${id}`,
+          text: st.name.replace(/（.+）/, ''),
+          subBadge: lotNum ? `第${['一', '二', '三', '四', '五', '六', '七'][lotNum - 1]}鬮` : undefined,
+          x: lx,
+          y: ly,
+          priority: labelPriority ?? 2,
+          variant: 'tribe',
+          centerAnchor: true,
+          allowLeader: Boolean(lotNum) || mustShowTribe,
+          mustPlace: mustShowTribe,
+          altAnchorsSvg: orderedAnchors.slice(1),
+          containsCenterSvg: (sx, sy) =>
+            isInsideTribeTerritorySvg(id, sx, sy) &&
+            isInsideTribeTerritorySvg(id, sx + 8, sy) &&
+            isInsideTribeTerritorySvg(id, sx - 8, sy) &&
+            isInsideTribeTerritorySvg(id, sx, sy + 8) &&
+            isInsideTribeTerritorySvg(id, sx, sy - 8),
+          allowMedSeaCallout: !EAST_BANK_TRIBES.has(id),
+          allowCalloutBoxSvg: (minX, minY, maxX, maxY, midX, midY) =>
+            isTribeCalloutBoxAllowedSvg(id, minX, minY, maxX, maxY, midX, midY),
+          preferredCalloutAnglesDeg: PREFERRED_CALLOUT_ANGLES[id],
+          opacity: Math.max(0.7, Math.min(1, fillOpacity * 2.6)),
+        });
+      }
     }
     return { fillPath: polyRef, haloG: haloRef, boundaryG: boundaryWrap };
   }
@@ -1962,7 +2328,44 @@ export class MapView {
     return drawnBoxes;
   }
 
-  /** 將勘地人配置在最近且不互撞、不蓋住符號或標籤或邊角按鈕的安全位置 */
+  /** 將斷口端點記號在標籤、城點、勘地人、叢集點與 UI 面板確認後才繪出，相撞時自動避讓略過。 */
+  private flushGapEndCaps(
+    pendingGapEnds: PendingGapEnd[],
+    allOccupiedCss: ScreenBox[],
+    uiBlocksCss: ScreenBox[],
+    scale: number,
+    frameBounds: LabelLayoutBounds,
+    vb: ViewBoxRect = this.viewBox,
+  ) {
+    const capHalf = 4.2;
+    const drawnBoxes: ScreenBox[] = [];
+    for (const item of pendingGapEnds) {
+      if (item.px < vb.x + 6 || item.px > vb.x + vb.w - 6 || item.py < vb.y + 6 || item.py > vb.y + vb.h - 6) continue;
+      const cx = item.px * scale;
+      const cy = item.py * scale;
+      const box: ScreenBox = {
+        left: cx - capHalf,
+        top: cy - capHalf,
+        right: cx + capHalf,
+        bottom: cy + capHalf,
+      };
+      if (
+        box.left < frameBounds.minX + 5 ||
+        box.right > frameBounds.maxX - 5 ||
+        box.top < frameBounds.minY + 5 ||
+        box.bottom > frameBounds.maxY - 5
+      ) {
+        continue;
+      }
+      if (uiBlocksCss.some((u) => boxesOverlap(box, u, 2.5))) continue;
+      if (allOccupiedCss.some((b) => boxesOverlap(box, b, 1.5))) continue;
+      if (drawnBoxes.some((b) => boxesOverlap(box, b, 2))) continue;
+      drawnBoxes.push(box);
+      item.targetGroup.append(renderGapEndCapSvg(item.px, item.py, item.stroke, item.opacity));
+    }
+  }
+
+  /** 將勘地人配置在最近且不互撞、不蓋住符號或標籤、並受限在允許陸域的安全位置 */
   private placeSurveyorNonOverlapping(
     targetPx: number,
     targetPy: number,
@@ -1973,11 +2376,17 @@ export class MapView {
     halfW = 3.2,
     halfH = 5.0,
     surveyorBoxesCss: ScreenBox[] = [],
+    constraintFn: (px: number, py: number) => boolean = isDryWestBankSvg,
+    maxRing = 48,
   ): { px: number; py: number; box: ScreenBox } | null {
-    const cx0 = targetPx * scale;
-    const cy0 = targetPy * scale;
+    const inv = 1 / Math.max(0.05, scale);
+    const [safePx, safePy] = constraintFn(targetPx, targetPy)
+      ? [targetPx, targetPy]
+      : clampToDryWestBankSvg(targetPx, targetPy);
+    const cx0 = safePx * scale;
+    const cy0 = safePy * scale;
 
-    const testAt = (cx: number, cy: number): ScreenBox | null => {
+    const testAt = (cx: number, cy: number, checkOccupied: boolean, checkSurveyors: boolean): ScreenBox | null => {
       const box: ScreenBox = { left: cx - halfW, top: cy - halfH, right: cx + halfW, bottom: cy + halfH };
       if (
         box.left < frameBoundsCss.minX + 10 ||
@@ -1987,26 +2396,54 @@ export class MapView {
       ) {
         return null;
       }
+      if (!constraintFn(cx * inv, cy * inv)) return null;
       if (uiBlocksCss.some((u) => boxesOverlap(box, u, 4))) return null;
-      if (occupiedBoxesCss.some((b) => boxesOverlap(box, b, 3))) return null;
-      if (surveyorBoxesCss.some((b) => boxesOverlap(box, b, 1))) return null;
+      if (checkOccupied && occupiedBoxesCss.some((b) => boxesOverlap(box, b, 3))) return null;
+      if (checkSurveyors && surveyorBoxesCss.some((b) => boxesOverlap(box, b, 1))) return null;
       return box;
     };
 
-    const direct = testAt(cx0, cy0);
-    if (direct) return { px: targetPx, py: targetPy, box: direct };
+    const direct = testAt(cx0, cy0, true, true);
+    if (direct) return { px: safePx, py: safePy, box: direct };
 
-    const inv = 1 / Math.max(0.05, scale);
-    for (let ring = 6; ring <= 220; ring += 6) {
+    // 第一輪：在半徑 maxRing 內嚴格避讓所有標籤、符號與其他勘地人
+    for (let ring = 6; ring <= maxRing; ring += 6) {
       for (let deg = 0; deg < 360; deg += 24) {
         const rad = (deg * Math.PI) / 180;
         const cx = cx0 + Math.cos(rad) * ring;
         const cy = cy0 + Math.sin(rad) * ring;
-        const b = testAt(cx, cy);
+        const b = testAt(cx, cy, true, true);
         if (b) return { px: cx * inv, py: cy * inv, box: b };
       }
     }
-    return null;
+    // 第二輪備援 A：寧可讓同伴貼近一點，也不壓到標籤／符號，更絕不擠出至河東或水域
+    const fallbackMaxRing = Math.max(maxRing, 110);
+    for (let ring = 0; ring <= fallbackMaxRing; ring += 6) {
+      const steps = ring === 0 ? 1 : 15;
+      for (let k = 0; k < steps; k++) {
+        const rad = (k * 24 * Math.PI) / 180;
+        const cx = cx0 + Math.cos(rad) * ring;
+        const cy = cy0 + Math.sin(rad) * ring;
+        const b = testAt(cx, cy, true, false);
+        if (b) return { px: cx * inv, py: cy * inv, box: b };
+      }
+    }
+    // 第二輪備援 B：極端擠滿時仍受限於目標允許陸域
+    for (let ring = 0; ring <= maxRing; ring += 6) {
+      const steps = ring === 0 ? 1 : 15;
+      for (let k = 0; k < steps; k++) {
+        const rad = (k * 24 * Math.PI) / 180;
+        const cx = cx0 + Math.cos(rad) * ring;
+        const cy = cy0 + Math.sin(rad) * ring;
+        const b = testAt(cx, cy, false, false);
+        if (b) return { px: cx * inv, py: cy * inv, box: b };
+      }
+    }
+    return {
+      px: safePx,
+      py: safePy,
+      box: { left: cx0 - halfW, top: cy0 - halfH, right: cx0 + halfW, bottom: cy0 + halfH },
+    };
   }
 
   private buildGatherTargets(sx: number, sy: number, scale: number, mapW: number, isMobile: boolean): {
@@ -2015,11 +2452,11 @@ export class MapView {
   } {
     const dims = surveyorDimensions(mapW, isMobile);
     const inv = 1 / Math.max(0.05, scale);
-    const rows = [5, 6, 5, 5]; // 5 + 6 + 5 + 5 = 21 位勘地人緊密排在示羅旁（直徑 <= 60px，彼此零重疊）
-    const dx = mapW <= 440 ? 6.4 : isMobile ? 6.9 : 7.5;
-    const dy = mapW <= 440 ? 9.4 : isMobile ? 10.0 : 11.1;
-    const offsetXCss = mapW <= 440 ? 35 : isMobile ? 37 : 41;
-    const offsetYCss = 1;
+    const rows = [5, 6, 5, 5]; // 5 + 6 + 5 + 5 = 21 位勘地人緊密排在示羅西／西南側（絕不跨過約但河）
+    const dx = mapW <= 440 ? 4.8 : isMobile ? 5.2 : 6.0;
+    const dy = mapW <= 440 ? 6.4 : isMobile ? 6.8 : 7.8;
+    const offsetXCss = mapW <= 440 ? -34 : isMobile ? -36 : -38;
+    const offsetYCss = 0;
     const cx = sx * scale + offsetXCss;
     const cy = sy * scale + offsetYCss;
     const positions: Array<[number, number]> = [];
@@ -2032,11 +2469,14 @@ export class MapView {
       const pyCss = cy + (rIdx - 1.5) * dy;
       for (let cIdx = 0; cIdx < count; cIdx++) {
         const pxCss = cx + (cIdx - (count - 1) * 0.5) * dx;
-        positions.push([pxCss * inv, pyCss * inv]);
-        minL = Math.min(minL, pxCss - dims.halfW);
-        minT = Math.min(minT, pyCss - dims.halfH);
-        maxR = Math.max(maxR, pxCss + dims.halfW);
-        maxB = Math.max(maxB, pyCss + dims.halfH);
+        const [gx, gy] = clampToDryWestBankSvg(pxCss * inv, pyCss * inv);
+        const gxCss = gx * scale;
+        const gyCss = gy * scale;
+        positions.push([gx, gy]);
+        minL = Math.min(minL, gxCss - dims.halfW);
+        minT = Math.min(minT, gyCss - dims.halfH);
+        maxR = Math.max(maxR, gxCss + dims.halfW);
+        maxB = Math.max(maxB, gyCss + dims.halfH);
       }
     }
     return {
@@ -2081,10 +2521,9 @@ export class MapView {
           } else {
             const stagger = (i % 7) * 0.017;
             const e = easeInOutCubic(clamp01((p - 0.12 - stagger) / (0.76 - stagger)));
-            px = lerp(spec.gx, spec.spreadX, e);
-            py = lerp(spec.gy, spec.spreadY, e);
+            [px, py] = clampToDryWestBankSvg(lerp(spec.gx, spec.spreadX, e), lerp(spec.gy, spec.spreadY, e));
             if (e < 0.999) {
-              const dodged = this.placeSurveyorNonOverlapping(px, py, scale, travelBlockerBoxes, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, placedInFrame);
+              const dodged = this.placeSurveyorNonOverlapping(px, py, scale, travelBlockerBoxes, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, placedInFrame, isDryWestBankSvg, 42);
               if (dodged) {
                 px = dodged.px;
                 py = dodged.py;
@@ -2093,16 +2532,18 @@ export class MapView {
             }
           }
         } else {
-          if (p >= 0.85) {
+          if (p <= 0.08) {
+            px = spec.spreadX;
+            py = spec.spreadY;
+          } else if (p >= 0.85) {
             px = spec.gx;
             py = spec.gy;
             op = p >= 0.88 ? lerp(1, 0.72, clamp01((p - 0.88) / 0.12)) : 1;
           } else {
             const stagger = (i % 7) * 0.015;
-            const e = easeInOutCubic(clamp01((p - stagger) / (0.85 - stagger)));
-            px = lerp(spec.spreadX, spec.gx, e);
-            py = lerp(spec.spreadY, spec.gy, e);
-            const dodged = this.placeSurveyorNonOverlapping(px, py, scale, travelBlockerBoxes, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, placedInFrame);
+            const e = easeInOutCubic(clamp01((p - 0.08 - stagger) / (0.77 - stagger)));
+            [px, py] = clampToDryWestBankSvg(lerp(spec.spreadX, spec.gx, e), lerp(spec.spreadY, spec.gy, e));
+            const dodged = this.placeSurveyorNonOverlapping(px, py, scale, travelBlockerBoxes, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, placedInFrame, isDryWestBankSvg, 42);
             if (dodged) {
               px = dodged.px;
               py = dodged.py;
@@ -2199,6 +2640,7 @@ export class MapView {
     const uiBaseCss = this.getUiBlockBoxesCss(false, layoutVb);
     const plottedPlaceIds = new Set<string>();
     const pendingDots: Array<{ px: number; py: number; fill: string; opacity: string }> = [];
+    const pendingGapEnds: PendingGapEnd[] = [];
 
     const canPlaceSymbol = (box: ScreenBox, allowCornerSkip = true): boolean => {
       if (
@@ -2314,6 +2756,7 @@ export class MapView {
         gBoundaries,
         labels,
         pendingDots,
+        pendingGapEnds,
         fillOpacity,
         strokeOpacity,
         showName,
@@ -2453,7 +2896,7 @@ export class MapView {
         } else if (s === 8) {
           for (let i = 0; i < GEOM.survey.length; i++) {
             const [tx, ty] = project(GEOM.survey[i][0], GEOM.survey[i][1]);
-            const placedSurv = this.placeSurveyorNonOverlapping(tx, ty, scale, symbolBoxesCss, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH);
+            const placedSurv = this.placeSurveyorNonOverlapping(tx, ty, scale, symbolBoxesCss, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, [], isSurveyorSpreadAllowedSvg, 44);
             if (!placedSurv) continue;
             symbolBoxesCss.push(placedSurv.box);
             gSurveyors?.append(createSurveyorMarker(placedSurv.px, placedSurv.py, isMobile, 0.34, survDims.haloW, frameW));
@@ -2471,7 +2914,7 @@ export class MapView {
       const revealedCount = s === 17 ? 7 : s - 9;
       for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east', 'allot-judah', 'allot-ephraim', 'allot-manasseh-west']) {
         const isJudahForSimeon = s === 11 && id === 'allot-judah';
-        drawStoryTribe(id, isJudahForSimeon ? 0.24 : 0.17, isJudahForSimeon ? 0.85 : 0.45, false);
+        drawStoryTribe(id, isJudahForSimeon ? 0.24 : 0.17, isJudahForSimeon ? 0.85 : 0.78, false);
       }
 
       if (s < 17) {
@@ -2516,7 +2959,7 @@ export class MapView {
           }
 
           const targetOp = id === 'allot-benjamin' ? 0.38 : 0.32;
-          const colorRes = drawStoryTribe(id, targetOp, 0.95, true, lotNum, false, 0, undefined);
+          const colorRes = drawStoryTribe(id, targetOp, 0.95, true, lotNum, false, 0, 1);
           lotLabelId = `lbl-${id}`;
           if (colorRes) {
             if (colorRes.fillPath) {
@@ -2533,14 +2976,14 @@ export class MapView {
           drawStoryTribe(id, 0.30, 0.86, false, null, true);
         } else {
           const targetOp = id === 'allot-benjamin' ? 0.38 : 0.32;
-          drawStoryTribe(id, targetOp, 0.95, true, lotNum, false, 0, s === 17 ? 1 : undefined);
+          drawStoryTribe(id, targetOp, 0.95, true, lotNum, false, 0, s === 17 ? 1 : 2);
         }
       }
     }
 
     if (s === 18) {
       for (const id of Object.keys(GEOM.tribes)) {
-        drawStoryTribe(id, 0.14, 0.45, false);
+        drawStoryTribe(id, 0.14, 0.85, false);
       }
       const tsCoord = getPlaceCoord('place-timnath-serah');
       if (tsCoord) {
@@ -2568,7 +3011,7 @@ export class MapView {
 
     if (s === 19) {
       for (const id of Object.keys(GEOM.tribes)) {
-        drawStoryTribe(id, 0.16, 0.45, false);
+        drawStoryTribe(id, 0.16, 0.85, false);
       }
       for (const refCity of SAMPLES.refuges) {
         const lev = SAMPLES.leviteCities.find((c) => c.placeId === refCity.placeId);
@@ -2587,7 +3030,7 @@ export class MapView {
     const s20LeviteNodes: NonNullable<MapView['storyCache']>['s20LeviteNodes'] = [];
     if (s === 20) {
       for (const id of Object.keys(GEOM.tribes)) {
-        drawStoryTribe(id, 0.10, 0.35, false);
+        drawStoryTribe(id, 0.10, 0.80, false);
       }
       const clanOrder = ['亞倫子孫', '哥轄其餘的子孫', '革順', '米拉利'];
       const visibleGroups = Math.min(4, Math.floor(p * 4) + 1);
@@ -2643,7 +3086,7 @@ export class MapView {
 
     if (s === 21) {
       for (const id of Object.keys(GEOM.tribes)) {
-        drawStoryTribe(id, 0.26, 0.78, true);
+        drawStoryTribe(id, 0.26, 0.94, true);
       }
     }
 
@@ -2697,24 +3140,28 @@ export class MapView {
 
     const allOccAfterLabels = [...symbolBoxesCss, ...lblRes.placedBoxesCss];
     const dotBoxes = this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile, layoutVb);
+    const gapOccCss = [...allOccAfterLabels, ...dotBoxes];
 
     const surveyorSpecs: NonNullable<MapView['storyCache']>['surveyorSpecs'] = [];
     if ((s === 7 || s === 9) && gSurveyors && gatherInfo) {
-      const placedSpreadBoxes = [...symbolBoxesCss, ...lblRes.placedBoxesCss, ...dotBoxes];
+      const placedSpreadBoxes = [...allOccAfterLabels, ...dotBoxes];
       for (let i = 0; i < GEOM.survey.length; i++) {
         const [gx, gy] = gatherInfo.positions[i] ?? [0, 0];
         const [tx, ty] = project(GEOM.survey[i][0], GEOM.survey[i][1]);
-        const placedSpread = this.placeSurveyorNonOverlapping(tx, ty, scale, placedSpreadBoxes, uiAllCss, frameBounds, survDims.halfW, survDims.halfH);
+        const placedSpread = this.placeSurveyorNonOverlapping(tx, ty, scale, placedSpreadBoxes, uiAllCss, frameBounds, survDims.halfW, survDims.halfH, [], isSurveyorSpreadAllowedSvg, 44);
         if (!placedSpread) continue;
         const spreadX = placedSpread.px;
         const spreadY = placedSpread.py;
         placedSpreadBoxes.push(placedSpread.box);
+        gapOccCss.push(placedSpread.box);
         surveyorSpecs.push({ gx, gy, tx, ty, spreadX, spreadY });
         const node = createSurveyorMarker(gx, gy, isMobile, 1, survDims.haloW, frameW);
         surveyorNodes.push(node);
         gSurveyors.append(node);
       }
     }
+
+    this.flushGapEndCaps(pendingGapEnds, gapOccCss, uiAllCss, scale, frameBounds, layoutVb);
 
     this.lastPlacedLabelBoxesCss = lblRes.placedBoxesCss;
     this.lastSymbolBoxesCss = symbolBoxesCss;
@@ -2838,6 +3285,30 @@ export class MapView {
     );
   }
 
+  private mkDisconnectLegendIcon(): SVGSVGElement {
+    const s = svgEl('svg', {
+      width: 24,
+      height: 10,
+      viewBox: '0 0 24 10',
+      style: 'display:inline-block;vertical-align:middle;',
+      'aria-hidden': 'true',
+    });
+    s.append(
+      svgEl('line', { x1: 1, y1: 5, x2: 12, y2: 5, stroke: 'var(--jld-ink-2, #3e4249)', 'stroke-width': '2', 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 15, cy: 5, r: 2.8, fill: 'var(--jld-bg, #f4f3ef)', stroke: 'var(--jld-ink-2, #3e4249)', 'stroke-width': '1.8' }),
+    );
+    return s;
+  }
+
+  private appendBoundaryDisconnectLegendRow(items: HTMLElement[]) {
+    items.push(
+      el('div', { className: 'jld-legend-row' },
+        this.mkDisconnectLegendIcon(),
+        el('span', null, '斷開：中間的地方還找不到'),
+      ),
+    );
+  }
+
   private updateStoryLegend(scene: number) {
     const items: HTMLElement[] = [];
     if (scene === 1) {
@@ -2885,6 +3356,7 @@ export class MapView {
         );
       } else {
         items.push(el('p', { className: 'jld-legend-note' }, '上了顏色表示經文記的分地，不代表當時已經完全取得'));
+        this.appendBoundaryDisconnectLegendRow(items);
         this.appendCertaintyLegend(items);
       }
     } else if (scene === 19 || scene === 20) {
@@ -2896,14 +3368,16 @@ export class MapView {
           ),
         );
       }
+      this.appendBoundaryDisconnectLegendRow(items);
       this.appendCertaintyLegend(items);
     } else {
       items.push(
         el('div', { className: 'jld-legend-row' },
           el('span', { className: 'jld-legend-swatch', style: 'background: rgba(121, 150, 61, 0.36); border-color: #4d6320;' }),
-          el('span', null, '各支派的地業（實線順著地形，虛線是經文寫的大致走向，光暈是城的分布）'),
+          el('span', null, '各支派的地業（實線：順著河谷、山嶺；虛線：只知道從哪裡到哪裡；光暈：經文只列城名，畫出城的分布）'),
         ),
       );
+      this.appendBoundaryDisconnectLegendRow(items);
       this.appendCertaintyLegend(items);
     }
     this.legendBody.replaceChildren(...items);
@@ -2949,6 +3423,7 @@ export class MapView {
     const symbolBoxesCss: ScreenBox[] = [];
     const uiBaseCss = this.getUiBlockBoxesCss(false);
     const pendingDots: Array<{ px: number; py: number; fill: string; opacity: string; onClick?: () => void }> = [];
+    const pendingGapEnds: PendingGapEnd[] = [];
 
     const canPlaceSymbol = (box: ScreenBox, isSelected = false): boolean => {
       if (
@@ -2967,7 +3442,7 @@ export class MapView {
     const isLive = state.tab === 'live';
     const showKanah = state.tab === 'split';
     const tribeFillOp = isTaken ? 0.05 : isLive ? (state.showTribes && state.showLevite ? 0.10 : state.showTribes ? 0.28 : 0.03) : 0.34;
-    const tribeStrokeOp = isTaken ? 0.34 : isLive && !state.showTribes ? 0.20 : 0.85;
+    const tribeStrokeOp = isTaken ? 0.78 : isLive && !state.showTribes ? 0.62 : 0.88;
 
     const wbMentionNat = new Set<string>();
     const wbMentionPlaces = new Set<string>();
@@ -3054,6 +3529,7 @@ export class MapView {
         gBoundaries,
         labels,
         pendingDots,
+        pendingGapEnds,
         fillOpacity: opFill,
         strokeOpacity: opStroke,
         showName: !isTaken && (isLive ? state.showTribes : true),
@@ -3180,16 +3656,32 @@ export class MapView {
             segGroup.append(svgEl('path', { d, class: 'jld-seg-halo-sel', 'stroke-dasharray': dashAttr }));
           }
           segGroup.append(svgEl('path', { d, class: 'jld-seg-focus' }));
+          const segStroke = isSel ? '#b53426' : 'var(--jld-t-manasseh-w-stroke, #2d5840)';
+          segGroup.append(
+            svgEl('path', {
+              d,
+              class: 'jld-boundary-casing',
+              'stroke-width': isSel ? '6.0' : seg.disconnect ? '3.4' : '4.0',
+              'stroke-dasharray': dashAttr,
+              'stroke-opacity': '0.72',
+            }),
+          );
           segGroup.append(
             svgEl('path', {
               d,
               class: 'jld-seg-line',
-              stroke: isSel ? '#b53426' : '#2d5840',
-              'stroke-width': isSel ? '4.5' : seg.disconnect ? '1.8' : '2.4',
+              stroke: segStroke,
+              'stroke-width': isSel ? '4.5' : seg.disconnect ? '1.9' : '2.4',
               'stroke-dasharray': dashAttr,
-              'stroke-opacity': isSel ? '1' : '0.88',
+              'stroke-opacity': isSel ? '1' : '0.9',
             }),
           );
+          if (seg.disconnect && ptItem.coords.length >= 2) {
+            const p0 = project(ptItem.coords[0][0], ptItem.coords[0][1]);
+            const p1 = project(ptItem.coords[ptItem.coords.length - 1][0], ptItem.coords[ptItem.coords.length - 1][1]);
+            pendingGapEnds.push({ px: p0[0], py: p0[1], stroke: segStroke, opacity: 0.92, targetGroup: segGroup });
+            pendingGapEnds.push({ px: p1[0], py: p1[1], stroke: segStroke, opacity: 0.92, targetGroup: segGroup });
+          }
           segGroup.append(svgEl('path', { d, class: 'jld-seg-hit' }));
         }
         segGroup.addEventListener('click', (e) => {
@@ -3790,7 +4282,8 @@ export class MapView {
     }
 
     const allOccAfterLabels = [...symbolBoxesCss, ...lblRes.placedBoxesCss];
-    this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile);
+    const dotBoxes = this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile);
+    this.flushGapEndCaps(pendingGapEnds, [...allOccAfterLabels, ...dotBoxes], uiAllCss, scale, frameBounds);
 
     this.lastPlacedLabelBoxesCss = lblRes.placedBoxesCss;
     this.lastSymbolBoxesCss = symbolBoxesCss;
@@ -3824,7 +4317,7 @@ export class MapView {
           el('span', null, '虛線：只知道從哪裡到哪裡'),
         ),
         el('div', { className: 'jld-legend-row' },
-          el('span', { style: 'width: 24px; border-top: 2px dotted #733864; display: inline-block;' }),
+          this.mkDisconnectLegendIcon(),
           el('span', null, '斷開：中間的地方還找不到'),
         ),
         el('div', { className: 'jld-legend-row' },
@@ -3847,6 +4340,7 @@ export class MapView {
         );
       }
       items.push(el('p', { className: 'jld-legend-note' }, '雙層圓環：六座逃城（河西三座、河東三座）'));
+      this.appendBoundaryDisconnectLegendRow(items);
       this.appendCertaintyLegend(items);
     } else {
       items.push(
@@ -3881,6 +4375,7 @@ export class MapView {
           ),
         );
       }
+      this.appendBoundaryDisconnectLegendRow(items);
       this.appendCertaintyLegend(items);
     }
     this.legendBody.replaceChildren(...items);

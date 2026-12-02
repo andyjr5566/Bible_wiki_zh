@@ -37,7 +37,7 @@ async function scrollToSceneProgress(browser, sceneNum, targetProgress) {
   await browser.evaluate(`(() => {
     const isMobilePortrait = window.innerWidth < 1024 && !(window.innerHeight <= 460 && window.innerWidth > window.innerHeight);
     const frame = document.querySelector('.jld-story-map-col .jld-map-frame');
-    const triggerY = isMobilePortrait ? (frame ? frame.getBoundingClientRect().bottom + 84 : 380) : Math.max(120, window.innerHeight * 0.58);
+    const triggerY = isMobilePortrait ? (frame ? frame.getBoundingClientRect().bottom + 16 : 312) : Math.max(120, window.innerHeight * 0.58);
     const el = document.querySelector('#scene-' + String(${sceneNum}).padStart(2, '0'));
     if (!el) return;
     const r = el.getBoundingClientRect();

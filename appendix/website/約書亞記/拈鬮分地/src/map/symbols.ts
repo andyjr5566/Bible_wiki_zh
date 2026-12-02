@@ -385,6 +385,7 @@ export function createLeviteMarker(
   }
 
   const g = wrapAnchor(opts, nodes);
+  g.classList.add('jld-levite-marker');
   if (opts.faded) g.setAttribute('opacity', '0.20');
   return g;
 }

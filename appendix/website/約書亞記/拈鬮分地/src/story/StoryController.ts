@@ -414,7 +414,7 @@ export class StoryController {
       this.ensureSceneMetrics();
     }
     const sy = window.scrollY;
-    const triggerAbsY = sy + (isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + this.mapView.root.clientHeight) + 84 : Math.max(120, window.innerHeight * 0.58));
+    const triggerAbsY = sy + (isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + this.mapView.root.clientHeight) + 16 : Math.max(120, window.innerHeight * 0.58));
 
     let activeIdx = 0;
     const metrics = this.sceneMetrics!;
@@ -449,10 +449,11 @@ export class StoryController {
     }
 
     const mentionedPlaceIds = (SCENE_PLACES.get(def.id) ?? []).map((p) => p.placeId);
+    const activeCam = window.innerWidth < 1024 && def.mobileCamera ? def.mobileCamera : def.camera;
     this.mapView.renderStory({
       scene: sceneNum,
       progress,
-      camera: def.camera,
+      camera: activeCam,
       mentionedPlaceIds,
     });
 

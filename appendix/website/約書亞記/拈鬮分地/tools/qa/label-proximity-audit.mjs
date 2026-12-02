@@ -200,7 +200,8 @@ function browserMeasureLabels(viewportId, screenName, isMobile) {
           }
         }
       }
-      if (hitWater) {
+      const allowTribeMedCallout = cls.includes('--tribe') && hasLeader && hitWater === 'mediterranean';
+      if (hitWater && !allowTribeMedCallout) {
         landOnWater.push({
           viewport: viewportId,
           screen: screenName,
