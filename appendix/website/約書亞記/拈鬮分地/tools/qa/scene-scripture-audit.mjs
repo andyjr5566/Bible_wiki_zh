@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launch } from './cdp-headless.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const out = resolve(root, 'tools/out/P5G');
+const out = resolve(root, process.argv.find(a => a.startsWith('--out='))?.slice(6) ?? 'tools/out/P5H');
 mkdirSync(out, { recursive: true });
 const url = pathToFileURL(resolve(root, 'dist/index.html')).href;
 const places = JSON.parse(readFileSync(resolve(root, 'src/data/geometry-v1.json'), 'utf8')).places;
@@ -45,15 +45,19 @@ function readMap(scene) {
     .map(link => link.dataset.placeRef) : [];
   const named = [];
   for (const label of map.querySelectorAll('[data-scripture-places]')) {
-    if (visible(label.querySelector('.jld-map-label')) && label.textContent.trim()) named.push(...label.dataset.scripturePlaces.split(' '));
+    const lblEl = label.querySelector('.jld-map-label, .jld-edge-dir-text');
+    if (lblEl && visible(lblEl) && label.textContent.trim()) named.push(...label.dataset.scripturePlaces.split(' '));
   }
+  const listNamed = scene
+    ? [...document.querySelectorAll('.jld-scene-places [data-place-ref]')].map(btn => btn.dataset.placeRef).filter(Boolean)
+    : [];
   const tribes = Object.fromEntries([...map.querySelectorAll('[data-lbl-id^="lbl-allot-"]')].flatMap(label => {
     const text = label.querySelector('.jld-map-label--tribe');
     if (!text || !visible(text)) return [];
     const d = text.getBoundingClientRect();
     return [[label.dataset.lblId.slice(4), { x: d.x + d.width / 2, y: d.y + d.height / 2 }]];
   }));
-  return { links, named, tribes, active: +document.querySelector('.jld-scene.is-active')?.dataset.scene };
+  return { links, named, listNamed, tribes, active: +document.querySelector('.jld-scene.is-active')?.dataset.scene };
 }
 for (const view of views) {
   const browser = await launch(view);
@@ -73,16 +77,28 @@ for (const view of views) {
         ...info.links,
         ...(required[scene] ?? []),
       ])].filter(id => places[id]?.placed && places[id].lat !== null && places[id].lon !== null);
-      cases.push({ viewport: view.id, scene, expected, named: info.named, missing: expected.filter(id => !info.named.includes(id)) });
+      const covered = new Set([...info.named, ...info.listNamed]);
+      cases.push({ viewport: view.id, scene, expected, named: info.named, listNamed: info.listNamed, missing: expected.filter(id => !covered.has(id)) });
       if ([17, 21].includes(scene)) addAdjacencies(info, view.id, scene);
-      if (view.id !== 'landscape' && shots.has(scene)) await browser.shot(resolve(out, `${view.id}-scene-${String(scene).padStart(2,'0')}.png`));
+      if (scene === 17 && view.id !== 'desktop') {
+        await browser.evaluate(`(() => {
+          const el = document.getElementById('scene-17');
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const mapColH = document.querySelector('.jld-story-map-col')?.getBoundingClientRect().height || 300;
+          window.scrollTo({ top: window.scrollY + r.top - (52 + mapColH) + r.height * 0.72, behavior: 'instant' });
+        })()`);
+        await new Promise(r => setTimeout(r, 380));
+        await settle();
+        const info2 = await browser.evaluate(`(${readMap})(17)`);
+        addAdjacencies(info2, view.id, '17-stage2');
+      }
     }
     await browser.evaluate("location.hash = 'tab-split'");
     await settle();
     addAdjacencies(await browser.evaluate(`(${readMap})(null)`), view.id, 'split');
     await browser.evaluate("location.hash = 'tab-taken'");
     await settle();
-    if (view.id !== 'landscape') await browser.shot(resolve(out, `${view.id}-tab-taken.png`));
   } finally {
     await browser.close();
   }

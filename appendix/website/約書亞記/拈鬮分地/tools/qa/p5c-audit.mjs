@@ -150,8 +150,8 @@ async function clearOverlays(browser) {
 async function scrollToSceneProgress(browser, sceneNum, targetProgress) {
   await browser.evaluate(`(() => {
     const isMobilePortrait = window.innerWidth < 1024 && !(window.innerHeight <= 460 && window.innerWidth > window.innerHeight);
-    const frame = document.querySelector('.jld-story-map-col .jld-map-frame');
-    const triggerY = isMobilePortrait ? (frame ? frame.getBoundingClientRect().bottom + 20 : 320) : Math.max(120, window.innerHeight * 0.58);
+    const col = document.querySelector('.jld-story-map-col');
+    const triggerY = isMobilePortrait ? (col ? col.getBoundingClientRect().bottom + 24 : 320) : Math.max(120, window.innerHeight * 0.58);
     const el = document.querySelector('#scene-' + String(${sceneNum}).padStart(2, '0'));
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -622,6 +622,23 @@ async function runAudit() {
       };
 
       for (let s = 1; s <= 21; s++) {
+        if (s === 17 && vp.width < 1024) {
+          // 手機版第 17 幕採兩段揭示七鬮（先南後北），合起來各捲動位置出現全部七鬮即通過
+          const presentUnion = new Set();
+          for (const [idx, prog] of [0.22, 0.50, 0.78].entries()) {
+            await scrollToSceneProgress(browser, s, prog);
+            await sleep(450);
+            const snap = await inspectSvgFrame(browser);
+            checkTribeLabelsOnSnap(`scene-17-s${idx + 1}`, snap, false);
+            for (const t of snap.tribeLabels || []) presentUnion.add(t.tid);
+          }
+          const missing7 = LOT_7_TRIBES.filter((id) => !presentUnion.has(id));
+          if (missing7.length) {
+            results.summary.scene17MissingLotTribes += missing7.length;
+            vpOut.tribeLabels.push({ loc: 'scene-17-union', badLabels: [], missing7 });
+          }
+          continue;
+        }
         await scrollToSceneProgress(browser, s, 0.30);
         await sleep(380);
         const snap = await inspectSvgFrame(browser);

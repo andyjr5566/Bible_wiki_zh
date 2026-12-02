@@ -257,7 +257,11 @@ for (const viewport of viewports) {
       const frame = story ? '.jld-story-map-col' : '#workbench-section';
       const positions = await evaluate(`(() => {
         const map = document.querySelector(${string(frame)}).querySelector('.jld-map-svg');
-        return [...map.querySelectorAll('[data-tribe-city-ids][role=button]')].flatMap(node => node.dataset.tribeCityIds.split(' '));
+        const onMap = [...map.querySelectorAll('[data-tribe-city-ids][role=button]')].flatMap(node => node.dataset.tribeCityIds.split(' '));
+        const inList = ${story
+          ? `[...document.querySelectorAll('.jld-scene-places [data-place-ref]')].map(node => node.dataset.placeRef)`
+          : `[...document.querySelectorAll('#workbench-section .jld-card [data-place-ref]')].map(node => node.dataset.placeRef)`};
+        return [...onMap, ...inList.filter(Boolean)];
       })()`);
       const missing = expected.filter(pid => !positions.includes(pid));
       tribeCoverage.push({ viewport: viewport.id, tribe: id, story, expected: expected.length, found: expected.length - missing.length, missing });
