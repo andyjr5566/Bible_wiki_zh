@@ -25,9 +25,10 @@ export interface LabelCandidate {
   id: string;
   text: string;
   subBadge?: string;
+  compactBadge?: number;
   x: number;
   y: number;
-  priority: 1 | 2 | 3 | 4 | 5 | 6;
+  priority: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   variant: LabelVariant;
   centerAnchor?: boolean;
   vertical?: boolean;
@@ -40,7 +41,7 @@ export interface LabelCandidate {
   mustPlace?: boolean;
   altAnchorsSvg?: ReadonlyArray<readonly [number, number]>;
   containsCenterSvg?: (svgX: number, svgY: number) => boolean;
-  allowMedSeaCallout?: boolean;
+  requiredPlaceIds?: string[];
   allowCalloutBoxSvg?: (minX: number, minY: number, maxX: number, maxY: number, midX: number, midY: number) => boolean;
   preferredCalloutAnglesDeg?: readonly number[];
   attachedSymbol?: { el: SVGGElement; rCss: number };
@@ -107,8 +108,8 @@ function estimateSize(
     w += (ch.charCodeAt(0) > 127 ? fontSize * 1.04 : fontSize * 0.62) * tracking;
   }
   w += 10;
-  const h = hasSubBadge ? fontSize + 32 : fontSize + 8;
-  return { w: Math.max(w, hasSubBadge ? 64 : 24), h, fs: fontSize };
+  const h = hasSubBadge ? fontSize + 26 : fontSize + 8;
+  return { w: Math.max(w, hasSubBadge ? 47 : 24), h, fs: fontSize };
 }
 
 export function boxesOverlap(a: ScreenBox, b: ScreenBox, pad = 4): boolean {
@@ -160,7 +161,6 @@ function boxIntersectsWater(
   boxCss: ScreenBox,
   scaleSvgToCss: number,
   waterPolysSvg: ReadonlyArray<WaterPolySvg>,
-  allowMedSea = false,
 ): boolean {
   if (!waterPolysSvg.length) return false;
   const inv = 1 / Math.max(0.05, scaleSvgToCss);
@@ -170,7 +170,6 @@ function boxIntersectsWater(
   const maxY = boxCss.bottom * inv;
 
   for (const wp of waterPolysSvg) {
-    if (allowMedSea && wp.id === 'mediterranean') continue;
     if (maxX < wp.minX || minX > wp.maxX || maxY < wp.minY || minY > wp.maxY) continue;
     const xs = [minX, (minX + maxX) * 0.5, maxX];
     const ys = [minY, (minY + maxY) * 0.5, maxY];
@@ -230,15 +229,15 @@ function makeTextBox(
     return { left: rawLeft - 3, top: ay - hf / 2 - 3, right: rawRight + 3, bottom: ay + hf / 2 + 3 };
   }
   if (hasSubBadge) {
-    // 主文字 16px＋描邊實測上緣可達 ay - 20.5，下方 14px 鬮次膠囊寬 62px 至 ay + 32（與主文字留白避免字框交疊）
+    // 標籤的外框含主文字描邊及下方鬮次膠囊（與主字留出垂直間距避免交疊）。
     const padX = 2.0 * fontScale;
-    const badgeLeft = anchor === 'middle' ? ax - 32 * fontScale : anchor === 'end' ? ax - 64 * fontScale : ax - 2 * fontScale;
-    const badgeRight = badgeLeft + 64 * fontScale;
+    const badgeLeft = anchor === 'middle' ? ax - 28 * fontScale : anchor === 'end' ? ax - 56 * fontScale : ax - 2 * fontScale;
+    const badgeRight = badgeLeft + 56 * fontScale;
     return {
       left: Math.min(rawLeft - padX, badgeLeft),
       top: ay - 20.5 * fontScale,
       right: Math.max(rawRight + padX, badgeRight),
-      bottom: ay + 32.0 * fontScale,
+      bottom: ay + 30.5 * fontScale,
     };
   }
   // SVG alphabetic baseline 實際字高＋描邊 halo（對齊 Chromium CJK font box 中心）
@@ -333,6 +332,7 @@ export function layoutLabels(
     const closeGap = isMobile ? 4.5 : 5.5;
     const maxEdgeGap = isMobile ? 7.5 : 9.5;
     const isWaterRole = c.allowOnWater === true;
+    const inlineBadge = c.compactBadge !== undefined;
 
     let chosenDx = 0;
     let chosenDy = 0;
@@ -341,6 +341,9 @@ export function layoutLabels(
     let chosenAnchor: 'start' | 'middle' | 'end' = c.centerAnchor ? 'middle' : 'start';
     let chosenBox: ScreenBox | null = null;
     let chosenFontScale = 1;
+    let chosenVertical = c.vertical;
+    let chosenBadgeBelow = false;
+    let chosenTwoByTwo = false;
     let leaderSegCss: Seg2D | null = null;
 
     const fitsAll = (
@@ -348,25 +351,27 @@ export function layoutLabels(
       extraPad = 4,
       frameMargin = 14,
       isLeaderCallout = false,
+      locationBox = box,
     ) => {
       if (!insideFrame(box, frameBoundsCss, frameMargin)) return false;
       if (uiOverlayBoxesCss.some((u) => boxesOverlap(box, u, Math.min(6, extraPad + 2)))) return false;
-      const allowMed = isLeaderCallout && Boolean(c.allowMedSeaCallout);
-      if (!isWaterRole && waterPolysSvg.length > 0 && boxIntersectsWater(box, scaleSvgToCss, waterPolysSvg, allowMed)) {
+      if (!isWaterRole && waterPolysSvg.length > 0 && boxIntersectsWater(locationBox, scaleSvgToCss, waterPolysSvg)) {
         return false;
       }
       const invScale = 1 / Math.max(0.05, scaleSvgToCss);
-      const minSvgX = box.left * invScale;
-      const minSvgY = box.top * invScale;
-      const maxSvgX = box.right * invScale;
-      const maxSvgY = box.bottom * invScale;
+      const minSvgX = locationBox.left * invScale;
+      const minSvgY = locationBox.top * invScale;
+      const maxSvgX = locationBox.right * invScale;
+      const maxSvgY = locationBox.bottom * invScale;
       const midSvgX = (minSvgX + maxSvgX) * 0.5;
       const midSvgY = (minSvgY + maxSvgY) * 0.5;
+      if (c.containsCenterSvg && locationBox !== box &&
+          !c.containsCenterSvg((box.left + box.right) * invScale * 0.5, (box.top + box.bottom) * invScale * 0.5)) return false;
       if (isLeaderCallout) {
         if (c.allowCalloutBoxSvg && !c.allowCalloutBoxSvg(minSvgX, minSvgY, maxSvgX, maxSvgY, midSvgX, midSvgY)) {
           return false;
         }
-      } else if (c.containsCenterSvg && !c.containsCenterSvg(midSvgX, midSvgY)) {
+      } else if (c.containsCenterSvg && (!c.containsCenterSvg(midSvgX, midSvgY) || (c.allowCalloutBoxSvg && !c.allowCalloutBoxSvg(minSvgX,minSvgY,maxSvgX,maxSvgY,midSvgX,midSvgY)))) {
         return false;
       }
       for (const b of blocked) {
@@ -413,21 +418,21 @@ export function layoutLabels(
         : [[3, 14]];
 
       // 第 1 階段：原字級直接放入自己地業範圍內（不用引線）
+      const badgeHalfSpan = 1.5;
       outerDirectSearch: for (const [extraPad, frameMargin] of padMarginTiers) {
         for (let aIdx = 0; aIdx < anchorPointsCss.length; aIdx++) {
           const [axCss, ayCss] = anchorPointsCss[aIdx];
           const [axSvg, aySvg] = anchorPointsSvg[aIdx];
-          const baseDx = axCss - cx;
-          const baseDy = ayCss - cy;
           for (const [sdx, sdy] of baseShifts) {
-            const dx = baseDx + sdx;
-            const dy = baseDy + sdy;
-            const box = makeTextBox(cx, cy, dx, dy, 'middle', w, h, fs, c.vertical, Boolean(c.subBadge), 1);
-            if (!fitsAll(box, extraPad, frameMargin, false)) continue;
-            const textOnlyBox = c.subBadge
-              ? makeTextBox(cx, cy, dx, dy, 'middle', w, h, fs, c.vertical, false, 1)
-              : box;
-            if (edgeDistToBox(axCss, ayCss, textOnlyBox) > 38) continue;
+            const dx = axCss - cx + sdx;
+            const dy = ayCss - cy + sdy;
+            const box = makeTextBox(cx, cy, dx, dy, 'middle', w, h, fs, c.vertical, Boolean(c.subBadge) && !inlineBadge, 1);
+            const textBox = c.subBadge ? makeTextBox(cx, cy, dx, dy, 'middle', w, h, fs, c.vertical, false, 1) : box;
+            if (inlineBadge) {
+              box.left -= badgeHalfSpan;
+              box.right += badgeHalfSpan;
+            }
+            if (!fitsAll(box, extraPad, frameMargin, false, textBox) || edgeDistToBox(axCss, ayCss, textBox) > 38) continue;
             anchorSvgX = axSvg;
             anchorSvgY = aySvg;
             chosenDx = sdx;
@@ -442,11 +447,11 @@ export function layoutLabels(
       }
 
       // 第 2 階段：己境放不下原字級時，從己境錨點拉細引線至同岸空地或大海水面（絕不跨河）
-      if (!chosenBox && c.allowLeader && (leaderCount < 9 || c.mustPlace)) {
+      if (!chosenBox && (c.allowLeader || c.requiredPlaceIds) && (leaderCount < 9 || c.mustPlace)) {
         const lSymR = c.containsCenterSvg ? 2 : (c.symbolRadiusCss ?? 8);
         const defaultAngles = [-90, 180, -150, 150, -60, -120, 0, 60, 120, 90, -30, 30, -15, 15, -45, 45, -75, 75, -105, 105, -135, 135, -165, 165];
         const angles = c.preferredCalloutAnglesDeg ?? defaultAngles;
-        const radii = c.containsCenterSvg ? [26, 36, 48, 62, 78, 96, 116, 138, 162] : [32, 42, 54, 70];
+        const radii = c.containsCenterSvg ? [26, 36, 48, 62, 78, 96, 116, 138, 162] : c.requiredPlaceIds ? [24, 35, 46, 59, 75, 96, 122, 150] : [32, 42, 54, 70];
         const calloutAnchorIndices: number[] = [];
         if (anchorPointsCss.length <= 12) {
           for (let i = 0; i < anchorPointsCss.length; i++) calloutAnchorIndices.push(i);
@@ -471,8 +476,13 @@ export function layoutLabels(
                   cosA > 0.35 ? 'start' : cosA < -0.35 ? 'end' : 'middle';
                 const sdx = cosA * rDist;
                 const sdy = sinA * rDist + 4.5;
-                const box = makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, Boolean(c.subBadge), 1);
-                if (!fitsAll(box, extraPad, frameMargin, true)) continue;
+                const box = makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, Boolean(c.subBadge) && !inlineBadge, 1);
+                if (inlineBadge) {
+                  box.left -= badgeHalfSpan;
+                  box.right += badgeHalfSpan;
+                }
+                const textBox = c.subBadge ? makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, false, 1) : box;
+                if (!fitsAll(box, extraPad, frameMargin, true, textBox)) continue;
                 const seg = clipLeaderEnd(axCss, ayCss, box, lSymR);
                 if (!seg || placedLeadersCss.some((prev) => segmentsCross(seg, prev))) continue;
                 anchorSvgX = axSvg;
@@ -520,7 +530,7 @@ export function layoutLabels(
       }
 
       // 第 2 階段：僅高優先（選取／提及／重要地標）允許短距離引線外推；其餘放不下即隱名
-      if (!chosenBox && (c.priority === 1 || (Boolean(c.mentioned || c.priority <= 4) && leaderCount < 5))) {
+      if (!chosenBox && (c.requiredPlaceIds || c.priority === 1 || (Boolean(c.mentioned || c.priority <= 4) && leaderCount < 5))) {
         const angles = c.priority === 1
           ? Array.from({ length: 24 }, (_, k) => k * 15)
           : [0, 30, -30, 60, -60, 180, 150, -150, 120, -120, 90, -90];
@@ -540,7 +550,14 @@ export function layoutLabels(
             const box = makeTextBox(cx, cy, dx, dy, anchor, w, h, fs, false, false);
             if (!fitsAll(box, 4)) continue;
 
-            const needsLeader = edgeDistToBox(cx, cy, box) > symR + maxEdgeGap;
+            const rawLeft = anchor === 'middle' ? cx + dx - w / 2 : anchor === 'end' ? cx + dx - w : cx + dx;
+            const rawBox: ScreenBox = {
+              left: rawLeft + 2.5,
+              top: cy + dy - fs * 0.96,
+              right: rawLeft + w - 2.5,
+              bottom: cy + dy + fs * 0.18,
+            };
+            const needsLeader = edgeDistToBox(cx, cy, rawBox) > symR + maxEdgeGap - 1.5;
             const seg = clipLeaderEnd(cx, cy, box, symR);
             if (needsLeader && !seg) continue;
             if (seg && placedLeadersCss.some((prev) => segmentsCross(seg, prev))) continue;
@@ -556,6 +573,108 @@ export function layoutLabels(
       }
     }
 
+    if (!chosenBox && inlineBadge && c.variant === 'tribe') {
+      const anchors = [[c.x, c.y], ...(c.altAnchorsSvg ?? [])];
+      const shifts: Array<[number, number]> = [
+        [0, 0], [0, 4], [0, -4], [0, 9], [0, -9], [8, 0], [-8, 0],
+        [0, 14], [0, -14], [0, 19], [0, -19], [14, 0], [-14, 0],
+        [0, 25], [0, -25], [22, 0], [-22, 0],
+        [10, 14], [-10, 14], [10, -14], [-10, -14],
+      ];
+      verticalLot: for (const extraPad of [1, 0.2, 0]) {
+        for (const [xSvg, ySvg] of anchors) {
+          for (const [dx, dy] of shifts) {
+            const x = xSvg * scaleSvgToCss + dx;
+            const y = ySvg * scaleSvgToCss + dy;
+            const halfHeight = c.text.length * 8.2 + 3;
+            // 1) 直書＋右旁圈標（寬 38px）
+            const sideBox = { left: x - 19, top: y - halfHeight, right: x + 19, bottom: y + halfHeight };
+            const sideLoc = { left: x - 15, top: y - halfHeight + 2, right: x + 15, bottom: y + halfHeight - 2 };
+            if (fitsAll(sideBox, extraPad, 3, false, sideLoc)) {
+              anchorSvgX = xSvg;
+              anchorSvgY = ySvg;
+              chosenAnchor = 'middle';
+              chosenDx = dx;
+              chosenDy = dy;
+              chosenVertical = true;
+              chosenBadgeBelow = false;
+              chosenTwoByTwo = false;
+              chosenBox = sideBox;
+              break verticalLot;
+            }
+            // 2) 2×2 緊湊排法（四字：兩行＋下圈；三字：上二字、下一字配右圈；二字：橫二字＋下圈，高僅 43px）
+            if (c.text.length === 4 || c.text.length === 3 || c.text.length === 2) {
+              const twoBox = c.text.length === 4
+                ? { left: x - 19, top: y - 31, right: x + 19, bottom: y + 35 }
+                : c.text.length === 3
+                  ? { left: x - 19, top: y - 18, right: x + 20, bottom: y + 16 }
+                  : { left: x - 18.5, top: y - 20.5, right: x + 18.5, bottom: y + 22.5 };
+              const twoLoc = c.text.length === 4
+                ? { left: x - 16, top: y - 28, right: x + 16, bottom: y + 32 }
+                : c.text.length === 3
+                  ? { left: x - 16, top: y - 15.5, right: x + 17, bottom: y + 13.5 }
+                  : { left: x - 15.5, top: y - 17.5, right: x + 15.5, bottom: y + 19.5 };
+              if (fitsAll(twoBox, extraPad, 3, false, twoLoc)) {
+                anchorSvgX = xSvg;
+                anchorSvgY = ySvg;
+                chosenAnchor = 'middle';
+                chosenDx = dx;
+                chosenDy = dy;
+                chosenVertical = false;
+                chosenBadgeBelow = c.text.length !== 3;
+                chosenTwoByTwo = true;
+                chosenBox = twoBox;
+                break verticalLot;
+              }
+            }
+            // 3) 單欄直書＋下方圈標（僅寬 22px，適合極狹長帶狀區）
+            const stackHalfH = halfHeight + 8.5;
+            const stackBox = { left: x - 11.5, top: y - stackHalfH, right: x + 11.5, bottom: y + stackHalfH };
+            const stackLoc = { left: x - 9, top: y - stackHalfH + 3, right: x + 9, bottom: y + stackHalfH - 3 };
+            if (fitsAll(stackBox, extraPad, 3, false, stackLoc)) {
+              anchorSvgX = xSvg;
+              anchorSvgY = ySvg;
+              chosenAnchor = 'middle';
+              chosenDx = dx;
+              chosenDy = dy;
+              chosenVertical = true;
+              chosenBadgeBelow = true;
+              chosenTwoByTwo = false;
+              chosenBox = stackBox;
+              break verticalLot;
+            }
+          }
+        }
+      }
+    }
+    if (!chosenBox && frameBoundsCss && c.requiredPlaceIds?.length) {
+      const left = frameBoundsCss.minX + 12;
+      const right = frameBoundsCss.maxX - 12;
+      const top = frameBoundsCss.minY + 12;
+      const bottom = frameBoundsCss.maxY - 12;
+      const ax = Math.max(left, Math.min(right, cx));
+      const ay = Math.max(top, Math.min(bottom, cy));
+      const localScale = Math.max(0.05, scaleSvgToCss);
+      const candidates: Array<[number, number]> = [];
+      for (let y = top + 13; y < bottom; y += 13) {
+        for (let x = left + 13; x < right; x += 13) candidates.push([x, y]);
+      }
+      candidates.sort((a, b) => Math.hypot(a[0] - ax, a[1] - ay) - Math.hypot(b[0] - ax, b[1] - ay));
+      for (const [x, y] of candidates) {
+        const box = makeTextBox(cx, cy, x - cx, y - cy, 'middle', w, h, fs, c.vertical, false);
+        if (!fitsAll(box, 2, 6)) continue;
+        const line = clipLeaderEnd(ax, ay, box, c.centerAnchor ? 2 : symR);
+        if (!line || placedLeadersCss.some(prev => segmentsCross(line, prev))) continue;
+        anchorSvgX = ax / localScale;
+        anchorSvgY = ay / localScale;
+        chosenAnchor = 'middle';
+        chosenDx = x - ax;
+        chosenDy = y - ay;
+        chosenBox = box;
+        leaderSegCss = line;
+        break;
+      }
+    }
     if (!chosenBox) continue;
 
     blocked.push(chosenBox);
@@ -595,6 +714,7 @@ export function layoutLabels(
     }
 
     const anchorG = svgEl('g', {
+      'data-scripture-places': c.requiredPlaceIds?.join(' '),
       'data-lbl-id': c.id,
       'data-anchor-x': anchorSvgX.toFixed(2),
       'data-anchor-y': anchorSvgY.toFixed(2),
@@ -634,40 +754,95 @@ export function layoutLabels(
 
     const isMentionedCity = c.mentioned && c.variant === 'city';
     const isMentionedRegion = c.mentioned && c.variant === 'region';
-    const txtClass = `jld-map-label jld-map-label--${c.variant}${c.vertical ? ' jld-map-label--vertical' : ''}${isMentionedCity ? ' jld-label-city-mentioned' : ''}${isMentionedRegion ? ' jld-mention-label--region' : ''}`;
+    const txtClass = `jld-map-label jld-map-label--${c.variant}${chosenVertical ? ' jld-map-label--vertical' : ''}${isMentionedCity ? ' jld-label-city-mentioned' : ''}${isMentionedRegion ? ' jld-mention-label--region' : ''}`;
 
-    const txt = svgEl(
-      'text',
-      {
-        x: renderDx.toFixed(1),
-        y: renderDy.toFixed(1),
-        'text-anchor': chosenAnchor,
-        ...(c.vertical ? { 'dominant-baseline': 'central' } : {}),
-        class: txtClass,
-      },
-      c.text,
-    );
+    const txtOffsetX = chosenTwoByTwo
+      ? renderDx
+      : inlineBadge && !chosenVertical && chosenAnchor === 'middle'
+        ? renderDx - 9.5
+        : chosenVertical && inlineBadge && !chosenBadgeBelow
+          ? renderDx - 9
+          : renderDx;
+    const txtOffsetY = chosenVertical && chosenBadgeBelow
+      ? renderDy - 10.5
+      : chosenTwoByTwo
+        ? (c.text.length === 3 ? renderDy - 3.5 : c.text.length === 2 ? renderDy - 4 : renderDy - 13.5)
+        : renderDy;
+    const row2X = c.text.length === 3 ? renderDx - 9 : txtOffsetX;
+    const txt = chosenTwoByTwo && c.text.length > 2
+      ? svgEl(
+          'text',
+          {
+            x: txtOffsetX.toFixed(1),
+            y: txtOffsetY.toFixed(1),
+            'text-anchor': 'middle',
+            class: txtClass,
+          },
+          svgEl('tspan', { x: txtOffsetX.toFixed(1), dy: '0' }, c.text.slice(0, 2)),
+          svgEl('tspan', { x: row2X.toFixed(1), dy: c.text.length === 3 ? '15.5' : '17.5' }, c.text.slice(2)),
+        )
+      : svgEl(
+          'text',
+          {
+            x: txtOffsetX.toFixed(1),
+            y: txtOffsetY.toFixed(1),
+            'text-anchor': chosenTwoByTwo ? 'middle' : chosenAnchor,
+            ...(chosenVertical ? { 'dominant-baseline': 'central' } : {}),
+            class: txtClass,
+          },
+          c.text,
+        );
     textHost.append(txt);
 
-    if (c.subBadge) {
-      const pillW = 62;
-      const pillH = 22;
+    if (inlineBadge) {
+      const textVisualW = c.text.length * fs;
+      const badgeX = chosenTwoByTwo
+        ? (c.text.length === 3 ? renderDx + 10.5 : renderDx)
+        : chosenBadgeBelow
+          ? renderDx
+          : chosenVertical
+            ? renderDx + 9
+            : chosenAnchor === 'middle'
+              ? renderDx + textVisualW / 2 - 0.5
+              : chosenAnchor === 'start'
+                ? renderDx + textVisualW + 10
+                : renderDx - 9;
+      const badgeY = chosenTwoByTwo
+        ? (c.text.length === 3 ? renderDy + 6.5 : c.text.length === 2 ? renderDy + 11.5 : renderDy + 24.5)
+        : chosenVertical && chosenBadgeBelow
+          ? renderDy + c.text.length * 8.2 + 2.5
+          : chosenVertical
+            ? renderDy
+            : renderDy - 5.5;
+      const pillRadius = chosenTwoByTwo
+        ? (c.text.length <= 3 ? 8.5 : 9.5)
+        : !chosenVertical && !chosenBadgeBelow
+          ? 8.5
+          : 9.5;
+      textHost.append(
+        svgEl('circle', { cx: badgeX.toFixed(1), cy: badgeY.toFixed(1), r: pillRadius, class: 'jld-lot-pill-bg', 'data-map-kind': 'lot' }),
+        svgEl('text', { x: badgeX.toFixed(1), y: (badgeY + 5).toFixed(1), 'text-anchor': 'middle', class: 'jld-lot-pill-txt', 'aria-label': c.subBadge }, String(c.compactBadge)),
+      );
+    } else if (c.subBadge) {
+      const pillW = 54;
+      const pillH = 20;
       const px = chosenAnchor === 'middle' ? renderDx - pillW / 2 : chosenAnchor === 'end' ? renderDx - pillW : renderDx;
-      const py = renderDy + 7.5;
+      const py = renderDy + 8;
       textHost.append(
         svgEl('rect', {
           x: px.toFixed(1),
           y: py.toFixed(1),
           width: pillW,
           height: pillH,
-          rx: 11,
+          rx: 10,
           class: 'jld-lot-pill-bg',
+          'data-map-kind': 'lot',
         }),
         svgEl(
           'text',
           {
             x: (px + pillW / 2).toFixed(1),
-            y: (py + 15.5).toFixed(1),
+            y: (py + 14.5).toFixed(1),
             'text-anchor': 'middle',
             class: 'jld-lot-pill-txt',
           },

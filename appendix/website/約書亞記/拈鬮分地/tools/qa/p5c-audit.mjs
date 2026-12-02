@@ -471,7 +471,7 @@ async function runAudit() {
             }
           }
           if (f.phase === 'spread' || f.phase === 'stop') {
-            const validSpread = (cls.inUnallotted7.length > 0 || cls.isUpperGalileeFree) && !cls.onEastBank && !cls.waterHit;
+            const validSpread = (cls.inUnallotted7.length > 0 || cls.isUpperGalileeFree) && !cls.onEastBank && !cls.waterHit && cls.inAllottedWest3.length === 0;
             if (!validSpread) {
               spreadOut++;
               badDetails.push({ idx: sv.idx, reason: 'spreadOut:' + cls.inAllottedWest3.join(','), lon: +lon.toFixed(3), lat: +lat.toFixed(3) });
