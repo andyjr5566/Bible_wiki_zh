@@ -9,5 +9,5 @@
 - [[03 利未記/第1章|利未記 第1–9章]]：[會幕前的一天](appendix/website/利未記/第1章/dist/index.html)
 - [[03 利未記/第11章|利未記 第11–15章]]：[潔淨與不潔淨](appendix/website/利未記/第11章/dist/index.html)
 - [[04 民數記/第2章|民數記 第2、10章]]：[環繞會幕](appendix/website/民數記/第2章/dist/index.html)
-- [[04 民數記/第32章|民數記 第32、34–35章]]、[[06 約書亞記/第13章|約書亞記 第13–21章]]：[拈鬮分地](appendix/website/約書亞記/拈鬮分地/dist/index.html)
+- [[06 約書亞記/第13章|約書亞記 第13–21章]]：[拈鬮分地](appendix/website/約書亞記/拈鬮分地/dist/index.html)
 - [[04 民數記/第33章|民數記 第33章]]：[曠野四十二站](appendix/website/民數記/第33章/dist/index.html)
