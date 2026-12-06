@@ -166,6 +166,42 @@ class OrganizationAuditTests(unittest.TestCase):
         org = "### 一（v1）\n\n" + "".join(f"甲「第{i}句話」，" for i in range(6)) + "。\n"
         self.assertEqual(len(cr.audit_organization(org)["frag"]), 1)
 
+    def test_closing_sentence_backed_by_quotes_in_the_same_unit(self):
+        # 2026-12 主題單元：收束句點名的每一家，在同一單元已有自己的原句（含表格與句尾出處），就不算 NAMEONLY
+        org = ("### 各從其類（v11-12）\n\n#### 『各從其類』指什麼？\n\n"
+               "黃迦勒說：「可見動植物的種類，是出於神的創造，也是神所定規的」。\n\n"
+               "「生物的繁殖變種有不能超越的界限，但類相當於哪一層無法知道」（《創世記雷氏研讀本》）。\n\n"
+               "所以黃迦勒認為這個界限是神所定規的；《雷氏研讀本》也說繁殖有界限。\n\n"
+               "#### 下一個單元\n\n所以黃迦勒認為這個界限是神所定規的。\n")
+        hits = cr.audit_organization(org)["nameonly"]
+        self.assertEqual(len(hits), 1)  # 下一個單元裡黃迦勒沒有原句，照樣列出
+        table = ("### 我們（v26）\n\n#### 「我們」是誰？\n\n| 讀法 | 出處 | 原話 |\n| --- | --- | --- |\n"
+                 "| 威嚴的複數 | 《雷氏研讀本》 | 「這裏使用複數來表達一種威嚴」 |\n\n"
+                 "所以《雷氏研讀本》把它讀成表達威嚴的複數。\n")
+        self.assertEqual(cr.audit_organization(table)["nameonly"], [])
+
+    def test_table_echo_is_flagged(self):
+        # 創1〈空虛混沌〉舊稿：表格列過的各家，表格下面又一家一段重述
+        table = "| 立場 | 主要代表 |\n| --- | --- |\n| 間隔說 | 丁良才、李道生 |\n| 未成形說 | 拾穗 |\n\n"
+        echo = ("### 空虛混沌（v2）\n\n" + table
+                + "認為有間隔的，說「在這兩節當中大概間隔好些年代。」（丁良才）\n\n"
+                + "地原本不荒涼：「最初神創造大地，並非使地荒涼」。（李道生）\n\n"
+                + "認為未成形的，說「這強調的是一種荒蕪而空曠的狀態。」（拾穗）\n")
+        closing = "### 空虛混沌（v2）\n\n" + table + "所以兩派的分別在於第2節寫的是起初還是後來。\n"
+        self.assertEqual(len(cr.audit_organization(echo)["tableecho"]), 1)
+        self.assertEqual(cr.audit_organization(closing)["tableecho"], [])
+
+    def test_transition_quote_chain_and_original_language(self):
+        org = ("### 一（v1-3）\n\n#### 甲\n\n第2節說神的靈運行在水面上。\n\n"
+               "第3節接著寫：「神說：要有光，就有了光」。\n\n"
+               "「第一段幾乎全是引文的句子在這裡」（甲）\n\n「第二段幾乎全是引文的句子在這裡」（乙）\n\n"
+               "「第三段幾乎全是引文的句子在這裡」（丙）\n\n"
+               "「創造」用的是 בָּרָא（H1254A）。\n\n> [!original]- 「創造」\n> 原文是 בָּרָא（H1254A）。\n")
+        row = cr.audit_organization(org)
+        self.assertEqual(len(row["transition"]), 1)
+        self.assertEqual(len(row["quotechain"]), 1)
+        self.assertEqual(len(row["orig"]), 1)  # 卡片裡的原文不算
+
     def test_mermaid_and_tables_are_ignored(self):
         org = ("### 一（v1）\n\n經文說神領他們出來。\n\n"
                "| 來源 | 看法 |\n|---|---|\n| CT | 甲 |\n\n"

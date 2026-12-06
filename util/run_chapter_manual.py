@@ -69,8 +69,10 @@ _M6_DIRECT_QUOTE_RE = re.compile(
 
 
 _M6_QUOTE_RULE = (
-    "- 所有輸出用繁體中文。引用英文來源（KC、BH）時，英文原句放進「」、"
-    "繁體中文翻譯緊接放在（）內；或具名轉述、不加引號。不可把中譯放進「」。\n"
+    "- 所有輸出用繁體中文。引用英文來源（KC、BH）時，英文原句放進「」（要引完整的句子）、"
+    "繁體中文翻譯緊接放在（）內；或具名轉述、不加引號。不可把中譯放進「」。"
+    "中譯保留原意、不照字面翻，拿掉英文單獨讀也要通（網站只顯示中譯、英文收成按鈕），"
+    "不加原句沒有的主張。\n"
     "- 「」只放逐字引文（經文或註釋原句），不可拿來標重點詞；要讓讀者注意某個詞，"
     "改用單獨出現的『』（例如這段講的是『割禮』），一段最多一兩個。「」裡又引到的話照慣例用『』。\n"
 )
@@ -618,7 +620,9 @@ def _check_chapter(ctx, problems, warnings, rewrite_aliases=True):
 READABILITY_CHAPTER_ERRORS = (("lead", "缺導覽段（第一個 ### 前要有一段不以來源代號開頭的白話導覽）"),
                               ("jargon", "STEP 寫法沒轉白話"), ("style", "AI 腔／對仗／編輯口吻"),
                               ("footnote", "一段 4 個以上帶來源的括號（註腳堆）"),
-                              ("stack", "引號黏著引號（補字接成句子，或改用表格）"))
+                              ("stack", "引號黏著引號（補字接成句子，或改用表格）"),
+                              # 2026-12：本章整理的原文資料一律收進 > [!original]- 卡片（創1 範本）
+                              ("orig", "原文（希伯來字、Strong 編號）寫在正文，要收進 > [!original]- 卡片"))
 READABILITY_ENTRY_ERRORS = ("E-節", "E-STYLE", "E-JARGON")
 # 只提醒：SAYLIST（創世記改版後仍有 14 段，改版標準是「看過、通常改到 0」）、小節以代號開頭、
 # E-本章（已改版條目仍有 9 個，多是引句或專名裡的「本章」）、E-概述欠帳（啟發式）
@@ -648,6 +652,13 @@ def _readability_issues(ctx):
                              + "；".join(s[:30] for s in row["saylist"][:3]))
             if row["open_label"]:
                 warns.append(f"可讀性提醒：{len(row['open_label'])} 個小節的第一段以來源代號開頭")
+            # 主題單元寫法（2026-12）：啟發式，一律提醒；讀者關（util/reader_review.py）再看一次
+            for key, label in (("tableecho", "表格下面逐家重述（TABLEECHO）"),
+                               ("quotechain", "連續幾段幾乎全是引文、沒有白話接起來（QUOTECHAIN）"),
+                               ("transition", "「第N節接著寫……」轉場句（TRANSITION）")):
+                if row[key]:
+                    warns.append(f"可讀性提醒：本章整理 {label} {len(row[key])} 處："
+                                 + "；".join(s[:30] for s in row[key][:3]))
     out_dir = ctx.path("entry_content")
     for path in sorted(out_dir.glob("*.yaml")) if out_dir.exists() else []:
         try:

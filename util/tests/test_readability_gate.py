@@ -51,6 +51,7 @@ class ReadabilityGateTests(unittest.TestCase):
         self.assertIn("缺導覽段", joined)
         self.assertIn("AI 腔", joined)
         self.assertIn("STEP 寫法", joined)
+        self.assertIn("原文（希伯來字、Strong 編號）寫在正文", joined)
 
     def test_entry_bare_verse_is_error(self):
         errors, _warnings = manual._readability_issues(self.ctx(GOOD, ENTRY))

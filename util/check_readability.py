@@ -19,17 +19,25 @@
 - NAMEONLY：掛名卻看不到來源原話的句子——作者自己的結論後面掛一串來源名（聯名括號
   「（BibleHub、丁良才）」）、幾家來源當主語（「BibleHub、黃迦勒與拾穗綜合……理解為」），或「部分學者認為……
   （X）」，而且同一句裡沒有 8 字以上的「」原句。使用者 2026-11-23：掛名的說法要先引原句、再下總結。
+  2026-12 主題單元寫法：句子裡點名的每一家，在同一個 ###／#### 單元的正文或表格裡已有自己的原句，
+  這句就是收束（「所以黃迦勒認為……；《雷氏研讀本》也說……」），不算（卡片預設收起，卡片裡的原句不算）。
 - CROWD：同一段裡有兩家以上各自的「」原句——多家原話擠成一段。使用者 2026-10-28、2026-11-23 都說過：
-  每一家的原話各自成段（段首點名是誰），總結另起一段；同見解只寫「X、Y 也這樣解釋」、不另引的不算。
+  表格以外，一段不擠多家原話；並排比較改用表格；同見解只寫「X、Y 也這樣解釋」、不另引的不算。
+- TABLEECHO：表格後面接著兩段以上原話段落，引的都是表格裡已經列過的來源——表格下面逐家重述
+  （創1〈空虛混沌〉舊稿表格下又排七段）。表格下面只寫一兩句結論或這組比較回答了什麼。
+- QUOTECHAIN：同一單元連續三段以上幾乎全是引文（「」占七成以上）——資料堆疊、沒有白話講述把它們接起來。
+- TRANSITION：「第N節接著寫……」這類轉場句當一段——導覽口吻；單元最後一句要回答小標。
+- ORIG：本章整理的正文（卡片以外的段落、條列、表格）出現希伯來字或 Strong 編號——原文資料要收進
+  `> [!original]-` 卡片（使用者 2026-11-29 定案，創1 範本）。「」引文內不算。
 - STACK：引號和引號黏在一起、中間沒有字把它們接成句子（『形像』「指裏面的性情……」、
   「……」「……」），其中一邊是 6 字以上的「」原句。讀者分不出哪個是詞、哪個是誰的話（使用者 2026-11-27
   創1〈什麼是神的形像？〉）。修法：補上連接的字寫成句子；對照的材料改用表格。『A』『B』這種詞的並列不算。
 - FRAG：一段裡有 6 處以上「」——原話被切成碎片堆在一起，通常該拆段或改用表格。
 - LEAD：第一個 ### 之前有沒有一段白話導覽，且不以來源代號開頭。
 - OPEN：小節的第一段就以來源代號開頭（先講經文，再講各家）。
-- JARGON：STEP 資料照抄進正文時沒轉成白話的地方——斜線分段的音譯
-  （va/i.yikh.Rot、naf.Sh/o）、帶斜線的原文字（בְּ/יָד）、「簡要詞典義」「簡要義域」「context gloss」之類的詞典欄位名。STEP 資料本身
-  歡迎寫進正文，括號裡的 Strong 編號（H1254A）也是要保留的內容元素，都不算。
+- JARGON：STEP 資料照抄時沒轉成白話的地方——斜線分段的音譯
+  （va/i.yikh.Rot、naf.Sh/o）、帶斜線的原文字（בְּ/יָד）、「簡要詞典義」「簡要義域」「context gloss」之類的詞典欄位名。
+  Strong 編號本身不算 JARGON（本章整理的原文資料放在哪裡由 ORIG 另列；條目照舊可寫在括號裡）。
 - STYLE：不是X而是Y、值得注意的是……等 AI 腔（「」引文內不算）。
 
 條目（link_folder/**.md）
@@ -273,6 +281,128 @@ STACK_GAP_RE = re.compile(r"\s*[：:]?\s*")
 STACK_QUOTE_MIN = 6
 FRAG_MIN = 6
 
+# 2026-12 主題單元寫法（使用者 2026-12-07 定案）：以 ###／#### 單元為範圍的檢查
+HEADING_LINE_RE = re.compile(r"^#{3,4}\s", re.M)
+HEBREW_RE = re.compile(r"[֐-׿]")
+STRONG_NO_RE = re.compile(r"(?<![A-Za-z0-9])[HG]\d{3,4}[A-Z]?(?![A-Za-z0-9])")
+TRANSITION_RE = re.compile(
+    r"^(?:第\s*\d+(?:\s*[-–]\s*\d+)?\s*節(?:前半|後半|上|下)?)?\s*(?:接著|接下來)"
+    r"[^。！？]{0,6}?(?:寫|說|記載|講)")
+QUOTECHAIN_MIN = 3
+QUOTECHAIN_SHARE = 0.7
+TABLEECHO_MIN = 2
+# 代號與渲染後的名稱是同一家（present_organization 會把代號換成名稱）
+_SOURCE_ALIASES = {"CT": "黃迦勒", "GT": "拾穗", "KC": "KingComments",
+                   "Kingcomments": "KingComments", "BH": "BibleHub"}
+
+
+def _source_key(name):
+    name = name.strip().strip("《》")
+    return _SOURCE_ALIASES.get(name, name)
+
+
+def _same_source(a, b):
+    """《雷氏研讀本》與《創世記雷氏研讀本》、《精讀本》與《聖經精讀本》算同一家。"""
+    ka, kb = _source_key(a), _source_key(b)
+    return ka == kb or (min(len(ka), len(kb)) >= 2 and (ka in kb or kb in ka))
+
+
+def _units(org):
+    """organization → 以 ###／#### 標題切開的單元（第一個標題前的導覽段自成一個單元）。"""
+    org = FENCE_RE.sub("", org)
+    starts = [m.start() for m in HEADING_LINE_RE.finditer(org)]
+    bounds = [0] + starts + [len(org)]
+    return [org[a:b] for a, b in zip(bounds, bounds[1:]) if org[a:b].strip()]
+
+
+def _raw_blocks(text):
+    """單元 → [(kind, text)]，kind 為 heading／table／callout／list／para；表格保留（_blocks 會略過表格）。"""
+    out = []
+    for raw in re.split(r"\n\s*\n", text):
+        lines = [ln for ln in raw.strip().splitlines()]
+        while lines and lines[0].lstrip().startswith("#"):
+            out.append(("heading", lines.pop(0).lstrip("#").strip()))
+        if not lines:
+            continue
+        first = lines[0].lstrip()
+        if first.startswith("|"):
+            out.append(("table", "\n".join(lines)))
+        elif first.startswith(">"):
+            out.append(("callout", "\n".join(lines)))
+        elif re.match(r"^(?:[-*+]|\d+[.、)])\s", first):
+            out.append(("list", "\n".join(lines)))
+        else:
+            out.append(("para", " ".join(ln.strip() for ln in lines)))
+    return out
+
+
+# 出處放在原句後面的寫法：「……」（KingComments：中譯）、「……」（《丁道爾》）、「……」（22節；《丁道爾》）
+QUOTE_THEN_SOURCE_RE = re.compile(r"「[^」]{8,}」[。．]?\s*（[^（）「」]{0,12}?(" + _NAME_ALT + r")")
+
+
+def _unit_quoted_sources(blocks):
+    """單元裡（卡片以外）有自己 8 字以上原句的來源；表格逐列算。"""
+    found = []
+    for kind, text in blocks:
+        if kind in ("para", "list", "table"):
+            for line in text.splitlines() if kind != "para" else [text]:
+                found.extend(quoted_sources(line))
+                found.extend(m.group(1) for m in QUOTE_THEN_SOURCE_RE.finditer(_plain(line)))
+    return found
+
+
+def _quote_share(text):
+    plain = _plain(text)
+    quoted = sum(len(q) for q in QUOTE_RE.findall(plain))
+    return quoted / len(plain) if plain else 0.0
+
+
+def audit_units(org):
+    """以單元為範圍的檢查：收束句放行後的 NAMEONLY、TABLEECHO、QUOTECHAIN、TRANSITION、ORIG。"""
+    nameonly, tableecho, quotechain, transition, orig = [], [], [], [], []
+    for unit in _units(org):
+        raw = _raw_blocks(unit)
+        backed = _unit_quoted_sources(raw)
+        for kind, text in _blocks(unit):
+            if kind not in ("para", "callout", "item"):
+                continue
+            for reason, sentence in name_only_sentences(text):
+                names = {m.group(0) for m in NAME_ANY_RE.finditer(_outside_quotes(sentence))}
+                if names and all(any(_same_source(n, s) for s in backed) for n in names):
+                    continue
+                nameonly.append(f"{reason}「{sentence[:70]}」")
+        table_names, echo_run, chain = None, [], []
+        for kind, text in raw + [("heading", "")]:
+            # QUOTECHAIN：連續幾段幾乎全是引文
+            if kind == "para" and _quote_share(text) >= QUOTECHAIN_SHARE:
+                chain.append(text)
+            elif kind in ("para", "table", "heading"):
+                if len(chain) >= QUOTECHAIN_MIN:
+                    quotechain.append(_plain(chain[0])[:50])
+                chain = []
+            # TABLEECHO：表格後面緊接著的原話段落，引的都是表格裡列過的來源
+            echo = False
+            if kind == "para" and table_names is not None:
+                srcs = quoted_sources(text) + [m.group(1) for m in QUOTE_THEN_SOURCE_RE.finditer(_plain(text))]
+                echo = bool(srcs) and all(any(_same_source(s, t) for t in table_names) for s in srcs)
+            if echo:
+                echo_run.append(text)
+            elif kind in ("para", "table", "heading"):
+                if len(echo_run) >= TABLEECHO_MIN:
+                    tableecho.append(_plain(echo_run[0])[:50])
+                echo_run = []
+                table_names = ({m.group(0) for m in NAME_ANY_RE.finditer(_plain(text))}
+                               if kind == "table" else None)
+            if kind == "para" and TRANSITION_RE.match(_plain(text)):
+                transition.append(_plain(text)[:50])
+            if kind in ("para", "list", "table"):
+                outside = _outside_quotes(_plain(text))
+                hits = HEBREW_RE.findall(outside) or STRONG_NO_RE.findall(outside)
+                if hits:
+                    orig.append(_plain(text)[:50])
+    return {"nameonly": nameonly, "tableecho": tableecho, "quotechain": quotechain,
+            "transition": transition, "orig": orig}
+
 
 def stacked_quotes(text):
     """引號黏著引號（中間只有空白或冒號），且其中一邊是 6 字以上的「」原句。"""
@@ -303,7 +433,8 @@ def audit_organization(org):
     footnote = [_plain(t)[:60] for _k, t in prose
                 if sum(1 for m in PAREN_RE.finditer(_plain(t)) if SOURCE_NAME_RE.search(m.group(0)))
                 >= FOOTNOTE_MIN]
-    nameonly = [f"{reason}「{sentence[:70]}」" for _k, t in prose for reason, sentence in name_only_sentences(t)]
+    units = audit_units(org)
+    nameonly = units["nameonly"]
     crowd = [f"{'、'.join(srcs)}「{_plain(t)[:50]}」" for k, t in prose
              if k in ("para", "callout") and len(srcs := quoted_sources(t)) >= 2]
     stack = [h for _k, t in prose for h in stacked_quotes(_plain(t))]
@@ -357,6 +488,10 @@ def audit_organization(org):
         "open_label": opens,
         "jargon": jargon,
         "style": style,
+        "tableecho": units["tableecho"],
+        "quotechain": units["quotechain"],
+        "transition": units["transition"],
+        "orig": units["orig"],
     }
 
 
@@ -488,18 +623,28 @@ def _print_chapter_summary(rows, show_list):
           f"｜JARGON {sum(len(r['jargon']) for r in rows)}"
           f"｜STYLE {sum(len(r['style']) for r in rows)}"
           f"｜STACK {sum(len(r['stack']) for r in rows)}"
-          f"｜FRAG {sum(len(r['frag']) for r in rows)}")
+          f"｜FRAG {sum(len(r['frag']) for r in rows)}"
+          f"｜TABLEECHO {sum(len(r['tableecho']) for r in rows)}"
+          f"｜QUOTECHAIN {sum(len(r['quotechain']) for r in rows)}"
+          f"｜TRANSITION {sum(len(r['transition']) for r in rows)}"
+          f"｜ORIG {sum(len(r['orig']) for r in rows)}")
     if show_list:
         for r in rows:
             print(f"- {r['path']}：每千字 {r['label_density']}｜含書名 {r['name_density']}"
                   f"｜「X說」{r['say_density']}｜SAYLIST {len(r['saylist'])}｜FOOTNOTE {len(r['footnote'])}｜NAMEONLY {len(r['nameonly'])}｜CROWD {len(r['crowd'])}｜代號開頭 {r['label_led_pct']}%"
                   f"｜導覽 {'有' if r['lead'] else '缺'}｜小節以代號開頭 {len(r['open_label'])}/{r['sections']}"
                   f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}"
-                  f"｜STACK {len(r['stack'])}｜FRAG {len(r['frag'])}")
+                  f"｜STACK {len(r['stack'])}｜FRAG {len(r['frag'])}"
+                  f"｜TABLEECHO {len(r['tableecho'])}｜QUOTECHAIN {len(r['quotechain'])}"
+                  f"｜TRANSITION {len(r['transition'])}｜ORIG {len(r['orig'])}")
             for hit in ([f"SAYLIST「{s}…」" for s in r["saylist"]] + [f"FOOTNOTE「{s}…」" for s in r["footnote"]]
                         + [f"NAMEONLY {s}" for s in r["nameonly"]] + [f"CROWD {s}" for s in r["crowd"]]
                         + r["jargon"] + r["style"]
-                        + [f"STACK「{s}」" for s in r["stack"]] + [f"FRAG「{s}…」" for s in r["frag"]]):
+                        + [f"STACK「{s}」" for s in r["stack"]] + [f"FRAG「{s}…」" for s in r["frag"]]
+                        + [f"TABLEECHO「{s}…」" for s in r["tableecho"]]
+                        + [f"QUOTECHAIN「{s}…」" for s in r["quotechain"]]
+                        + [f"TRANSITION「{s}…」" for s in r["transition"]]
+                        + [f"ORIG「{s}…」" for s in r["orig"]]):
                 print(f"    {hit}")
 
 
