@@ -37,13 +37,23 @@ class ReaderViewTests(unittest.TestCase):
         self.assertNotIn("[!original]", self.view)
 
     def test_english_replaced_by_translation(self):
-        self.assertIn("神說，要有光體（KingComments）。", self.view)
+        # 網站把英文換成中譯時仍標成引句（那還是 KingComments 的話）
+        self.assertIn("「神說，要有光體」（KingComments）。", self.view)
         self.assertNotIn("And God said", self.view)
+
+    def test_translation_without_name_and_inner_quotes(self):
+        self.assertEqual(rr.reader_view("字典的意思是「to bow」（屈膝）。"), "字典的意思是「屈膝」。")
+        self.assertEqual(rr.reader_view("「He said 'go'」（KingComments：他說「去」。）"),
+                         "「他說『去』」（KingComments）。")
+        # 冒號前不是來源名，整段都是中譯
+        self.assertEqual(rr.reader_view("「God said: light」（神說：要有光）"), "「神說：要有光」")
+        # 括號裡只有來源名、沒有中譯：只刪英文
+        self.assertEqual(rr.reader_view("「Only English」（KingComments）"), "（KingComments）")
 
     def test_nested_parens_in_table(self):
         self.assertIn(
-            "日月星辰受神管理，祂也叫得出它們每一個的名字（賽40:26），"
-            "它們絕不可被敬拜（申4:19；17:3）（KingComments）。", self.view)
+            "「日月星辰受神管理，祂也叫得出它們每一個的名字（賽40:26），"
+            "它們絕不可被敬拜（申4:19；17:3）」（KingComments）。", self.view)
         self.assertNotIn("The sun", self.view)
 
     def test_english_without_translation_dropped(self):
@@ -84,6 +94,13 @@ BLOCKING: 3
         self.assertEqual(p["blocking"], 3)
         p = rr.parse_reader_reply("甲？\n答：x\n卡住：一；二；三\n[阻擋] a\nBLOCKING: 1", ["甲？"])
         self.assertEqual(p["blocking"], 4)
+
+    def test_stuck_split_ignores_semicolons_inside_quotes(self):
+        reply = ("甲？\n答：x\n卡住：「這八道命令……衍生物；而因沒有任何仲介者」一句塞太多；"
+                 "「人原來也是正直（傳七29）；這兩樣因犯罪而失去了」要回讀\nBLOCKING: 2")
+        p = rr.parse_reader_reply(reply, ["甲？"])
+        self.assertEqual(len(p["stuck"]["甲？"]), 2)
+        self.assertEqual(p["blocking"], 2)
 
     def test_judge(self):
         text = "星星是什麼？｜MATCH\n人是什麼？｜MISMATCH：讀者答不出\nMISMATCH: 1"
@@ -131,6 +148,27 @@ class QualifyFlowTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(rr.qualify("創世記", 1, args), 0)
             self.assertTrue((Path(tmp) / "創世記1_view.md").exists())
+
+
+class GuardTests(unittest.TestCase):
+    """驗收期間只有本章與驗收工具的變動算數；別章同時在改不影響（2026-12-07 創1／創2 並行）。"""
+
+    def run_guard(self, changed, chapter_paths):
+        with mock.patch.object(rr, "git_snapshot", return_value={}), \
+                mock.patch.object(rr, "snapshot_changes", return_value=changed):
+            return rr._guard({"x": 1}, chapter_paths)
+
+    def test_other_chapter_changes_do_not_taint(self):
+        paths = ("01 創世記/第1章.md", "01 創世記/.tmp/第1章/")
+        self.assertFalse(self.run_guard(["01 創世記/第2章.md", ".tmp/rewrite/創2_org.md"], paths))
+
+    def test_own_chapter_or_tools_taint(self):
+        paths = ("01 創世記/第1章.md", "01 創世記/.tmp/第1章/")
+        self.assertTrue(self.run_guard(["01 創世記/.tmp/第1章/reader_answers.yaml"], paths))
+        self.assertTrue(self.run_guard(["util/reader_review.py"], paths))
+
+    def test_calibration_keeps_strict_guard(self):
+        self.assertTrue(self.run_guard(["writing_rules.md"], ()))
 
 
 class FrontmatterTests(unittest.TestCase):

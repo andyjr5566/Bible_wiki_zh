@@ -29,6 +29,11 @@
 - TRANSITION：「第N節接著寫……」這類轉場句當一段——導覽口吻；單元最後一句要回答小標。
 - ORIG：本章整理的正文（卡片以外的段落、條列、表格）出現希伯來字或 Strong 編號——原文資料要收進
   `> [!original]-` 卡片（使用者 2026-11-29 定案，創1 範本）。「」引文內不算。
+- LINKPAREN：括號裡只有連結（可帶「見」、經節、分隔號）——「（[[創造（從無到有）]]）」「（見[[三位一體在創造中的隱現|三位一體]]）」
+  「（第3-25節；[[六日復造的結構]]）」。網站上讀者只看到括號裡一串條目名，像去掉連結後留下的內部標題
+  （2026-12-07 創1 盲讀驗收）。修法：連結掛在句子本來就有的詞上。連結顯示的是經節（「（見[[…|創9:3]]）」）不算。
+- DOUBLEATTR：同一句裡先點名一家（「KingComments 說：」），原句後面的括號又掛同一家（「……」（KingComments：中譯））——
+  網站把英文換成中譯後讀成「KingComments 說：『……』（KingComments）」。同一段同一家只標一次。
 - STACK：引號和引號黏在一起、中間沒有字把它們接成句子（『形像』「指裏面的性情……」、
   「……」「……」），其中一邊是 6 字以上的「」原句。讀者分不出哪個是詞、哪個是誰的話（使用者 2026-11-27
   創1〈什麼是神的形像？〉）。修法：補上連接的字寫成句子；對照的材料改用表格。『A』『B』這種詞的並列不算。
@@ -357,9 +362,61 @@ def _quote_share(text):
     return quoted / len(plain) if plain else 0.0
 
 
+# LINKPAREN：括號裡只有連結（加上「見」、經節、分隔號）
+_LINK_FULL_RE = re.compile(r"\[\[([^\]]*)\]\]")
+_LINK_TOKEN_RE = re.compile("\x00(\\d+)\x00")
+_VERSE_REF = (r"(?:[一-鿿]{1,3}\s*)?\d+(?:\s*[:：]\s*\d+)?"
+              r"(?:\s*[-–~～]\s*\d+(?:\s*[:：]\s*\d+)?)?\s*[章節篇]?")
+SCRIPTURE_DISPLAY_RE = re.compile(rf"^(?:{_VERSE_REF}|第\s*\d+(?:\s*[-–]\s*\d+)?\s*[章節])$")
+LINKPAREN_REST_RE = re.compile(rf"另見|參見|詳見|見|參|[；;、，,\s]|第\s*\d+(?:\s*[-–]\s*\d+)?\s*[章節]|{_VERSE_REF}")
+
+
+def link_only_parens(text):
+    """括號裡只有 wiki 連結（加上「見」、經節、分隔號）的地方，回傳讀者看到的括號文字。
+
+    連結顯示文字本身是經節（「（見[[創世記9章洪水後准吃肉|創9:3]]）」）是經文出處，不算。
+    """
+    displays = []
+
+    def keep(match):
+        inner = match.group(1).replace("\\|", "|")
+        target, sep, alias = inner.partition("|")
+        displays.append((alias if sep else target).strip())
+        return f"\x00{len(displays) - 1}\x00"
+
+    masked = _LINK_FULL_RE.sub(keep, text)
+    hits = []
+    for m in re.finditer(r"（([^（）]*)）", masked):
+        inner = m.group(1)
+        idx = [int(t) for t in _LINK_TOKEN_RE.findall(inner)]
+        if not idx or all(SCRIPTURE_DISPLAY_RE.match(displays[i]) for i in idx):
+            continue
+        if not LINKPAREN_REST_RE.sub("", _LINK_TOKEN_RE.sub("", inner)):
+            hits.append("（" + _LINK_TOKEN_RE.sub(lambda t: displays[int(t.group(1))], inner) + "）")
+    return hits
+
+
+def double_attribution(text):
+    """同一句裡先點名一家、原句後面的括號又掛同一家：「KingComments 說：「……」（KingComments：中譯）」。"""
+    hits = []
+    for sentence in SENTENCE_RE.findall(_plain(text)):
+        first_quote = sentence.find("「")
+        if first_quote <= 0:
+            continue
+        before = {m.group(0) for m in NAME_ANY_RE.finditer(sentence[:first_quote])}
+        if not before:
+            continue
+        after = [m.group(1) for m in QUOTE_THEN_SOURCE_RE.finditer(sentence)]
+        if any(_same_source(a, b) for a in after for b in before):
+            hits.append(sentence.strip()[:70])
+    return hits
+
+
 def audit_units(org):
-    """以單元為範圍的檢查：收束句放行後的 NAMEONLY、TABLEECHO、QUOTECHAIN、TRANSITION、ORIG。"""
+    """以單元為範圍的檢查：收束句放行後的 NAMEONLY、TABLEECHO、QUOTECHAIN、TRANSITION、ORIG，
+    以及 LINKPAREN、DOUBLEATTR（卡片以外的正文）。"""
     nameonly, tableecho, quotechain, transition, orig = [], [], [], [], []
+    linkparen, doubleattr = [], []
     for unit in _units(org):
         raw = _raw_blocks(unit)
         backed = _unit_quoted_sources(raw)
@@ -400,8 +457,12 @@ def audit_units(org):
                 hits = HEBREW_RE.findall(outside) or STRONG_NO_RE.findall(outside)
                 if hits:
                     orig.append(_plain(text)[:50])
+                linkparen.extend(link_only_parens(text))
+            if kind in ("para", "list"):
+                for line in (text.splitlines() if kind == "list" else [text]):
+                    doubleattr.extend(double_attribution(line))
     return {"nameonly": nameonly, "tableecho": tableecho, "quotechain": quotechain,
-            "transition": transition, "orig": orig}
+            "transition": transition, "orig": orig, "linkparen": linkparen, "doubleattr": doubleattr}
 
 
 def stacked_quotes(text):
@@ -492,6 +553,8 @@ def audit_organization(org):
         "quotechain": units["quotechain"],
         "transition": units["transition"],
         "orig": units["orig"],
+        "linkparen": units["linkparen"],
+        "doubleattr": units["doubleattr"],
     }
 
 
@@ -627,7 +690,9 @@ def _print_chapter_summary(rows, show_list):
           f"｜TABLEECHO {sum(len(r['tableecho']) for r in rows)}"
           f"｜QUOTECHAIN {sum(len(r['quotechain']) for r in rows)}"
           f"｜TRANSITION {sum(len(r['transition']) for r in rows)}"
-          f"｜ORIG {sum(len(r['orig']) for r in rows)}")
+          f"｜ORIG {sum(len(r['orig']) for r in rows)}"
+          f"｜LINKPAREN {sum(len(r['linkparen']) for r in rows)}"
+          f"｜DOUBLEATTR {sum(len(r['doubleattr']) for r in rows)}")
     if show_list:
         for r in rows:
             print(f"- {r['path']}：每千字 {r['label_density']}｜含書名 {r['name_density']}"
@@ -636,7 +701,8 @@ def _print_chapter_summary(rows, show_list):
                   f"｜JARGON {len(r['jargon'])}｜STYLE {len(r['style'])}"
                   f"｜STACK {len(r['stack'])}｜FRAG {len(r['frag'])}"
                   f"｜TABLEECHO {len(r['tableecho'])}｜QUOTECHAIN {len(r['quotechain'])}"
-                  f"｜TRANSITION {len(r['transition'])}｜ORIG {len(r['orig'])}")
+                  f"｜TRANSITION {len(r['transition'])}｜ORIG {len(r['orig'])}"
+                  f"｜LINKPAREN {len(r['linkparen'])}｜DOUBLEATTR {len(r['doubleattr'])}")
             for hit in ([f"SAYLIST「{s}…」" for s in r["saylist"]] + [f"FOOTNOTE「{s}…」" for s in r["footnote"]]
                         + [f"NAMEONLY {s}" for s in r["nameonly"]] + [f"CROWD {s}" for s in r["crowd"]]
                         + r["jargon"] + r["style"]
@@ -644,7 +710,9 @@ def _print_chapter_summary(rows, show_list):
                         + [f"TABLEECHO「{s}…」" for s in r["tableecho"]]
                         + [f"QUOTECHAIN「{s}…」" for s in r["quotechain"]]
                         + [f"TRANSITION「{s}…」" for s in r["transition"]]
-                        + [f"ORIG「{s}…」" for s in r["orig"]]):
+                        + [f"ORIG「{s}…」" for s in r["orig"]]
+                        + [f"LINKPAREN{s}" for s in r["linkparen"]]
+                        + [f"DOUBLEATTR「{s}…」" for s in r["doubleattr"]]):
                 print(f"    {hit}")
 
 

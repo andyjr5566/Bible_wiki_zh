@@ -53,6 +53,14 @@ class ReadabilityGateTests(unittest.TestCase):
         self.assertIn("STEP 寫法", joined)
         self.assertIn("原文（希伯來字、Strong 編號）寫在正文", joined)
 
+    def test_link_only_parens_and_double_attribution_are_errors(self):
+        org = GOOD + ("  全章從神起初創造天地開始（[[創造（從無到有）]]）。\n\n"
+                      "  KingComments 說：「This moving has the meaning of breeding」（KingComments：這運行有孵育的意思）。\n")
+        errors, _warnings = manual._readability_issues(self.ctx(org))
+        joined = "\n".join(errors)
+        self.assertIn("括號裡只有連結", joined)
+        self.assertIn("同一家只標一次", joined)
+
     def test_entry_bare_verse_is_error(self):
         errors, _warnings = manual._readability_issues(self.ctx(GOOD, ENTRY))
         self.assertTrue(any("E-節" in e for e in errors), errors)

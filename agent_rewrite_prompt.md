@@ -166,7 +166,7 @@ goal 的完成條件：範圍內每章都有 `本章整理改版` commit；`rewr
    python util/check_readability.py 書名 N --list
    ```
    verify_links 要 BROKEN、INVALID、UNKNOWN 都是 0。閘門全綠只代表結構通過，第 4 步的核對不能省。
-   `check_readability` 的 NAMEONLY、TABLEECHO、TRANSITION、ORIG、STACK 要改到 0（NAMEONLY 剩下的只能是原文就是聯名事實的，交件說明）；
+   `check_readability` 的 NAMEONLY、TABLEECHO、TRANSITION、ORIG、STACK、LINKPAREN、DOUBLEATTR 要改到 0（NAMEONLY 剩下的只能是原文就是聯名事實的，交件說明）；
    `python util/check_layers.py 書名 N` 的 EVAL、SCRQ 要 0。
 8b. **盲讀驗收**：`python util/reader_review.py 書名 N`（兩位讀者 Codex、Gemini 各開新的 thread，只看網站預設看得到的文字；理解測驗比對 `reader_answers.yaml`，加上阻擋清單）。不合格就照回覆改 `書N_org.md` → rerender → 閘門 → 再驗（每次都是新的 thread）；三次仍不過，把剩下的阻擋列進交件、交使用者決定。讀者說的事實或掛名問題要回 raw 核對才算數；它建議刪的有出處內容不刪，改成更好讀的寫法。驗收通過會寫 `.tmp/第N章/qualification.json`，和本章一起提交。
 9. **提交與清理**：只 `git add` 本章主檔、`.tmp/第N章/chapter_content.yaml`（與 rerender 改到的

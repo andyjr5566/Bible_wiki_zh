@@ -202,6 +202,26 @@ class OrganizationAuditTests(unittest.TestCase):
         self.assertEqual(len(row["quotechain"]), 1)
         self.assertEqual(len(row["orig"]), 1)  # 卡片裡的原文不算
 
+    def test_link_only_parens(self):
+        # 2026-12-07 創1 盲讀驗收：網站上只看到括號裡一串條目名
+        org = ("### 全章\n\n全章從神起初創造天地開始（[[創造（從無到有）]]）。"
+               "後三天前後呼應（第3-25節；[[六日復造的結構]]）。"
+               "《啟導本》也提到三位一體（見[[三位一體在創造中的隱現|三位一體]]）。\n\n"
+               "| 看法 | 出處 |\n|---|---|\n| 甲（見 [[目標]]） | 乙 |\n\n"
+               "洪水後才准吃肉（見[[創世記9章洪水後准吃肉|創9:3]]）。"
+               "神照著[[形像與樣式|自己的形像]]造人（[[亞當]]的妻子另外造）。\n\n"
+               "> [!application]- 卡片\n> 卡片裡（[[條目]]）不算。\n")
+        hits = cr.audit_organization(org)["linkparen"]
+        self.assertEqual(hits, ["（創造（從無到有））", "（第3-25節；六日復造的結構）", "（見三位一體）", "（見 目標）"])
+
+    def test_double_attribution(self):
+        org = ("### 甲\n\nKingComments 說：「This ‘moving’ has the meaning of breeding」（KingComments：這運行有孵育的意思）。\n\n"
+               "丁良才說：「當時神只叫人吃蔬菜，世上沒有流血的事」。\n\n"
+               "日月受神管理：「The celestial bodies are subject to God」（KingComments：日月星辰受神管理）。\n")
+        hits = cr.audit_organization(org)["doubleattr"]
+        self.assertEqual(len(hits), 1)
+        self.assertTrue(hits[0].startswith("KingComments 說"))
+
     def test_mermaid_and_tables_are_ignored(self):
         org = ("### 一（v1）\n\n經文說神領他們出來。\n\n"
                "| 來源 | 看法 |\n|---|---|\n| CT | 甲 |\n\n"

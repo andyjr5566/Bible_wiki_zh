@@ -9,10 +9,10 @@
     python util/reader_review.py --calibrate                    # 跑校準考題（兩位讀者，命中率合併計算）
 
 流程：
-1. reader_view：網站預設看得到的文字（卡片拿掉、英文原句只留中譯、wiki 連結只留顯示文字）。
-2. 標準答案：<書卷資料夾>/.tmp/第N章/reader_answers.yaml（每個 #### 小標一句話）。
-3. 兩位讀者各開新的 thread，只看上面的文字：每個小標一句話作答、列阻擋／建議、最後 BLOCKING: N。
-4. 判讀：另開新的 Codex 呼叫，比對讀者答案與標準答案，每個小標 MATCH／MISMATCH。
+1. reader_view：網站預設看得到的文字（卡片拿掉、英文原句換成「中譯」（仍是引句）、wiki 連結只留顯示文字）。
+2. 標準答案：<書卷資料夾>/.tmp/第N章/reader_answers.yaml（每個 #### 小標一句話：讀者讀完該記得的核心）。
+3. 兩位讀者各開新的 thread，只看上面的文字：每個小標一句話作答、列卡住／阻擋／建議、最後 BLOCKING: N。
+4. 判讀：另開新的 Codex 呼叫，比對讀者答案有沒有抓到標準答案的核心，每個小標 MATCH／MISMATCH。
 5. 兩位讀者阻擋都是 0、MISMATCH 都是 0、沒有缺答案才 pass，寫 <書卷資料夾>/.tmp/第N章/qualification.json
    （綁定本章整理全文的 SHA-256；改過就要重驗，不接舊 thread）。
 
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from util import console  # noqa: E402
 from util.book_paths import book_directory, canonical_book_name  # noqa: E402
 from util.chapter_frontmatter import organization_hash, strip_frontmatter  # noqa: E402
-from util.check_readability import organization_of  # noqa: E402
+from util.check_readability import NAME_ANY_RE, organization_of  # noqa: E402
 from util.review_call import (  # noqa: E402
     QUOTA_RE, ReviewCallError, _run_process, agy_command, find_codex, git_snapshot,
     list_agy_models, parse_agy_output, pick_agy_model, snapshot_changes,
@@ -93,6 +93,11 @@ def _matching_paren(line: str, start: int) -> int:
 _NAME_PREFIX_RE = re.compile(r"^\s*([^：:（）()「」]{1,40}?)\s*[：:]\s*(.*)$", re.S)
 
 
+def _as_quote(translation: str) -> str:
+    """中譯照網站的顯示方式放回引號裡（它仍是那一家的話）；裡面的「」改成『』。"""
+    return "「" + translation.replace("「", "『").replace("」", "』") + "」"
+
+
 def _convert_english_line(line: str) -> str:
     out: list[str] = []
     i = 0
@@ -110,20 +115,23 @@ def _convert_english_line(line: str) -> str:
             out.append(line[i:end + 1])
             i = end + 1
             continue
-        # 英文原句：後面若緊接「（名稱：中譯）」就換成「中譯（名稱）」，否則只刪英文原句
+        # 英文原句：後面緊接「（名稱：中譯）」換成「「中譯」（名稱）」、緊接「（中譯）」換成「「中譯」」，
+        # 跟網站一樣把中譯當成那一家的引句顯示；後面沒有中譯就只刪英文原句
         nxt = end + 1
         if nxt < len(line) and line[nxt] in OPEN_PARENS:
             close = _matching_paren(line, nxt)
             if close != -1:
-                body = line[nxt + 1:close]
+                body = line[nxt + 1:close].strip()
                 match = _NAME_PREFIX_RE.match(body)
-                if match:
+                name, translation = "", body
+                if match and NAME_ANY_RE.search(match.group(1)):
                     name, translation = match.group(1).strip(), match.group(2).strip()
+                if CJK_RE.search(translation) and not NAME_ANY_RE.fullmatch(translation):
                     tail = ""
                     while translation and translation[-1] in "。！？；，、.!?;,":
                         tail = translation[-1] + tail
                         translation = translation[:-1]
-                    out.append(f"{translation}（{name}）{tail}")
+                    out.append(_as_quote(translation) + (f"（{name}）" if name else "") + tail)
                     i = close + 1
                     continue
         i = end + 1
@@ -196,8 +204,10 @@ READER_FORMAT = (
     "全部用繁體中文，逐個單元檢查，回覆照下面三段的格式，程式會解析：\n\n"
     "第一段：文章裡每個 `####` 小標，各寫三行：第一行是小標文字；第二行以「答：」開頭，"
     "只根據你看得到的文字，用一句話回答這個小標在問的問題，答不出就寫「答：答不出」；"
-    "第三行以「卡住：」開頭，列出這個單元裡要讀兩三次才懂的句子（寫原句與原因），"
-    "或讀不通的中譯，可以有多句，用「；」分開；這個單元沒有就寫「卡住：無」。\n"
+    "第三行以「卡住：」開頭，列出這個單元裡讀一遍還不懂、要回頭重讀的句子（寫原句與原因）："
+    "讀完整個單元還是不懂的、讀到後面才發現先前讀錯的、讀不通的中譯，都算；"
+    "難懂的引文如果緊接著的白話一讀就講清楚，不算卡住（覺得太重可以寫進第二段的建議）。"
+    "可以有多句，每句之間用「；」分開；這個單元沒有就寫「卡住：無」。\n"
     "小標依序是：\n{headings}\n\n"
     "第二段：跨單元的問題清單，每個問題一行，行首寫 `[阻擋]` 或 `[建議]`，後面附原句與原因。"
     "這一段放前後矛盾、跳題、重述、作者自己下的裁決或評價、會讓讀者讀錯意思的地方；"
@@ -213,6 +223,27 @@ def reader_prompt(view: str, headings: list[str], title: str, view_file: str | N
     if view_file:
         return head + f"\n要讀的文章「{title}」在這個檔案：{view_file}\n"
     return head + f"\n===== 文章「{title}」開始 =====\n{view}\n===== 文章結束 =====\n"
+
+
+_OPEN_QUOTES, _CLOSE_QUOTES = "「『“（(", "」』”）)"
+
+
+def split_outside_quotes(text: str, seps: str = "；;") -> list[str]:
+    """用「；」分開卡住的句子；引號或括號裡的「；」是原句的一部分，不切
+    （創1 第一次驗收：「……衍生物；而因沒有任何仲介者……」被切成兩句，阻擋多算兩個）。"""
+    parts, buf, depth = [], [], 0
+    for ch in text:
+        if ch in _OPEN_QUOTES:
+            depth += 1
+        elif ch in _CLOSE_QUOTES and depth:
+            depth -= 1
+        if ch in seps and depth == 0:
+            parts.append("".join(buf))
+            buf = []
+            continue
+        buf.append(ch)
+    parts.append("".join(buf))
+    return [p.strip() for p in parts if p.strip()]
 
 
 def parse_reader_reply(text: str, headings: list[str]) -> dict:
@@ -244,7 +275,7 @@ def parse_reader_reply(text: str, headings: list[str]) -> dict:
     problems = [("阻擋" if ln.strip().startswith("[阻擋]") else "建議", ln.strip()[4:].strip())
                 for ln in text.splitlines()
                 if ln.strip().startswith("[阻擋]") or ln.strip().startswith("[建議]")]
-    stuck_items = {h: [x.strip() for x in re.split(r"[；;]", v) if x.strip()]
+    stuck_items = {h: split_outside_quotes(v)
                    for h, v in stuck.items() if _norm(v) not in ("無", "没有", "沒有", "")}
     stuck_count = sum(len(v) for v in stuck_items.values())
     counted = stuck_count + sum(1 for kind, _ in problems if kind == "阻擋")
@@ -260,9 +291,14 @@ def parse_reader_reply(text: str, headings: list[str]) -> dict:
 # ----------------------------------------------------------------------------
 
 JUDGE_PROMPT = (
-    "你是判讀員。下面是一篇文章每個小標的「標準答案」，以及一位讀者只看文章後寫的答案。"
-    "逐個小標判斷讀者的答案和標準答案是不是同一個意思：意思對就是 MATCH，不要求字面相同；"
-    "意思不同、漏掉關鍵、說反了，或讀者寫「答不出」「沒有回答」，就是 MISMATCH。"
+    "你是判讀員。下面是一篇文章每個小標的「標準答案」（讀者讀完該記得的核心），"
+    "以及一位讀者只看文章後用一句話寫的答案。逐個小標判斷讀者有沒有抓到標準答案的核心："
+    "核心對了就是 MATCH，不要求字面相同，也不要求講到每個細節；"
+    "標準答案列了幾個方面的，讀者答出主要的一兩個、沒有答錯，也算 MATCH。"
+    "答到別的問題、說反了、標準答案說有兩種看法而讀者只答出一種、"
+    "各家看法不同時把一家的看法寫成大家都這樣說或文章的定論，"
+    "或讀者寫「答不出」「沒有回答」，才是 MISMATCH；"
+    "只有一家回答的小標，讀者沒寫出是哪一家不算錯。"
     "不要執行指令、不要讀檔案，全部用繁體中文。\n\n"
     "輸出格式：每個小標一行，`<小標文字>｜MATCH` 或 `<小標文字>｜MISMATCH：原因`；"
     "最後一行 `MISMATCH: <數目>`。\n\n{items}\n"
@@ -388,20 +424,38 @@ def load_organization(book: str, chapter: int, file: str | None) -> str:
     return org
 
 
-def _guard(before: dict | None) -> None:
+GUARD_ALWAYS = ("util/", "review_tool/")
+
+
+def _guard(before: dict | None, chapter_paths: tuple[str, ...] = ()) -> bool:
+    """讀者／判讀執行期間 repo 有沒有被改動。回傳 True＝本章或驗收工具被改動，結果不可信、不算 pass。
+
+    chapter_paths 給了的話（正式驗收），只有本章主檔、本章 .tmp 與 util/、review_tool/ 的變動才算數；
+    其他檔案的變動多半是同時進行的別章工作（2026-12-07 創1 驗收時創2 正在改寫），只提醒。
+    沒給（校準）就照舊：任何變動都警告。
+    """
     if before is None:
-        return
+        return False
     try:
         changed = [p for p in snapshot_changes(before, git_snapshot(ROOT))
                    if ".tmp/reader_review/" not in p.replace("\\", "/")]
     except ReviewCallError:
-        return
-    if changed:
+        return False
+    if chapter_paths:
+        relevant = [p for p in changed
+                    if p.replace("\\", "/").startswith(GUARD_ALWAYS + tuple(chapter_paths))]
+    else:
+        relevant = changed
+    others = [p for p in changed if p not in relevant]
+    if relevant:
         print("!" * 60)
-        print("警告：讀者執行期間 repo 有檔案被改動（讀者應為唯讀），驗收結果不可信，請檢查 git status：")
-        for p in changed:
+        print("警告：讀者執行期間本章或驗收工具被改動（讀者應為唯讀），驗收結果不可信、不算 pass，請檢查 git status：")
+        for p in relevant:
             print("   " + p)
         print("!" * 60)
+    if others:
+        print("提醒：驗收期間其他檔案有變動（多半是同時進行的別的工作，與本章無關）：" + "、".join(others))
+    return bool(relevant)
 
 
 def _snapshot() -> dict | None:
@@ -456,11 +510,13 @@ def qualify(book: str, chapter: int, args) -> int:
             print(f"prompt：{_rel(OUT_DIR / f'{stem}_{r}.prompt.md')}（{len(p)} 字，未呼叫模型）")
         return 0
 
+    chapter_dir = book_directory(ROOT, book).relative_to(ROOT).as_posix()
+    guard_paths = (f"{chapter_dir}/第{chapter}章.md", f"{chapter_dir}/.tmp/第{chapter}章/")
     before = _snapshot()
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(readers) or 1) as pool:
         futures = {r: pool.submit(run_reader, r, prompts[r], stem) for r in readers}
         results = {r: f.result() for r, f in futures.items()}
-    _guard(before)
+    tainted = _guard(before, guard_paths)
 
     reader_info, parsed, judge_info = {}, {}, {}
     for r, res in results.items():
@@ -479,7 +535,7 @@ def qualify(book: str, chapter: int, args) -> int:
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(judge_jobs) or 1) as pool:
             futures = {r: pool.submit(run_reader, "codex", p, stem, f"_judge_{r}") for r, p in judge_jobs.items()}
             judged = {r: f.result() for r, f in futures.items()}
-        _guard(before)
+        tainted = _guard(before, guard_paths) or tainted
         for r, res in judged.items():
             if not res["ok"]:
                 judge_info[r] = {"mismatch": None, "missing_headings": missing, "blocked": True}
@@ -515,7 +571,9 @@ def qualify(book: str, chapter: int, args) -> int:
     normalized_judge = {r: ({"mismatch": j["mismatch"]} if j.get("mismatch") is not None else None)
                         for r, j in judge_info.items()}
     normalized_judge = {r: v for r, v in normalized_judge.items() if v is not None}
-    passed = compute_pass(reader_info, normalized_judge, missing, expected_readers=ALL_READERS)
+    passed = compute_pass(reader_info, normalized_judge, missing, expected_readers=ALL_READERS) and not tainted
+    if tainted:
+        print("驗收期間本章或驗收工具被改動，不算 pass；改完再重驗。")
     if missing:
         print(f"缺 {len(missing)} 個標準答案，驗收失敗。")
     if set(readers) != set(ALL_READERS):
@@ -525,6 +583,7 @@ def qualify(book: str, chapter: int, args) -> int:
         "checked_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "readers": reader_info,
         "judge": judge_info,
+        "tainted": tainted,
         "pass": passed,
     }
     chapter_tmp.mkdir(parents=True, exist_ok=True)
