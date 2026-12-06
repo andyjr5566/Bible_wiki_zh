@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""讀者關：請 Codex 以一般讀者的身分讀本章整理成品，逐個主題單元回報讀不懂、像查字典的地方。
+"""出廠驗收：兩位模擬讀者盲讀本章整理，沒過不上站（writing_rules.md〈五、驗收怎麼跑〉）。
 
-寫文章要過兩關（AGENTS.md〈寫作要求〉、〈Validation／完工定義〉）：
-- 來源關：掛名、引句、覆蓋率，由作者與監督者回 raw 核對（check_quote_fidelity 等閘門＋人工）。
-- 讀者關（本工具）：只給讀者看得到的成品，不給 raw 來源、不讓它跑指令；Codex 唯讀。
-  讀者關回報的是可讀性；它說的事實或掛名問題，仍要回 raw 核對才算數。
+    python util/reader_review.py 創世記 1                      # 驗收一章（Codex、Gemini 兩位讀者）
+    python util/reader_review.py 創世記 1 --file 稿.md          # 驗收渲染前的稿（雜湊以該檔內容算）
+    python util/reader_review.py 創世記 1 --readers codex       # 只跑一位（結果不會是 pass 以外的捷徑：缺的讀者視為沒驗）
+    python util/reader_review.py 創世記 1 --no-key              # 跳過理解測驗，只看阻擋（不寫 qualification.json）
+    python util/reader_review.py 創世記 1 --dry-run             # 只產生讀者看到的文字與 prompt
+    python util/reader_review.py --calibrate                    # 跑校準考題（兩位讀者，命中率合併計算）
 
-    python util/reader_review.py 創世記 1              # 第一輪（讀渲染後的章節主檔）
-    python util/reader_review.py 創世記 1 --resume     # 改過之後接同一個 thread 複審
-    python util/reader_review.py 創世記 1 --file .tmp/rewrite/創1_org.md   # 讀渲染前的稿
-    python util/reader_review.py 創世記 1 --dry-run    # 只產生 prompt 檔，不呼叫 Codex
+流程：
+1. reader_view：網站預設看得到的文字（卡片拿掉、英文原句只留中譯、wiki 連結只留顯示文字）。
+2. 標準答案：<書卷資料夾>/.tmp/第N章/reader_answers.yaml（每個 #### 小標一句話）。
+3. 兩位讀者各開新的 thread，只看上面的文字：每個小標一句話作答、列阻擋／建議、最後 BLOCKING: N。
+4. 判讀：另開新的 Codex 呼叫，比對讀者答案與標準答案，每個小標 MATCH／MISMATCH。
+5. 兩位讀者阻擋都是 0、MISMATCH 都是 0、沒有缺答案才 pass，寫 <書卷資料夾>/.tmp/第N章/qualification.json
+   （綁定本章整理全文的 SHA-256；改過就要重驗，不接舊 thread）。
 
-輸出在 .tmp/reader_review/：<書名><章>_r<輪>.md（回覆）、.prompt.md、.log；thread 記在 <書名><章>.json。
-模型預設 gpt-6.2-sol、effort medium（讀文章判斷可讀性，不需要最大的模型）；可用 --model／--effort 改。
+輸出檔都放 .tmp/reader_review/。
 """
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
+import datetime
 import json
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -25,16 +33,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from util import console  # noqa: E402
 from util.book_paths import book_directory, canonical_book_name  # noqa: E402
+from util.chapter_frontmatter import organization_hash, strip_frontmatter  # noqa: E402
 from util.check_readability import organization_of  # noqa: E402
 from util.review_call import (  # noqa: E402
-    CODEX_READONLY_CONFIG, SESSION_ID_RE, _run_process, find_codex,
+    QUOTA_RE, ReviewCallError, _run_process, agy_command, find_codex, git_snapshot,
+    list_agy_models, parse_agy_output, pick_agy_model, snapshot_changes,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / ".tmp" / "reader_review"
-DEFAULT_MODEL = "gpt-6.2-sol"
-DEFAULT_EFFORT = "medium"
-# Windows 上 Codex 的 node_repl 與瀏覽器外掛會鎖住沙箱 setup 要改的檔案；讀者關用不到，一律關掉
+CALIBRATION_FILE = ROOT / "review_tool" / "reader_calibration" / "cases.yaml"
+CODEX_MODEL = "gpt-6.2-sol"
+CODEX_EFFORT = "medium"
+ALL_READERS = ("codex", "gemini")
+AGY_INLINE_LIMIT = 24000
+# Windows 上 Codex 的 node_repl 與瀏覽器外掛會鎖住沙箱 setup 要改的檔案；驗收用不到，一律關掉
 DISABLE_FLAGS = [
     "-c", "mcp_servers.node_repl.enabled=false",
     "-c", 'plugins."browser@openai-bundled".enabled=false',
@@ -43,117 +56,576 @@ DISABLE_FLAGS = [
     "-c", 'plugins."unified-computer-use@openai-bundled".enabled=false',
 ]
 
-_READING_NOTE = (
-    "讀法：英文原句「English」後面括號裡的（來源：中譯），網站只顯示中譯、英文收成按鈕，"
-    "請當作只看得到括號裡的中譯；`> [!original]-`、`> [!background]-`、`> [!application]-` "
-    "是預設收起的卡片，可以略過不讀。"
+CJK_RE = re.compile(r"[㐀-䶿一-鿿]")
+HEADING_RE = re.compile(r"^####\s+(.+?)\s*$", re.M)
+WIKILINK_RE = re.compile(r"\[\[([^\]]*)\]\]")
+OPEN_PARENS, CLOSE_PARENS = "（(", "）)"
+
+
+# ----------------------------------------------------------------------------
+# 1. 讀者看到的文字
+# ----------------------------------------------------------------------------
+
+def strip_callouts(org: str) -> str:
+    """以 `>` 開頭的行（callout 區塊）整塊刪掉。"""
+    kept = [line for line in org.splitlines() if not line.lstrip().startswith(">")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
+
+
+def _is_english_quote(inner: str) -> bool:
+    return not CJK_RE.search(inner) and any(ch.isalpha() for ch in inner)
+
+
+def _matching_paren(line: str, start: int) -> int:
+    """line[start] 是左括號；回傳配對的右括號位置，找不到回 -1（巢狀括號要配對）。"""
+    depth = 0
+    for i in range(start, len(line)):
+        ch = line[i]
+        if ch in OPEN_PARENS:
+            depth += 1
+        elif ch in CLOSE_PARENS:
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+_NAME_PREFIX_RE = re.compile(r"^\s*([^：:（）()「」]{1,40}?)\s*[：:]\s*(.*)$", re.S)
+
+
+def _convert_english_line(line: str) -> str:
+    out: list[str] = []
+    i = 0
+    while i < len(line):
+        if line[i] != "「":
+            out.append(line[i])
+            i += 1
+            continue
+        end = line.find("」", i + 1)
+        if end == -1:
+            out.append(line[i:])
+            break
+        inner = line[i + 1:end]
+        if not _is_english_quote(inner):
+            out.append(line[i:end + 1])
+            i = end + 1
+            continue
+        # 英文原句：後面若緊接「（名稱：中譯）」就換成「中譯（名稱）」，否則只刪英文原句
+        nxt = end + 1
+        if nxt < len(line) and line[nxt] in OPEN_PARENS:
+            close = _matching_paren(line, nxt)
+            if close != -1:
+                body = line[nxt + 1:close]
+                match = _NAME_PREFIX_RE.match(body)
+                if match:
+                    name, translation = match.group(1).strip(), match.group(2).strip()
+                    tail = ""
+                    while translation and translation[-1] in "。！？；，、.!?;,":
+                        tail = translation[-1] + tail
+                        translation = translation[:-1]
+                    out.append(f"{translation}（{name}）{tail}")
+                    i = close + 1
+                    continue
+        i = end + 1
+    return "".join(out)
+
+
+def english_to_translation(text: str) -> str:
+    return "\n".join(_convert_english_line(line) for line in text.split("\n"))
+
+
+def strip_wikilinks(text: str) -> str:
+    def repl(match: re.Match) -> str:
+        inner = match.group(1).replace("\\|", "|")
+        target, sep, alias = inner.partition("|")
+        return (alias if sep else target).strip()
+    return WIKILINK_RE.sub(repl, text)
+
+
+def reader_view(org: str) -> str:
+    """模擬網站預設看到的樣子：卡片拿掉、英文原句只留中譯、wiki 連結只留顯示文字。"""
+    return strip_wikilinks(english_to_translation(strip_callouts(org))).strip()
+
+
+# ----------------------------------------------------------------------------
+# 2. 標準答案
+# ----------------------------------------------------------------------------
+
+def headings_of(org: str) -> list[str]:
+    return [m.group(1).strip() for m in HEADING_RE.finditer(org)]
+
+
+def load_key(path: Path) -> list[dict]:
+    import yaml
+    if not path.is_file():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    return [item for item in data if isinstance(item, dict)] if isinstance(data, list) else []
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[\s#*_`：:？?！!，,。.、「」『』（）()\-—]", "", text)
+
+
+def key_for(headings: list[str], key: list[dict]) -> tuple[dict[str, str], list[str]]:
+    """回傳 (小標→標準答案, 缺少標準答案的小標)。"""
+    by_norm = {_norm(str(item.get("heading", ""))): str(item.get("answer", "")).strip()
+               for item in key if item.get("heading")}
+    answers, missing = {}, []
+    for heading in headings:
+        answer = by_norm.get(_norm(heading), "")
+        if answer:
+            answers[heading] = answer
+        else:
+            missing.append(heading)
+    return answers, missing
+
+
+# ----------------------------------------------------------------------------
+# 3. 讀者 prompt 與回覆解析
+# ----------------------------------------------------------------------------
+
+PERSONA = (
+    "你是一般讀者：教會會友，讀過聖經但不是神學專家；看不懂希伯來文，也幾乎看不懂英文；"
+    "用手機在網站上讀這篇文章；"
+)
+INLINE_RULE = "不要執行指令、不要讀檔案，只根據下面的文字作答。"
+FILE_RULE = "不要執行指令；只讀下面指定的這一個檔案，不要讀其他檔案，只根據這個檔案的文字作答。"
+
+READER_FORMAT = (
+    "全部用繁體中文，逐個單元檢查，回覆照下面三段的格式，程式會解析：\n\n"
+    "第一段：文章裡每個 `####` 小標，各寫三行：第一行是小標文字；第二行以「答：」開頭，"
+    "只根據你看得到的文字，用一句話回答這個小標在問的問題，答不出就寫「答：答不出」；"
+    "第三行以「卡住：」開頭，列出這個單元裡要讀兩三次才懂的句子（寫原句與原因），"
+    "或讀不通的中譯，可以有多句，用「；」分開；這個單元沒有就寫「卡住：無」。\n"
+    "小標依序是：\n{headings}\n\n"
+    "第二段：跨單元的問題清單，每個問題一行，行首寫 `[阻擋]` 或 `[建議]`，後面附原句與原因。"
+    "這一段放前後矛盾、跳題、重述、作者自己下的裁決或評價、會讓讀者讀錯意思的地方；"
+    "其餘算建議。沒有就不寫。\n\n"
+    "最後一行：`BLOCKING: <所有「卡住」的句數加上第二段 [阻擋] 的行數>`\n"
 )
 
-FIRST_PROMPT = (
-    "你是一位一般讀者（不是神學專家、不懂希伯來文），在網站上讀一篇聖經研讀文章「{title}」。"
-    "你看不到任何註釋原始資料，只看到下面這篇成品。不要執行任何指令、不要讀任何檔案，"
-    "只根據下面的文字作答。全部用繁體中文回答。\n\n"
-    + _READING_NOTE + "\n\n"
-    "這篇文章的寫作規格：每個 `####` 小節是一個主題單元，依序是「引出（經文、問題）→ 資料（各家原話）"
-    "→ 講述（白話說明原話的意思）→ 表格（並排比較時）→ 延伸 → 收束（最後一句回答小標）」；"
-    "小標的答案要在預設看得到的正文；表格一個看法或理由一列，表格下面不重述表格；"
-    "白話講述不比原話多說一步；不可有作者自己的評價、比喻、昇華句或導覽口吻（「第N節接著寫……」）；"
-    "全章前後一致。\n\n"
-    "請逐個 `####` 單元回答（每單元幾行即可）：\n"
-    "1. 有沒有引出、白話講述、收束？缺哪一個；小標的答案在不在預設看得到的正文。\n"
-    "2. 有沒有哪一句要讀兩三次才懂？列出原句，說明卡在哪裡。\n"
-    "3. 中譯拿掉英文單獨讀通不通？列出讀不通的。\n"
-    "4. 哪裡讀起來像在查字典，而不是讀文章（資料堆疊、同一個意思重複、表格重述）？\n"
-    "5. 有沒有作者自己的評價、比喻、昇華句、導覽口吻，或替來源下比原話更整齊的結論？\n\n"
-    "最後給整體：(a) 整篇最大的三個問題；(b) 哪些段落可以縮、哪些長度是讀者需要的（具體指出段落）；"
-    "(c) 判定：「可以交給作者看」或「還需要再改」，後者列出最需要改的三處。\n\n"
-    "===== 文章開始 =====\n{org}\n===== 文章結束 =====\n"
+
+def reader_prompt(view: str, headings: list[str], title: str, view_file: str | None = None) -> str:
+    rule = FILE_RULE if view_file else INLINE_RULE
+    head = PERSONA + rule + "\n\n" + READER_FORMAT.format(
+        headings="\n".join(f"- {h}" for h in headings) or "（這篇沒有 #### 小標，第一段寫「無」）")
+    if view_file:
+        return head + f"\n要讀的文章「{title}」在這個檔案：{view_file}\n"
+    return head + f"\n===== 文章「{title}」開始 =====\n{view}\n===== 文章結束 =====\n"
+
+
+def parse_reader_reply(text: str, headings: list[str]) -> dict:
+    """回傳 {answers: {小標: 答案}, problems: [(級別, 內容)], blocking: int, declared: int|None}。"""
+    answers: dict[str, str] = {}
+    stuck: dict[str, str] = {}
+    current = None
+    heading_norm = [(h, _norm(h)) for h in headings]
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        m = re.match(r"^[-*>\s]*(?:\*\*)?答(?:\*\*)?\s*[：:]\s*(.*)$", line)
+        if m and current is not None and current not in answers:
+            answers[current] = m.group(1).strip().strip("*").strip()
+            continue
+        sm = re.match(r"^[-*>\s]*(?:\*\*)?卡住(?:\*\*)?\s*[：:]\s*(.*)$", line)
+        if sm and current is not None and current not in stuck:
+            stuck[current] = sm.group(1).strip().strip("*").strip()
+            continue
+        if line.startswith("[阻擋]") or line.startswith("[建議]"):
+            continue
+        n = _norm(line)
+        if n:
+            for h, hn in heading_norm:
+                if hn and hn in n and len(n) <= len(hn) + 12:
+                    current = h
+                    break
+    problems = [("阻擋" if ln.strip().startswith("[阻擋]") else "建議", ln.strip()[4:].strip())
+                for ln in text.splitlines()
+                if ln.strip().startswith("[阻擋]") or ln.strip().startswith("[建議]")]
+    stuck_items = {h: [x.strip() for x in re.split(r"[；;]", v) if x.strip()]
+                   for h, v in stuck.items() if _norm(v) not in ("無", "没有", "沒有", "")}
+    stuck_count = sum(len(v) for v in stuck_items.values())
+    counted = stuck_count + sum(1 for kind, _ in problems if kind == "阻擋")
+    declared_all = re.findall(r"BLOCKING\s*[:：]\s*(\d+)", text)
+    declared = int(declared_all[-1]) if declared_all else None
+    # 兩個數字不一致時取大的，不讓讀者少報而過關
+    blocking = max(counted, declared if declared is not None else 0)
+    return {"answers": answers, "stuck": stuck_items, "problems": problems, "blocking": blocking, "declared": declared}
+
+
+# ----------------------------------------------------------------------------
+# 5. 判讀
+# ----------------------------------------------------------------------------
+
+JUDGE_PROMPT = (
+    "你是判讀員。下面是一篇文章每個小標的「標準答案」，以及一位讀者只看文章後寫的答案。"
+    "逐個小標判斷讀者的答案和標準答案是不是同一個意思：意思對就是 MATCH，不要求字面相同；"
+    "意思不同、漏掉關鍵、說反了，或讀者寫「答不出」「沒有回答」，就是 MISMATCH。"
+    "不要執行指令、不要讀檔案，全部用繁體中文。\n\n"
+    "輸出格式：每個小標一行，`<小標文字>｜MATCH` 或 `<小標文字>｜MISMATCH：原因`；"
+    "最後一行 `MISMATCH: <數目>`。\n\n{items}\n"
 )
 
-FOLLOWUP_PROMPT = (
-    "這是同一篇文章改過的新版（依你上一輪的意見修改）。規則同前：不要執行指令、不要讀檔；"
-    "英文引句只看括號裡的中譯；三種收合卡片可以略過。全部用繁體中文，簡短作答。\n\n"
-    "1. 你上一輪點出的問題，逐項：已解決／部分解決／沒解決。\n"
-    "2. 有沒有因為刪減而讓讀者少了需要的東西（答案、背景、銜接）？具體指出。\n"
-    "3. 這一版新出現的問題（難讀句、讀不通的中譯、導覽口吻、作者評價、替來源下的結論、前後矛盾）。\n"
-    "4. 判定：「可以交給作者看」或「還需要再改」，後者列出最需要改的三處。\n\n"
-    "===== 文章開始 =====\n{org}\n===== 文章結束 =====\n"
-)
 
+def judge_prompt(key_answers: dict[str, str], reader_answers: dict[str, str]) -> str:
+    items = []
+    for i, (heading, expected) in enumerate(key_answers.items(), 1):
+        got = reader_answers.get(heading) or "（沒有回答）"
+        items.append(f"{i}. 小標：{heading}\n   標準答案：{expected}\n   讀者答案：{got}")
+    return JUDGE_PROMPT.format(items="\n".join(items))
+
+
+def parse_judge(text: str, headings: list[str]) -> dict:
+    """回傳 {verdicts: {小標: 'MATCH'|'MISMATCH：原因'}, mismatch: int}；沒被判到的小標算 MISMATCH。"""
+    verdicts: dict[str, str] = {}
+    for line in text.splitlines():
+        if "｜" not in line and "|" not in line:
+            continue
+        left, _, right = line.replace("|", "｜", 1).partition("｜")
+        verdict = right.strip().strip("*").strip()
+        if not re.match(r"^(MATCH|MISMATCH)", verdict):
+            continue
+        ln = _norm(re.sub(r"^\s*\d+[.、)]\s*(小標[：:])?", "", left))
+        for h in headings:
+            if _norm(h) == ln or (_norm(h) and _norm(h) in ln):
+                verdicts.setdefault(h, verdict)
+                break
+    for h in headings:
+        verdicts.setdefault(h, "MISMATCH：判讀沒有給這個小標結果")
+    counted = sum(1 for v in verdicts.values() if v.startswith("MISMATCH"))
+    declared_all = re.findall(r"MISMATCH\s*[:：]\s*(\d+)\s*$", text.strip(), re.M)
+    declared = int(declared_all[-1]) if declared_all else None
+    return {"verdicts": verdicts, "mismatch": max(counted, declared or 0), "declared": declared}
+
+
+# ----------------------------------------------------------------------------
+# 6. 驗收結果
+# ----------------------------------------------------------------------------
+
+def compute_pass(readers: dict, judge: dict, missing: list[str], expected_readers=ALL_READERS) -> bool:
+    """readers: {名稱: {blocked, blocking}}；judge: {名稱: {mismatch}}。
+
+    每位應有的讀者都要有結果；任何一位 blocked 不算 pass。
+    """
+    for name in expected_readers:
+        info = readers.get(name)
+        if not info or info.get("blocked") or info.get("blocking", 1) != 0:
+            return False
+        j = judge.get(name)
+        if j is None or j.get("mismatch", 1) != 0:
+            return False
+    return not missing
+
+
+# ----------------------------------------------------------------------------
+# 呼叫模型（測試時替換這幾個函式）
+# ----------------------------------------------------------------------------
+
+def call_codex(prompt: str, out_file: Path, log_file: Path) -> tuple[bool, str, str]:
+    """回傳 (成功, 回覆文字, 模型描述)。"""
+    cmd = [find_codex(), "exec", "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(ROOT),
+           "-c", f'model="{CODEX_MODEL}"', "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
+           *DISABLE_FLAGS, "-o", str(out_file), "-"]
+    out_file.unlink(missing_ok=True)
+    code = _run_process(cmd, prompt, ROOT, log_file)
+    text = out_file.read_text(encoding="utf-8", errors="replace") if out_file.is_file() else ""
+    return code == 0 and bool(text.strip()), text, f"{CODEX_MODEL}／{CODEX_EFFORT}"
+
+
+def call_gemini(prompt: str, out_file: Path, log_file: Path) -> tuple[bool, str, str]:
+    if not shutil.which("agy"):
+        return False, "找不到 agy 指令（Antigravity CLI 未安裝或不在 PATH）", "agy"
+    try:
+        model = pick_agy_model(list_agy_models())
+    except ReviewCallError as exc:
+        return False, f"agy 不可用：{exc}", "agy"
+    code = _run_process(agy_command(prompt, model, None), None, ROOT, log_file)
+    raw = log_file.read_text(encoding="utf-8", errors="replace") if log_file.is_file() else ""
+    text, _conv = parse_agy_output(raw)
+    text = text if text.strip() else raw
+    if code != 0 and QUOTA_RE.search(raw):
+        return False, "agy 額度用完（quota／429）", model
+    ok = code == 0 and bool(text.strip())
+    if ok:
+        out_file.write_text(text, encoding="utf-8")
+    return ok, text, model
+
+
+CALLERS = {"codex": call_codex, "gemini": call_gemini}
+
+
+def _rel(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def run_reader(name: str, prompt: str, stem: str, tag: str = "") -> dict:
+    out_file = OUT_DIR / f"{stem}{tag}_{name}.md"
+    log_file = OUT_DIR / f"{stem}{tag}_{name}.log"
+    ok, text, model = CALLERS[name](prompt, out_file, log_file)
+    if not out_file.exists() and text:
+        out_file.write_text(text, encoding="utf-8")
+    return {"name": name, "ok": ok, "text": text, "model": model, "reply_file": _rel(out_file)}
+
+
+# ----------------------------------------------------------------------------
+# 載入
+# ----------------------------------------------------------------------------
 
 def load_organization(book: str, chapter: int, file: str | None) -> str:
     if file:
         text = Path(file).read_text(encoding="utf-8")
         org = organization_of(text)
-        return (org if org is not None else text).strip()
+        return (org if org is not None else strip_frontmatter(text)).strip()
     path = book_directory(ROOT, book) / f"第{chapter}章.md"
-    org = organization_of(path.read_text(encoding="utf-8"))
+    org = organization_of(strip_frontmatter(path.read_text(encoding="utf-8")))
     if org is None:
         raise SystemExit(f"{path} 沒有「## 本章整理」")
     return org
 
 
-def build_command(codex_bin: str, model: str, effort: str, out_file: Path,
-                  session: str | None) -> list[str]:
-    tuning = ["-c", f'model="{model}"', "-c", f'model_reasoning_effort="{effort}"']
-    if session:
-        cmd = [codex_bin, "exec", "resume", session, "--skip-git-repo-check",
-               "-c", CODEX_READONLY_CONFIG]
-    else:
-        cmd = [codex_bin, "exec", "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(ROOT)]
-    return cmd + tuning + DISABLE_FLAGS + ["-o", str(out_file), "-"]
+def _guard(before: dict | None) -> None:
+    if before is None:
+        return
+    try:
+        changed = [p for p in snapshot_changes(before, git_snapshot(ROOT))
+                   if ".tmp/reader_review/" not in p.replace("\\", "/")]
+    except ReviewCallError:
+        return
+    if changed:
+        print("!" * 60)
+        print("警告：讀者執行期間 repo 有檔案被改動（讀者應為唯讀），驗收結果不可信，請檢查 git status：")
+        for p in changed:
+            print("   " + p)
+        print("!" * 60)
+
+
+def _snapshot() -> dict | None:
+    try:
+        return git_snapshot(ROOT)
+    except ReviewCallError:
+        return None
+
+
+def _make_reader_prompt(view: str, headings: list[str], title: str, stem: str, reader: str) -> str:
+    prompt = reader_prompt(view, headings, title)
+    if reader == "gemini" and len(prompt) > AGY_INLINE_LIMIT:
+        view_path = OUT_DIR / f"{stem}_view.md"
+        view_path.write_text(view + "\n", encoding="utf-8")
+        return reader_prompt(view, headings, title, view_file=_rel(view_path))
+    return prompt
+
+
+# ----------------------------------------------------------------------------
+# 驗收一章
+# ----------------------------------------------------------------------------
+
+def qualify(book: str, chapter: int, args) -> int:
+    stem = f"{book}{chapter}"
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    org = load_organization(book, chapter, args.file)
+    view = reader_view(org)
+    headings = headings_of(org)
+    view_path = OUT_DIR / f"{stem}_view.md"
+    view_path.write_text(view + "\n", encoding="utf-8")
+    readers = [r.strip() for r in args.readers.split(",") if r.strip()]
+    unknown = [r for r in readers if r not in CALLERS]
+    if unknown:
+        raise SystemExit(f"不認得的讀者：{unknown}（可用：{', '.join(CALLERS)}）")
+
+    chapter_tmp = book_directory(ROOT, book) / ".tmp" / f"第{chapter}章"
+    key_path = chapter_tmp / "reader_answers.yaml"
+    key_answers, missing = ({}, [])
+    if not args.no_key:
+        key_answers, missing = key_for(headings, load_key(key_path))
+        if missing:
+            print(f"缺標準答案的小標（{_rel(key_path)}）：")
+            for h in missing:
+                print(f"   - {h}")
+
+    prompts = {r: _make_reader_prompt(view, headings, f"{book}第{chapter}章 本章整理", stem, r) for r in readers}
+    for r, p in prompts.items():
+        (OUT_DIR / f"{stem}_{r}.prompt.md").write_text(p, encoding="utf-8")
+    print(f"讀者看到的文字：{_rel(view_path)}（{len(view)} 字；{len(headings)} 個小標）")
+    if args.dry_run:
+        for r, p in prompts.items():
+            print(f"prompt：{_rel(OUT_DIR / f'{stem}_{r}.prompt.md')}（{len(p)} 字，未呼叫模型）")
+        return 0
+
+    before = _snapshot()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(readers) or 1) as pool:
+        futures = {r: pool.submit(run_reader, r, prompts[r], stem) for r in readers}
+        results = {r: f.result() for r, f in futures.items()}
+    _guard(before)
+
+    reader_info, parsed, judge_info = {}, {}, {}
+    for r, res in results.items():
+        if not res["ok"]:
+            reader_info[r] = {"blocked": True, "blocking": None, "reply_file": res["reply_file"],
+                              "model": res["model"], "reason": res["text"].strip()[:200]}
+            print(f"[{r}] 無法完成（blocked）：{res['text'].strip()[:200] or '沒有回覆'}")
+            continue
+        parsed[r] = parse_reader_reply(res["text"], headings)
+        reader_info[r] = {"blocked": False, "blocking": parsed[r]["blocking"],
+                          "reply_file": res["reply_file"], "model": res["model"]}
+
+    if not args.no_key and key_answers:
+        judge_jobs = {r: judge_prompt(key_answers, parsed[r]["answers"]) for r in parsed}
+        before = _snapshot()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(judge_jobs) or 1) as pool:
+            futures = {r: pool.submit(run_reader, "codex", p, stem, f"_judge_{r}") for r, p in judge_jobs.items()}
+            judged = {r: f.result() for r, f in futures.items()}
+        _guard(before)
+        for r, res in judged.items():
+            if not res["ok"]:
+                judge_info[r] = {"mismatch": None, "missing_headings": missing, "blocked": True}
+                continue
+            pj = parse_judge(res["text"], list(key_answers))
+            judge_info[r] = {"mismatch": pj["mismatch"], "missing_headings": missing,
+                             "reply_file": res["reply_file"],
+                             "mismatched": {h: v for h, v in pj["verdicts"].items() if v.startswith("MISMATCH")}}
+
+    print("\n== 驗收摘要 ==")
+    for r in readers:
+        info = reader_info[r]
+        if info["blocked"]:
+            print(f"[{r}] blocked")
+            continue
+        print(f"[{r}] BLOCKING {info['blocking']}（{info['model']}）回覆：{info['reply_file']}")
+        for kind, text in parsed[r]["problems"]:
+            if kind == "阻擋":
+                print(f"     阻擋：{text[:150]}")
+        for h, items in parsed[r]["stuck"].items():
+            for item in items:
+                print(f"     卡住（{h}）：{item[:150]}")
+        if r in judge_info and judge_info[r].get("mismatch") is not None:
+            print(f"     判讀 MISMATCH {judge_info[r]['mismatch']}")
+            for h, v in judge_info[r].get("mismatched", {}).items():
+                print(f"       - {h}：{v}")
+
+    if args.no_key:
+        blocking_ok = all(not i["blocked"] and i["blocking"] == 0 for i in reader_info.values())
+        print("\n--no-key：只看阻擋，不寫 qualification.json。阻擋 " + ("全是 0" if blocking_ok else "有未清的項目"))
+        return 0 if blocking_ok else 1
+
+    normalized_judge = {r: ({"mismatch": j["mismatch"]} if j.get("mismatch") is not None else None)
+                        for r, j in judge_info.items()}
+    normalized_judge = {r: v for r, v in normalized_judge.items() if v is not None}
+    passed = compute_pass(reader_info, normalized_judge, missing, expected_readers=ALL_READERS)
+    if missing:
+        print(f"缺 {len(missing)} 個標準答案，驗收失敗。")
+    if set(readers) != set(ALL_READERS):
+        print("只跑了部分讀者，不算 pass。")
+    result = {
+        "org_sha256": organization_hash(org),
+        "checked_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "readers": reader_info,
+        "judge": judge_info,
+        "pass": passed,
+    }
+    chapter_tmp.mkdir(parents=True, exist_ok=True)
+    qual_path = chapter_tmp / "qualification.json"
+    qual_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n{'PASS' if passed else 'FAIL'}：{_rel(qual_path)}")
+    if passed:
+        print("提醒：驗收通過後要重新渲染（run_chapter_manual.py rerender），主檔才會拿掉 draft。")
+    return 0 if passed else 1
+
+
+# ----------------------------------------------------------------------------
+# 7. 校準
+# ----------------------------------------------------------------------------
+
+def calibration_view(org: str) -> str:
+    """校準給讀者看的文字：英文照原樣、卡片拿掉、wiki 連結只留顯示文字（模擬當時讀者看到的頁面）。"""
+    return strip_wikilinks(strip_callouts(org)).strip()
+
+
+def load_cases(path: Path = CALIBRATION_FILE) -> list[dict]:
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    return data["cases"] if isinstance(data, dict) else data
+
+
+def case_text(case: dict) -> str:
+    import subprocess
+    result = subprocess.run(["git", "-C", str(ROOT), "show", f"{case['git_ref']}:{case['path']}"],
+                            capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if result.returncode != 0:
+        raise SystemExit(f"git show 失敗（{case['name']}）：{result.stderr.strip()[:200]}")
+    return result.stdout
+
+
+def score_expect(expect: list[str], reply: str) -> list[tuple[str, bool]]:
+    return [(pattern, bool(re.search(pattern, reply))) for pattern in expect]
+
+
+def calibrate(args) -> int:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    readers = [r.strip() for r in args.readers.split(",") if r.strip()]
+    total = hit = 0
+    for case in load_cases():
+        org = organization_of(case_text(case))
+        if org is None:
+            print(f"[{case['name']}] 取不到本章整理，略過")
+            continue
+        headings = headings_of(org)
+        view = calibration_view(org)
+        stem = f"calibrate_{case['name']}"
+        prompts = {r: _make_reader_prompt(view, headings, case["name"], stem, r) for r in readers}
+        for r, p in prompts.items():
+            (OUT_DIR / f"{stem}_{r}.prompt.md").write_text(p, encoding="utf-8")
+        if args.dry_run:
+            print(f"[{case['name']}] prompt 已寫入（{len(headings)} 個小標，未呼叫模型）")
+            continue
+        before = _snapshot()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(readers) or 1) as pool:
+            futures = {r: pool.submit(run_reader, r, prompts[r], stem) for r in readers}
+            results = {r: f.result() for r, f in futures.items()}
+        _guard(before)
+        combined = ""
+        for r, res in results.items():
+            print(f"\n[{case['name']}｜{r}] 模型：{res['model']}；回覆：{res['reply_file']}"
+                  + ("" if res["ok"] else "（失敗）"))
+            if not res["ok"]:
+                print("   " + res["text"].strip()[:200])
+                continue
+            combined += "\n" + res["text"]
+            hits = [pattern for pattern, ok in score_expect(case["expect"], res["text"]) if ok]
+            for pattern, ok in score_expect(case["expect"], res["text"]):
+                print(f"   {'命中' if ok else '漏掉'}  {pattern}")
+            print(f"   {r} 單獨：{len(hits)}/{len(case['expect'])}")
+        scored = score_expect(case["expect"], combined)
+        total += len(scored)
+        hit += sum(ok for _, ok in scored)
+        print(f"\n[{case['name']}] 兩位合併：" + "、".join(f"{'命中' if ok else '漏掉'}{pat}" for pat, ok in scored))
+    if total:
+        print(f"\n合併命中率：{hit}/{total}（{hit / total:.0%}）")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     console.utf8_stdio()
-    parser = argparse.ArgumentParser(description="讀者關：Codex 以一般讀者身分讀本章整理成品")
-    parser.add_argument("book")
-    parser.add_argument("chapter", type=int)
-    parser.add_argument("--file", help="讀這個檔（渲染前的稿）而不是章節主檔")
-    parser.add_argument("--resume", action="store_true", help="接上一輪的 thread 複審改過的版本")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--effort", default=DEFAULT_EFFORT)
-    parser.add_argument("--dry-run", action="store_true", help="只寫 prompt 檔，不呼叫 Codex")
+    parser = argparse.ArgumentParser(description="出廠驗收：兩位模擬讀者盲讀本章整理")
+    parser.add_argument("book", nargs="?")
+    parser.add_argument("chapter", nargs="?", type=int)
+    parser.add_argument("--file", help="驗收這個檔（渲染前的稿）而不是章節主檔")
+    parser.add_argument("--readers", default=None, help="逗號分隔：codex,gemini（預設兩位都跑；校準也預設兩位都跑）")
+    parser.add_argument("--no-key", action="store_true", help="跳過理解測驗，只看阻擋（不寫 qualification.json）")
+    parser.add_argument("--dry-run", action="store_true", help="只產生讀者看到的文字與 prompt，不呼叫模型")
+    parser.add_argument("--calibrate", action="store_true", help="跑 review_tool/reader_calibration 的校準考題")
     args = parser.parse_args(argv)
-
-    book = canonical_book_name(args.book)
-    stem = f"{book}{args.chapter}"
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    state_path = OUT_DIR / f"{stem}.json"
-    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
-
-    session = None
-    if args.resume:
-        session = state.get("session")
-        if not session:
-            raise SystemExit(f"沒有上一輪的 thread（{state_path}）；先跑一次不加 --resume 的第一輪")
-    round_no = state.get("round", 0) + 1 if args.resume else 1
-
-    org = load_organization(book, args.chapter, args.file)
-    template = FOLLOWUP_PROMPT if args.resume else FIRST_PROMPT
-    prompt = template.format(title=f"{book}第{args.chapter}章 本章整理", org=org)
-    prompt_path = OUT_DIR / f"{stem}_r{round_no}.prompt.md"
-    out_path = OUT_DIR / f"{stem}_r{round_no}.md"
-    log_path = OUT_DIR / f"{stem}_r{round_no}.log"
-    prompt_path.write_text(prompt, encoding="utf-8")
-    if args.dry_run:
-        print(f"prompt：{prompt_path.relative_to(ROOT).as_posix()}（{len(prompt)} 字，未呼叫 Codex）")
-        return 0
-
-    cmd = build_command(find_codex(), args.model, args.effort, out_path, session)
-    print(f"▶ 讀者關第 {round_no} 輪：{args.model}／{args.effort}{'（接續 thread）' if session else ''}")
-    code = _run_process(cmd, prompt, ROOT, log_path)
-    log = log_path.read_text(encoding="utf-8", errors="replace")
-    if code != 0 or not out_path.exists():
-        print(f"❌ Codex 結束碼 {code}；log：{log_path.relative_to(ROOT).as_posix()}")
-        print("\n".join(log.splitlines()[-15:]))
-        return 1
-    match = SESSION_ID_RE.search(log)
-    state = {"session": match.group(1) if match else session, "round": round_no,
-             "model": args.model, "effort": args.effort}
-    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"✅ 回覆：{out_path.relative_to(ROOT).as_posix()}")
-    return 0
+    if args.calibrate:
+        args.readers = args.readers or ",".join(ALL_READERS)
+        return calibrate(args)
+    if not args.book or args.chapter is None:
+        parser.error("需要 書名 與 章號（或用 --calibrate）")
+    args.readers = args.readers or ",".join(ALL_READERS)
+    return qualify(canonical_book_name(args.book), args.chapter, args)
 
 
 if __name__ == "__main__":

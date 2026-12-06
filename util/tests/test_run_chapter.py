@@ -129,7 +129,8 @@ class OrchestratorTests(unittest.TestCase):
             self.assertTrue(entry.exists())
             self.assertTrue(chapter.exists())
             text = chapter.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith("# 出埃及記 第26章"))  # 英文書名被覆蓋
+            # 新章沒有出廠驗收 → 主檔最前面是 draft frontmatter
+            self.assertTrue(text.startswith("---\ndraft: true\n---\n\n# 出埃及記 第26章"))  # 英文書名被覆蓋
             self.assertIn(f"[[{ENTRY_NAME}|施恩座]]", text)
             self.assertNotIn("清單外的東西", text)  # broken target 被丟棄
             self.assertIn("### 神學", text)  # list-form knowledge_nodes 被 coerce

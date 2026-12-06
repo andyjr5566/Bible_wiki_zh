@@ -834,6 +834,7 @@ def cmd_run(args):
 
 def _outside_organization(text):
     """章節主檔去掉「本章整理」與參考資料之後的部分：經文、知識節點、導覽、附錄。"""
+    text = rc.render_chapter.chapter_frontmatter.strip_frontmatter(text)
     return re.sub(r"## 本章整理\n.*?(?=\n<!-- appendix-links:start|\n<!-- chapter-navigation:start|\Z)",
                   "", text, flags=re.S)
 

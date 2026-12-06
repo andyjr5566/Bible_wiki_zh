@@ -21,11 +21,12 @@ import yaml
 
 try:
     from .book_paths import book_directory, canonical_book_name, ordered_book_dir_name
-    from . import present_organization, source_names
+    from . import present_organization, source_names, chapter_frontmatter
 except ImportError:
     from book_paths import book_directory, canonical_book_name, ordered_book_dir_name
     import present_organization
     import source_names
+    import chapter_frontmatter
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK_CHAPTERS = json.loads(
@@ -367,6 +368,16 @@ def chapter_path(book, chapter):
     return book_directory(ROOT, book) / f"第{chapter}章.md"
 
 
+def write_chapter_file(target, markdown, chapter):
+    """章節主檔的唯一寫檔入口：依出廠驗收決定要不要加 `draft: true`（見 chapter_frontmatter）。"""
+    target = Path(target)
+    existing = target.read_text(encoding="utf-8") if target.exists() else None
+    qual = chapter_frontmatter.qualification_path(target, chapter)
+    final = chapter_frontmatter.apply_draft(markdown, existing, qual)
+    target.write_text(final, encoding="utf-8")
+    return final
+
+
 # --------------------------------------------------------------------------- #
 # 反向解析（供 round-trip 測試與既有章節遷移）
 # --------------------------------------------------------------------------- #
@@ -491,7 +502,7 @@ def _cmd_render(args):
     if args.write:
         if target.exists() and not args.force:
             raise FileExistsError(f"{target} 已存在；加 --force 才覆蓋")
-        target.write_text(rendered, encoding="utf-8")
+        write_chapter_file(target, rendered, chapter)
         print(f"✅ 已寫入：{target.relative_to(ROOT)}")
     else:
         sys.stdout.write(rendered)

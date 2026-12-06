@@ -80,7 +80,7 @@ STEP 是原文證據層，不是第五家 Commentary。lexicon 義域不能自�
 
 句子以經文或問題開頭、出處放在句尾，是本專案規定的寫法；只要出處仍在同一段、掛名正確，就不算 attribution 問題。
 收束句（「所以黃迦勒認為……；《雷氏研讀本》也說……」）所掛的來源在同一個 `####` 單元裡已有原話，也不算 attribution 問題。
-讀不讀得懂、像不像查字典由讀者關（`util/reader_review.py`）另外審，不是本 audit 的範圍，不要為文風耗審查額度。
+讀不讀得懂、像不像查字典由盲讀驗收（`util/reader_review.py`，見 `writing_rules.md`〈驗收怎麼跑〉）另外審，不是本 audit 的範圍，不要為文風耗審查額度。
 
 ### 差異複核（review_mode: delta）
 

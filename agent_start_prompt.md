@@ -92,19 +92,10 @@ review 預算）以 `AGENTS.md` 為準，這裡不重抄；架構與設計判斷
    python util/run_chapter_manual.py prompts 【書名】 X
    ```
    - 讀 M3 prompt 與 STEP projection，手寫 `entry_content/<name>.yaml`（每個條目一個檔）。
-   - STEP 原文資料的寫法（M3、M6 都一樣）照 `agent_maintenance_prompt.md`〈STEP 原文資料寫給讀者看的寫法〉：
-     音譯寫原形（STEP 原檔該列最後一欄括號裡的拼寫），不寫斜線分段詞形；要講字首字尾時寫「原形＋白話說明」；
-     不寫「簡要詞典義／簡要義域／context gloss」這類欄位名，改成「字典的意思是「X」」「這一節譯作「X」」。
-     STEP 證據每個字都附「原形」欄可直接用；`check` 會擋照抄的斜線詞形與欄位名，並列出建議原形。
-     不帶斜線的詞形（Po.ked、ba.Nim）也寫原形；只有句子講的正是這一節的詞形、而且有註釋講出這個寫法的意義時才保留詞形
-     （先寫 STEP 的字形事實，再具名寫註釋讀出什麼）。詞形代碼（HNpf）改白話；語幹名（Hiphil）第一次出現接一句 STEP Morphology 欄的白話。
-     `check` 對新章提醒（warning）不是原形、同句又沒有詞形說明線索的帶點音譯。
-     本章整理的原文資料一律收進 `> [!original]- 「詞」` 卡片，正文只寫中文意思（`check` 對新章擋正文裡的希伯來字與 Strong 編號）；
-     條目照舊可以寫在正文括號裡。
-   - M3 gate 通過後重跑 `prompts` 取得正式 M6 prompt，手寫 `chapter_content.yaml`，過 M6 gate。
-     本章整理照 prompt 的主題單元寫法（`AGENTS.md`〈寫作要求〉；範本 `01 創世記/第1章.md`）：每個 `####`
-     先引經文提出問題，再引各家原話、接一句白話講述，並排比較用表格（一個看法一列、原話放格子、表格下不重述），
-     最後一句回答小標；裁決掛來源原話；英文中譯拿掉英文也讀得通；原文、背景、靈意收進三種卡片。
+   - 寫法照 `writing_rules.md`（M3、M6 都一樣；STEP 原文資料的細節在〈原文資料的寫法〉）。`check` 會擋照抄的斜線詞形、詞典欄位名，
+     以及本章整理正文裡的希伯來字與 Strong 編號（要收進 `> [!original]-` 卡片），並對不是原形的帶點音譯提醒；STEP 證據每個字都附「原形」欄可直接用。
+   - M3 gate 通過後重跑 `prompts` 取得正式 M6 prompt，手寫 `chapter_content.yaml`，過 M6 gate。本章整理照 `writing_rules.md`
+     〈本章整理〉的主題單元寫法（範本 `01 創世記/第1章.md`），同時在 `.tmp/第x章/reader_answers.yaml` 替每個 `####` 寫一句標準答案（盲讀驗收用）。
    - 接著 `python util/run_chapter_manual.py check 【書名】 X`，再 `run`。`run` 缺 payload 會直接
      報錯，不會自動產生內容。
    - 轉述掛名查核：`check` 要每一句「」外掛了來源的句子都有查核回執。先跑
@@ -180,19 +171,12 @@ review 預算）以 `AGENTS.md` 為準，這裡不重抄；架構與設計判斷
    優先查四類：來源誤植、全稱詞／方向性誤讀、rawdata 沒出現過的經文交叉引註、查無出處的格言式
    總結句。（實例與 grep 查法 §F）
    - 解經爭議類條目只陳述四套註釋實際記載的立場，不可自編解經史。
-   - 跑 `python util/check_readability.py 【書名】 X --list` 與
-     `python util/check_readability.py --entries <本章新建條目路徑> --list`：來源提及（含書名作者）、
-     「X說」密度、SAYLIST（一段 ≥3 處「X 說」的清單段落）與 FOOTNOTE（一段 ≥4 個帶來源括號的註腳堆）、代號開頭段落、缺導覽段、STEP 欄位名、
-     NAMEONLY（掛名卻沒有原話；收束句所掛的來源在同一單元已有原話就不算）、CROWD、STACK、
-     TABLEECHO（表格下面逐家重述）、QUOTECHAIN（連續幾段全是引文）、TRANSITION（「第N節接著寫」轉場句）、
-     ORIG（正文裡的希伯來字與 Strong 編號），定義裡的「本章」與裸節號。這是報告不是閘門，但列出的項目要看過，該改的改；
-     SAYLIST、NAMEONLY、TABLEECHO、TRANSITION、ORIG 通常要改到 0。
-     數字只是找段落的警報，最後要從頭讀一遍：讀者是跟著經文和問題走，還是在比對註釋書，
-     或反過來變成每句一個括號的註腳堆（寫法與實例見 `agent_rewrite_prompt.md`〈先讀〉）。
-   - **讀者關**（`run` 渲染之後）：`python util/reader_review.py 【書名】 X`。Codex 唯讀、只看渲染後的本章整理，
-     逐個 `####` 回報讀不懂、像查字典、表格重述、作者口吻的地方。照它的意見改 `chapter_content.yaml` → `check` → `run`，
-     再 `python util/reader_review.py 【書名】 X --resume` 複審，到它判定「可以交給作者看」為止
-     （三輪仍不過就把剩下的問題列進回報，交使用者決定）。它說的事實或掛名問題要回 raw 核對才算數。
+   - 跑 `python util/check_readability.py 【書名】 X --list` 與 `python util/check_readability.py --entries <本章新建條目路徑> --list`：
+     要 0 的項目與判讀見 `writing_rules.md`〈驗收怎麼跑〉；這是報告不是閘門，但列出的項目要看過、該改的改。
+   - **盲讀驗收**（`run` 渲染之後）：`python util/reader_review.py 【書名】 X`。兩位模擬讀者（Codex、Gemini）各開新的 thread，
+     只看網站預設看得到的文字，回答每個小標（比對 `reader_answers.yaml`）並列阻擋；兩位都過才寫 `qualification.json`。
+     不合格就改 `chapter_content.yaml` → `check` → `run` → 再驗（每次新的 thread）；三次仍不過，列進回報交使用者決定。
+     沒通過驗收的新章渲染時自動標 `draft: true`，網站不發布；它說的事實或掛名問題要回 raw 核對才算數。
    - 合併多家時核對：說幾家「都」如何，每一家原文都真的表了態；只有一家說的細節沒有放進聯名括號；
      沒有加原文沒有的「看法不同」「另一層」「說得更直接」。
    - 條目 definition 裡註釋的說法要有出處；沒有來源的歸納不寫進 definition（實例：羅得「生活卻是失敗的」）。
