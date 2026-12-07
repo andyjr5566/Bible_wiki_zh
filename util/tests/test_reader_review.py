@@ -150,6 +150,46 @@ class QualifyFlowTests(unittest.TestCase):
             self.assertTrue((Path(tmp) / "創世記1_view.md").exists())
 
 
+class AdjudicateTests(unittest.TestCase):
+    """合格＝理解測驗 0 錯＋Opus 逐項裁定讀者的阻擋（使用者 2026-12-07）。"""
+
+    def run_adj(self, verdicts, mismatch=0):
+        import contextlib, io
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chap = root / "01 創世記"
+            (chap / ".tmp" / "第1章").mkdir(parents=True)
+            org_file = root / "org.md"
+            org_file.write_text("## 本章整理\n\n" + ORG, encoding="utf-8")
+            org = rr.load_organization("創世記", 1, str(org_file))
+            qual = {"org_sha256": cf.organization_hash(org), "tainted": False,
+                    "readers": {"codex": {"blocked": False, "items": ["阻擋：甲"]},
+                                "gemini": {"blocked": False, "items": []}},
+                    "judge": {"codex": {"mismatch": mismatch}, "gemini": {"mismatch": 0}}, "pass": False}
+            qp = chap / ".tmp" / "第1章" / "qualification.json"
+            qp.write_text(json.dumps(qual, ensure_ascii=False), encoding="utf-8")
+            adj = root / "adj.yaml"
+            adj.write_text(verdicts, encoding="utf-8")
+            with mock.patch.object(rr, "book_directory", return_value=chap), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                code = rr.adjudicate("創世記", 1, str(adj), str(org_file))
+            return code, json.loads(qp.read_text(encoding="utf-8"))
+
+    def test_all_not_blocking_passes(self):
+        code, data = self.run_adj("- {reader: codex, index: 1, verdict: 不擋, reason: 來源沒有多講}\n")
+        self.assertEqual(code, 0)
+        self.assertTrue(data["pass"])
+        self.assertEqual(data["adjudication"]["items"][0]["verdict"], "不擋")
+
+    def test_real_problem_or_missing_reason_fails(self):
+        self.assertEqual(self.run_adj("- {reader: codex, index: 1, verdict: 真問題, reason: 掛名錯}\n")[0], 1)
+        self.assertEqual(self.run_adj("- {reader: codex, index: 1, verdict: 不擋, reason: ''}\n")[0], 1)
+
+    def test_judge_mismatch_fails(self):
+        code, _ = self.run_adj("- {reader: codex, index: 1, verdict: 不擋, reason: 偏好}\n", mismatch=1)
+        self.assertEqual(code, 1)
+
+
 class GuardTests(unittest.TestCase):
     """驗收期間只有本章與驗收工具的變動算數；別章同時在改不影響（2026-12-07 創1／創2 並行）。"""
 

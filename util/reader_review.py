@@ -7,13 +7,15 @@
     python util/reader_review.py 創世記 1 --no-key              # 跳過理解測驗，只看阻擋（不寫 qualification.json）
     python util/reader_review.py 創世記 1 --dry-run             # 只產生讀者看到的文字與 prompt
     python util/reader_review.py --calibrate                    # 跑校準考題（兩位讀者，命中率合併計算）
+    python util/reader_review.py 創世記 1 --adjudicate 裁定.yaml # Opus 逐項裁定上一次驗收的阻擋
 
 流程：
 1. reader_view：網站預設看得到的文字（卡片拿掉、英文原句換成「中譯」（仍是引句）、wiki 連結只留顯示文字）。
 2. 標準答案：<書卷資料夾>/.tmp/第N章/reader_answers.yaml（每個 #### 小標一句話：讀者讀完該記得的核心）。
 3. 兩位讀者各開新的 thread，只看上面的文字：每個小標一句話作答、列卡住／阻擋／建議、最後 BLOCKING: N。
 4. 判讀：另開新的 Codex 呼叫，比對讀者答案有沒有抓到標準答案的核心，每個小標 MATCH／MISMATCH。
-5. 兩位讀者阻擋都是 0、MISMATCH 都是 0、沒有缺答案才 pass，寫 <書卷資料夾>/.tmp/第N章/qualification.json
+5. 兩位讀者阻擋都是 0、MISMATCH 都是 0、沒有缺答案才直接 pass，寫 <書卷資料夾>/.tmp/第N章/qualification.json
+   （阻擋不是 0 時：MISMATCH 都是 0，且 Opus 用 --adjudicate 逐項裁定全部「不擋」也算 pass；使用者 2026-12-07）
    （綁定本章整理全文的 SHA-256；改過就要重驗，不接舊 thread）。
 
 輸出檔都放 .tmp/reader_review/。
@@ -528,7 +530,8 @@ def qualify(book: str, chapter: int, args) -> int:
             continue
         parsed[r] = parse_reader_reply(res["text"], headings)
         reader_info[r] = {"blocked": False, "blocking": parsed[r]["blocking"],
-                          "reply_file": res["reply_file"], "model": res["model"]}
+                          "reply_file": res["reply_file"], "model": res["model"],
+                          "items": blocking_items(parsed[r])}
 
     if not args.no_key and key_answers:
         judge_jobs = {r: judge_prompt(key_answers, parsed[r]["answers"]) for r in parsed}
@@ -668,6 +671,60 @@ def calibrate(args) -> int:
     return 0
 
 
+def blocking_items(parsed: dict) -> list[str]:
+    """一位讀者的所有阻擋項目（跨單元的 [阻擋] 與每句卡住），給 Opus 逐項裁定。"""
+    items = [f"阻擋：{t}" for kind, t in parsed["problems"] if kind == "阻擋"]
+    items += [f"卡住（{h}）：{x}" for h, xs in parsed["stuck"].items() for x in xs]
+    return items
+
+
+def adjudicate(book: str, chapter: int, adj_file: str, file: str | None = None) -> int:
+    """合格標準（使用者 2026-12-07）：理解測驗兩位都 0 錯，讀者標的每一項由 Opus 回原文裁定。
+
+    adj_file（yaml）：[{reader: codex, index: 1, verdict: 不擋, reason: ...}, ...]，index 從 1 起，
+    對應 qualification.json 裡該讀者 items 的順序。每一項都要裁定；有任何一項是「真問題」就不合格
+    （改文章後重驗）。裁定綁定同一份本章整理的雜湊。
+    """
+    import yaml
+    org = load_organization(book, chapter, file)
+    qual_path = book_directory(ROOT, book) / ".tmp" / f"第{chapter}章" / "qualification.json"
+    data = json.loads(qual_path.read_text(encoding="utf-8"))
+    if data.get("org_sha256") != organization_hash(org):
+        raise SystemExit("qualification.json 不是這一版本章整理的驗收結果，先重驗")
+    if data.get("tainted"):
+        raise SystemExit("這次驗收期間本章或驗收工具被改動，結果不可信，先重驗")
+    verdicts = yaml.safe_load(Path(adj_file).read_text(encoding="utf-8")) or []
+    by_key = {(str(v.get("reader")), int(v.get("index"))): v for v in verdicts}
+    problems, record = [], []
+    for name in ALL_READERS:
+        info = data.get("readers", {}).get(name) or {}
+        if info.get("blocked") or "items" not in info:
+            problems.append(f"{name}：沒有可裁定的驗收結果")
+            continue
+        if (data.get("judge", {}).get(name) or {}).get("mismatch") != 0:
+            problems.append(f"{name}：理解測驗有答錯（必須 0）")
+        for i, item in enumerate(info["items"], 1):
+            v = by_key.get((name, i))
+            if not v or not str(v.get("reason", "")).strip():
+                problems.append(f"{name} 第 {i} 項沒有裁定或沒寫理由：{item[:60]}")
+                continue
+            verdict = str(v.get("verdict", "")).strip()
+            if verdict not in ("不擋", "真問題"):
+                problems.append(f"{name} 第 {i} 項的 verdict 只能是「不擋」或「真問題」")
+                continue
+            if verdict == "真問題":
+                problems.append(f"{name} 第 {i} 項是真問題，改文章後重驗：{item[:60]}")
+            record.append({"reader": name, "item": item, "verdict": verdict, "reason": str(v["reason"]).strip()})
+    data["adjudication"] = {"by": "opus", "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                            "items": record}
+    data["pass"] = not problems
+    qual_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    for line in problems:
+        print("  - " + line)
+    print(f"\n{'PASS' if data['pass'] else 'FAIL'}（Opus 裁定）：{_rel(qual_path)}")
+    return 0 if data["pass"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     console.utf8_stdio()
     parser = argparse.ArgumentParser(description="出廠驗收：兩位模擬讀者盲讀本章整理")
@@ -678,12 +735,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-key", action="store_true", help="跳過理解測驗，只看阻擋（不寫 qualification.json）")
     parser.add_argument("--dry-run", action="store_true", help="只產生讀者看到的文字與 prompt，不呼叫模型")
     parser.add_argument("--calibrate", action="store_true", help="跑 review_tool/reader_calibration 的校準考題")
+    parser.add_argument("--adjudicate", metavar="YAML", help="Opus 對上一次驗收的每個阻擋項目的裁定檔，寫進 qualification.json")
     args = parser.parse_args(argv)
     if args.calibrate:
         args.readers = args.readers or ",".join(ALL_READERS)
         return calibrate(args)
     if not args.book or args.chapter is None:
         parser.error("需要 書名 與 章號（或用 --calibrate）")
+    if args.adjudicate:
+        return adjudicate(canonical_book_name(args.book), args.chapter, args.adjudicate, args.file)
     args.readers = args.readers or ",".join(ALL_READERS)
     return qualify(canonical_book_name(args.book), args.chapter, args)
 
