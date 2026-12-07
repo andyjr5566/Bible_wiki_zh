@@ -170,10 +170,11 @@ goal 的完成條件：範圍內每章都有 `本章整理改版` commit；`rewr
    `check_readability` 的 NAMEONLY、TABLEECHO、TRANSITION、ORIG、STACK、LINKPAREN、DOUBLEATTR 要改到 0（NAMEONLY 剩下的只能是原文就是聯名事實的，交件說明）；
    `python util/check_layers.py 書名 N` 的 EVAL、SCRQ 要 0。
 8b. **盲讀驗收**（由 Opus 跑）：`python util/reader_review.py 書名 N`（兩位讀者 Codex、Gemini 各開新的 thread，只看網站預設看得到的文字；理解測驗比對 `reader_answers.yaml`，加上阻擋清單）。Opus 回原文逐項裁定讀者標的阻擋：真問題改掉後重驗一次；第二次的結果用 `--adjudicate 裁定.yaml` 逐項寫明「不擋」的理由，理解測驗兩位都 0 錯才合格（使用者 2026-12-07）。讀者說的事實或掛名問題要回 raw 核對才算數；它建議刪的有出處內容不刪，改成更好讀的寫法或收進卡片。驗收通過會寫 `.tmp/第N章/qualification.json`，和本章一起提交。
+8c. **修改與教訓**（使用者 2026-12-07）：驗收裁定的真問題交回寫的人修（Sonnet 照回報改 `書N_org.md`，同時把受影響單元的 `reader_answers.yaml` 一起改），Opus 只核改動處，不自己改正文。每個真問題在 `rewrite_log.md` 記一行類別（掛名／選邊、兩家說法、沒講白、結構、前後不一、譯文）；同類第二次出現就寫進 `writing_rules.md`（附真實錯例），不只留在派工提示或 Opus 的手改裡——創1、創3 重寫時同樣的錯原樣回來，就是因為教訓沒進規則檔。同一章同時只能跑一個驗收（工具會擋）。
 9. **提交與清理**：只 `git add` 本章主檔、`.tmp/第N章/chapter_content.yaml`（與 rerender 改到的
    `pipeline_state.json`）、`reader_answers.yaml`、`qualification.json`、改過的條目與 `link_updates.yaml`。訊息第一行
    `書名第N章：本章整理改版（來源退到句尾、導覽與收束）`，其下列可讀性數字前後、勘誤與依據，
-   結尾加 `Co-Authored-By` 一行。不 push。提交後刪掉 `.tmp/rewrite/` 裡本章的檔。
+   結尾加 `Co-Authored-By` 一行。不 push。提交後刪掉 `.tmp/rewrite/` 與 `.tmp/reader_review/` 裡本章的檔、驗收沒通過而作廢的 `qualification.json`，以及 scratchpad 裡的暫存腳本——不留給使用者收拾。
 
 一卷做完：`python util/check_readability.py 書名`、`python util/check_accumulation_orphans.py 書名`、
 `python util/verify_links.py 書名` 各跑一次，回報數字。

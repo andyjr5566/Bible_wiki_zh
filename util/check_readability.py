@@ -396,6 +396,42 @@ def link_only_parens(text):
     return hits
 
 
+_VERSE_MENTION_RE = re.compile(r"\d+\s*節|[一-鿿]{1,2}\d+:\d+")
+
+
+def unattributed_claims(org):
+    """來源關的逐句清單：正文（卡片、表格以外）裡沒有 4 字以上原話、沒有點名來源、也沒有經節的句子。
+
+    這些句子要嘛是經文寫明的事，要嘛是整理者自己的話；來源關逐句判斷（使用者 2026-12-07：
+    「人類墮落前大家都是吃素的」核了兩次都沒抓到，因為核對沒有固定清單）。問句（引出）不列。
+    """
+    hits = []
+    for kind, text in _blocks(org):
+        if kind not in ("para", "item"):
+            continue
+        # 英文原句連同緊接的中譯括號整段拿掉（那是來源的話，不是整理者的）
+        plain = re.sub(r"「[^「」]*[A-Za-z][^「」]*」（[^（）]*(?:（[^（）]*）[^（）]*)*）", "", _plain(text))
+        # 「……也這樣解釋，這就是……」：掛名之後接上的結論子句要單獨看
+        clauses = []
+        for sentence in SENTENCE_RE.findall(plain):
+            masked = QUOTE_RE.sub(lambda m: "\x01" * len(m.group(0)), sentence)
+            start = 0
+            for m in re.finditer(r"[；;]|，(?=這就是|所以|因此|可見)", masked):
+                clauses.append(sentence[start:m.start()])
+                start = m.end()
+            clauses.append(sentence[start:])
+        for clause in clauses:
+            s = clause.strip().strip("）)")
+            if len(s) < 6 or s.endswith(("？", "?")):
+                continue
+            if any(len(q) - 2 >= 4 for q in QUOTE_RE.findall(s)):
+                continue
+            if NAME_ANY_RE.search(_outside_quotes(s)) or _VERSE_MENTION_RE.search(s):
+                continue
+            hits.append(s[:80])
+    return hits
+
+
 def double_attribution(text):
     """同一句裡先點名一家、原句後面的括號又掛同一家：「KingComments 說：「……」（KingComments：中譯）」。"""
     hits = []
@@ -751,6 +787,8 @@ def main(argv=None):
                         help="搭配 --entries：只看沒有任何累積標記的條目")
     parser.add_argument("--overview-min", type=int, default=DEFAULT_OVERVIEW_MIN)
     parser.add_argument("--list", action="store_true", help="逐項列出")
+    parser.add_argument("--claims", action="store_true",
+                        help="來源關用：列出正文裡沒有原話、沒有掛名、沒有經節的句子，逐句判斷是不是經文寫明的事")
     parser.add_argument("--json", help="明細輸出路徑")
     args = parser.parse_args(argv)
 
@@ -769,6 +807,10 @@ def main(argv=None):
         elif args.book and Path(args.book).is_file():
             # 改寫中的 organization 檔（.tmp/rewrite/書N_org.md），渲染前就能量
             text = Path(args.book).read_text(encoding="utf-8")
+            if args.claims:
+                for s in unattributed_claims(organization_of(text) or text):
+                    print(f"- {s}")
+                return 0
             row = audit_organization(organization_of(text) or text)
             row["path"] = args.book
             _print_chapter_summary([row], args.list)
@@ -776,6 +818,13 @@ def main(argv=None):
         elif args.book:
             end = args.end if args.end is not None else args.start
             paths = chapter_paths(args.book, args.start, end)
+            if args.claims:
+                for path in paths:
+                    print(f"== {path}")
+                    org = organization_of(Path(path).read_text(encoding="utf-8")) or ""
+                    for s in unattributed_claims(org):
+                        print(f"- {s}")
+                return 0
         else:
             parser.error("請給書卷名、--all-books 或 --entries")
         rows = audit_chapters(paths)

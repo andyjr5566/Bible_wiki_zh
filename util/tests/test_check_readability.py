@@ -214,6 +214,13 @@ class OrganizationAuditTests(unittest.TestCase):
         hits = cr.audit_organization(org)["linkparen"]
         self.assertEqual(hits, ["（創造（從無到有））", "（第3-25節；六日復造的結構）", "（見三位一體）", "（見 目標）"])
 
+    def test_unattributed_claims(self):
+        org = ("### 甲\n\n黃迦勒說：「在人尚未墮落之前，神定規人只吃素」；《精讀本》也這樣解釋，這就是人類墮落前大家都是吃素的。\n\n"
+               "神把人安置在園中（15節）。\n\n"
+               "「God forms man out of the earth.」（KingComments：神用土地造人。）\n\n"
+               "人和動物起初只吃植物嗎？\n\n> [!commentary]- 卡片\n> 卡片裡的結論不列。\n")
+        self.assertEqual(cr.unattributed_claims(org), ["這就是人類墮落前大家都是吃素的。"])
+
     def test_double_attribution(self):
         org = ("### 甲\n\nKingComments 說：「This ‘moving’ has the meaning of breeding」（KingComments：這運行有孵育的意思）。\n\n"
                "丁良才說：「當時神只叫人吃蔬菜，世上沒有流血的事」。\n\n"

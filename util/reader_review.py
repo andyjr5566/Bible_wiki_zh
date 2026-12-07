@@ -481,9 +481,48 @@ def _make_reader_prompt(view: str, headings: list[str], title: str, stem: str, r
 # 驗收一章
 # ----------------------------------------------------------------------------
 
+def _pid_alive(pid: int) -> bool:
+    import os
+    try:
+        os.kill(pid, 0)
+    except (OSError, SystemError):
+        return False
+    return True
+
+
+class ChapterLock:
+    """同一章同時只能跑一個驗收（2026-12-07 創1 兩個驗收同時跑，互相鎖住讀者回覆檔，結果作廢）。"""
+
+    def __init__(self, stem: str):
+        self.path = OUT_DIR / f"{stem}.lock"
+
+    def __enter__(self):
+        import os
+        if self.path.exists():
+            try:
+                pid = int(self.path.read_text(encoding="utf-8").strip() or 0)
+            except ValueError:
+                pid = 0
+            if pid and _pid_alive(pid):
+                raise SystemExit(f"這一章已有驗收在跑（pid {pid}），等它結束再跑：{_rel(self.path)}")
+        self.path.write_text(str(os.getpid()), encoding="utf-8")
+        return self
+
+    def __exit__(self, *exc):
+        self.path.unlink(missing_ok=True)
+        return False
+
+
 def qualify(book: str, chapter: int, args) -> int:
     stem = f"{book}{chapter}"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if getattr(args, "dry_run", False):
+        return _qualify(book, chapter, args, stem)
+    with ChapterLock(stem):
+        return _qualify(book, chapter, args, stem)
+
+
+def _qualify(book: str, chapter: int, args, stem: str) -> int:
     org = load_organization(book, chapter, args.file)
     view = reader_view(org)
     headings = headings_of(org)

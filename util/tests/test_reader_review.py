@@ -190,6 +190,16 @@ class AdjudicateTests(unittest.TestCase):
         self.assertEqual(code, 1)
 
 
+class LockTests(unittest.TestCase):
+    def test_second_run_on_same_chapter_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(rr, "OUT_DIR", Path(tmp)):
+            with rr.ChapterLock("創世記1"):
+                with self.assertRaises(SystemExit):
+                    with rr.ChapterLock("創世記1"):
+                        pass
+            self.assertFalse((Path(tmp) / "創世記1.lock").exists())
+
+
 class GuardTests(unittest.TestCase):
     """驗收期間只有本章與驗收工具的變動算數；別章同時在改不影響（2026-12-07 創1／創2 並行）。"""
 

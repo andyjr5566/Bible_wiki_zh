@@ -99,7 +99,7 @@
 
 1. 閘門：`check_quote_fidelity`（一般與 `--min-chars 2`）、`check_layers`、`check_readability --list`
    （NAMEONLY、TABLEECHO、TRANSITION、ORIG、STACK、LINKPAREN、DOUBLEATTR 要 0）、`check_existing_links`、`verify_links`。
-2. 來源關：監督者回 raw 核對掛名、新引原話、覆蓋率、裁決是不是來源的原話。
+2. 來源關：監督者回 raw 核對掛名、新引原話、覆蓋率、裁決是不是來源的原話；另跑 `python util/check_readability.py 書名 N N --claims`，正文裡沒有原話、沒有掛名、沒有經節的句子逐句判斷是不是經文寫明的事，不是就刪或補出處（「大家都是吃素」核了兩次都漏，就是少了這份清單）。
 3. 盲讀驗收：寫的人先在 `【書】/.tmp/第N章/reader_answers.yaml` 替每個 `####` 寫一句標準答案：讀者讀完該記得的核心
    （各家有分歧就寫「有兩種看法：A；B」），不列每一家的細節（不公開；只根據正文、不含卡片）。
    寫答案本身就是第一道自我檢查：一句話答不出來的單元，正文就沒有回答小標，先改文章再驗收（創1 寫答案時就自己標出 7 個單元）。再跑
