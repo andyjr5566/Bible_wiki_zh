@@ -1,0 +1,57 @@
+{
+  "org_sha256": "69169faa7222cb467bc47821f5330c06c8274dc3f875d77f26503967ff9cd7c7",
+  "checked_at": "2026-12-07T13:05:18+08:00",
+  "readers": {
+    "codex": {
+      "blocked": false,
+      "blocking": 2,
+      "reply_file": ".tmp/reader_review/創世記2_codex.md",
+      "model": "gpt-6.2-sol／medium",
+      "items": [
+        "阻擋：「他就成了有靈的活人」和後面的「人要倚靠生命樹才有生命」讀起來像是在說兩件互相抵觸的事，我分不清後一句的「有生命」是指人怎樣活起來，還是指已經活著的人怎樣繼續享有生命。",
+        "卡住（人和動物有什麼不同？）：「也就是說，雷氏講的是『有靈的活人』這個短語（直譯『活的靈魂』），動物也用得上；黃迦勒講的『靈』是神吹氣給人的，兩人說的不是同一件事。」我讀完還是分不清動物也可稱作「活的靈魂」和只有人因神吹氣而「有靈」這兩句怎麼放在一起理解。"
+      ]
+    },
+    "gemini": {
+      "blocked": false,
+      "blocking": 0,
+      "reply_file": ".tmp/reader_review/創世記2_gemini.md",
+      "model": "gemini-4-neon-high",
+      "items": []
+    }
+  },
+  "judge": {
+    "codex": {
+      "mismatch": 0,
+      "missing_headings": [],
+      "reply_file": ".tmp/reader_review/創世記2_judge_codex_codex.md",
+      "mismatched": {}
+    },
+    "gemini": {
+      "mismatch": 0,
+      "missing_headings": [],
+      "reply_file": ".tmp/reader_review/創世記2_judge_gemini_codex.md",
+      "mismatched": {}
+    }
+  },
+  "tainted": false,
+  "pass": true,
+  "adjudication": {
+    "by": "opus",
+    "at": "2026-12-07T13:05:39+08:00",
+    "items": [
+      {
+        "reader": "codex",
+        "item": "阻擋：「他就成了有靈的活人」和後面的「人要倚靠生命樹才有生命」讀起來像是在說兩件互相抵觸的事，我分不清後一句的「有生命」是指人怎樣活起來，還是指已經活著的人怎樣繼續享有生命。",
+        "verdict": "不擋",
+        "reason": "KingComments 原句就是說人裡面沒有自己的生命、要倚靠生命樹（raw KC 31）；讀者問的是這和「成了有靈的活人」怎麼兼容，KC 沒有多講，白話依規則不能替它補。正文已把兩種讀法分開掛名。"
+      },
+      {
+        "reader": "codex",
+        "item": "卡住（人和動物有什麼不同？）：「也就是說，雷氏講的是『有靈的活人』這個短語（直譯『活的靈魂』），動物也用得上；黃迦勒講的『靈』是神吹氣給人的，兩人說的不是同一件事。」我讀完還是分不清動物也可稱作「活的靈魂」和只有人因神吹氣而「有靈」這兩句怎麼放在一起理解。",
+        "verdict": "不擋",
+        "reason": "正文已寫明兩家說的不是同一件事（雷氏講「有靈的活人」這個短語，黃迦勒講神吹氣給人的靈）；讀者想進一步知道「魂」與「靈」怎麼並存，兩家都沒有多講，屬「來源沒有多講」。理解測驗兩位這題都答對。"
+      }
+    ]
+  }
+}
